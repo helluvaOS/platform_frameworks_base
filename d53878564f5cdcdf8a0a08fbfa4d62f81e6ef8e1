@@ -1,0 +1,667 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "zd29aff9283747063861eec54282035fc",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Add javadoc to this constant",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zccbfa405c932d95349308173935d1bb2",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Add javadoc to this constant",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "za699822a1879f202182d0e5b074990b5",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Add an empty line before the comment\nThis is not a javadoc, remove one *",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z746c79367772be63706f127165c80cd5",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "This call is wrong, it will enforce fading edges, no matter what the user specified from XML (the super constructor might have disabled fading edges for instance.)",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "za072ef7ca0d0109e2841b0ddd649dad8",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "You need to add support to specify the orientation from XML. See the files frameworks/base/core/res/xml/atts.xml and public.xml",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zedb3a90dbdffd43ca1331774088cde1b",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Do not call a method here. This code is called all the time. Just use mOrientation \u003d\u003d VERTICAL. This applies to *every* call to isVerticalOrientation() you use.",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zda6d26c07b7c97441ff86b1e16c02cb1",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "mOrientation \u003d\u003d HORIZONTAL, inline all calls to this method",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zc29caa614618f67e098507c929cf331b",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Add an empty space after (int)",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ze52d85d03a1926dc324154ad9a373155",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Update the name of the parameter",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z4b51c35f05e1c21108fb9bcab6b4de9b",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Update the name of the parameter",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z65bc01ba899a8d9e24449b939c4feb86",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Add a space between if and (",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zfbaa387fe75b61156fae6ccefcbf9d8e",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Update the javadoc to indicate is can do page left/right",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ze6e05ee0991e01b52b69ff7631462656",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 864,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Use FOCUS_LEFT/RIGHT in the horizontal case",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zdfd3c488ad4eb427b637000611a813df",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Use FOCUS_LEFT/RIGHT in the horizontal case",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z5095ddd5f86c8907f97f755757160af6",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space between if and (",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z555321503929b2cd8f73acdb6e9f70f1",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Use FOCUS_LEFT/RIGHT in the horizontal case",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z7b548bc942faeffad52c22b4fc0201b4",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Update for horizontal case",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zc8714fda62064e680ffeab2378b87333",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Use FOCUS_LEFT/RIGHT in the horizontal case",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z23229b8f1b5c3ed1fda74831e1861455",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Use FOCUS_LEFT/RIGHT in the horizontal case",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zd5ca680a1589344ee9f0f58d83978024",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Update params names",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "za9fb7f3ec275d3c0b8a6c09ac944be91",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1051,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space between if and (",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zf11c380b8e4a4bb7b43ba4a5aaa70296",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Don\u0027t call getScrollY() in the horizontal case:\nint scrollXY \u003d mOrientation \u003d\u003d VERTICAL ? getScrollY() : getScrollX()",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z22b8ae529eeb3bb655de86dd15ddef94",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1063,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "space between if and (",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zc83b1fe29780e60c873bffc10813e4aa",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z9a9cb1ee081221a18107ef735d1c92de",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zf688424c5c823fea1c75786a4faa7633",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "You modified the indentation of this line, add 8 more spaces",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zfd15507827814baaf216e864c5ea5057",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Add 8 indent spaces",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z20f63ca9149e2e566347c33a51d2c3c6",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space after ,",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z7ef4e3aadbc7bd2e483c833224ba0818",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1148,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space after ,",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z85047418998c7c14b52e1bc8223cf79a",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Please inline the count variable, it\u0027s useless",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z323d5a530cb6d244256c96d2c2950179",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Inline the count variable it\u0027s useless",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z4a74414cbe916904f2e905bdf4d20f69",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space after the ,",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "zdf3bc5976cf8f47ba8e8979d2b7f8973",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space after the if and before (",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z1832a05f08960b54036b925d82a1b3dd",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1672,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Add javadoc to new APIs\nThe public API we want is int getOrientation() to match the API of other widgets\n",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z69782aef97b85693a4bee723f70398c0",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Same comments",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z10258274037fdbdc4aecabf5d027b092",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1681,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "\"scroll view\" or ScrollView, not Scroll View",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z30b9a4cc81eda0edf0ef6672f0aaaa2d",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Use {@link #VERTICAL}, same for horizontal",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z67fa99e75845335a31d5e277ae2980c2",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Describe the parameter",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "z0fdfa42c58a18a031c0b51143b02e5e3",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2008-12-06T07:17:07Z",
+      "side": 1,
+      "message": "Space between if and (",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
