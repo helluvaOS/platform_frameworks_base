@@ -546,6 +546,23 @@
     },
     {
       "key": {
+        "uuid": "zd889d57e79932d7e268344593fbdb98f",
+        "filename": "core/java/android/widget/ScrollView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1432,
+      "author": {
+        "id": 1000784
+      },
+      "writtenOn": "2008-12-11T19:39:38Z",
+      "side": 1,
+      "message": "seems like the comments within this block are stale (still apply to the vertical case), please scrub through them and update them",
+      "revId": "d53878564f5cdcdf8a0a08fbfa4d62f81e6ef8e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "zdf3bc5976cf8f47ba8e8979d2b7f8973",
         "filename": "core/java/android/widget/ScrollView.java",
         "patchSetId": 1
