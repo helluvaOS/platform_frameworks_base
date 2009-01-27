@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAAn///+o\u003d",
+        "filename": "core/java/android/webkit/CookieSyncManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000773
+      },
+      "writtenOn": "2009-01-27T19:05:48Z",
+      "side": 1,
+      "message": "two \"for instance\"?",
+      "revId": "888a9951f3969d02e83e1f5ae9b179e9f07b360c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAAAn///+k\u003d",
+        "filename": "core/java/android/webkit/WebSettings.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000773
+      },
+      "writtenOn": "2009-01-27T19:05:48Z",
+      "side": 1,
+      "message": "We don\u0027t need to add this any more, right?",
+      "revId": "888a9951f3969d02e83e1f5ae9b179e9f07b360c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
