@@ -68,10 +68,10 @@ public class NumberPicker extends LinearLayout implements OnClickListener,
     private final Runnable mRunnable = new Runnable() {
         public void run() {
             if (mIncrement) {
-                changeCurrent(mCurrent + 1);
+                setCurrent(mCurrent + 1);
                 mHandler.postDelayed(this, mSpeed);
             } else if (mDecrement) {
-                changeCurrent(mCurrent - 1);
+                setCurrent(mCurrent - 1);
                 mHandler.postDelayed(this, mSpeed);
             }
         }
@@ -175,11 +175,6 @@ public class NumberPicker extends LinearLayout implements OnClickListener,
         updateView();
     }
     
-    public void setCurrent(int current) {
-        mCurrent = current;
-        updateView();
-    }
-
     /**
      * The speed (in milliseconds) at which the numbers will scroll
      * when the the +/- buttons are longpressed. Default is 300ms.
@@ -194,9 +189,9 @@ public class NumberPicker extends LinearLayout implements OnClickListener,
 
         // now perform the increment/decrement
         if (R.id.increment == v.getId()) {
-            changeCurrent(mCurrent + 1);
+            setCurrent(mCurrent + 1);
         } else if (R.id.decrement == v.getId()) {
-            changeCurrent(mCurrent - 1);
+            setCurrent(mCurrent - 1);
         }
     }
     
@@ -206,7 +201,7 @@ public class NumberPicker extends LinearLayout implements OnClickListener,
                 : String.valueOf(value);
     }
  
-    private void changeCurrent(int current) {
+    public void setCurrent(int current) {
         
         // Wrap around the values if we go past the start or end
         if (current > mEnd) {
