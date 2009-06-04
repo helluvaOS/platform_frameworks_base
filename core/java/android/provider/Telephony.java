@@ -505,7 +505,17 @@ public final class Telephony {
              *    ID</li>
              *   <li><em>pduType (Integer)</em> - The WAP PDU type</li>
              *   <li><em>data</em> - The data payload of the message</li>
+             *   <li><em>contentTypeParameters (HashMap&lt;String,String&gt;)</em> 
+	     *   - Any parameters associated with the content type 
+	     *   (decoded from the WSP Content-Type header)</li>
              * </ul>
+	     *
+	     * The contentTypeParameters extra value is map of content parameters
+	     * keyed by their names.
+	     *
+	     * If any unassigned well-known parameters are encountered, the key 
+	     * of the map will be 'unassigned/0x...', where '...' is the hex value 
+	     * of the unassigned parameter.
              */
             @SdkConstant(SdkConstantType.BROADCAST_INTENT_ACTION)
             public static final String WAP_PUSH_RECEIVED_ACTION =
