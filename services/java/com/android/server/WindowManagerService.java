@@ -6692,9 +6692,7 @@ public class WindowManagerService extends IWindowManager.Stub
         }
 
         public boolean getInTouchMode() {
-            synchronized(mWindowMap) {
                 return mInTouchMode;
-            }
         }
 
         public boolean performHapticFeedback(IWindow window, int effectId,
