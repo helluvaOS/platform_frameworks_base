@@ -69,6 +69,8 @@ void glVertexPointerBounds(GLint size, GLenum type,
 // Actual GL entry-points
 // ----------------------------------------------------------------------------
 
+#define __ARM_SMP__  1
+
 #undef API_ENTRY
 #undef CALL_GL_API
 #undef CALL_GL_API_RETURN
@@ -76,7 +78,20 @@ void glVertexPointerBounds(GLint size, GLenum type,
 #if USE_FAST_TLS_KEY
 
     #define API_ENTRY(_api) __attribute__((naked)) _api
-
+#ifdef __ARM_SMP__
+    #define CALL_GL_API(_api, ...) \
+         asm volatile( \
+             "mrc p15, 0, r12, c13, c0, 3 \n"                  \
+             "ldr r12, [r12, %[tls]] \n"                       \
+             "cmp r12, #0 \n"                                  \
+             "ldrne pc, [r12, %[api]] \n"                      \
+             "bx lr \n"                                        \
+             :                                                 \
+             : [tls] "J"(TLS_SLOT_OPENGL_API*4),               \
+               [api] "J"(__builtin_offsetof(gl_hooks_t, gl._api)) \
+             :                                                 \
+             );
+#else
     #define CALL_GL_API(_api, ...)                              \
          asm volatile(                                          \
             "mov   r12, #0xFFFF0FFF   \n"                       \
@@ -90,7 +105,7 @@ void glVertexPointerBounds(GLint size, GLenum type,
               [api] "J"(__builtin_offsetof(gl_hooks_t, gl._api))    \
             :                                                   \
             );
-    
+#endif
     #define CALL_GL_API_RETURN(_api, ...) \
         CALL_GL_API(_api, __VA_ARGS__) \
         return 0; // placate gcc's warnings. never reached.
