@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAs3////E\u003d",
+        "filename": "services/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2010-02-24T15:37:13Z",
+      "side": 1,
+      "message": "The indentation in this block of code is wrong.",
+      "revId": "6b245e5a0301db65ca26497dd0effa10bea3e132",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
