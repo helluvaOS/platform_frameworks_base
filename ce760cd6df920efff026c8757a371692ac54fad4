@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAAzH///9Y\u003d",
+        "filename": "core/java/android/view/VelocityTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2010-05-13T19:03:50Z",
+      "side": 1,
+      "message": "float?",
+      "revId": "ce760cd6df920efff026c8757a371692ac54fad4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
