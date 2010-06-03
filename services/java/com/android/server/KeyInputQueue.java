@@ -299,7 +299,9 @@ public abstract class KeyInputQueue {
         mLast = new QueuedEvent();
         mFirst.next = mLast;
         mLast.prev = mFirst;
+    }
 
+    void start() {
         mThread.start();
     }
 
@@ -565,7 +567,6 @@ public abstract class KeyInputQueue {
                         
                         // first crack at it
                         send = preprocessEvent(di, ev);
-
                         if (ev.type == RawInputEvent.EV_KEY) {
                             di.mMetaKeysState = makeMetaState(ev.keycode,
                                     ev.value != 0, di.mMetaKeysState);
