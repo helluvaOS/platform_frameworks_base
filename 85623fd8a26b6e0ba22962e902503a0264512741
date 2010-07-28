@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA3X///gc\u003d",
+        "filename": "core/java/android/content/Intent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-07-28T19:51:02Z",
+      "side": 1,
+      "message": "please, let\u0027s not involve the lawyers.  :-)\n\ntypo ... s/sued/used/",
+      "revId": "85623fd8a26b6e0ba22962e902503a0264512741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA3X///gY\u003d",
+        "filename": "core/java/android/content/Intent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-07-28T19:51:02Z",
+      "side": 1,
+      "message": "style: space before the \u003d",
+      "revId": "85623fd8a26b6e0ba22962e902503a0264512741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
