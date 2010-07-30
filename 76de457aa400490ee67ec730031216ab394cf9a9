@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA3n///n4\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/IccSmsInterfaceManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2010-07-30T01:04:36Z",
+      "side": 1,
+      "message": "It looks like this is modeled on the incoming call interception...  which, honestly, I hate.  There is no control over how different apps, or visibility for the user into what is going on.  This is one of the reasons this kind of functionality hasn\u0027t been introduced yet, because just opening a floodgate of apps stomping on each other in a random order from a broadcast seems likely to leave us in a bad mess.\n\nWe\u0027ve already been here with the media keys, we\u0027ve got yucky stuff from the outgoing call stuff, let\u0027s not do it any more.\n\nI am starting to think that these kinds of facilities deserve some visibility in the settings app, where the user can see what apps are available for the feature, and control which ones are used and their order.",
+      "revId": "76de457aa400490ee67ec730031216ab394cf9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
