@@ -16,6 +16,24 @@
       "revId": "76de457aa400490ee67ec730031216ab394cf9a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA33///sY\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/IccSmsInterfaceManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1003092
+      },
+      "writtenOn": "2010-07-31T22:05:28Z",
+      "side": 1,
+      "message": "I cannot agree more with this comment.  There is a lot of VoIP apps coming, and they will all fight to have the highest priority possible, when the should really by the user choice.\n\nI have a patchset under development that propose a backward compatible solution to this very problem:\n\nThe way the patch works is that any app that is interested in ACTION_NEW_OUTGOING_CALL also defines a service for a new Intent called ACTION_PRIORITY_CHANGED.  This Intent also have an extra parameter named EXTRA_PRIORITY.  The implementation in each app should store the value passed if positive, and this is the priority that must be used when calling registerReceiver for the Intent ACTION_NEW_OUTGOING_CALL.  The implementation returns the previous value of the priority, so calling the Intent with a negative value will return the current value.\n\nThe second part of the patchset is a new Settings activity called OutgoingCallHandlers (accessible from Settings|Call Settings).  This is a list filled with all the services implementing ACTION_PRIORITY_CHANGED.  Each service is queried for the current priority value and the list is ordered by this values.  The user can change the order of the list, and an equivalent call to ACTION_PRIORITY_CHANGED is made to pass the new priority value to the app.\n\nAn app can even have multiple services for ACTION_PRIORITY_CHANGED, each with a different label.  This can be used by an app that can process different type of phone numbers.  For example, by separating the priority given to international number processing over nation number processing, the user can choose to give priority to Google Voice for international number, and to (say) Vonage for national number.  This is displayed in the Settings by having two lines for Vonage, one for international number and another for national numbers (The list displays three pieces of information:  The icon of the app, the name of the app and the label of the service).\n\nI am not sure that this description is clear enough to understand the goal, but if there is some interest in this, I am willing to finish and push the patchset in the next 2 weeks.  One reason I did not finished it is that I realized that there is other places where something like this could be needed:  One would be the ACTION_NEW_OUTGOING_SMS Intent as described by the current patchset.  We are also developing a prototype for a phone dock, and ACTION_DOCK_EVENT could probably take advantage of such design.",
+      "parentUuid": "AAAA3n///n4\u003d",
+      "revId": "76de457aa400490ee67ec730031216ab394cf9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
