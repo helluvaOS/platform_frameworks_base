@@ -61,37 +61,6 @@ public class ServiceState implements Parcelable {
      */
     public static final int STATE_POWER_OFF = 3;
 
-
-    /**
-     * Available radio technologies for GSM, UMTS and CDMA.
-     */
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_UNKNOWN = 0;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_GPRS = 1;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_EDGE = 2;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_UMTS = 3;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_IS95A = 4;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_IS95B = 5;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_1xRTT = 6;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_EVDO_0 = 7;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_EVDO_A = 8;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_HSDPA = 9;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_HSUPA = 10;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_HSPA = 11;
-    /** @hide */
-    public static final int RADIO_TECHNOLOGY_EVDO_B = 12;
-
     /**
      * Available registration states for GSM, UMTS and CDMA.
      */
@@ -118,7 +87,7 @@ public class ServiceState implements Parcelable {
     private boolean mIsEmergencyOnly;
 
     //***** CDMA
-    private int mRadioTechnology;
+    private int mRadioTechnology = RadioTechnology.RADIO_TECH_UNKNOWN;
     private boolean mCssIndicator;
     private int mNetworkId;
     private int mSystemId;
@@ -383,51 +352,7 @@ public class ServiceState implements Parcelable {
 
     @Override
     public String toString() {
-        String radioTechnology = new String("Error in radioTechnology");
-        switch(this.mRadioTechnology) {
-        case 0:
-            radioTechnology = "Unknown";
-            break;
-        case 1:
-            radioTechnology = "GPRS";
-            break;
-        case 2:
-            radioTechnology = "EDGE";
-            break;
-        case 3:
-            radioTechnology = "UMTS";
-            break;
-        case 4:
-            radioTechnology = "IS95A";
-            break;
-        case 5:
-            radioTechnology = "IS95B";
-            break;
-        case 6:
-            radioTechnology = "1xRTT";
-            break;
-        case 7:
-            radioTechnology = "EvDo rev. 0";
-            break;
-        case 8:
-            radioTechnology = "EvDo rev. A";
-            break;
-        case 9:
-            radioTechnology = "HSDPA";
-            break;
-        case 10:
-            radioTechnology = "HSUPA";
-            break;
-        case 11:
-            radioTechnology = "HSPA";
-            break;
-        case 12:
-            radioTechnology = "EvDo rev. B";
-            break;
-        default:
-            Log.w(LOG_TAG, "mRadioTechnology variable out of range.");
-        break;
-        }
+        String radioTechnology = RadioTechnology.toString(mRadioTechnology);
 
         return (mState + " " + (mRoaming ? "roaming" : "home")
                 + " " + mOperatorAlphaLong
@@ -450,7 +375,7 @@ public class ServiceState implements Parcelable {
         mOperatorAlphaShort = null;
         mOperatorNumeric = null;
         mIsManualNetworkSelection = false;
-        mRadioTechnology = 0;
+        mRadioTechnology = RadioTechnology.RADIO_TECH_UNKNOWN;
         mCssIndicator = false;
         mNetworkId = -1;
         mSystemId = -1;
@@ -469,7 +394,7 @@ public class ServiceState implements Parcelable {
         mOperatorAlphaShort = null;
         mOperatorNumeric = null;
         mIsManualNetworkSelection = false;
-        mRadioTechnology = 0;
+        mRadioTechnology = RadioTechnology.RADIO_TECH_UNKNOWN;
         mCssIndicator = false;
         mNetworkId = -1;
         mSystemId = -1;
@@ -601,8 +526,8 @@ public class ServiceState implements Parcelable {
 
     //***** CDMA
     /** @hide */
-    public void setRadioTechnology(int state) {
-        this.mRadioTechnology = state;
+    public void setRadioTechnology(int radioTech) {
+        this.mRadioTechnology = radioTech;
     }
 
     /** @hide */

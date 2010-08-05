@@ -44,6 +44,7 @@ import android.os.RemoteException;
 import android.os.storage.StorageManager;
 import android.provider.Settings;
 import android.telephony.PhoneStateListener;
+import android.telephony.RadioTechnology;
 import android.telephony.ServiceState;
 import android.telephony.SignalStrength;
 import android.telephony.TelephonyManager;
@@ -950,13 +951,7 @@ public class StatusBarPolicy {
     }
 
     private boolean isEvdo() {
-        return ( (mServiceState != null)
-                 && ((mServiceState.getRadioTechnology()
-                        == ServiceState.RADIO_TECHNOLOGY_EVDO_0)
-                     || (mServiceState.getRadioTechnology()
-                        == ServiceState.RADIO_TECHNOLOGY_EVDO_A)
-                     || (mServiceState.getRadioTechnology()
-                        == ServiceState.RADIO_TECHNOLOGY_EVDO_B)));
+        return mServiceState != null && RadioTechnology.isEvdo(mServiceState.getRadioTechnology());
     }
 
     private boolean hasService() {
