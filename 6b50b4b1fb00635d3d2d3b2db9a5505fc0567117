@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA43////g\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2010-08-20T06:25:07Z",
+      "side": 1,
+      "message": "remove this file",
+      "revId": "6b50b4b1fb00635d3d2d3b2db9a5505fc0567117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA43////k\u003d",
+        "filename": "services/java/com/android/server/AlarmManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2010-08-20T06:25:07Z",
+      "side": 1,
+      "message": "overlong line, and there should be a space after //",
+      "revId": "6b50b4b1fb00635d3d2d3b2db9a5505fc0567117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA43////s\u003d",
+        "filename": "services/java/com/android/server/AlarmManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2010-08-20T06:25:07Z",
+      "side": 1,
+      "message": "synchronized in the constructor should not be needed, right?",
+      "revId": "6b50b4b1fb00635d3d2d3b2db9a5505fc0567117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA43////o\u003d",
+        "filename": "services/java/com/android/server/AlarmManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2010-08-20T06:25:07Z",
+      "side": 1,
+      "message": "Why not use the setTimeZone method and do something like:\n\nString tz \u003d SystemProperties.get(TIMEZONE_PROPERTY);\nif (tz !\u003d null) {\n    setTimeZone(tz);\n}",
+      "revId": "6b50b4b1fb00635d3d2d3b2db9a5505fc0567117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
