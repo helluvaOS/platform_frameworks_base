@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA43///+I\u003d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002612
+      },
+      "writtenOn": "2010-08-20T15:01:50Z",
+      "side": 1,
+      "message": "I think this is the new feature of Gerrit reviewboard. for give comments on the commit message.",
+      "parentUuid": "AAAA43////g\u003d",
+      "revId": "6b50b4b1fb00635d3d2d3b2db9a5505fc0567117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA43////k\u003d",
         "filename": "services/java/com/android/server/AlarmManagerService.java",
         "patchSetId": 1
