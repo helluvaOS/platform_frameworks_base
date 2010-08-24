@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA6H///us\u003d",
+        "filename": "packages/SettingsProvider/res/values/defaults.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2010-08-24T04:46:52Z",
+      "side": 1,
+      "message": "Please add a comment describing what the possible values mean.",
+      "revId": "714acffecc84169266bece48abfcfc4dc15aee34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA6H///uo\u003d",
+        "filename": "packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2010-08-24T04:46:52Z",
+      "side": 1,
+      "message": "It looks like this is changing the default policy for the system.  Please leave the default the same; in a device overlay this can be changed if desired.",
+      "revId": "714acffecc84169266bece48abfcfc4dc15aee34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
