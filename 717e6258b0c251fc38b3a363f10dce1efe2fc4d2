@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA7H///gk\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/IccSmsInterfaceManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002473
+      },
+      "writtenOn": "2010-09-02T14:48:36Z",
+      "side": 1,
+      "message": "so if the 3rd party receiver handles the message, it\u0027s supposed to set destAddr in resultData to null, so the receivers after it don\u0027t handle it?",
+      "revId": "717e6258b0c251fc38b3a363f10dce1efe2fc4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA7H///go\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/IccSmsInterfaceManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002473
+      },
+      "writtenOn": "2010-09-02T14:48:36Z",
+      "side": 1,
+      "message": "I like the intent of this cl, but I think it is rather simplistic. Here are a few problems:\n\n- sendOrderedBroadcast goes to each receiver and sequentially send the intent to each. If one of the receivers is slow to process the send, it will block the others from sending. I remember the phone app had similar problem but may have fixed the interception mechanism to address this.\n\n- how do we handle errors and status? what if the receiver failed to send the SMS? how does it communicate to the SMS app so it can flag the message is \"failed to send\"? SmsManager in Telephony handles this via intents. It seems we need to build the API to allow 3rd party SMS intercepter to feed back the message send result.",
+      "revId": "717e6258b0c251fc38b3a363f10dce1efe2fc4d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
