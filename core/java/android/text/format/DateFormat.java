@@ -45,6 +45,10 @@ import java.text.SimpleDateFormat;
     you get a different representation.
     </p>
     <p>
+    CRACK: WE USE MMMMM for Chinese Lunisolar MONTH ddddd for Chinese Lunisolar DATE
+    	   
+    </p>
+    <p>
     For the month of September:<br/>
     M -&gt; 9<br/>
     MM -&gt; 09<br/>
@@ -465,7 +469,13 @@ public class DateFormat {
                     break;
                 
                 case DATE:
-                    replacement = zeroPad(inDate.get(Calendar.DATE), count);
+                	if(count == 5)
+                	{
+                		EastAsianDateFormat eadt = new EastAsianDateFormat(inDate,Locale.getDefault());
+                		replacement = eadt.getDateString(); 
+                	}
+                	else
+                		replacement = zeroPad(inDate.get(Calendar.DATE), count);
                     break;
                     
                 case DAY:
@@ -529,7 +539,11 @@ public class DateFormat {
     
     private static final String getMonthString(Calendar inDate, int count) {
         int month = inDate.get(Calendar.MONTH);
-        
+        if(count == 5)
+        {
+        	EastAsianDateFormat eadt = new EastAsianDateFormat(inDate,Locale.getDefault());
+        	return eadt.getMonthString();
+        }
         if (count >= 4)
             return DateUtils.getMonthString(month, DateUtils.LENGTH_LONG);
         else if (count == 3)

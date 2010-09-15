@@ -53,6 +53,51 @@
     <string name="month_shortest_november">11 月</string>
     <string name="month_shortest_december">12 月</string>
 
+	<string name="month_eastaisan_january">正</string>
+    <string name="month_eastaisan_february">二</string>
+    <string name="month_eastaisan_march">三</string>
+    <string name="month_eastaisan_april">四</string>
+    <string name="month_eastaisan_may">五</string>
+    <string name="month_eastaisan_june">六</string>
+    <string name="month_eastaisan_july">七</string>
+    <string name="month_eastaisan_august">八</string>
+    <string name="month_eastaisan_september">九</string>
+    <string name="month_eastaisan_october">十</string>
+    <string name="month_eastaisan_november">冬</string>
+    <string name="month_eastaisan_december">腊</string>
+	<string name="month_eastaisan_leap">闰</string>
+
+	<string name="date_eastaisan_1">初一</string>
+    <string name="date_eastaisan_2">初二</string>
+    <string name="date_eastaisan_3">初三</string>
+    <string name="date_eastaisan_4">初四</string>
+    <string name="date_eastaisan_5">初五</string>
+    <string name="date_eastaisan_6">初六</string>
+    <string name="date_eastaisan_7">初七</string>
+    <string name="date_eastaisan_8">初八</string>
+    <string name="date_eastaisan_9">初九</string>
+    <string name="date_eastaisan_10">初十</string>
+    <string name="date_eastaisan_11">十一</string>
+    <string name="date_eastaisan_12">十二</string>
+	<string name="date_eastaisan_13">十三</string>
+	<string name="date_eastaisan_14">十四</string>
+	<string name="date_eastaisan_15">十五</string>
+	<string name="date_eastaisan_16">十六</string>
+	<string name="date_eastaisan_17">十七</string>
+	<string name="date_eastaisan_18">十八</string>
+	<string name="date_eastaisan_19">十九</string>
+	<string name="date_eastaisan_20">二十</string>
+	<string name="date_eastaisan_21">廿一</string>
+	<string name="date_eastaisan_22">廿二</string>
+	<string name="date_eastaisan_23">廿三</string>
+	<string name="date_eastaisan_24">廿四</string>
+	<string name="date_eastaisan_25">廿五</string>
+	<string name="date_eastaisan_26">廿六</string>
+	<string name="date_eastaisan_27">廿七</string>
+	<string name="date_eastaisan_28">廿八</string>
+	<string name="date_eastaisan_29">廿九</string>
+	<string name="date_eastaisan_30">三十</string>
+	
     <string name="day_of_week_long_sunday">星期日</string>
     <string name="day_of_week_long_monday">星期一</string>
     <string name="day_of_week_long_tuesday">星期二</string>
@@ -144,6 +189,6 @@
     <string name="same_month_mdy1_mdy2">%9$s 年 %2$s %3$s 日至 %8$s 日</string>
     <string name="same_year_wday1_mdy1_wday2_mdy2">%9$s 年 %2$s %3$s 日%1$s至 %7$s %8$s 日%6$s</string>
     <string name="short_format_month">%b</string>
-    <string name="full_wday_month_day_no_year">M 月 d 日E</string>
+    <string name="full_wday_month_day_no_year">M 月 d 日E 农历MMMMM月ddddd</string>
     <string name="abbrev_wday_month_day_year">yyyy 年 M 月 d 日EEE</string>
 </resources>
