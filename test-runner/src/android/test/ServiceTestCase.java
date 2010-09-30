@@ -140,13 +140,18 @@ public abstract class ServiceTestCase<T extends Service> extends AndroidTestCase
     
     /**
      * Start the service under test, in the same way as if it was started by
-     * {@link android.content.Context#startService Context.startService()}, providing the 
+     * {@link android.content.Context#startService Context.startService()}, providing the
      * arguments it supplied.  If you use this method to start the service, it will automatically
      * be stopped by {@link #tearDown}.
-     *  
+     *
      * @param intent The Intent as if supplied to {@link android.content.Context#startService}.
+     * @param flags  The flags that would be passed to {@link android.app.Service#onStartCommand}
+     * by the system.
+     *
+     * @return The return value indicates what semantics the service asks the system to use for
+     * the service's current started state.
      */
-    protected void startService(Intent intent) {
+    protected int startService(Intent intent, int flags) {
         assertFalse(mServiceStarted);
         assertFalse(mServiceBound);
         
@@ -159,11 +164,27 @@ public abstract class ServiceTestCase<T extends Service> extends AndroidTestCase
             mService.onCreate();
             mServiceCreated = true;
         }
-        mService.onStart(intent, mServiceId);
+        int startState = mService.onStartCommand(intent, flags, mServiceId);
         
         mServiceStarted = true;
+        return startState;
     }
-    
+
+    /**
+     * Start the service under test, in the same way as if it was started by
+     * {@link android.content.Context#startService Context.startService()}, providing the
+     * arguments it supplied.  If you use this method to start the service, it will automatically
+     * be stopped by {@link #tearDown}.
+     *
+     * @param intent The Intent as if supplied to {@link android.content.Context#startService}.
+     *
+     * @return The return value indicates what semantics the service asks the system to use for
+     * the service's current started state.
+     */
+    protected int startService(Intent intent) {
+        return startService(intent, 0);
+    }
+
     /**
      * Start the service under test, in the same way as if it was started by
      * {@link android.content.Context#bindService Context.bindService()}, providing the 
