@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA73///O4\u003d",
+        "filename": "core/java/android/net/Proxy.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-10-08T16:08:45Z",
+      "side": 1,
+      "message": "rather than repeating this string literal in a dozen places, could we put it in a constant, perhaps just in this class?\n\nProxy.SYSTEM_PROPERTY_HTTP_PROXY\nProxy.SYSTEM_PROPERTY_GRPS_HTTP_PROXY\n\netc",
+      "revId": "8225fc00a1245a9f9d401025f2b9c3409f3a40b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA73///PY\u003d",
+        "filename": "core/java/android/net/ProxySelectorImpl.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-10-08T16:08:45Z",
+      "side": 1,
+      "message": "remove empty line",
+      "revId": "8225fc00a1245a9f9d401025f2b9c3409f3a40b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA73///PU\u003d",
+        "filename": "core/java/android/net/ProxySelectorImpl.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-10-08T16:08:45Z",
+      "side": 1,
+      "message": "remove empty lines",
+      "revId": "8225fc00a1245a9f9d401025f2b9c3409f3a40b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA73///PM\u003d",
+        "filename": "services/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-10-08T16:08:45Z",
+      "side": 1,
+      "message": "your choice, but common is to use:\n\nTextUtils.isEmpty(userProxy) \n\nfrom core/java/android/text/TextUtils.java",
+      "revId": "8225fc00a1245a9f9d401025f2b9c3409f3a40b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA73///PE\u003d",
+        "filename": "services/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1358,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-10-08T16:08:45Z",
+      "side": 1,
+      "message": "is this a new system property being introduced?  there\u0027s been increasing resistance to adding new system properties lately, as the whole thing has been overused past its original intentions.",
+      "revId": "8225fc00a1245a9f9d401025f2b9c3409f3a40b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA73///PA\u003d",
+        "filename": "services/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-10-08T16:08:45Z",
+      "side": 1,
+      "message": "likewise?",
+      "revId": "8225fc00a1245a9f9d401025f2b9c3409f3a40b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
