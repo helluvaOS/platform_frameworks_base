@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA8H///2g\u003d",
+        "filename": "core/java/android/widget/EditText.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2010-10-15T02:06:59Z",
+      "side": 1,
+      "message": "This should go in TextView; EditText is just a version of TextView that provides a default configuration for editing text, but all behavior should be in TextView.",
+      "revId": "40b63c24a2aa47514adff320ecde15dd4d61bda7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
