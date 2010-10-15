@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA8H///p8\u003d",
+        "filename": "core/java/android/widget/TextView.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 954,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2010-10-15T23:14:51Z",
+      "side": 1,
+      "message": "This is a big change in behavior.  Calling setEnabled suddenly changes this?  I suspect this will break apps in some ways.  I don\u0027t think we want a change like this.",
+      "revId": "6a656cecd93fccc134d26834a1dab19989238685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA8H///p4\u003d",
+        "filename": "core/java/android/widget/TextView.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2010-10-15T23:14:51Z",
+      "side": 1,
+      "message": "This makes TextView behave differently from all other views.  I don\u0027t think it is an improvement for this one particular class to be inconsistent with others.",
+      "revId": "6a656cecd93fccc134d26834a1dab19989238685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
