@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA8H///l4\u003d",
+        "filename": "core/java/android/widget/TextView.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1002408
+      },
+      "writtenOn": "2010-10-17T10:49:28Z",
+      "side": 1,
+      "message": "This can NPE.",
+      "revId": "ed9683c4ae06829d56a9028b8c3e5e38055682c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
