@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA9n///vQ\u003d",
+        "filename": "core/java/android/content/res/StringBlock.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-11-18T03:43:43Z",
+      "side": 0,
+      "message": "looks like nativeIndexOfString is no longer used after this CL?\n\ncould you remove it altogether, including in android_util_StringBlock.cpp?",
+      "revId": "9de93424cc05446e3a216f406c55a3937c028416",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

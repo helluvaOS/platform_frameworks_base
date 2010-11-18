@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA9n///vM\u003d",
+        "filename": "core/java/android/content/res/StringBlock.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-11-18T03:43:43Z",
+      "side": 1,
+      "message": "+ 3, eh?  Looking around, it does appear this array is clumped in groups of 3, but hell if it\u0027s documented (not your fault).\n\nFeel free to document what the groups of 3 are somewhere if you\u0027d like.",
+      "revId": "8bb8156bf3be487b3353ecd094f14a9e05ae1d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
