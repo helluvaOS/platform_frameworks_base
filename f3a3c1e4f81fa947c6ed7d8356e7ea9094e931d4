@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA9n///lA\u003d",
+        "filename": "drm/common/DrmMetadata.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-11-19T01:41:26Z",
+      "side": 1,
+      "message": "Please use (C) The Android Open Source Project here, to be consistent with the rest of the code in this module.",
+      "revId": "f3a3c1e4f81fa947c6ed7d8356e7ea9094e931d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA9n///k8\u003d",
+        "filename": "include/drm/DrmMetadata.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2010-11-19T01:41:26Z",
+      "side": 1,
+      "message": "Same as other file, please use (C) AOSP",
+      "revId": "f3a3c1e4f81fa947c6ed7d8356e7ea9094e931d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
