@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA9n//9io\u003d",
+        "filename": "services/java/com/android/server/status/UsbStorageActivity.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2010-12-06T15:25:16Z",
+      "side": 1,
+      "message": "This is fine, but you could also do this only if Looper.myLooper() !\u003d Looper.getMainLooper().\n\nA short comment about the cases where you\u0027re call off the UI thread might be useful to future readers, too.",
+      "revId": "d0312378238ad30452f170dc02b1d7ab9d407433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
