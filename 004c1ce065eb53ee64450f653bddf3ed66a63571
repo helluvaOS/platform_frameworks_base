@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+H///38\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/gsm/GsmConnection.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001401
+      },
+      "writtenOn": "2010-12-09T19:08:42Z",
+      "side": 1,
+      "message": "Delete, now unused.",
+      "revId": "004c1ce065eb53ee64450f653bddf3ed66a63571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+H///4M\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/gsm/GsmConnection.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1001401
+      },
+      "writtenOn": "2010-12-09T19:08:42Z",
+      "side": 1,
+      "message": "Please add the section number and title so it can be found easier if changes are made:\n\nFrom TS 22.101 A.21 \"DTMF control digit separator\": Upon ....",
+      "revId": "004c1ce065eb53ee64450f653bddf3ed66a63571",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
