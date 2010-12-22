@@ -689,7 +689,8 @@ class CallbackProxy extends Handler {
                 ConsoleMessage.MessageLevel messageLevel =
                         ConsoleMessage.MessageLevel.values()[msgLevel];
 
-                if (!mWebChromeClient.onConsoleMessage(new ConsoleMessage(message, sourceID,
+                if (mWebChromeClient == null ||
+                        !mWebChromeClient.onConsoleMessage(new ConsoleMessage(message, sourceID,
                         lineNumber, messageLevel))) {
                     // If false was returned the user did not provide their own console function so
                     //  we should output some default messages to the system log.
