@@ -104,8 +104,10 @@ public class ThumbnailUtils {
         }
 
         if (bitmap == null) {
+            FileInputStream is = null;
             try {
-                FileDescriptor fd = new FileInputStream(filePath).getFD();
+                is = new FileInputStream(filePath);
+                FileDescriptor fd = is.getFD();
                 BitmapFactory.Options options = new BitmapFactory.Options();
                 options.inSampleSize = 1;
                 options.inJustDecodeBounds = true;
@@ -123,6 +125,14 @@ public class ThumbnailUtils {
                 bitmap = BitmapFactory.decodeFileDescriptor(fd, null, options);
             } catch (IOException ex) {
                 Log.e(TAG, "", ex);
+            } finally {
+                if (is != null) {
+                    try {
+                        is.close();
+                    } catch (IOException ex) {
+                        Log.e(TAG, "Failed to close FileInputStream");
+                    }
+                }
             }
         }
 
