@@ -204,6 +204,10 @@ public class DrmManagerClient {
                     event = new DrmInfoEvent(uniqueId, infoType, message);
                     break;
                 }
+                case DrmInfoEvent.TYPE_ACCOUNT_ALREADY_REGISTERED: {
+                    event = new DrmInfoEvent(uniqueId, infoType, message);
+                    break;
+                }
                 default:
                     error = new DrmErrorEvent(uniqueId, infoType, message);
                     break;

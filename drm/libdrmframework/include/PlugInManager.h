@@ -23,7 +23,8 @@
 
 #include <utils/String8.h>
 #include <utils/Vector.h>
-#include <utils/KeyedVector.h>
+#include "DrmThreadSafeVector.h"
+#include "DrmThreadSafeKeyedVector.h"
 
 namespace android {
 
@@ -62,10 +63,10 @@ private:
             {}
     } PlugInContainer;
 
-    typedef KeyedVector<String8, PlugInContainer*> PlugInMap;
+    typedef DrmThreadSafeKeyedVector<String8, PlugInContainer*> PlugInMap;
     PlugInMap m_plugInMap;
 
-    typedef Vector<String8> PlugInIdList;
+    typedef DrmThreadSafeVector<String8> PlugInIdList;
     PlugInIdList m_plugInIdList;
 
 public:
@@ -104,7 +105,7 @@ public:
      *     String type Vector in which all plug-in IDs are stored
      */
     Vector<String8> getPlugInIdList() const {
-        return m_plugInIdList;
+        return m_plugInIdList.getVector();
     }
 
     /**

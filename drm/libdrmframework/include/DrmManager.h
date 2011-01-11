@@ -30,7 +30,6 @@ class IDrmManager;
 class DrmRegistrationInfo;
 class DrmUnregistrationInfo;
 class DrmRightsAcquisitionInfo;
-class DrmContentIds;
 class DrmConstraints;
 class DrmMetadata;
 class DrmRights;
@@ -141,19 +140,17 @@ private:
     bool canHandle(int uniqueId, const String8& path);
 
 private:
-    static Vector<int> mUniqueIdVector;
+    DrmThreadSafeVector<int> mUniqueIdVector;
     static const String8 EMPTY_STRING;
 
     int mDecryptSessionId;
     int mConvertId;
     Mutex mLock;
-    Mutex mDecryptLock;
-    Mutex mConvertLock;
     TPlugInManager<IDrmEngine> mPlugInManager;
-    KeyedVector< DrmSupportInfo, String8 > mSupportInfoToPlugInIdMap;
-    KeyedVector< int, IDrmEngine*> mConvertSessionMap;
-    KeyedVector< int, sp<IDrmServiceListener> > mServiceListeners;
-    KeyedVector< int, IDrmEngine*> mDecryptSessionMap;
+    DrmThreadSafeKeyedVector< DrmSupportInfo, String8 > mSupportInfoToPlugInIdMap;
+    DrmThreadSafeKeyedVector< int, IDrmEngine*> mConvertSessionMap;
+    DrmThreadSafeKeyedVector< int, sp<IDrmServiceListener> > mServiceListeners;
+    DrmThreadSafeKeyedVector< int, IDrmEngine*> mDecryptSessionMap;
 };
 
 };

@@ -15,6 +15,7 @@
  */
 
 #include <drm/DrmSupportInfo.h>
+#include <ctype.h>
 
 using namespace android;
 
@@ -42,10 +43,32 @@ bool DrmSupportInfo::operator==(const DrmSupportInfo& drmSupportInfo) const {
 }
 
 bool DrmSupportInfo::isSupportedMimeType(const String8& mimeType) const {
+    char *pSmallLetter;
+    const char *pMimeType = mimeType.string();
+
+    if (String8("") == mimeType) {
+        return false;
+    }
+
+    pSmallLetter = (char*)calloc(mimeType.length()+1, 1);
+    for (unsigned int n=0; 0x00 != pMimeType[n]; n++) {
+        pSmallLetter[n] = tolower(pMimeType[n]);
+    }
+    String8  smallLetterMimeType(pSmallLetter);
+    free(pSmallLetter);
+
     for (unsigned int i = 0; i < mMimeTypeVector.size(); i++) {
         const String8 item = mMimeTypeVector.itemAt(i);
+        const char *pItem = item.string();
 
-        if (String8("") != mimeType && item.find(mimeType) != -1) {
+        pSmallLetter = (char*)calloc(item.length()+1, 1);
+        for (unsigned int n=0; 0x00 != pItem[n]; n++) {
+            pSmallLetter[n] = tolower(pItem[n]);
+        }
+        String8  smallLetterItem(pSmallLetter);
+        free(pSmallLetter);
+
+        if (smallLetterItem.find(smallLetterMimeType) != -1) {
             return true;
         }
     }
@@ -56,7 +79,7 @@ bool DrmSupportInfo::isSupportedFileSuffix(const String8& fileType) const {
     for (unsigned int i = 0; i < mFileSuffixVector.size(); i++) {
         const String8 item = mFileSuffixVector.itemAt(i);
 
-        if (String8("") != fileType && item.find(fileType) != -1) {
+        if (String8("") != fileType && !strcasecmp(fileType.string(), item.string())) {
             return true;
         }
     }
