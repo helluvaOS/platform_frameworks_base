@@ -2426,7 +2426,7 @@ void TouchInputMapper::dispatchTouch(nsecs_t when, uint32_t policyFlags,
             case InputReaderPolicyInterface::ROTATION_90: {
                 float xTemp = x;
                 x = y;
-                y = mLocked.surfaceWidth - xTemp;
+                y = mLocked.surfaceWidth - xTemp - 1;
                 orientation -= M_PI_2;
                 if (orientation < - M_PI_2) {
                     orientation += M_PI;
@@ -2434,14 +2434,14 @@ void TouchInputMapper::dispatchTouch(nsecs_t when, uint32_t policyFlags,
                 break;
             }
             case InputReaderPolicyInterface::ROTATION_180: {
-                x = mLocked.surfaceWidth - x;
-                y = mLocked.surfaceHeight - y;
+                x = mLocked.surfaceWidth - x - 1;
+                y = mLocked.surfaceHeight - y - 1;
                 orientation = - orientation;
                 break;
             }
             case InputReaderPolicyInterface::ROTATION_270: {
                 float xTemp = x;
-                x = mLocked.surfaceHeight - y;
+                x = mLocked.surfaceHeight - y - 1;
                 y = xTemp;
                 orientation += M_PI_2;
                 if (orientation > M_PI_2) {
