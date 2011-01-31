@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//60M\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-01-31T23:51:27Z",
+      "side": 1,
+      "message": "The formatting looks good. Is any receiver of the intent looking at this extra \"SendNextMsg\"? Since your changes are specifying this string twice, why not make it a private static String SEND_NEXT_MSG_EXTRA \u003d \"SendNextMsg\"; ?",
+      "revId": "ca1e1adddbc5c04357dddc8a3b0ce20c235f1a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
