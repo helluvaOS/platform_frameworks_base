@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//64M\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-01-31T18:52:25Z",
+      "side": 1,
+      "message": "This should be named \"mRemainingMessages\".",
+      "revId": "054536d79b9cb80b8ff1e9f1ee5f190d3def18b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//64s\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-01-31T18:52:25Z",
+      "side": 1,
+      "message": "Need to indent this block only 4 spaces. At lines 473 and 478, need to remove the trailing spaces. Also, need to put a space between the if( -\u003e \"if (\". We\u0027re just trying to keep to coding style consistent throughout android. And the braces need to be on the same line as the if and the else.",
+      "revId": "054536d79b9cb80b8ff1e9f1ee5f190d3def18b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//64c\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-01-31T18:52:25Z",
+      "side": 1,
+      "message": "In this block, need to convert all the tabs to spaces.",
+      "revId": "054536d79b9cb80b8ff1e9f1ee5f190d3def18b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//64E\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/gsm/GsmSMSDispatcher.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-01-31T18:52:25Z",
+      "side": 1,
+      "message": "mRemainingMessages \u003d msgCount;  (remove trailing tab)",
+      "revId": "054536d79b9cb80b8ff1e9f1ee5f190d3def18b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//64A\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/gsm/GsmSMSDispatcher.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-01-31T18:52:25Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "054536d79b9cb80b8ff1e9f1ee5f190d3def18b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
