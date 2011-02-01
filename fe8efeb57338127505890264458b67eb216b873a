@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA+3//6y0\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1005536
+      },
+      "writtenOn": "2011-02-01T01:32:01Z",
+      "side": 1,
+      "message": "oops~ I\u0027ll fix it",
+      "parentUuid": "AAAA+3//6zU\u003d",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA+3//6z0\u003d",
         "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2011-02-01T00:12:22Z",
       "side": 1,
       "message": "Oops, I didn\u0027t catch this the last time. Android style guidelines require braces on if statements, even if there is only one statement. Also, the guidelines require a space between the if and the paren: \"if(\" -\u003e \"if (\".",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6y4\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1005536
+      },
+      "writtenOn": "2011-02-01T01:32:01Z",
+      "side": 1,
+      "message": "I\u0027ll fix it",
+      "parentUuid": "AAAA+3//6z0\u003d",
       "revId": "fe8efeb57338127505890264458b67eb216b873a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA+3//6yw\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1005536
+      },
+      "writtenOn": "2011-02-01T01:32:01Z",
+      "side": 1,
+      "message": "Sorry but I\u0027m not in charge of this patch. so after confirmation from right person I\u0027ll update.",
+      "parentUuid": "AAAA+3//6zc\u003d",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA+3//6zY\u003d",
         "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2011-02-01T00:12:22Z",
       "side": 1,
       "message": "Same style issue with the if statements here, too.",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6y8\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1005536
+      },
+      "writtenOn": "2011-02-01T01:32:01Z",
+      "side": 1,
+      "message": "same..",
+      "parentUuid": "AAAA+3//6zY\u003d",
       "revId": "fe8efeb57338127505890264458b67eb216b873a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
