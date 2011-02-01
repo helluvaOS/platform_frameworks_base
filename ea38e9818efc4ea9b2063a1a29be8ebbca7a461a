@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//6qo\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T18:42:03Z",
+      "side": 1,
+      "message": "Thanks for the clarification. Since there\u0027s already a defined constant for this in SmsReceiverService, change your code to use that and remove your local definition here.",
+      "revId": "ea38e9818efc4ea9b2063a1a29be8ebbca7a461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6qg\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T18:42:03Z",
+      "side": 1,
+      "message": "As mentioned earlier, the android code style requires braces on all if statements, even those with a single statement:\nif (mRemainingMessages \u003e 1) {\n     mRemainingMessages--;\n}\n\nIt looks like there are three if statements you\u0027re adding that need braces.",
+      "revId": "ea38e9818efc4ea9b2063a1a29be8ebbca7a461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6qk\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T18:42:03Z",
+      "side": 1,
+      "message": "Replace SEND_NEXT_MSG_EXTRA with SmsReceiverService.EXTRA_MESSAGE_SENT_SEND_NEXT",
+      "revId": "ea38e9818efc4ea9b2063a1a29be8ebbca7a461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6qU\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T18:42:03Z",
+      "side": 1,
+      "message": "Replace SEND_NEXT_MSG_EXTRA with SmsReceiverService.EXTRA_MESSAGE_SENT_SEND_NEXT  (and add braces to the if statement and the one above).",
+      "revId": "ea38e9818efc4ea9b2063a1a29be8ebbca7a461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
