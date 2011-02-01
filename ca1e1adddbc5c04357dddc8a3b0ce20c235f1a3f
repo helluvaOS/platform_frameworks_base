@@ -16,6 +16,24 @@
       "revId": "ca1e1adddbc5c04357dddc8a3b0ce20c235f1a3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//60E\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1005536
+      },
+      "writtenOn": "2011-02-01T00:03:05Z",
+      "side": 1,
+      "message": "I\u0027ll fix it.",
+      "parentUuid": "AAAA+3//60M\u003d",
+      "revId": "ca1e1adddbc5c04357dddc8a3b0ce20c235f1a3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
