@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//6zU\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T00:12:22Z",
+      "side": 1,
+      "message": "mRemaingMessages -\u003e mRemainingMessages",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6z0\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T00:12:22Z",
+      "side": 1,
+      "message": "Oops, I didn\u0027t catch this the last time. Android style guidelines require braces on if statements, even if there is only one statement. Also, the guidelines require a space between the if and the paren: \"if(\" -\u003e \"if (\".",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6zc\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T00:12:22Z",
+      "side": 1,
+      "message": "Same question as before. I see the code putting this extra in the intent, but I don\u0027t see any code reading this extra. Is this extra read out of the intent anywhere?",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6zY\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1002620
+      },
+      "writtenOn": "2011-02-01T00:12:22Z",
+      "side": 1,
+      "message": "Same style issue with the if statements here, too.",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
