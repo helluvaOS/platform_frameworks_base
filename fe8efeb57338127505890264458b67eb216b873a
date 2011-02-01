@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA+3//6xE\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1005567
+      },
+      "writtenOn": "2011-02-01T05:43:44Z",
+      "side": 1,
+      "message": "This extra is read out the intent in handleSmsSent function of SmsReceiverService.java.",
+      "parentUuid": "AAAA+3//6zc\u003d",
+      "revId": "fe8efeb57338127505890264458b67eb216b873a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA+3//6zY\u003d",
         "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
         "patchSetId": 4
