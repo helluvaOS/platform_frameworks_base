@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//6iE\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1003618
+      },
+      "writtenOn": "2011-02-02T01:03:11Z",
+      "side": 1,
+      "message": "The tabs here need to be spaces.",
+      "revId": "d1e8dc3777ca2e1de9d084a96ae81511792e96aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6iA\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1003618
+      },
+      "writtenOn": "2011-02-02T01:03:11Z",
+      "side": 1,
+      "message": "Tabs here, too.",
+      "revId": "d1e8dc3777ca2e1de9d084a96ae81511792e96aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//6h8\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1003618
+      },
+      "writtenOn": "2011-02-02T01:03:11Z",
+      "side": 1,
+      "message": "Tabs here, too.",
+      "revId": "d1e8dc3777ca2e1de9d084a96ae81511792e96aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
