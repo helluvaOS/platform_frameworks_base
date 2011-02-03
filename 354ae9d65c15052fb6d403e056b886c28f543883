@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//6Vg\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/SMSDispatcher.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1000718
+      },
+      "writtenOn": "2011-02-03T06:22:57Z",
+      "side": 1,
+      "message": "why is this hardcoded to RESULT_ERROR_GENERIC_FAILURE instead of using error?",
+      "revId": "354ae9d65c15052fb6d403e056b886c28f543883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
