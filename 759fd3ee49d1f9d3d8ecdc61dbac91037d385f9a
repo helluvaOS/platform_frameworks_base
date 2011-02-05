@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "AAAA+3//54k\u003d",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1002365
+      },
+      "writtenOn": "2011-02-05T19:22:05Z",
+      "side": 1,
+      "message": "Agreed, this is somewhat legacy code and can be updated to provide a UiModeManager-esque API for changing the theme.",
+      "parentUuid": "AAAA+3//544\u003d",
+      "revId": "759fd3ee49d1f9d3d8ecdc61dbac91037d385f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "AAAA+3//540\u003d",
         "filename": "core/java/android/app/ActivityManager.java",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2011-02-05T18:38:40Z",
       "side": 1,
       "message": "And seriously, we are NOT accepting a change that requires turning off preloading of resources.",
+      "revId": "759fd3ee49d1f9d3d8ecdc61dbac91037d385f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//54g\u003d",
+        "filename": "core/java/com/android/internal/os/ZygoteInit.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002365
+      },
+      "writtenOn": "2011-02-05T19:22:05Z",
+      "side": 1,
+      "message": "We have a solution for this, but it\u0027s not great.  We intend to turn it back on but simply ignore the preload cache when a theme is applied as the cache will contain only references for the unthemed, base platform.  This way, if the theme engine is not in use by the user there will be no functional change.",
+      "parentUuid": "AAAA+3//54w\u003d",
       "revId": "759fd3ee49d1f9d3d8ecdc61dbac91037d385f9a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
