@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA+3//544\u003d",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2011-02-05T18:38:40Z",
+      "side": 1,
+      "message": "This should not be needed.  Ever.",
+      "revId": "759fd3ee49d1f9d3d8ecdc61dbac91037d385f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//540\u003d",
+        "filename": "core/java/android/app/ActivityManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2011-02-05T18:38:40Z",
+      "side": 1,
+      "message": "We do not want to end  up with a public API for applications to arbitrarily change the global configuration.",
+      "revId": "759fd3ee49d1f9d3d8ecdc61dbac91037d385f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA+3//54w\u003d",
+        "filename": "core/java/com/android/internal/os/ZygoteInit.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2011-02-05T18:38:40Z",
+      "side": 1,
+      "message": "And seriously, we are NOT accepting a change that requires turning off preloading of resources.",
+      "revId": "759fd3ee49d1f9d3d8ecdc61dbac91037d385f9a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
