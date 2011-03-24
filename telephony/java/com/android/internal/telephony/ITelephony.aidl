@@ -257,5 +257,15 @@ interface ITelephony {
      * Return true if an ICC card is present
      */
     boolean hasIccCard();
+
+    /**
+     * Sets the transmit power
+     *
+     * @param powerLevel Transmit power level to set. One of:
+     *            TRANSMIT_POWER_DEFAULT      -  restore default transmit power
+     *            TRANSMIT_POWER_WIFI_HOTSPOT -  reduce transmit power as per FCC
+     *                                regulations (CFR47 2.1093) for WiFi hotspot
+     */
+    void setTransmitPower(int powerLevel);
 }
 
