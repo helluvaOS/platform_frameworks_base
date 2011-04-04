@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAA/n///9E\u003d",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2011-04-04T18:47:48Z",
+      "side": 1,
+      "message": "InetAddress[] instead of String[].  We can convert to strings for sending over the wire, but keep the java API java-y.",
+      "revId": "e2dea647dcd30c1f176c84512c0fbb8e3fb0e8bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
