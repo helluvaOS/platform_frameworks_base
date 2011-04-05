@@ -16,6 +16,24 @@
       "revId": "e2dea647dcd30c1f176c84512c0fbb8e3fb0e8bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAA/n///1w\u003d",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1004783
+      },
+      "writtenOn": "2011-04-05T08:59:46Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this can be achieved since InetAddress can\u0027t be used in an aidl-interface since it not implement parcelable interface",
+      "parentUuid": "AAAA/n///9E\u003d",
+      "revId": "e2dea647dcd30c1f176c84512c0fbb8e3fb0e8bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
