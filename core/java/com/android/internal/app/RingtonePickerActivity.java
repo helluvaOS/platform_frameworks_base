@@ -22,6 +22,7 @@ import com.android.internal.app.AlertController;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.database.Cursor;
+import android.media.AudioManager;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.net.Uri;
@@ -309,6 +310,7 @@ public final class RingtonePickerActivity extends AlertActivity implements
         }
         
         if (ringtone != null) {
+            ringtone.setStreamType(AudioManager.STREAM_MUSIC);
             ringtone.play();
         }
     }
