@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAABBX///+A\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/IccPhoneBookInterfaceManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000718
+      },
+      "writtenOn": "2011-05-20T23:09:41Z",
+      "side": 1,
+      "message": "Make it protected, and you can use this in the other two classes too.",
+      "revId": "0aeac4a87905c62c4920414f31d2c3c1939a51ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
