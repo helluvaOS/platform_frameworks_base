@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAABBX////A\u003d",
+        "filename": "telephony/java/com/android/internal/telephony/IccPhoneBookInterfaceManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000718
+      },
+      "writtenOn": "2011-05-20T22:23:32Z",
+      "side": 1,
+      "message": "Maybe break this out into a separate call, waitForResult(status)?",
+      "revId": "f7f6780d3a416f6a8a3d7486d26ba8e51df1ca42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
