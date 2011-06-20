@@ -78,6 +78,9 @@ public class Resources {
 
     private static final int ID_OTHER = 0x01000004;
 
+    // Corresponds to ResourcesTypes.h#SHIFT_NAVHIDDEN
+    private static final int SHIFT_NAVHIDDEN = 2;
+
     private static final Object mSync = new Object();
     /*package*/ static Resources mSystem = null;
     
@@ -1476,11 +1479,15 @@ public class Resources {
                             == Configuration.HARDKEYBOARDHIDDEN_YES) {
                 keyboardHidden = Configuration.KEYBOARDHIDDEN_SOFT;
             }
+
+            // Combine keyboardHidden with navigationHidden as expected by lower layers
+            int inputFlags = keyboardHidden | (mConfiguration.navigationHidden << SHIFT_NAVHIDDEN);
+
             mAssets.setConfiguration(mConfiguration.mcc, mConfiguration.mnc,
                     locale, mConfiguration.orientation,
                     mConfiguration.touchscreen,
                     (int)(mMetrics.density*160), mConfiguration.keyboard,
-                    keyboardHidden, mConfiguration.navigation, width, height,
+                    inputFlags, mConfiguration.navigation, width, height,
                     mConfiguration.smallestScreenWidthDp,
                     mConfiguration.screenWidthDp, mConfiguration.screenHeightDp,
                     mConfiguration.screenLayout, mConfiguration.uiMode,
