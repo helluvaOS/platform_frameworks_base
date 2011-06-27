@@ -18,7 +18,7 @@
 
 namespace android {
 
-MediaSource::MediaSource() {}
+MediaSource::MediaSource() : mUseBufferProvided(false) {}
 
 MediaSource::~MediaSource() {}
 
