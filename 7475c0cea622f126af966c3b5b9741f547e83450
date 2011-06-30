@@ -16,6 +16,24 @@
       "revId": "7475c0cea622f126af966c3b5b9741f547e83450",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABEX///U8\u003d",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1002951
+      },
+      "writtenOn": "2011-06-30T06:17:06Z",
+      "side": 1,
+      "message": "We sure could, what would we actually call these constants that makes it easier to read though?\n\nZERO_IPV4, EMPTY_IPV6, ZERO_IPV6 is one possibility, though I dont really find it more clear?\n\nI guess there should be some utility method in InetAddress or somewhere for this test.",
+      "parentUuid": "AAABEX///Z4\u003d",
+      "revId": "7475c0cea622f126af966c3b5b9741f547e83450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
