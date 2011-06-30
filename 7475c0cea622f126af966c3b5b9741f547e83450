@@ -34,6 +34,24 @@
       "revId": "7475c0cea622f126af966c3b5b9741f547e83450",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABEX///RM\u003d",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2011-06-30T16:23:10Z",
+      "side": 1,
+      "message": "Android specific, but you should use: Inet4Address.ANY and Inet6Address.ANY for these 0 constants.",
+      "parentUuid": "AAABEX///U8\u003d",
+      "revId": "7475c0cea622f126af966c3b5b9741f547e83450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
