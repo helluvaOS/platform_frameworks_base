@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAABEX///Z4\u003d",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1000635
+      },
+      "writtenOn": "2011-06-30T00:38:56Z",
+      "side": 1,
+      "message": "nit: can we have these as constants ? Will make it easier to read the code.",
+      "revId": "7475c0cea622f126af966c3b5b9741f547e83450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
