@@ -52,6 +52,24 @@
       "revId": "7475c0cea622f126af966c3b5b9741f547e83450",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABEX///C0\u003d",
+        "filename": "services/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1004783
+      },
+      "writtenOn": "2011-07-01T11:58:57Z",
+      "side": 1,
+      "message": "Inet4Address.ANY and Inet6Address.ANY are package private. I think we has to keep this as is and add to the backlog to do those public.",
+      "parentUuid": "AAABEX///RM\u003d",
+      "revId": "7475c0cea622f126af966c3b5b9741f547e83450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
