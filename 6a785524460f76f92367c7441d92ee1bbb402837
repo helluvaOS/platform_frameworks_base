@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAABEX//+zY\u003d",
+        "filename": "core/java/android/service/wallpaper/WallpaperService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2011-07-04T01:27:07Z",
+      "side": 1,
+      "message": "This seems like a violation of encapsulation.  The engine should take care of its own locking requirements.  So locking should happen inside mEngine.detach().\n\nIdeally mEngine\u0027s mLock member would be private, too.",
+      "revId": "6a785524460f76f92367c7441d92ee1bbb402837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAABEX//+zU\u003d",
+        "filename": "core/java/android/service/wallpaper/WallpaperService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2011-07-04T01:27:07Z",
+      "side": 1,
+      "message": "It\u0027s generally a bad idea to grab a lock while holding another one.  It can be done correctly but it rarely is, and often it is brittle.\n\nInstead of placing a lock on mActiveEngines, I think it would be better to enqueue the act of attaching and engine onto the WallpaperService\u0027s handler.\n\nGiven a guarantee of serial ordering, we don\u0027t need to add mutual exclusion.",
+      "revId": "6a785524460f76f92367c7441d92ee1bbb402837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
