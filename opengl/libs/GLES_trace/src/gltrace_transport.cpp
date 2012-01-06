@@ -38,7 +38,7 @@ void startServer(int port) {
 
     gServerSocket = socket(PF_INET, SOCK_STREAM, IPPROTO_TCP);
     if (gServerSocket < 0) {
-        LOGE("Error (%d) while creating socket. Check if app has network permissions.",
+        ALOGE("Error (%d) while creating socket. Check if app has network permissions.",
                                                                             gServerSocket);
         exit(-1);
     }
@@ -52,13 +52,13 @@ void startServer(int port) {
     socklen_t sockaddr_len = sizeof(sockaddr_in);
     if (bind(gServerSocket, (struct sockaddr *) &server, sizeof(server)) < 0) {
         close(gServerSocket);
-        LOGE("Failed to bind the server socket");
+        ALOGE("Failed to bind the server socket");
         exit(-1);
     }
 
     if (listen(gServerSocket, 1) < 0) {
         close(gServerSocket);
-        LOGE("Failed to listen on server socket");
+        ALOGE("Failed to listen on server socket");
         exit(-1);
     }
 
@@ -67,7 +67,7 @@ void startServer(int port) {
     /* Wait for client connection */
     if ((gClientSocket = accept(gServerSocket, (struct sockaddr *)&client, &sockaddr_len)) < 0) {
         close(gServerSocket);
-        LOGE("Failed to accept client connection");
+        ALOGE("Failed to accept client connection");
         exit(-1);
     }
 
@@ -85,7 +85,7 @@ void stopServer() {
 /** Send GLMessage to the receiver on the host. */
 void traceGLMessage(GLMessage *call) {
     if (gClientSocket <= 0) {
-        LOGE("traceGLMessage: Attempt to send while client connection is not established");
+        ALOGE("traceGLMessage: Attempt to send while client connection is not established");
         return;
     }
 
@@ -95,14 +95,14 @@ void traceGLMessage(GLMessage *call) {
 
     int n = write(gClientSocket, &len, sizeof len);
     if (n != sizeof len) {
-        LOGE("traceGLMessage: Error (%d) while writing message length\n", n);
+        ALOGE("traceGLMessage: Error (%d) while writing message length\n", n);
         stopServer();
         exit(-1);
     }
 
     n = write(gClientSocket, str.data(), str.length());
     if (n != (int) str.length()) {
-        LOGE("traceGLMessage: Error while writing out message, result = %d, length = %d\n",
+        ALOGE("traceGLMessage: Error while writing out message, result = %d, length = %d\n",
             n, str.length());
         stopServer();
         exit(-1);
