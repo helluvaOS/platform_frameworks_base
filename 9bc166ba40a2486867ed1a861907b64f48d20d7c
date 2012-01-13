@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAACCX///+Y\u003d",
+        "filename": "core/java/gov/android/selinux/SELinuxCommon.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "How about putting this in android.os and naming this class SELinux",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///+U\u003d",
+        "filename": "core/java/gov/android/selinux/SELinuxCommon.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "Put an @hide annotation here so it doesn\u0027t end up in public API for now.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///+Q\u003d",
+        "filename": "core/java/gov/android/selinux/SELinuxCommon.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "You don\u0027t need \"@param none\"  That might confuse javadoc.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///+I\u003d",
+        "filename": "core/java/gov/android/selinux/SELinuxCommon.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "Since this is returning a boolean, perhaps it should be called \"isSELinuxEnforced()\"",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///+M\u003d",
+        "filename": "core/java/gov/android/selinux/SELinuxCommon.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "You don\u0027t need \"@exceptions None\" Just omit it everywhere if it doesn\u0027t throw.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///+E\u003d",
+        "filename": "core/java/gov/android/selinux/SELinuxCommon.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "No need to abbreviate Context. Java loves verbosity.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///94\u003d",
+        "filename": "core/jni/gov_android_selinux_SELinuxCommon.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "No tabs.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///90\u003d",
+        "filename": "core/jni/gov_android_selinux_SELinuxCommon.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "No tabs.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///9k\u003d",
+        "filename": "core/tests/selinux/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "You can camel case this.. SELinuxTests",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///98\u003d",
+        "filename": "core/tests/selinux/AndroidManifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "This should just be android.test.InstrumentationTestRunner and remove the SELinuxTestRunner class from this change.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///+A\u003d",
+        "filename": "core/tests/selinux/src/gov/android/selinux/SELinuxTestRunner.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "Do you need your own TestRunner? I don\u0027t see anything special about this test runner.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///9s\u003d",
+        "filename": "core/tests/selinux/src/gov/android/selinux/unit/SELinuxUnitTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "Maybe you should have each test call \"isSELinuxEnabled\" and return (e.g., pass) if it is not. If we require SELinux in the future, we\u0027ll fail the tests if SE Linux is not enabled.\n\nOtherwise, the rest of the tests should have assertTrue or assertEquals statements instead of log statements.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAACCX///9o\u003d",
+        "filename": "core/tests/selinux/src/gov/android/selinux/unit/SELinuxUnitTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2012-01-13T18:44:12Z",
+      "side": 1,
+      "message": "No tabs here or the rest of the file.",
+      "revId": "9bc166ba40a2486867ed1a861907b64f48d20d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
