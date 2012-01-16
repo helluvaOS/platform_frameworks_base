@@ -42,7 +42,7 @@ typedef int32_t     status_t;
 # undef NO_ERROR
 #endif
  
-// Cast the constants to status_t to try to keep the enum size at 4 bytes.
+// Cast the constants to status_t to keep the enum size at 4 bytes.
 enum {
     OK                = 0,    // Everything's swell.
     NO_ERROR          = 0,    // No errors.
