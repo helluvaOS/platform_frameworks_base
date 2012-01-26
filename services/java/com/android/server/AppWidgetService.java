@@ -84,6 +84,7 @@ class AppWidgetService extends IAppWidgetService.Stub
 
     private static final String SETTINGS_FILENAME = "appwidgets.xml";
     private static final int MIN_UPDATE_PERIOD = 30 * 60 * 1000; // 30 minutes
+    private boolean mRemoved = false;
 
     /*
      * When identifying a Host or Provider based on the calling process, use the uid field.
@@ -1006,6 +1007,7 @@ class AppWidgetService extends IAppWidgetService.Stub
         p.instances.clear();
         mInstalledProviders.remove(index);
         mDeletedProviders.add(p);
+        mRemoved = true;
         // no need to send the DISABLE broadcast, since the receiver is gone anyway
         cancelBroadcasts(p);
     }
@@ -1444,10 +1446,15 @@ class AppWidgetService extends IAppWidgetService.Stub
                     synchronized (mAppWidgetIds) {
                         ensureStateLoadedLocked();
                         int N = mInstalledProviders.size();
+                        mRemoved = false;
                         for (int i=N-1; i>=0; i--) {
                             Provider p = mInstalledProviders.get(i);
                             String pkgName = p.info.provider.getPackageName();
                             updateProvidersForPackageLocked(pkgName);
+                            if (mRemoved) {
+                                i = mInstalledProviders.size();
+                                mRemoved = false;
+                            }
                         }
                         saveStateLocked();
                     }
