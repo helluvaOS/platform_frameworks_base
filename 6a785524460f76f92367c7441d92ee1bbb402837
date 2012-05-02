@@ -33,6 +33,24 @@
       "revId": "6a785524460f76f92367c7441d92ee1bbb402837",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAFHn///6w\u003d",
+        "filename": "core/java/android/service/wallpaper/WallpaperService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1004254
+      },
+      "writtenOn": "2012-05-02T07:11:45Z",
+      "side": 1,
+      "message": "A comment to one of the APIs setCallbackLooper in the same file explains the reason as to why work was offloaded from android.server.ServerThread.\n\n     /* This allows subclasses to change the thread that most callbacks occur on.\n Currently hidden because it is mostly needed for the image wallpaper (which runs in the system process and doesn\u0027t want to get stuck \n running on that seriously in use main thread)*/",
+      "parentUuid": "AAABEX//+zU\u003d",
+      "revId": "6a785524460f76f92367c7441d92ee1bbb402837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
