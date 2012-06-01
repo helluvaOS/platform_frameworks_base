@@ -283,6 +283,7 @@ static void usage() {
 int main(int argc, char *argv[]) {
     int do_add_date = 0;
     int do_compress = 0;
+    int do_vibrate = 0;
     char* use_outfile = 0;
     char* begin_sound = 0;
     char* end_sound = 0;
@@ -310,7 +311,7 @@ int main(int argc, char *argv[]) {
             case 'e': end_sound = optarg;    break;
             case 'o': use_outfile = optarg;  break;
             case 's': use_socket = 1;        break;
-            case 'v': break;  // compatibility no-op
+            case 'v': do_vibrate = 1;        break;
             case 'z': do_compress = 6;       break;
             case 'p': do_fb = 1;             break;
             case '?': printf("\n");
@@ -320,9 +321,12 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    /* open the vibrator before dropping root */
-    FILE *vibrator = fopen("/sys/class/timed_output/vibrator/enable", "w");
-    if (vibrator) fcntl(fileno(vibrator), F_SETFD, FD_CLOEXEC);
+    FILE *vibrator = 0;
+    if (do_vibrate) {
+        /* open the vibrator before dropping root */
+        vibrator = fopen("/sys/class/timed_output/vibrator/enable", "w");
+        if (vibrator) fcntl(fileno(vibrator), F_SETFD, FD_CLOEXEC);
+    }
 
     /* read /proc/cmdline before dropping root */
     FILE *cmdline = fopen("/proc/cmdline", "r");
@@ -374,7 +378,8 @@ int main(int argc, char *argv[]) {
 
     if (begin_sound) {
         play_sound(begin_sound);
-    } else if (vibrator) {
+    }
+    if (vibrator) {
         fputs("150", vibrator);
         fflush(vibrator);
     }
@@ -383,7 +388,8 @@ int main(int argc, char *argv[]) {
 
     if (end_sound) {
         play_sound(end_sound);
-    } else if (vibrator) {
+    }
+    if (vibrator) {
         int i;
         for (i = 0; i < 3; i++) {
             fputs("75\n", vibrator);
