@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAGe3///so\u003d",
+        "filename": "core/java/android/service/wallpaper/WallpaperService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2012-06-11T23:08:26Z",
+      "side": 0,
+      "message": "This is calling into app code with the lock held, which is not allowed.  Further these callbacks are defined to happen on the main thread; if this code is not happening on the main thread, that needs to be fixed.",
+      "revId": "c70e89e2a024645d425b49db2bbf3f20ed68e518",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

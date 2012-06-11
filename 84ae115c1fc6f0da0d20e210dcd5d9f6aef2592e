@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAGe3///sk\u003d",
+        "filename": "core/java/android/service/wallpaper/WallpaperService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1000559
+      },
+      "writtenOn": "2012-06-11T23:08:26Z",
+      "side": 1,
+      "message": "Partial indentation is not an acceptable style. :)  If you are inserting a new indentation level, the code inside must be indented by a full additional level.",
+      "revId": "84ae115c1fc6f0da0d20e210dcd5d9f6aef2592e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
