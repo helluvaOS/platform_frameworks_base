@@ -182,7 +182,7 @@ public final class GsmMmiCode extends Handler implements MmiCode {
         // Is this formatted like a standard supplementary service code?
         if (m.matches()) {
             ret = new GsmMmiCode(phone);
-            ret.poundString = makeEmptyNull(m.group(MATCH_GROUP_POUND_STRING));
+            ret.poundString = dialString.endsWith("#") ? dialString : null;
             ret.action = makeEmptyNull(m.group(MATCH_GROUP_ACTION));
             ret.sc = makeEmptyNull(m.group(MATCH_GROUP_SERVICE_CODE));
             ret.sia = makeEmptyNull(m.group(MATCH_GROUP_SIA));
@@ -621,8 +621,9 @@ public final class GsmMmiCode extends Handler implements MmiCode {
                 Log.d(LOG_TAG, "isShortCode");
                 // These just get treated as USSD.
                 sendUssd(dialingNumber);
-            } else if (dialingNumber != null) {
-                // We should have no dialing numbers here
+            } else if (dialingNumber != null && poundString == null) {
+                // Make sure we allow cases where we have a */#code#numbers# but don't allow
+                // call setup strings. See TS 22.030.
                 throw new RuntimeException ("Invalid or Unsupported MMI Code");
             } else if (sc != null && sc.equals(SC_CLIP)) {
                 Log.d(LOG_TAG, "is CLIP");
