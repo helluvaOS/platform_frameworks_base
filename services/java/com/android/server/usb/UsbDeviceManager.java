@@ -70,6 +70,8 @@ public class UsbDeviceManager {
     private static final String TAG = UsbDeviceManager.class.getSimpleName();
     private static final boolean DEBUG = false;
 
+    private static final String USB_SUBSYSTEM_MATCH =
+            "SUBSYSTEM=usb";
     private static final String USB_STATE_MATCH =
             "DEVPATH=/devices/virtual/android_usb/android0";
     private static final String ACCESSORY_START_MATCH =
@@ -90,6 +92,7 @@ public class UsbDeviceManager {
     private static final int MSG_SET_CURRENT_FUNCTIONS = 2;
     private static final int MSG_SYSTEM_READY = 3;
     private static final int MSG_BOOT_COMPLETED = 4;
+    private static final int MSG_USB_WARNING = 5;
 
     private static final int AUDIO_MODE_NONE = 0;
     private static final int AUDIO_MODE_SOURCE = 1;
@@ -137,11 +140,16 @@ public class UsbDeviceManager {
 
             String state = event.get("USB_STATE");
             String accessory = event.get("ACCESSORY");
+            String warning = event.get("USB_WARNING");
             if (state != null) {
                 mHandler.updateState(state);
             } else if ("START".equals(accessory)) {
                 if (DEBUG) Slog.d(TAG, "got accessory start");
                 startAccessoryMode();
+            }
+            if (warning != null) {
+                if (DEBUG) Slog.d(TAG, "receive USB warning");
+                mHandler.showUsbWarning(warning);
             }
         }
     };
@@ -343,6 +351,7 @@ public class UsbDeviceManager {
                 // Watch for USB configuration changes
                 mUEventObserver.startObserving(USB_STATE_MATCH);
                 mUEventObserver.startObserving(ACCESSORY_START_MATCH);
+                mUEventObserver.startObserving(USB_SUBSYSTEM_MATCH);
 
                 mContext.registerReceiver(mBootCompletedReceiver,
                         new IntentFilter(Intent.ACTION_BOOT_COMPLETED));
@@ -395,6 +404,30 @@ public class UsbDeviceManager {
             msg.arg2 = configured;
             // debounce disconnects to avoid problems bringing up USB tethering
             sendMessageDelayed(msg, (connected == 0) ? UPDATE_DELAY : 0);
+        }
+
+        public void showUsbWarning(String warning) {
+            int id;
+
+            if ("DEVICE_NOT_SUPPORT".equals(warning)) {
+                id = com.android.internal.R.string.usb_warn_device_not_support;
+            } else if ("DEVICE_NOT_RESPONDING".equals(warning)) {
+                id = com.android.internal.R.string.usb_warn_device_not_responding;
+            } else if ("VBUS_INVALID".equals(warning)) {
+                id = com.android.internal.R.string.usb_warn_device_vbus_invalid_title;
+            } else if ("HUB_MAX_TIER".equals(warning)) {
+                id = com.android.internal.R.string.usb_warn_hub_max_tier;
+            } else if ("INSUFF_POWER".equals(warning)) {
+                id = com.android.internal.R.string.usb_warn_insufficient_power_title;
+            } else {
+                Slog.e(TAG, "unknown warning " + warning);
+                return;
+            }
+            removeMessages(MSG_USB_WARNING);
+            Message msg = Message.obtain(this, MSG_USB_WARNING);
+            msg.arg1 = id;
+            msg.arg2 = 1;
+            sendMessageDelayed(msg, 500);
         }
 
         private boolean waitForState(String state) {
@@ -602,6 +635,9 @@ public class UsbDeviceManager {
                         mSettingsManager.accessoryAttached(mCurrentAccessory);
                     }
                     break;
+                case MSG_USB_WARNING:
+                    updateWarnNotification(msg.arg1, msg.arg2);
+                    break;
             }
         }
 
@@ -696,6 +732,52 @@ public class UsbDeviceManager {
                 }
             } else if (mAdbNotificationShown) {
                 mAdbNotificationShown = false;
+                mNotificationManager.cancel(id);
+            }
+        }
+
+        private void updateWarnNotification(int id, int enable) {
+            if (mNotificationManager == null) return;
+
+            if (enable > 0) {
+                if (DEBUG) Slog.d(TAG, "update USB Warning notification");
+                Resources r = mContext.getResources();
+                CharSequence title = r.getText(id);
+                int idmsg;
+
+                if (id == com.android.internal.R.string.usb_warn_device_vbus_invalid_title) {
+                    idmsg = com.android.internal.R.string.usb_warn_device_vbus_invalid_message;
+                } else if (id == com.android.internal.R.string.usb_warn_insufficient_power_title) {
+                    idmsg = com.android.internal.R.string.usb_warn_insufficient_power_message;
+                } else {
+                    idmsg = id;
+                }
+
+                CharSequence message = r.getText(idmsg);
+
+                Notification notification = new Notification();
+                notification.icon = com.android.internal.R.drawable.stat_sys_adb;
+                notification.when = 0;
+                notification.flags = Notification.FLAG_AUTO_CANCEL;
+                notification.tickerText = title;
+                notification.defaults = 0; // please be quiet
+                notification.sound = null;
+                notification.vibrate = null;
+
+                Intent intent = new Intent();
+                PendingIntent pi = PendingIntent.getActivity(mContext, 0,
+                        intent, PendingIntent.FLAG_UPDATE_CURRENT);
+                notification.setLatestEventInfo(mContext, title, message, pi);
+                mNotificationManager.notify(id, notification);
+
+                // Cancel Notification automatically after few seconds
+                removeMessages(MSG_USB_WARNING);
+                Message msg = Message.obtain(this, MSG_USB_WARNING);
+                msg.arg1 = id;
+                msg.arg2 = 0;
+                sendMessageDelayed(msg, 30000);
+            } else {
+                if (DEBUG) Slog.d(TAG, "cancel USB Warning notification");
                 mNotificationManager.cancel(id);
             }
         }
