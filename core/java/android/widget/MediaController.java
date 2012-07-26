@@ -380,13 +380,17 @@ public class MediaController extends FrameLayout {
             int pos;
             switch (msg.what) {
                 case FADE_OUT:
-                    hide();
+                    if (mPlayer.isPlaying())
+                        hide();
                     break;
                 case SHOW_PROGRESS:
+                    updatePausePlay();
+                    msg = obtainMessage(SHOW_PROGRESS);
                     pos = setProgress();
                     if (!mDragging && mShowing && mPlayer.isPlaying()) {
-                        msg = obtainMessage(SHOW_PROGRESS);
                         sendMessageDelayed(msg, 1000 - (pos % 1000));
+                    } else if (mShowing) {
+                        sendMessageDelayed(msg, 500);
                     }
                     break;
             }
