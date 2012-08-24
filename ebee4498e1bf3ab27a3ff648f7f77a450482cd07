@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAI13//9x0\u003d",
+        "filename": "services/java/com/android/server/usb/UsbDeviceManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2012-08-24T16:55:15Z",
+      "side": 1,
+      "message": "Missing braces in this entire section",
+      "revId": "ebee4498e1bf3ab27a3ff648f7f77a450482cd07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAI13//9xw\u003d",
+        "filename": "services/java/com/android/server/usb/UsbDeviceManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2012-08-24T16:55:15Z",
+      "side": 1,
+      "message": "Indent by 4 spaces",
+      "revId": "ebee4498e1bf3ab27a3ff648f7f77a450482cd07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
