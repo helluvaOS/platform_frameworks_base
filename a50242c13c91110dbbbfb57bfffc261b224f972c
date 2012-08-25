@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAI63///+8\u003d",
+        "filename": "services/java/com/android/server/AlarmManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2012-08-25T15:28:15Z",
+      "side": 1,
+      "message": "100 columns",
+      "revId": "a50242c13c91110dbbbfb57bfffc261b224f972c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAI6n///9s\u003d",
+        "filename": "services/java/com/android/server/AlarmManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2012-08-25T15:28:15Z",
+      "side": 1,
+      "message": "This line looks misaligned",
+      "revId": "a50242c13c91110dbbbfb57bfffc261b224f972c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "AAAI6X///9c\u003d",
+        "filename": "services/java/com/android/server/AlarmManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2012-08-25T15:28:15Z",
+      "side": 1,
+      "message": "Indentation: 4 spaces",
+      "revId": "a50242c13c91110dbbbfb57bfffc261b224f972c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
