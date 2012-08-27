@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "AAAI6n///1A\u003d",
+        "filename": "services/java/com/android/server/AlarmManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1000660
+      },
+      "writtenOn": "2012-08-27T16:26:04Z",
+      "side": 1,
+      "message": "In theory, this should be 8 spaces.",
+      "revId": "6c2f71e81bdd98344b1c2979cddfa338293b5d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
