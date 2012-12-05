@@ -16,6 +16,24 @@
       "revId": "ebab0ae105f1a6df593a4bc2549fae3ee8b2ade4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "Mlg.oyYo",
+        "filename": "core/java/com/android/internal/backup/LocalTransport.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1013887
+      },
+      "writtenOn": "2012-12-05T13:54:05Z",
+      "side": 1,
+      "message": "The mkdir was added here to avoid unnecessary restorecon calls further down in the code.  Normally the \u0027/cache/backup\u0027 directory only gets created when an actually data backup is requested. Look for \u0027performBackup\u0027 function in this file and you\u0027ll see the mkdir I\u0027m referencing. There is some additional code that could be added in the \u0027performBackup\u0027  function that could check if the dir has already been created and then only call restorecon once, but that seemed like unnecessary code. The real downside to the approach i\u0027m floating is that /cache/backup is created regardless of a backup request.",
+      "parentUuid": "MmA1-tQc",
+      "revId": "ebab0ae105f1a6df593a4bc2549fae3ee8b2ade4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
