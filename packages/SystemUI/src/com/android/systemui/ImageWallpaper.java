@@ -269,6 +269,8 @@ public class ImageWallpaper extends WallpaperService {
                     mYOffset = yOffset;
                     mOffsetsChanged = true;
                 }
+                /* Redraw of wallpaper needed while changing the orientation */
+                mRedrawNeeded = true;
                 drawFrameLocked();
             }
         }
