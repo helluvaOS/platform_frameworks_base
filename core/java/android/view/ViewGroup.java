@@ -3622,11 +3622,11 @@ public abstract class ViewGroup extends View implements ViewParent, ViewManager 
 
         view.resetRtlProperties();
 
-        onViewRemoved(view);
-
         needGlobalAttributesUpdate(false);
 
         removeFromArray(index);
+
+        onViewRemoved(view);
 
         if (clearChildFocus) {
             clearChildFocus(view);
