@@ -58,6 +58,7 @@ public class URLSpan extends ClickableSpan implements ParcelableSpan {
         Uri uri = Uri.parse(getURL());
         Context context = widget.getContext();
         Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         intent.putExtra(Browser.EXTRA_APPLICATION_ID, context.getPackageName());
         context.startActivity(intent);
     }
