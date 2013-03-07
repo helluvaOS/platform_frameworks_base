@@ -37,6 +37,24 @@ public class WifiP2pDeviceList implements Parcelable {
 
     private final HashMap<String, WifiP2pDevice> mDevices = new HashMap<String, WifiP2pDevice>();
 
+    /**
+     * Flag indicating WPS PBC Support
+     * @hide
+     */
+    public boolean wpsPbcSupport = false;
+
+    /**
+     * Flag indicating WPS Keypad Support
+     * @hide
+     */
+    public boolean wpsKeypadSupport = false;
+
+    /**
+     * Flag indicating WPS Display Support
+     * @hide
+     */
+    public boolean wpsDisplaySupport = false;
+
     public WifiP2pDeviceList() {
     }
 
@@ -89,6 +107,18 @@ public class WifiP2pDeviceList implements Parcelable {
         WifiP2pDevice d = mDevices.get(deviceAddress);
         if (d != null) {
             d.groupCapability = groupCapab;
+        }
+    }
+
+    /** @hide */
+    public void updateConfigMethods(String deviceAddress, int config_method) {
+        if (TextUtils.isEmpty(deviceAddress)) return;
+        WifiP2pDevice d = mDevices.get(deviceAddress);
+        if (d != null) {
+            d.wpsConfigMethodsSupported = config_method;
+            if(d.wpsPbcSupported()) wpsPbcSupport = true;
+            else if(d.wpsKeypadSupported()) wpsKeypadSupport = true;
+            else if(d.wpsDisplaySupported()) wpsDisplaySupport = true;
         }
     }
 
