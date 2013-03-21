@@ -34,6 +34,24 @@
       "revId": "ebab0ae105f1a6df593a4bc2549fae3ee8b2ade4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "SNk.JkW8",
+        "filename": "core/java/com/android/internal/backup/LocalTransport.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000322
+      },
+      "writtenOn": "2013-03-21T21:48:00Z",
+      "side": 1,
+      "message": "Creating /cache/backup but never touching it again should not have much impact, in the case of this local debugging transport not actually being used by someone developing with the device.",
+      "parentUuid": "Mlg.oyYo",
+      "revId": "ebab0ae105f1a6df593a4bc2549fae3ee8b2ade4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
