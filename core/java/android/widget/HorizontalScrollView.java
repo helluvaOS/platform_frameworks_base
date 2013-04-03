@@ -194,7 +194,6 @@ public class HorizontalScrollView extends FrameLayout {
 
     private void initScrollView() {
         mScroller = new OverScroller(getContext());
-        setFocusable(true);
         setDescendantFocusability(FOCUS_AFTER_DESCENDANTS);
         setWillNotDraw(false);
         final ViewConfiguration configuration = ViewConfiguration.get(mContext);
@@ -1458,6 +1457,9 @@ public class HorizontalScrollView extends FrameLayout {
 
         // Calling this with the present values causes it to re-claim them
         scrollTo(mScrollX, mScrollY);
+
+        // Takes focus when content can scroll, to respond to arrow keys
+        setFocusable(canScroll());
     }
 
     @Override
