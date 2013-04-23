@@ -1111,7 +1111,12 @@ public class PhoneStatusBar extends BaseStatusBar {
                     @Override
                     public void onAnimationEnd(Animator animation) {
                         if (mClearButton.getAlpha() <= 0.0f) {
-                            mClearButton.setVisibility(View.INVISIBLE);
+                            if(clearable){
+                                 mClearButton.setAlpha(1.0f);
+                                 mClearButton.setVisibility(View.VISIBLE);
+                            }else{
+                                mClearButton.setVisibility(View.INVISIBLE);
+                            }
                         }
                     }
 
