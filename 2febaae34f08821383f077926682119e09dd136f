@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d4915a3_84c3cce0",
+        "filename": "core/java/android/content/SyncStorageEngine.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2013-05-30T20:10:55Z",
+      "side": 1,
+      "message": "earlier comment still applies:\n\ncould you do the null check first to avoid throwing/catching the NPE?\n\nalso, where is the ISE being thrown from?  you could probably omit the catch {} blocks entirely.\n\nif (c !\u003d null) {\n  try {\n    ...\n  } finally {\n    c.close();\n  }\n}",
+      "revId": "2febaae34f08821383f077926682119e09dd136f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
