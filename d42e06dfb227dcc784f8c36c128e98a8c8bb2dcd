@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b804e402_22b8aa0b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2013-08-02T16:55:51Z",
+      "side": 1,
+      "message": "Can you briefly explain the issue here instead of linking to a blog post?",
+      "revId": "d42e06dfb227dcc784f8c36c128e98a8c8bb2dcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b804e402_e2dac22e",
+        "filename": "media/mca/filterpacks/java/android/filterpacks/text/ToUpperCase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2013-08-02T16:55:51Z",
+      "side": 1,
+      "message": "Did you mean to use Locale.ROOT there? (I\u0027m not familiar with the filter framework code, so I\u0027m not sure what\u0027s appropriate here)",
+      "revId": "d42e06dfb227dcc784f8c36c128e98a8c8bb2dcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b804e402_c2c0e636",
+        "filename": "media/tests/CameraBrowser/src/com/android/camerabrowser/ObjectViewer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001525
+      },
+      "writtenOn": "2013-08-02T16:55:51Z",
+      "side": 1,
+      "message": "I don\u0027t see Locale being imported anywhere. Does it build?",
+      "revId": "d42e06dfb227dcc784f8c36c128e98a8c8bb2dcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
