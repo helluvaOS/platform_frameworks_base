@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "b804e402_02a00e39",
+        "filename": "media/mca/filterpacks/java/android/filterpacks/text/ToUpperCase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2013-08-02T17:03:04Z",
+      "side": 1,
+      "message": "i _think_ this code actually wants the default locale, so i\u0027m making it explicit (so that next time i\u0027m trying to clean up the entire codebase i have fewer false positives to trawl through).\n\nmy belief is that this is uppercasing user data, meant for human consumption only, so it should use the user\u0027s locale\u0027s casing rules.",
+      "parentUuid": "b804e402_e2dac22e",
+      "revId": "d42e06dfb227dcc784f8c36c128e98a8c8bb2dcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b804e402_c2c0e636",
         "filename": "media/tests/CameraBrowser/src/com/android/camerabrowser/ObjectViewer.java",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2013-08-02T16:55:51Z",
       "side": 1,
       "message": "I don\u0027t see Locale being imported anywhere. Does it build?",
+      "revId": "d42e06dfb227dcc784f8c36c128e98a8c8bb2dcd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b804e402_a21b9a90",
+        "filename": "media/tests/CameraBrowser/src/com/android/camerabrowser/ObjectViewer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2013-08-02T17:03:04Z",
+      "side": 1,
+      "message": "yes, but only because this isn\u0027t built by default :-(",
+      "parentUuid": "b804e402_c2c0e636",
       "revId": "d42e06dfb227dcc784f8c36c128e98a8c8bb2dcd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
