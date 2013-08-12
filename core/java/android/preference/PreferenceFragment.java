@@ -248,6 +248,16 @@ public abstract class PreferenceFragment extends Fragment implements
             mHavePrefs = true;
             if (mInitDone) {
                 postBindPreferences();
+                CharSequence title = preferenceScreen.getTitle();
+                // Set the title of the activity
+                if (title != null) {
+                    getActivity().setTitle(title);
+                } else {
+                    int titleRes = preferenceScreen.getTitleRes();
+                    if (titleRes != 0) {
+                        getActivity().setTitle(titleRes);
+                    }
+                }
             }
         }
     }
