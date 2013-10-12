@@ -41,6 +41,23 @@ public abstract class CellSignalStrength {
         "none", "poor", "moderate", "good", "great"
     };
 
+    /**
+     * Negate the value unless it's Integer.MAX_VALUE. This
+     * is done as some values passed by the ril are specified
+     * as positive values or unknown (Integer.MAX_VALUE) but
+     * are really neagive values. In particular the signal strength
+     * values for cdma and lte.
+     *
+     * @hide
+     */
+    protected static final int negateUnlessMaxValue(int value) {
+        if (value == Integer.MAX_VALUE) {
+            return value;
+        } else {
+            return -value;
+        }
+    }
+
     /** @hide */
     protected CellSignalStrength() {
     }
