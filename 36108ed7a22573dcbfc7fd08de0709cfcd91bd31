@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "884ef754_5733a4dc",
+        "filename": "media/jni/mediaeditor/VideoEditorPropertiesMain.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2013-12-30T17:51:21Z",
+      "side": 1,
+      "message": "Why have you changed this ? \n\n(It\u0027s a bit strange that M4OSA_ERR_CREATE expands to a signed type, but M4OSA_ERR is unsigned, but whatever)",
+      "revId": "36108ed7a22573dcbfc7fd08de0709cfcd91bd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
