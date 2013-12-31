@@ -52,6 +52,24 @@
       "revId": "36108ed7a22573dcbfc7fd08de0709cfcd91bd31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a832dbd0_f0b0180d",
+        "filename": "media/jni/mediaeditor/VideoEditorPropertiesMain.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1037066
+      },
+      "writtenOn": "2013-12-31T10:40:26Z",
+      "side": 1,
+      "message": "Sure. Will try to submit another patch soon.",
+      "parentUuid": "ed04e503_bcf981f5",
+      "revId": "36108ed7a22573dcbfc7fd08de0709cfcd91bd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
