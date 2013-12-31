@@ -34,6 +34,24 @@
       "revId": "36108ed7a22573dcbfc7fd08de0709cfcd91bd31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ed04e503_bcf981f5",
+        "filename": "media/jni/mediaeditor/VideoEditorPropertiesMain.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2013-12-31T09:44:04Z",
+      "side": 1,
+      "message": "Okay, It\u0027s probably better to make this change separately since it\u0027s not really related to the rest of this commit.\n\n(Also, I think a better fix might be to change the definition of M4OSA_ERR_CREATE to make it use an unsigned value instead of a signed value)",
+      "parentUuid": "c8438f32_f1ebc020",
+      "revId": "36108ed7a22573dcbfc7fd08de0709cfcd91bd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
