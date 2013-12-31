@@ -16,6 +16,24 @@
       "revId": "36108ed7a22573dcbfc7fd08de0709cfcd91bd31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8438f32_f1ebc020",
+        "filename": "media/jni/mediaeditor/VideoEditorPropertiesMain.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1037066
+      },
+      "writtenOn": "2013-12-31T07:53:08Z",
+      "side": 1,
+      "message": "We have done this to remove the warning due to comparing signed with unsigned value. result is of type M4OSA_ERR (unsigned long) where as M4MCS_ERR_FILE... is signed long.",
+      "parentUuid": "884ef754_5733a4dc",
+      "revId": "36108ed7a22573dcbfc7fd08de0709cfcd91bd31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
