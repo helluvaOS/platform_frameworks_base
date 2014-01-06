@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dabf957_85a0c2bb",
+        "filename": "services/java/com/android/server/am/UsageStatsService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-06T11:39:23Z",
+      "side": 1,
+      "message": "Thanks for fix, I believe this isn\u0027t complete because:\n\n(1) You\u0027ll need a if (eventType \u003d\u003d END_DOCUMENT) { return; } \nafter this loop\n\n(2) Ideally we should fix other files in this project that have the same problem.\n\nI\u0027ve done that in https://android-review.googlesource.com/#/c/73781/ in response to https://code.google.com/p/android/issues/detail?id\u003d64173 .",
+      "revId": "c0cd88c5ebd9e2bacca2fa0247d105cf5fde5e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
