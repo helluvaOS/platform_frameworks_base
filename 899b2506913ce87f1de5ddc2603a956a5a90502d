@@ -173,6 +173,24 @@
     },
     {
       "key": {
+        "uuid": "ad33cd7d_a50788aa",
+        "filename": "media/jni/android_media_MediaExtractor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T14:16:27Z",
+      "side": 1,
+      "message": "I think your earlier suggestion is slightly more consistent with the rest of the file. Whenever we throw an exception, let\u0027s return \"(jint) -1\"",
+      "parentUuid": "0dd6993f_935f441f",
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad33cd7d_65766069",
         "filename": "media/jni/android_media_MediaExtractor.cpp",
         "patchSetId": 1
