@@ -96,6 +96,24 @@
     },
     {
       "key": {
+        "uuid": "ad33cd7d_e5fd9056",
+        "filename": "media/jni/android_media_MediaExtractor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1037066
+      },
+      "writtenOn": "2014-01-13T14:14:31Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "0dd6993f_9386244d",
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd6993f_3313f073",
         "filename": "media/jni/android_media_MediaExtractor.cpp",
         "patchSetId": 1
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "The function is expected to either throw an exception or return an amount of sample data read. In the earlier part of function, -1 is returned when there is an exception. I believe that return value does not matter when native function throws an exception. So how about changing all the return values to -1 when an exception is thrown?",
       "parentUuid": "0dd6993f_3313f073",
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd6993f_935f441f",
+        "filename": "media/jni/android_media_MediaExtractor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1037066
+      },
+      "writtenOn": "2014-01-13T14:14:31Z",
+      "side": 1,
+      "message": "Are you happy with changing all (jint)false to (jint)0 ? Return value should not matter if function throws an exception before returning. However (jint) 0 is more correct than (jint) false, as the function\u0027s return type is jint.",
+      "parentUuid": "ad33cd7d_85bda49a",
       "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -213,6 +249,24 @@
       "side": 1,
       "message": "And to leave a single space between the \"if\" and the \"(\"",
       "parentUuid": "ad33cd7d_45c79c2e",
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd6993f_b35a402f",
+        "filename": "media/jni/android_media_MediaPlayer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1037066
+      },
+      "writtenOn": "2014-01-13T14:14:31Z",
+      "side": 1,
+      "message": "Understood. Will do.",
+      "parentUuid": "0dd6993f_b3812039",
       "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
