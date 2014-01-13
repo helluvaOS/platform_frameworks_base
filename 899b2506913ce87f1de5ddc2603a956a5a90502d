@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad33cd7d_05b514d5",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T13:22:08Z",
+      "side": 1,
+      "message": "(jint) status",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad33cd7d_a58b0806",
+        "filename": "media/jni/android_media_MediaExtractor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T13:22:08Z",
+      "side": 1,
+      "message": "Aren\u0027t you coercing an unsigned 64 bit value (size_t) to a signed 64 bit value ?",
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd6993f_3313f073",
+        "filename": "media/jni/android_media_MediaExtractor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T13:22:08Z",
+      "side": 1,
+      "message": "jint 0 is a safer return value. What is this method specified to return ?",
+      "range": {
+        "startLine": 464,
+        "startChar": 22,
+        "endLine": 464,
+        "endChar": 27
+      },
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad33cd7d_65766069",
+        "filename": "media/jni/android_media_MediaExtractor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T13:22:08Z",
+      "side": 1,
+      "message": "ditto, here and throughout the rest of this file.",
+      "range": {
+        "startLine": 486,
+        "startChar": 22,
+        "endLine": 486,
+        "endChar": 27
+      },
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ad33cd7d_457d5c3d",
+        "filename": "media/jni/android_media_MediaPlayer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T13:22:08Z",
+      "side": 1,
+      "message": "if (media_player-\u003e ...) {\n      return JNI_TRUE;\n  } else {\n      return JNI_FALSE;\n  }",
+      "range": {
+        "startLine": 592,
+        "startChar": 7,
+        "endLine": 592,
+        "endChar": 19
+      },
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
