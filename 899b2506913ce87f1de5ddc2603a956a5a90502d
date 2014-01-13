@@ -78,6 +78,24 @@
     },
     {
       "key": {
+        "uuid": "0dd6993f_9386244d",
+        "filename": "media/jni/android_media_MediaExtractor.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T14:02:31Z",
+      "side": 1,
+      "message": "I think it will be clearer to read if you change the type of dstSize to size_t and add cast the return values of GetArrayLength and GetDirectBufferCapacity.",
+      "parentUuid": "ad33cd7d_e5ab505b",
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dd6993f_3313f073",
         "filename": "media/jni/android_media_MediaExtractor.cpp",
         "patchSetId": 1
@@ -177,6 +195,24 @@
       "side": 1,
       "message": "If I understand correctly, the suggestion is to add braces?",
       "parentUuid": "ad33cd7d_457d5c3d",
+      "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0dd6993f_b3812039",
+        "filename": "media/jni/android_media_MediaPlayer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-13T14:02:31Z",
+      "side": 1,
+      "message": "And to leave a single space between the \"if\" and the \"(\"",
+      "parentUuid": "ad33cd7d_45c79c2e",
       "revId": "899b2506913ce87f1de5ddc2603a956a5a90502d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
