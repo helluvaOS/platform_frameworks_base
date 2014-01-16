@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed71458d_b45b0045",
+        "filename": "core/jni/android/graphics/PathMeasure.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-01-16T12:12:09Z",
+      "side": 1,
+      "message": "if (path)",
+      "revId": "0c10cc6052dc279f020e4adf069961e6e8f9dd6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
