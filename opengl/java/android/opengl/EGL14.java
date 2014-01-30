@@ -29,7 +29,7 @@ import android.view.SurfaceHolder;
  */
 public class EGL14 {
 
-public static final int EGL_DEFAULT_DISPLAY            = 0;
+public static final long EGL_DEFAULT_DISPLAY           = 0;
 public static EGLContext EGL_NO_CONTEXT                = null;
 public static EGLDisplay EGL_NO_DISPLAY                = null;
 public static EGLSurface EGL_NO_SURFACE                = null;
@@ -155,9 +155,17 @@ public static final int EGL_CORE_NATIVE_ENGINE             = 0x305B;
     );
 
     // C function EGLDisplay eglGetDisplay ( EGLNativeDisplayType display_id )
+    // TODO Deprecate the eglGetDisplay(int) API method
 
     public static native EGLDisplay eglGetDisplay(
         int display_id
+    );
+    // TODO Unhide the eglGetDisplay(long) API method
+    /**
+     * {@hide}
+     */
+    public static native EGLDisplay eglGetDisplay(
+        long display_id
     );
 
     // C function EGLBoolean eglInitialize ( EGLDisplay dpy, EGLint *major, EGLint *minor )
@@ -324,7 +332,7 @@ public static final int EGL_CORE_NATIVE_ENGINE             = 0x305B;
     );
 
     // C function EGLSurface eglCreatePbufferFromClientBuffer ( EGLDisplay dpy, EGLenum buftype, EGLClientBuffer buffer, EGLConfig config, const EGLint *attrib_list )
-
+    // TODO Deprecate the below method
     public static native EGLSurface eglCreatePbufferFromClientBuffer(
         EGLDisplay dpy,
         int buftype,
@@ -333,7 +341,18 @@ public static final int EGL_CORE_NATIVE_ENGINE             = 0x305B;
         int[] attrib_list,
         int offset
     );
-
+    // TODO Unhide the below method
+    /**
+     * {@hide}
+     */
+    public static native EGLSurface eglCreatePbufferFromClientBuffer(
+        EGLDisplay dpy,
+        int buftype,
+        long buffer,
+        EGLConfig config,
+        int[] attrib_list,
+        int offset
+    );
     // C function EGLBoolean eglSurfaceAttrib ( EGLDisplay dpy, EGLSurface surface, EGLint attribute, EGLint value )
 
     public static native boolean eglSurfaceAttrib(
