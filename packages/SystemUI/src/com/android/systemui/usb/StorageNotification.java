@@ -124,6 +124,16 @@ public class StorageNotification extends SystemUI {
     private void onStorageStateChangedAsync(String path, String oldState, String newState) {
         if (DEBUG) Log.i(TAG, String.format(
                 "Media {%s} state changed from {%s} -> {%s}", path, oldState, newState));
+
+        StorageVolume[] volumeList = mStorageManager.getVolumeList();
+        StorageVolume volume = null;
+        if (volumeList != null) {
+            for (StorageVolume v : volumeList) {
+                if (v.getPath().equals(path))
+                    volume = v;
+            }
+        }
+
         if (newState.equals(Environment.MEDIA_SHARED)) {
             /*
              * Storage is now shared. Modify the UMS notification
@@ -141,10 +151,19 @@ public class StorageNotification extends SystemUI {
              * Storage is now checking. Update media notification and disable
              * UMS notification.
              */
-            setMediaStorageNotification(
-                    com.android.internal.R.string.ext_media_checking_notification_title,
-                    com.android.internal.R.string.ext_media_checking_notification_message,
-                    com.android.internal.R.drawable.stat_notify_sdcard_prepare, true, false, null);
+             if (volume.isMassStorageDevice()) {
+                setMediaStorageNotification(
+                        com.android.internal.R.string.ext_media_usb_checking_notification_title,
+                        com.android.internal.R.string.ext_media_checking_notification_message,
+                        com.android.internal.R.drawable.stat_notify_sdcard_prepare,
+                        true, false, null);
+            } else {
+                setMediaStorageNotification(
+                        com.android.internal.R.string.ext_media_checking_notification_title,
+                        com.android.internal.R.string.ext_media_checking_notification_message,
+                        com.android.internal.R.drawable.stat_notify_sdcard_prepare,
+                        true, false, null);
+            }
             updateUsbMassStorageNotification(false);
         } else if (newState.equals(Environment.MEDIA_MOUNTED)) {
             /*
@@ -229,22 +248,53 @@ public class StorageNotification extends SystemUI {
              * Storage has been removed. Show nomedia media notification,
              * and disable UMS notification regardless of connection state.
              */
-            setMediaStorageNotification(
-                    com.android.internal.R.string.ext_media_nomedia_notification_title,
-                    com.android.internal.R.string.ext_media_nomedia_notification_message,
-                    com.android.internal.R.drawable.stat_notify_sdcard_usb,
-                    true, false, null);
-            updateUsbMassStorageNotification(false);
+             if (volume.isMassStorageDevice()) {
+                 setMediaStorageNotification(
+                     com.android.internal.R.string.ext_media_usb_nomedia_notification_title,
+                     com.android.internal.R.string.ext_media_usb_nomedia_notification_message,
+                     com.android.internal.R.drawable.stat_notify_sdcard_prepare,
+                     true, true, null);
+             } else {
+                 setMediaStorageNotification(
+                     com.android.internal.R.string.ext_media_nomedia_notification_title,
+                     com.android.internal.R.string.ext_media_nomedia_notification_message,
+                     com.android.internal.R.drawable.stat_notify_sdcard_usb,
+                     true, true, null);
+             }
+             updateUsbMassStorageNotification(false);
         } else if (newState.equals(Environment.MEDIA_BAD_REMOVAL)) {
             /*
              * Storage has been removed unsafely. Show bad removal media notification,
              * and disable UMS notification regardless of connection state.
              */
-            setMediaStorageNotification(
-                    com.android.internal.R.string.ext_media_badremoval_notification_title,
-                    com.android.internal.R.string.ext_media_badremoval_notification_message,
-                    com.android.internal.R.drawable.stat_sys_warning,
-                    true, true, null);
+            if (volume.isMassStorageDevice()) {
+                int title = mContext.getResources().getSystem()
+                        .getIdentifier("ext_media_usb_badremoval_notification_title",
+                                       "string",
+                                       "android");
+                if (title == 0) {
+                    title = com.android.internal.R.string.ext_media_badremoval_notification_title;
+                }
+                int message = mContext.getResources().getSystem()
+                        .getIdentifier("ext_media_usb_badremoval_notification_message",
+                                       "string",
+                                       "android");
+                if (message == 0) {
+                    message = com.android.internal.R.string
+                                  .ext_media_badremoval_notification_message;
+                }
+                setMediaStorageNotification(
+                        title,
+                        message,
+                        com.android.internal.R.drawable.stat_sys_warning,
+                        true, true, null);
+            } else {
+                setMediaStorageNotification(
+                        com.android.internal.R.string.ext_media_badremoval_notification_title,
+                        com.android.internal.R.string.ext_media_badremoval_notification_message,
+                        com.android.internal.R.drawable.stat_sys_warning,
+                        true, true, null);
+            }
             updateUsbMassStorageNotification(false);
         } else {
             Log.w(TAG, String.format("Ignoring unknown state {%s}", newState));
