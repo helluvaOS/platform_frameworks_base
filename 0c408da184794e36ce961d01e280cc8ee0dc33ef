@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cc8f574_0a524b4f",
+        "filename": "services/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2014-03-13T22:14:08Z",
+      "side": 1,
+      "message": "should this store a pair of globalId and what rather than adding another hashtable?",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 62
+      },
+      "revId": "0c408da184794e36ce961d01e280cc8ee0dc33ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cb3e9f9_c6ebec8a",
+        "filename": "services/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2014-03-13T22:14:08Z",
+      "side": 1,
+      "message": "use msg.what",
+      "range": {
+        "startLine": 317,
+        "startChar": 70,
+        "endLine": 317,
+        "endChar": 80
+      },
+      "revId": "0c408da184794e36ce961d01e280cc8ee0dc33ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc5f15c_78855dac",
+        "filename": "services/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2014-03-13T22:14:08Z",
+      "side": 1,
+      "message": "msg.what",
+      "range": {
+        "startLine": 356,
+        "startChar": 70,
+        "endLine": 356,
+        "endChar": 80
+      },
+      "revId": "0c408da184794e36ce961d01e280cc8ee0dc33ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cc8f574_4a5c436a",
+        "filename": "services/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2014-03-13T22:14:08Z",
+      "side": 1,
+      "message": "msg.what",
+      "range": {
+        "startLine": 397,
+        "startChar": 70,
+        "endLine": 397,
+        "endChar": 80
+      },
+      "revId": "0c408da184794e36ce961d01e280cc8ee0dc33ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
