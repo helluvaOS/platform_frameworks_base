@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5cb3e9f9_313860b2",
+        "filename": "services/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1040593
+      },
+      "writtenOn": "2014-03-13T22:49:22Z",
+      "side": 1,
+      "message": "Thought about doing that, but it would have complicated things as much as it would have simplified them.  The native-event handler receives the global ID, and needs to do a reverse lookup to find the client ID.  Currently it does this by doing \"keyId \u003d clientInfo.mClientIds.indexOfValue(id)\" and this would not work if the value in the map was anything other than the global ID.\n\nSo, if we store a tuple in the map, we\u0027d either have to do the search manually (adding an iterator and a search method) or add a second map to handle the reverse lookup (global ID to client ID) or construct a search tuple on the fly by inferring what the \"what\" would have been based on the native event we\u0027ve just received (yuck!)\n\nIt\u0027s sorta six-of-one, half-a-dozen-of-the-other, but I came down on the side of not changing the code and data topology more than I had to.  Simply having a clone of the existing hashtable seemed as if it was less invasive and would need less testing.",
+      "parentUuid": "3cc8f574_0a524b4f",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 62
+      },
+      "revId": "0c408da184794e36ce961d01e280cc8ee0dc33ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cb3e9f9_c6ebec8a",
         "filename": "services/java/com/android/server/NsdService.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2014-03-13T22:14:08Z",
       "side": 1,
       "message": "use msg.what",
+      "range": {
+        "startLine": 317,
+        "startChar": 70,
+        "endLine": 317,
+        "endChar": 80
+      },
+      "revId": "0c408da184794e36ce961d01e280cc8ee0dc33ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3cc8f574_e541c0c6",
+        "filename": "services/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1040593
+      },
+      "writtenOn": "2014-03-13T22:49:22Z",
+      "side": 1,
+      "message": "OK.  Ditto for the other two.",
+      "parentUuid": "5cb3e9f9_c6ebec8a",
       "range": {
         "startLine": 317,
         "startChar": 70,
