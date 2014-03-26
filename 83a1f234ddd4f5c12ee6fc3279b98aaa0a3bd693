@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c23318f_04f2cbbf",
+        "filename": "media/jni/android_mtp_MtpDatabase.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1015340
+      },
+      "writtenOn": "2014-03-26T18:26:50Z",
+      "side": 1,
+      "message": "jlongs are always 64-bit, so use PRId64 and don\u0027t cast to long long",
+      "range": {
+        "startLine": 391,
+        "startChar": 45,
+        "endLine": 391,
+        "endChar": 48
+      },
+      "revId": "83a1f234ddd4f5c12ee6fc3279b98aaa0a3bd693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
