@@ -96,6 +96,24 @@
       "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b92f97b4_456ffc84",
+        "filename": "core/jni/com_android_internal_os_Zygote.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-04-01T20:53:03Z",
+      "side": 1,
+      "message": "they\u0027re ScopedUtfChars*s, because they\u0027re only optionally assigned. really you want scoped_ptr\u003cScopedUtfChars\u003e...",
+      "parentUuid": "f9a74f88_b33d02cd",
+      "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
