@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "99bf338c_ac136bb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-02T09:17:51Z",
+      "side": 1,
+      "message": "Using env-\u003eFatalError like enh suggested.",
+      "parentUuid": "f9a02f5c_5c2a9d95",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 63
+      },
+      "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f94bcf71_6eb7c06b",
         "filename": "core/java/com/android/internal/os/Zygote.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2014-03-31T17:27:14Z",
       "side": 1,
       "message": "indent of /** seems off",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79b43fb0_4b09798a",
+        "filename": "core/java/com/android/internal/os/Zygote.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-02T09:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f94bcf71_6eb7c06b",
       "range": {
         "startLine": 54,
         "startChar": 0,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "79b43fb0_abfa7521",
+        "filename": "core/java/com/android/internal/os/Zygote.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-02T09:17:51Z",
+      "side": 1,
+      "message": "You\u0027re right, but It isn\u0027t new code (it\u0027s a straight move of code from the existing zygote class) and is called only from WrapperInit.execApplication.\n\nI\u0027ll file a bug to remove or de-dup this .",
+      "parentUuid": "b92f97b4_45109c36",
+      "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "39ae4766_4def4a6a",
         "filename": "core/jni/com_android_internal_os_Zygote.cpp",
         "patchSetId": 1
@@ -76,6 +142,24 @@
       "writtenOn": "2014-04-01T17:35:50Z",
       "side": 1,
       "message": "how about:\n\n  env-\u003eFatalError(\"goodbye\");",
+      "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79b43fb0_6b0ebd95",
+        "filename": "core/jni/com_android_internal_os_Zygote.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-02T09:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39ae4766_4def4a6a",
       "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -111,6 +195,24 @@
       "side": 1,
       "message": "they\u0027re ScopedUtfChars*s, because they\u0027re only optionally assigned. really you want scoped_ptr\u003cScopedUtfChars\u003e...",
       "parentUuid": "f9a74f88_b33d02cd",
+      "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "99bf338c_ec1963d5",
+        "filename": "core/jni/com_android_internal_os_Zygote.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-02T09:17:51Z",
+      "side": 1,
+      "message": "Right, we need a scoped_ptr that has a reset() method (for the optional assignment).\n\nI thought I could use sp\u003cT\u003e (utils/StrongPointer.h) (a shared_ptr clone) but it expects \u003cT\u003e to have incStrong() and decStrong() methods.",
+      "parentUuid": "b92f97b4_456ffc84",
       "revId": "bb868f50605fc03d69643fae4a4bbc43ca957d56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
