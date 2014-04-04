@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59b3fbf9_0cc34327",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-04-04T17:44:09Z",
+      "side": 1,
+      "message": "this.writer or rename the field zygoteWriter for consistency?",
+      "revId": "d3fcd835c2081f736f7e6b14e14eaa8f6479b71b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59b3fbf9_0cdc23fa",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-04-04T17:44:09Z",
+      "side": 1,
+      "message": "is it okay to NPE if these aren\u0027t set?",
+      "revId": "d3fcd835c2081f736f7e6b14e14eaa8f6479b71b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19c5035d_eaa42bcd",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-04-04T17:44:09Z",
+      "side": 1,
+      "message": "why isn\u0027t now a good time to remove this cruft?",
+      "revId": "d3fcd835c2081f736f7e6b14e14eaa8f6479b71b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
