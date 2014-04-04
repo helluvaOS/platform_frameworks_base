@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "99873329_4c338fd5",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-04T17:46:25Z",
+      "side": 1,
+      "message": "Returns \"\" not null",
+      "parentUuid": "59b3fbf9_0cdc23fa",
+      "revId": "d3fcd835c2081f736f7e6b14e14eaa8f6479b71b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19c5035d_eaa42bcd",
         "filename": "core/java/android/os/Process.java",
         "patchSetId": 2
@@ -47,6 +65,24 @@
       "writtenOn": "2014-04-04T17:44:09Z",
       "side": 1,
       "message": "why isn\u0027t now a good time to remove this cruft?",
+      "revId": "d3fcd835c2081f736f7e6b14e14eaa8f6479b71b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "797c3ff1_cb46893f",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-04T17:46:25Z",
+      "side": 1,
+      "message": "It\u0027s one of these things that seem seductively simple but might not be. I wanted a 1:1 transform of the old code before I started removing cruft.",
+      "parentUuid": "19c5035d_eaa42bcd",
       "revId": "d3fcd835c2081f736f7e6b14e14eaa8f6479b71b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
