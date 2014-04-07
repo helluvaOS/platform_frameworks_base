@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59a69bd4_9fb633bb",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-04-07T16:01:52Z",
+      "side": 1,
+      "message": "same comment as before about the odd man out :-)",
+      "revId": "426308cdf68d730661715d908e680792200a7d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "59a69bd4_7fbc8f99",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-04-07T16:01:52Z",
+      "side": 1,
+      "message": "stray space before )",
+      "revId": "426308cdf68d730661715d908e680792200a7d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f96f4f39_984ce561",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-04-07T16:01:52Z",
+      "side": 1,
+      "message": "readFully?",
+      "revId": "426308cdf68d730661715d908e680792200a7d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
