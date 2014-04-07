@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "797c3ff1_6eb76bb9",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-07T16:03:17Z",
+      "side": 1,
+      "message": "Ah sorry, my bad.",
+      "parentUuid": "59a69bd4_9fb633bb",
+      "revId": "426308cdf68d730661715d908e680792200a7d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59a69bd4_7fbc8f99",
         "filename": "core/java/android/os/Process.java",
         "patchSetId": 3
@@ -47,6 +65,24 @@
       "writtenOn": "2014-04-07T16:01:52Z",
       "side": 1,
       "message": "readFully?",
+      "revId": "426308cdf68d730661715d908e680792200a7d86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b9823717_90bbdca1",
+        "filename": "core/java/android/os/Process.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-04-07T16:03:17Z",
+      "side": 1,
+      "message": "Oh.... damn it. good catch.",
+      "parentUuid": "f96f4f39_984ce561",
       "revId": "426308cdf68d730661715d908e680792200a7d86",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
