@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79643f9a_484a5f9e",
+        "filename": "policy/src/com/android/internal/policy/impl/ImmersiveModeConfirmation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003403
+      },
+      "writtenOn": "2014-04-10T12:18:04Z",
+      "side": 1,
+      "message": "FYI, you cannot add other copyrights to AOSP contributions.",
+      "revId": "fcc440c0463278cdb8cfc22aa9d7392c883a16f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
