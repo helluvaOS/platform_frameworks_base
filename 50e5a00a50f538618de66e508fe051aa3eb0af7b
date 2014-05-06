@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aaa49887_66227040",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-05-06T15:57:07Z",
+      "side": 1,
+      "message": "Can\u0027t you use TARGET_PREFERS_32_BIT_APPS instead of this hack ? I really don\u0027t want to see this being perpetuated.",
+      "revId": "50e5a00a50f538618de66e508fe051aa3eb0af7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
