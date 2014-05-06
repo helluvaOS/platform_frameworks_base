@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a346007_2f860802",
+        "filename": "services/java/com/android/server/pm/BackgroundDexOptService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2014-05-06T18:22:21Z",
+      "side": 1,
+      "message": "fstrim?",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 27
+      },
+      "revId": "32e1fa8f2df2f7b850f05d5b6ede7f07167b7847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aba749a_acc59973",
+        "filename": "services/java/com/android/server/pm/BackgroundDexOptService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2014-05-06T18:22:21Z",
+      "side": 1,
+      "message": "crazy indent",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "32e1fa8f2df2f7b850f05d5b6ede7f07167b7847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
