@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "2a3ee8ea_0153214b",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003981
+      },
+      "writtenOn": "2014-05-06T21:00:20Z",
+      "side": 1,
+      "message": "That\u0027s because you have a typo :-)",
+      "parentUuid": "8aba749a_cc5ecdca",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaaa1052_6e5d635a",
         "filename": "cmds/app_process/Android.mk",
         "patchSetId": 2
@@ -102,6 +120,23 @@
       "side": 1,
       "message": "I think Either is fine in this case, because we know ALL_MODULES.$(LOCAL_MODULE).INSTALLED is already defined at this point.\nbuild/core/base_rules.mk uses \":\u003d\" because it wants to avoid deferred evaluation in case it isn\u0027t defined before.",
       "parentUuid": "2a3ee8ea_28ea8ac0",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a346007_3552daee",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1003981
+      },
+      "writtenOn": "2014-05-06T21:00:20Z",
+      "side": 1,
+      "message": "$(SYMLINKS) v.s. $(SYMLINK)\nIt worked after I change it to $(SYMLINK).",
       "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
