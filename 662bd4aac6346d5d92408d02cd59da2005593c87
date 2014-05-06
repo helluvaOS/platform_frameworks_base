@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8aba749a_8c7215c0",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1041813
+      },
+      "writtenOn": "2014-05-06T18:24:10Z",
+      "side": 1,
+      "message": "this line is borrowed from system/core/toolbox/Android.mk file. without this line, the link will not be created in the system/bin of out directory.",
+      "parentUuid": "0a43e481_de3805c3",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaaa1052_6e5d635a",
         "filename": "cmds/app_process/Android.mk",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2014-05-06T17:47:59Z",
       "side": 1,
       "message": "+\u003d ?",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a3ee8ea_28ea8ac0",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1041813
+      },
+      "writtenOn": "2014-05-06T18:24:10Z",
+      "side": 1,
+      "message": "this line is borrowed from system/core/toolbox/Android.mk file too. There it uses :\u003d .\n\nwhen use +\u003d, I think we need to change to like this line:\n\nALL_MODULES.$(LOCAL_MODULE).INSTALLED +\u003d $(SYMLINKS)\n\nboth are OK with me, if google have special coding style on this, I will change it to use +\u003d",
+      "parentUuid": "eaaa1052_6e5d635a",
       "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
