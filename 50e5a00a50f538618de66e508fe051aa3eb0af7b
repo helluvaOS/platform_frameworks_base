@@ -16,6 +16,24 @@
       "revId": "50e5a00a50f538618de66e508fe051aa3eb0af7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aba749a_be1aa341",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1041813
+      },
+      "writtenOn": "2014-05-06T16:27:27Z",
+      "side": 1,
+      "message": "Thanks for the reminding, and I just found there is the TARGET_PREFER_32_BIT variable used in build and seems better than TARGET_PREFERS_32_BIT, want to use that here, how do you think about it?",
+      "parentUuid": "aaa49887_66227040",
+      "revId": "50e5a00a50f538618de66e508fe051aa3eb0af7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
