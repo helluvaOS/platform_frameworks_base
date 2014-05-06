@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a43e481_de3805c3",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-05-06T17:47:59Z",
+      "side": 1,
+      "message": "don\u0027t use ALL_DEFAULT_INSTALLED_MODULES, the ALL_MODULES.$(LOCAL_MODULE).INSTALLED below should be enough",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eaaa1052_6e5d635a",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-05-06T17:47:59Z",
+      "side": 1,
+      "message": "+\u003d ?",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
