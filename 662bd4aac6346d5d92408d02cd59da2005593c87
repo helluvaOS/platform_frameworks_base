@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8aba749a_cc5ecdca",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1003981
+      },
+      "writtenOn": "2014-05-06T18:36:38Z",
+      "side": 1,
+      "message": "That\u0027s odd. Let me try.",
+      "parentUuid": "8aba749a_8c7215c0",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaaa1052_6e5d635a",
         "filename": "cmds/app_process/Android.mk",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "this line is borrowed from system/core/toolbox/Android.mk file too. There it uses :\u003d .\n\nwhen use +\u003d, I think we need to change to like this line:\n\nALL_MODULES.$(LOCAL_MODULE).INSTALLED +\u003d $(SYMLINKS)\n\nboth are OK with me, if google have special coding style on this, I will change it to use +\u003d",
       "parentUuid": "eaaa1052_6e5d635a",
+      "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8aba749a_0cbaa5ac",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003981
+      },
+      "writtenOn": "2014-05-06T18:36:38Z",
+      "side": 1,
+      "message": "I think Either is fine in this case, because we know ALL_MODULES.$(LOCAL_MODULE).INSTALLED is already defined at this point.\nbuild/core/base_rules.mk uses \":\u003d\" because it wants to avoid deferred evaluation in case it isn\u0027t defined before.",
+      "parentUuid": "2a3ee8ea_28ea8ac0",
       "revId": "662bd4aac6346d5d92408d02cd59da2005593c87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
