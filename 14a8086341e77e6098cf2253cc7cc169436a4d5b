@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a58b470_49f42d6d",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-05-07T07:17:21Z",
+      "side": 1,
+      "message": "I think for 32-bit targets we probably want to keep app_process, not app_process32 + a symlink.  Can you use ifdef TARGET_IS_64_BIT around the new behavior, and leave the old behavior otherwise?",
+      "revId": "14a8086341e77e6098cf2253cc7cc169436a4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
