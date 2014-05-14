@@ -34,6 +34,24 @@
       "revId": "14a8086341e77e6098cf2253cc7cc169436a4d5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaa73822_345b960e",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2014-05-14T17:03:59Z",
+      "side": 1,
+      "message": "I didn\u0027t see a reason to change it and it seemed wasteful.  If it simplifies selinux policy feel free to use app_process32 on all devices.  I was also worried about devices that copy and modify init.rc instead of creating init.\u003cdevice\u003e.rc, which won\u0027t get any init.zygote.rc changes you make, but as long as we continue to install an app_process symlink they should work fine.",
+      "parentUuid": "2a07c8cc_3a09bdfa",
+      "revId": "14a8086341e77e6098cf2253cc7cc169436a4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
