@@ -70,6 +70,24 @@
       "revId": "14a8086341e77e6098cf2253cc7cc169436a4d5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a07c8cc_9aa729ae",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-05-14T17:10:58Z",
+      "side": 1,
+      "message": "Okay, I think it\u0027s probably cleaner and more consistent. I\u0027ll upload a new patchset.",
+      "parentUuid": "8ad6f480_caa703db",
+      "revId": "14a8086341e77e6098cf2253cc7cc169436a4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
