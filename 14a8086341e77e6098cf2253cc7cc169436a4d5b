@@ -52,6 +52,24 @@
       "revId": "14a8086341e77e6098cf2253cc7cc169436a4d5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8ad6f480_caa703db",
+        "filename": "cmds/app_process/Android.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2014-05-14T17:08:44Z",
+      "side": 1,
+      "message": "It does simplify the policy slightly. It\u0027s just cleaner too, IMHO.\n\nDevices which copy init.rc instead of using our init.rc already have lots of problems, and it doesn\u0027t feel like a good idea to compensate for that behavior. They\u0027ll break quickly with this patch, and it\u0027s an easy change to fix for them.\n\nMy $0.02. Either way is fine with me.",
+      "parentUuid": "aaa73822_345b960e",
+      "revId": "14a8086341e77e6098cf2253cc7cc169436a4d5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
