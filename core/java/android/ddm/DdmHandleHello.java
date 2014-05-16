@@ -22,6 +22,7 @@ import org.apache.harmony.dalvik.ddmc.DdmServer;
 import android.util.Log;
 import android.os.Debug;
 import android.os.UserHandle;
+import dalvik.system.VMRuntime;
 
 import java.nio.ByteBuffer;
 
@@ -125,9 +126,20 @@ public class DdmHandleHello extends ChunkHandler {
         //if (appName == null)
         //    appName = "unknown";
         String appName = DdmHandleAppName.getAppName();
+        StringBuilder builder = new StringBuilder();
+        builder.append(VMRuntime.getRuntime().is64Bit() ? "64-bit" : "32-bit");
+        builder.append(' ');
+        builder.append('(');
+        builder.append(VMRuntime.getRuntime().vmInstructionSet());
+        builder.append(')');
+        String instructionSetDescription = builder.toString();
+        String vmFlags = VMRuntime.getRuntime().vmFlags();
 
-        ByteBuffer out = ByteBuffer.allocate(20
-                            + vmIdent.length()*2 + appName.length()*2);
+        ByteBuffer out = ByteBuffer.allocate(28
+                            + vmIdent.length() * 2
+                            + appName.length() * 2
+                            + instructionSetDescription.length() * 2
+                            + vmFlags.length() * 2);
         out.order(ChunkHandler.CHUNK_ORDER);
         out.putInt(DdmServer.CLIENT_PROTOCOL_VERSION);
         out.putInt(android.os.Process.myPid());
@@ -136,6 +148,10 @@ public class DdmHandleHello extends ChunkHandler {
         putString(out, vmIdent);
         putString(out, appName);
         out.putInt(UserHandle.myUserId());
+        out.putInt(instructionSetDescription.length());
+        putString(out, instructionSetDescription);
+        out.putInt(vmFlags.length());
+        putString(out, vmFlags);
 
         Chunk reply = new Chunk(CHUNK_HELO, out);
 
