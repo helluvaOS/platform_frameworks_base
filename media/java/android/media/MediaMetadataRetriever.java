@@ -924,4 +924,16 @@ public class MediaMetadataRetriever
      */
     public static final int METADATA_KEY_EXIF_LENGTH = 34;
     // Add more here...
+
+    /**
+     * This key retrieves the sample rate, if available.
+     * @hide
+     */
+    public static final int METADATA_KEY_SAMPLERATE      = 35;
+
+    /**
+     * This key retrieves the bits per sample, if available.
+     * @hide
+     */
+    public static final int METADATA_KEY_BITS_PER_SAMPLE = 36;
 }
