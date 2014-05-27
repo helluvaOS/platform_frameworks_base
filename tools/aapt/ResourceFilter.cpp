@@ -28,38 +28,39 @@ ResourceFilter::parse(const char* arg)
             mContainsPseudoAccented = true;
         } else if (part == "ar_XB") {
             mContainsPseudoBidi = true;
-        }
-        int axis;
-        AxisValue value;
-        if (!AaptGroupEntry::parseFilterNamePart(part, &axis, &value)) {
-            fprintf(stderr, "Invalid configuration: %s\n", arg);
-            fprintf(stderr, "                       ");
-            for (int i=0; i<p-arg; i++) {
-                fprintf(stderr, " ");
+        } else {
+            int axis;
+            AxisValue value;
+            if (!AaptGroupEntry::parseFilterNamePart(part, &axis, &value)) {
+                fprintf(stderr, "Invalid configuration: %s\n", arg);
+                fprintf(stderr, "                       ");
+                for (int i=0; i<p-arg; i++) {
+                    fprintf(stderr, " ");
+                }
+                for (int i=0; i<q-p; i++) {
+                    fprintf(stderr, "^");
+                }
+                fprintf(stderr, "\n");
+                return 1;
             }
-            for (int i=0; i<q-p; i++) {
-                fprintf(stderr, "^");
+
+            ssize_t index = mData.indexOfKey(axis);
+            if (index < 0) {
+                mData.add(axis, SortedVector<AxisValue>());
             }
-            fprintf(stderr, "\n");
-            return 1;
-        }
+            SortedVector<AxisValue>& sv = mData.editValueFor(axis);
+            sv.add(value);
 
-        ssize_t index = mData.indexOfKey(axis);
-        if (index < 0) {
-            mData.add(axis, SortedVector<AxisValue>());
-        }
-        SortedVector<AxisValue>& sv = mData.editValueFor(axis);
-        sv.add(value);
-
-        // If it's a locale with a region, script or variant, we should also match an
-        // unmodified locale of the same language
-        if (axis == AXIS_LOCALE) {
-            if (value.localeValue.region[0] || value.localeValue.script[0] ||
-                value.localeValue.variant[0]) {
-                AxisValue copy;
-                memcpy(copy.localeValue.language, value.localeValue.language,
-                       sizeof(value.localeValue.language));
-                sv.add(copy);
+            // If it's a locale with a region, script or variant, we should also match an
+            // unmodified locale of the same language
+            if (axis == AXIS_LOCALE) {
+                if (value.localeValue.region[0] || value.localeValue.script[0] ||
+                    value.localeValue.variant[0]) {
+                    AxisValue copy;
+                    memcpy(copy.localeValue.language, value.localeValue.language,
+                           sizeof(value.localeValue.language));
+                    sv.add(copy);
+                }
             }
         }
         p = q;
