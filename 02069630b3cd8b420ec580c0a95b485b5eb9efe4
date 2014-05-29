@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fc5a077_5981e371",
+        "filename": "core/jni/com_android_internal_content_NativeLibraryHelper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1018083
+      },
+      "writtenOn": "2014-05-29T14:56:23Z",
+      "side": 1,
+      "message": "I think it\u0027s RenderScript.",
+      "range": {
+        "startLine": 499,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 71
+      },
+      "revId": "02069630b3cd8b420ec580c0a95b485b5eb9efe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5fc5a077_f95af762",
+        "filename": "services/java/com/android/server/pm/PackageManagerService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 5048,
+      "author": {
+        "id": 1018083
+      },
+      "writtenOn": "2014-05-29T14:56:23Z",
+      "side": 1,
+      "message": "Should this evolve to be a RenderScript version check?",
+      "range": {
+        "startLine": 5048,
+        "startChar": 44,
+        "endLine": 5048,
+        "endChar": 66
+      },
+      "revId": "02069630b3cd8b420ec580c0a95b485b5eb9efe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
