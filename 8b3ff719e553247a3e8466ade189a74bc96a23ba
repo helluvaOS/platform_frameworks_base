@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7e9c23_4ce35ff1",
+        "filename": "core/jni/AndroidRuntime.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-06-09T08:39:01Z",
+      "side": 1,
+      "message": "enabled",
+      "revId": "8b3ff719e553247a3e8466ade189a74bc96a23ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
