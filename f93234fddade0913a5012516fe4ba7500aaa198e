@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df74307d_dbdfcb97",
+        "filename": "libs/hwui/Layer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1010333
+      },
+      "writtenOn": "2014-06-12T17:49:40Z",
+      "side": 1,
+      "message": "instead of resetting all bound textures (which is something we only do right now when regaining the gl context after webview uses it), add a method Caches::unbindTexture(texture.id), which basically behaves like Caches::destroyTexture, just without the glDeleteTextures().\n\nCaches::deleteTexture should call Caches::unbindTexture in its implementation.\n\nAlso, getBoundTextures only queries the current active texture, and not all bound textures.",
+      "revId": "f93234fddade0913a5012516fe4ba7500aaa198e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
