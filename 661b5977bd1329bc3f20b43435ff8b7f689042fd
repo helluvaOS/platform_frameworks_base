@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df74307d_a8d1d688",
+        "filename": "libs/hwui/Layer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1010333
+      },
+      "writtenOn": "2014-06-13T20:08:13Z",
+      "side": 1,
+      "message": "getBoundTexture checks the bound and active texture, and we should clear the id from all bound textures (regardless of whether they\u0027re active or not).\n\nGo ahead and remove the check and getBoundTexture() method, and just always call caches.unbindTexture(texture.id)",
+      "revId": "661b5977bd1329bc3f20b43435ff8b7f689042fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
