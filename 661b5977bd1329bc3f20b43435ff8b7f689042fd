@@ -16,6 +16,24 @@
       "revId": "661b5977bd1329bc3f20b43435ff8b7f689042fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df8b50a1_32e9b621",
+        "filename": "libs/hwui/Layer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1030989
+      },
+      "writtenOn": "2014-06-14T01:04:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df74307d_a8d1d688",
+      "revId": "661b5977bd1329bc3f20b43435ff8b7f689042fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
