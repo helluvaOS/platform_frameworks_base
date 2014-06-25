@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04abdd9e_0854280c",
+        "filename": "data/keyboards/Vendor_0e6f_Product_0213.kl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2014-06-25T00:15:41Z",
+      "side": 1,
+      "message": "nit: 2014",
+      "revId": "574a091ca78301ddfe45bb7dd8e88944e5376de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e4a7a9cf_d2c712da",
+        "filename": "data/keyboards/Vendor_0e6f_Product_0213.kl",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2014-06-25T00:15:41Z",
+      "side": 1,
+      "message": "nit: comment is out of date",
+      "revId": "574a091ca78301ddfe45bb7dd8e88944e5376de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
