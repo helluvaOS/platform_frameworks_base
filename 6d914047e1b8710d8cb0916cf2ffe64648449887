@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9711454_10080a48",
+        "filename": "core/tests/hosttests/test-apps/MultiDexLegacyTestServices/src/com/android/framework/multidexlegacytestservices/AbstractService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003957
+      },
+      "writtenOn": "2014-07-17T19:28:09Z",
+      "side": 1,
+      "message": "Should use AsyncTask.",
+      "revId": "6d914047e1b8710d8cb0916cf2ffe64648449887",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
