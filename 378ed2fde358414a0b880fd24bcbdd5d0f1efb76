@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6f76345_4c59a738",
+        "filename": "core/jni/AndroidRuntime.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-07-31T09:46:04Z",
+      "side": 1,
+      "message": "This (and parseCompilerRuntimeOption) are making my head hurt :( . \"-Xi-c-o --runtime-arg -Xi-c-o -Xmx32m\" is pretty hard for humans to parse. I can see why they\u0027re needed, but still.",
+      "revId": "378ed2fde358414a0b880fd24bcbdd5d0f1efb76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
