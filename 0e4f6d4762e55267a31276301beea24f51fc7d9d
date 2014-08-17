@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6220389_85ca422d",
+        "filename": "wifi/java/android/net/wifi/p2p/WifiP2pWfdInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2014-08-17T20:32:52Z",
+      "side": 1,
+      "message": "where is this defined?",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "0e4f6d4762e55267a31276301beea24f51fc7d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
