@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0ec287c_c41a308f",
+        "filename": "core/java/android/util/FloatMath.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-09-30T08:16:33Z",
+      "side": 1,
+      "message": "This comment should be updated. \"... wrappers... backwards compatibility... don\u0027t use ...\" etc.\n\nNow that we have a mechanism for removing APIs, should we just \"@removed\" these ?",
+      "revId": "55156d18e282baa2ec63b60283d659d4676f3f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
