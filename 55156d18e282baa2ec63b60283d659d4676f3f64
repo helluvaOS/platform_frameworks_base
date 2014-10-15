@@ -16,6 +16,24 @@
       "revId": "55156d18e282baa2ec63b60283d659d4676f3f64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d06fc874_c9a2d18e",
+        "filename": "core/java/android/util/FloatMath.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2014-10-15T10:49:05Z",
+      "side": 1,
+      "message": "I will do the @removed separately but will update the comments.",
+      "parentUuid": "d0ec287c_c41a308f",
+      "revId": "55156d18e282baa2ec63b60283d659d4676f3f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
