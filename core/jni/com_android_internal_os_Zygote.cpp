@@ -39,6 +39,7 @@
 #include <cutils/fs.h>
 #include <cutils/multiuser.h>
 #include <cutils/sched_policy.h>
+#include <private/android_filesystem_config.h>
 #include <utils/String8.h>
 #include <selinux/android.h>
 
@@ -416,7 +417,7 @@ static pid_t ForkAndSpecializeCommon(JNIEnv* env, uid_t uid, gid_t gid, jintArra
   pid_t pid = fork();
 
   if (pid == 0) {
-    if (!is_system_server && dataDir == NULL) {
+    if (uid >= AID_APP && dataDir == NULL) {
         ALOGE("Application private dir cannot be null");
         RuntimeAbort(env);
     }
@@ -433,7 +434,7 @@ static pid_t ForkAndSpecializeCommon(JNIEnv* env, uid_t uid, gid_t gid, jintArra
 
     DropCapabilitiesBoundingSet(env);
 
-    bool use_native_bridge = !is_system_server && (instructionSet != NULL)
+    bool use_native_bridge = (uid >= AID_APP) && (instructionSet != NULL)
         && android::NativeBridgeAvailable();
     if (use_native_bridge) {
       ScopedUtfChars isa_string(env, instructionSet);
