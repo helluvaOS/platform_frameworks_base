@@ -20,6 +20,7 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.app.ActionBar;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.res.TypedArray;
 import android.graphics.drawable.Drawable;
 import android.os.Parcel;
@@ -1743,6 +1744,53 @@ public class Toolbar extends ViewGroup {
     public void setMenuCallbacks(MenuPresenter.Callback pcb, MenuBuilder.Callback mcb) {
         mActionMenuPresenterCallback = pcb;
         mMenuBuilderCallback = mcb;
+    }
+
+    @Override
+    protected void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+
+        TypedArray a = getContext().obtainStyledAttributes(null, R.styleable.ActionBar,
+                R.attr.actionBarStyle, 0);
+        final int height = a.getLayoutDimension(R.styleable.ActionBar_height, 0);
+
+        if (height > 0) {
+            final ViewGroup.LayoutParams lp = getLayoutParams();
+            lp.height = height;
+            setLayoutParams(lp);
+        }
+
+        removeView(mTitleTextView);
+        removeView(mSubtitleTextView);
+        mTitleTextView = null;
+        mSubtitleTextView = null;
+
+        setTitle(getTitle());
+        setSubtitle(getSubtitle());
+
+        mButtonGravity = mGravity;
+        if (mNavButtonView != null) {
+            final LayoutParams lp = (LayoutParams) mNavButtonView.getLayoutParams();
+            lp.gravity = Gravity.START | (mButtonGravity & Gravity.VERTICAL_GRAVITY_MASK);
+            mNavButtonView.setLayoutParams(lp);
+        }
+        if (mMenuView != null) {
+            final LayoutParams lp = (LayoutParams) mMenuView.getLayoutParams();
+            lp.gravity = Gravity.END | (mButtonGravity & Gravity.VERTICAL_GRAVITY_MASK);
+            mMenuView.setLayoutParams(lp);
+        }
+        if (mCollapseButtonView != null) {
+            final LayoutParams lp = (LayoutParams) mCollapseButtonView.getLayoutParams();
+            lp.gravity = Gravity.START | (mButtonGravity & Gravity.VERTICAL_GRAVITY_MASK);
+            mCollapseButtonView.setLayoutParams(lp);
+        }
+        if (mExpandedActionView != null ) {
+            final LayoutParams lp = (LayoutParams) mExpandedActionView.getLayoutParams();
+            lp.gravity = Gravity.START | (mButtonGravity & Gravity.VERTICAL_GRAVITY_MASK);
+            mExpandedActionView.setLayoutParams(lp);
+        }
+
+        a.recycle();
     }
 
     /**
