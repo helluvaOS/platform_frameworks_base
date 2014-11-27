@@ -52,11 +52,11 @@ import java.util.Arrays;
  * special mask layer that is not drawn to the screen. A single layer may be set
  * as the mask by specifying its android:id value as {@link android.R.id#mask}.
  * <pre>
- * <code>&lt!-- A red ripple masked against an opaque rectangle. --/>
- * &ltripple android:color="#ffff0000">
- *   &ltitem android:id="@android:id/mask"
- *         android:drawable="@android:color/white" />
- * &ltripple /></code>
+ * <code>&lt;!-- A red ripple masked against an opaque rectangle. --/&gt;
+ * &lt;ripple android:color="#ffff0000"&gt;
+ *   &lt;item android:id="@android:id/mask"
+ *         android:drawable="@android:color/white" /&gt;
+ * &lt;/ripple&gt;</code>
  * </pre>
  * <p>
  * If a mask layer is set, the ripple effect will be masked against that layer
@@ -65,15 +65,15 @@ import java.util.Arrays;
  * If no mask layer is set, the ripple effect is masked against the composite
  * of the child layers.
  * <pre>
- * <code>&lt!-- A blue ripple drawn atop a black rectangle. --/>
- * &ltripple android:color="#ff00ff00">
- *   &ltitem android:drawable="@android:color/black" />
- * &ltripple />
+ * <code>&lt;!-- A blue ripple drawn atop a black rectangle. --/&gt;
+ * &lt;ripple android:color="#ff00ff00"&gt;
+ *   &lt;item android:drawable="@android:color/black" /&gt;
+ * &lt;/ripple&gt;
  *
- * &lt!-- A red ripple drawn atop a drawable resource. --/>
- * &ltripple android:color="#ff00ff00">
- *   &ltitem android:drawable="@drawable/my_drawable" />
- * &ltripple /></code>
+ * &lt;!-- A red ripple drawn atop a drawable resource. --/&gt;
+ * &lt;ripple android:color="#ff00ff00"&gt;
+ *   &lt;item android:drawable="@drawable/my_drawable" /&gt;
+ * &lt;/ripple&gt;</code>
  * </pre>
  * <p>
  * If no child layers or mask is specified and the ripple is set as a View
@@ -81,8 +81,8 @@ import java.util.Arrays;
  * background within the View's hierarchy. In this case, the drawing region
  * may extend outside of the Drawable bounds.
  * <pre>
- * <code>&lt!-- An unbounded green ripple. --/>
- * &ltripple android:color="#ff0000ff" /></code>
+ * <code>&lt;!-- An unbounded green ripple. --/&gt;
+ * &lt;ripple android:color="#ff0000ff" /&gt;</code>
  * </pre>
  *
  * @attr ref android.R.styleable#RippleDrawable_color
