@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fff69b8_0800c724",
+        "filename": "core/java/android/app/ApplicationPackageManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-12-04T10:02:42Z",
+      "side": 1,
+      "message": "brian\u0027s going to tell you that you\u0027re a horrible person and  that you should rename this method to clearDalvikCache() :)",
+      "revId": "8e64e487b83e95ec3f0a6beeaeca6965f8551db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffc75c4_c4ca9edb",
+        "filename": "core/java/android/app/ApplicationPackageManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-12-04T10:02:42Z",
+      "side": 1,
+      "message": "4 char indent",
+      "revId": "8e64e487b83e95ec3f0a6beeaeca6965f8551db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ffc75c4_a4cfa2e9",
+        "filename": "services/core/java/com/android/server/pm/PackageManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2014-12-04T10:02:42Z",
+      "side": 1,
+      "message": "i guess you could ask the activity manager whether a given package is running but that\u0027s bound to be racy.",
+      "revId": "8e64e487b83e95ec3f0a6beeaeca6965f8551db3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
