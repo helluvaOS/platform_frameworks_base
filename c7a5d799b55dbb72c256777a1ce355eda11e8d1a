@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e47b325e_eb55a1c6",
+        "filename": "core/java/com/android/internal/os/ZygoteInit.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2014-12-15T20:57:56Z",
+      "side": 1,
+      "message": "hmm, i think this is a behavioral change.  the previous code iterated 0 --\u003e length, which means if both 0 and 1 are readable, we\u0027d always pick 0.",
+      "revId": "c7a5d799b55dbb72c256777a1ce355eda11e8d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
