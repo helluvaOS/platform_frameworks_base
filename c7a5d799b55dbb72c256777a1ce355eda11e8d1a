@@ -16,6 +16,24 @@
       "revId": "c7a5d799b55dbb72c256777a1ce355eda11e8d1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "846356c3_b12f902a",
+        "filename": "core/java/com/android/internal/os/ZygoteInit.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1003224
+      },
+      "writtenOn": "2014-12-15T21:10:26Z",
+      "side": 1,
+      "message": "true, but i think that mattered more before -- if it mattered at all -- because each call into JNI would only return you one fd, whereas one poll gives you all of them.",
+      "parentUuid": "e47b325e_eb55a1c6",
+      "revId": "c7a5d799b55dbb72c256777a1ce355eda11e8d1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
