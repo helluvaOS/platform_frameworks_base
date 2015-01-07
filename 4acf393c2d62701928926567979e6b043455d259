@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e6c8115_197c4f55",
+        "filename": "core/java/android/hardware/camera2/CameraDevice.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1010050
+      },
+      "writtenOn": "2015-01-07T17:41:30Z",
+      "side": 1,
+      "message": "thanks for catching this!\nthis was supposed to say \"For access to raw, uncompressed, or JPEG data...\"\n\nMy only concern with your edit is that I\u0027m trying to generally stop referring to YUV as \u0027raw\u0027 in any context, since it\u0027s easy to confuse it with Bayer RAW.\n\nHow about:\n\"For access to raw, uncompressed YUV, or compressed JPEG data\"?",
+      "revId": "4acf393c2d62701928926567979e6b043455d259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
