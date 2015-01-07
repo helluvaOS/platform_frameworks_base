@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce02cd41_11470c81",
+        "filename": "core/java/android/hardware/camera2/CameraDevice.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-01-07T09:28:23Z",
+      "side": 1,
+      "message": "\"or compressed JPEG data\" ?\n\nAlso, please wrap lines at 100 chars.",
+      "revId": "18f46b15c7eee669cffbd2b1ff7d17881476e151",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
