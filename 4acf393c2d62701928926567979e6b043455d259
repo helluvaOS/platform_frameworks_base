@@ -34,6 +34,24 @@
       "revId": "4acf393c2d62701928926567979e6b043455d259",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2efb6987_acdd039d",
+        "filename": "core/java/android/hardware/camera2/CameraDevice.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1010050
+      },
+      "writtenOn": "2015-01-07T18:06:50Z",
+      "side": 1,
+      "message": "sure, going all-caps on RAW is a good idea as well. An updated CL from you would be welcome.",
+      "parentUuid": "ae075951_b08f188d",
+      "revId": "4acf393c2d62701928926567979e6b043455d259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
