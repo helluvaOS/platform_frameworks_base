@@ -16,6 +16,24 @@
       "revId": "4acf393c2d62701928926567979e6b043455d259",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae075951_b08f188d",
+        "filename": "core/java/android/hardware/camera2/CameraDevice.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002068
+      },
+      "writtenOn": "2015-01-07T17:54:28Z",
+      "side": 1,
+      "message": "That sounds quite good to me - I can update the CL to that form. would it be even better if you\u0027d capitalize it as RAW (to make the distinction clearer that it\u0027s Bayer RAW and not just \"raw\" (which some may interpret as yuv))?",
+      "parentUuid": "6e6c8115_197c4f55",
+      "revId": "4acf393c2d62701928926567979e6b043455d259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
