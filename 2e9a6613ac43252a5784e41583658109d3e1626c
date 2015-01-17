@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ba5b782_b2865e3d",
+        "filename": "rs/java/android/renderscript/RenderScript.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-17T00:12:52Z",
+      "side": 1,
+      "message": "Trailing whitespace.",
+      "revId": "2e9a6613ac43252a5784e41583658109d3e1626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bc55323_b83cf600",
+        "filename": "rs/java/android/renderscript/RenderScript.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-17T00:12:52Z",
+      "side": 1,
+      "message": "Trailing whitespace. More below.",
+      "range": {
+        "startLine": 871,
+        "startChar": 5,
+        "endLine": 871,
+        "endChar": 13
+      },
+      "revId": "2e9a6613ac43252a5784e41583658109d3e1626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bc55323_ab17be68",
+        "filename": "rs/java/android/renderscript/ScriptIntrinsicBLAS.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-17T00:12:52Z",
+      "side": 1,
+      "message": "Still working on this function and the one below?",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 459,
+        "endChar": 12
+      },
+      "revId": "2e9a6613ac43252a5784e41583658109d3e1626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb347f09_c1266255",
+        "filename": "rs/java/android/renderscript/ScriptIntrinsicBLAS.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-17T00:12:52Z",
+      "side": 1,
+      "message": "This is a empty function.",
+      "revId": "2e9a6613ac43252a5784e41583658109d3e1626c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
