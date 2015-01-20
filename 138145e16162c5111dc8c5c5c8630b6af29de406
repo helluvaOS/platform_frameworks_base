@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b6c7315_9c396dc3",
+        "filename": "rs/java/android/renderscript/RenderScript.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 862,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-20T18:19:47Z",
+      "side": 1,
+      "message": "Trailing white spaces here and in lines below.",
+      "range": {
+        "startLine": 862,
+        "startChar": 107,
+        "endLine": 862,
+        "endChar": 108
+      },
+      "revId": "138145e16162c5111dc8c5c5c8630b6af29de406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6c7315_fc9a2147",
+        "filename": "rs/java/android/renderscript/RenderScript.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-20T18:19:47Z",
+      "side": 1,
+      "message": "I don\u0027t see these versions used from the API, but only the _Single, _Double, Complex, and _Z versions. Am I missing anything?",
+      "range": {
+        "startLine": 910,
+        "startChar": 16,
+        "endLine": 910,
+        "endChar": 44
+      },
+      "revId": "138145e16162c5111dc8c5c5c8630b6af29de406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb5d5f61_1cbd5989",
+        "filename": "rs/java/android/renderscript/ScriptIntrinsicBLAS.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-20T18:19:47Z",
+      "side": 1,
+      "message": "Check dimensions and throw?",
+      "revId": "138145e16162c5111dc8c5c5c8630b6af29de406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6c7315_99a4df15",
+        "filename": "rs/java/android/renderscript/ScriptIntrinsicBLAS.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-20T18:19:47Z",
+      "side": 1,
+      "message": "Do we want to throw if 2 or 3 of the A, B, and C are null?\nWe probably can check for nullness in the beginning of this method, and avoid all following null checks.",
+      "revId": "138145e16162c5111dc8c5c5c8630b6af29de406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b6c7315_bc042942",
+        "filename": "rs/jni/android_renderscript_RenderScript.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-01-20T18:19:47Z",
+      "side": 1,
+      "message": "Trailing white space. (And many other occurrences of this )below.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 4
+      },
+      "revId": "138145e16162c5111dc8c5c5c8630b6af29de406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
