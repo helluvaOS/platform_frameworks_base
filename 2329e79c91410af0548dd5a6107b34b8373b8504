@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c24dca3_763d50ef",
+        "filename": "rs/java/android/renderscript/ScriptIntrinsicBLAS.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1050418
+      },
+      "writtenOn": "2015-02-03T21:49:38Z",
+      "side": 1,
+      "message": "Although this is fine, have you considered defining Side, Transpose, ConjTranspose, Diag, and Uplo as Enums? That way, we don\u0027t have to do these five types of validations at runtime.",
+      "revId": "2329e79c91410af0548dd5a6107b34b8373b8504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
