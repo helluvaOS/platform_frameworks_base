@@ -16,6 +16,24 @@
       "revId": "2329e79c91410af0548dd5a6107b34b8373b8504",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c400875_1d8ef3c5",
+        "filename": "rs/java/android/renderscript/ScriptIntrinsicBLAS.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1004537
+      },
+      "writtenOn": "2015-02-04T23:35:29Z",
+      "side": 1,
+      "message": "Enum\u0027s are frowned upon in Android due to the APK size bloat they cause.\n\nWe will need to use the @IntDef notation for these before we ship\nhttps://developer.android.com/reference/android/support/annotation/IntDef.html",
+      "parentUuid": "5c24dca3_763d50ef",
+      "revId": "2329e79c91410af0548dd5a6107b34b8373b8504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
