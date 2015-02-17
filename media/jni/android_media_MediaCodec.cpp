@@ -23,6 +23,7 @@
 #include "android_media_MediaCrypto.h"
 #include "android_media_Utils.h"
 #include "android_runtime/AndroidRuntime.h"
+#include "android_runtime/android_media_AudioTrack.h"
 #include "android_runtime/android_view_Surface.h"
 #include "jni.h"
 #include "JNIHelp.h"
@@ -31,6 +32,7 @@
 
 #include <gui/Surface.h>
 
+#include <media/AudioTrack.h>
 #include <media/ICrypto.h>
 #include <media/stagefright/MediaCodec.h>
 #include <media/stagefright/foundation/ABuffer.h>
@@ -238,6 +240,10 @@ status_t JMediaCodec::configure(
     }
 
     return mCodec->configure(format, mSurfaceTextureClient, crypto, flags);
+}
+
+status_t JMediaCodec::setAudioTrack(const sp<AudioTrack> &audioTrack) {
+    return mCodec->setAudioTrack(audioTrack);
 }
 
 status_t JMediaCodec::createInputSurface(
@@ -858,6 +864,27 @@ static void android_media_MediaCodec_native_configure(
     }
 
     err = codec->configure(format, bufferProducer, crypto, flags);
+
+    throwExceptionAsNecessary(env, err);
+}
+
+static void android_media_MediaCodec_setAudioTrack(
+        JNIEnv *env,
+        jobject thiz,
+        jobject jaudioTrack) {
+    sp<JMediaCodec> codec = getMediaCodec(env, thiz);
+
+    if (codec == NULL) {
+        throwExceptionAsNecessary(env, INVALID_OPERATION);
+        return;
+    }
+
+    sp<AudioTrack> track;
+    if (jaudioTrack != NULL) {
+        track = android_media_AudioTrack_getAudioTrack(env, jaudioTrack);
+    }
+
+    status_t err = codec->setAudioTrack(track);
 
     throwExceptionAsNecessary(env, err);
 }
@@ -1512,6 +1539,9 @@ static JNINativeMethod gMethods[] = {
       "([Ljava/lang/String;[Ljava/lang/Object;Landroid/view/Surface;"
       "Landroid/media/MediaCrypto;I)V",
       (void *)android_media_MediaCodec_native_configure },
+
+    { "setAudioTrack", "(Landroid/media/AudioTrack;)V",
+      (void *)android_media_MediaCodec_setAudioTrack },
 
     { "createInputSurface", "()Landroid/view/Surface;",
       (void *)android_media_MediaCodec_createInputSurface },

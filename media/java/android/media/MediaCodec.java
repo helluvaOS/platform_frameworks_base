@@ -584,6 +584,16 @@ final public class MediaCodec {
             Surface surface, MediaCrypto crypto, int flags);
 
     /**
+     * Specify an AudioTrack to render the output of this decoder.
+     *
+     * @param audioTrack The AudioTrack to use for rendering.
+     * @throws IllegalStateException if not in the Initialized state.
+     *
+     * @hide
+     */
+    public native final void setAudioTrack(AudioTrack audioTrack);
+
+    /**
      * Requests a Surface to use as the input to an encoder, in place of input buffers.  This
      * may only be called after {@link #configure} and before {@link #start}.
      * <p>

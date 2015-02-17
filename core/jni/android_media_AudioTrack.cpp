@@ -20,6 +20,7 @@
 #include <JNIHelp.h>
 #include <JniConstants.h>
 #include "core_jni_helpers.h"
+#include <android_runtime/android_media_AudioTrack.h>
 
 #include "ScopedBytes.h"
 
@@ -36,11 +37,7 @@
 
 // ----------------------------------------------------------------------------
 
-using namespace android;
-
-// ----------------------------------------------------------------------------
-static const char* const kClassPathName = "android/media/AudioTrack";
-static const char* const kAudioAttributesClassPathName = "android/media/AudioAttributes";
+namespace android {
 
 struct audio_track_fields_t {
     // these fields provide access from C++ to the...
@@ -49,13 +46,28 @@ struct audio_track_fields_t {
     jfieldID  jniData;      // stores in Java additional resources used by the native AudioTrack
     jfieldID  fieldStreamType; // ... mStreamType field in the AudioTrack Java object
 };
+static audio_track_fields_t      javaAudioTrackFields;
+
+sp<AudioTrack> android_media_AudioTrack_getAudioTrack(JNIEnv* env, jobject audioTrackObj) {
+    sp<AudioTrack> track;
+    AudioTrack* const at =
+            (AudioTrack*)env->GetIntField(audioTrackObj, javaAudioTrackFields.nativeTrackInJavaObj);
+    return sp<AudioTrack>(at);
+}
+} // namespace android
+
+using namespace android;
+
+// ----------------------------------------------------------------------------
+static const char* const kClassPathName = "android/media/AudioTrack";
+static const char* const kAudioAttributesClassPathName = "android/media/AudioAttributes";
+
 struct audio_attributes_fields_t {
     jfieldID  fieldUsage;        // AudioAttributes.mUsage
     jfieldID  fieldContentType;  // AudioAttributes.mContentType
     jfieldID  fieldFlags;        // AudioAttributes.mFlags
     jfieldID  fieldFormattedTags;// AudioAttributes.mFormattedTags
 };
-static audio_track_fields_t      javaAudioTrackFields;
 static audio_attributes_fields_t javaAudioAttrFields;
 
 struct audiotrack_callback_cookie {
