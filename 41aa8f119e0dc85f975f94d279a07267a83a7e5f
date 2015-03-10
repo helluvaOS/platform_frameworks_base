@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcd59900_4097ce41",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 8046,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-10T16:06:49Z",
+      "side": 1,
+      "message": "also add DEBUG_WALLPAPER",
+      "range": {
+        "startLine": 8046,
+        "startChar": 32,
+        "endLine": 8046,
+        "endChar": 53
+      },
+      "revId": "41aa8f119e0dc85f975f94d279a07267a83a7e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cb8add3_f9eed705",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 8958,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-10T16:06:49Z",
+      "side": 1,
+      "message": "also add isWallpaperVisible(mWallpaperTarget) here.",
+      "range": {
+        "startLine": 8958,
+        "startChar": 24,
+        "endLine": 8958,
+        "endChar": 25
+      },
+      "revId": "41aa8f119e0dc85f975f94d279a07267a83a7e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9c157d85_8588e2f0",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 8960,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-10T16:06:49Z",
+      "side": 1,
+      "message": "This is kinda unconventional and harder to follow. Can you check for wallpaperGoodToGo instead in the outer for loop?",
+      "range": {
+        "startLine": 8960,
+        "startChar": 16,
+        "endLine": 8960,
+        "endChar": 43
+      },
+      "revId": "41aa8f119e0dc85f975f94d279a07267a83a7e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ce9a9ce_9cd06547",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 8977,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-10T16:06:49Z",
+      "side": 1,
+      "message": "Can we add a constant for this?\nAlso, 5secs seems kinda high. Maybe 1sec?",
+      "range": {
+        "startLine": 8977,
+        "startChar": 93,
+        "endLine": 8977,
+        "endChar": 97
+      },
+      "revId": "41aa8f119e0dc85f975f94d279a07267a83a7e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ce9a9ce_dc23cdd4",
+        "filename": "services/core/java/com/android/server/wm/WindowManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 8979,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-03-10T16:06:49Z",
+      "side": 1,
+      "message": "Add DEBUG_WALLPAPER",
+      "range": {
+        "startLine": 8979,
+        "startChar": 53,
+        "endLine": 8979,
+        "endChar": 54
+      },
+      "revId": "41aa8f119e0dc85f975f94d279a07267a83a7e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
