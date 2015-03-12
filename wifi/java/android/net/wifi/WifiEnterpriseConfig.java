@@ -535,16 +535,18 @@ public class WifiEnterpriseConfig implements Parcelable {
      * Set subject match. This is the substring to be matched against the subject of the
      * authentication server certificate.
      * @param subjectMatch substring to be matched
+     * @deprecated use {@link #setSubjectAlternativeNameMatch(String)} instead.
      */
-    public void setSubjectMatch(String subjectMatch) {
+    @Deprecated public void setSubjectMatch(String subjectMatch) {
         setFieldValue(SUBJECT_MATCH_KEY, subjectMatch, "");
     }
 
     /**
      * Get subject match
      * @return the subject match string
+     * @deprecated use {@link #getSubjectAlternativeNameMatch()} instead.
      */
-    public String getSubjectMatch() {
+    @Deprecated public String getSubjectMatch() {
         return getFieldValue(SUBJECT_MATCH_KEY, "");
     }
 
