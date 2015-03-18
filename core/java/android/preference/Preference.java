@@ -1426,7 +1426,9 @@ public class Preference implements Comparable<Preference> {
     protected boolean persistString(String value) {
         if (shouldPersist()) {
             // Shouldn't store null
-            if (value == getPersistedString(null)) {
+            String persistedString = getPersistedString(null);
+            if ((value == null && persistedString == null) ||
+                    (value != null && value.equals(persistedString))) {
                 // It's already there, so the same as persisting
                 return true;
             }
