@@ -49,6 +49,11 @@ public class RenderScript {
     @SuppressWarnings({"UnusedDeclaration", "deprecation"})
     static final boolean LOG_ENABLED = false;
 
+    static private List<RenderScript> mProcessContextList;
+    private int mProcessContextReferenceCount = 0;
+    private boolean mIsProcessContext = false;
+
+
     private Context mApplicationContext;
 
     /*
@@ -1313,20 +1318,13 @@ public class RenderScript {
     }
 
     /**
-     * @hide
-     */
-    public static RenderScript create(Context ctx, int sdkVersion) {
-        return create(ctx, sdkVersion, ContextType.NORMAL, CREATE_FLAG_NONE);
-    }
-
-    /**
      * Create a RenderScript context.
      *
      * @hide
      * @param ctx The context.
      * @return RenderScript
      */
-    public static RenderScript create(Context ctx, int sdkVersion, ContextType ct, int flags) {
+    private static RenderScript internalCreate(Context ctx, int sdkVersion, ContextType ct, int flags) {
         if (!sInitialized) {
             Log.e(LOG_TAG, "RenderScript.create() called when disabled; someone is likely to crash");
             return null;
@@ -1352,6 +1350,9 @@ public class RenderScript {
     /**
      * Create a RenderScript context.
      *
+     * @deprecated in API 24, please use getProcessContext or
+     *             createMultiContext().
+     *
      * @param ctx The context.
      * @return RenderScript
      */
@@ -1362,7 +1363,8 @@ public class RenderScript {
     /**
      * Create a RenderScript context.
      *
-     *
+     * @deprecated in API 24, please use getProcessContext or
+     *             createMultiContext().
      * @param ctx The context.
      * @param ct The type of context to be created.
      * @return RenderScript
@@ -1375,7 +1377,8 @@ public class RenderScript {
      /**
      * Create a RenderScript context.
      *
-     *
+     * @deprecated in API 24, please use getProcessContext or
+     *             createMultiContext().
      * @param ctx The context.
      * @param ct The type of context to be created.
      * @param flags The OR of the CREATE_FLAG_* options desired
@@ -1383,8 +1386,68 @@ public class RenderScript {
      */
     public static RenderScript create(Context ctx, ContextType ct, int flags) {
         int v = ctx.getApplicationInfo().targetSdkVersion;
-        return create(ctx, v, ct, flags);
+        return internalCreate(ctx, v, ct, flags);
     }
+
+    //static private List<RenderScript> mProcessContextList;
+    //private int mProcessContextReferenceCount = 0;
+
+    /**
+     * Gets or creates a RenderScript context of the specified type.
+     *
+     * The returned context will be cached for future reuse within
+     * the process. When an application is finished using
+     * RenderScript it should call releaseAllProcessContexts()
+     *
+     * A process context is a context designed for easy creation and
+     * lifecycle management.  Multiple calls to this function will
+     * return the same object provided they are called with the same
+     * options.  This allows it to be used any time a RenderScript
+     * context is needed.
+     *
+     *
+     * @hide
+     * @param ctx The context.
+     * @return RenderScript
+     */
+    public static RenderScript getProcessContext(Context ctx, ContextType ct, int flags) {
+
+    }
+
+    /**
+     * @hide
+     *
+     * Releases all the process contexts.  This is the same as
+     * calling .destroy() on each unique context retreived with
+     * getProcessContext(...). If no contexts have been created this
+     * function does nothing.
+     *
+     * Typically you call this when your application is losing focus
+     * and will not be using a context for some time.
+     */
+    public static void releaseAllProcessContexts() {
+
+    }
+
+
+
+    /**
+     * Create a RenderScript context.
+     *
+     * This is an advanced function intended for applications which
+     * need to create more than one RenderScript context to be used
+     * at the same time.
+     *
+     * If you need a single context please use getProcessContext()
+     *
+     * @hide
+     * @param ctx The context.
+     * @return RenderScript
+     */
+    public static RenderScript createMultiContext(Context ctx, ContextType ct, int flags, int API_number) {
+        return internalCreate(ctx, ct, flags, API_number);
+    }
+
 
     /**
      * Print the currently available debugging information about the state of
