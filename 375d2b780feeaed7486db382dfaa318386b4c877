@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a1e40d_bd192b7f",
+        "filename": "core/java/android/widget/ImageView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-03-21T20:26:25Z",
+      "side": 1,
+      "message": "should be able to remove this, since mUri and mResource are mutually exclusive",
+      "range": {
+        "startLine": 640,
+        "startChar": 16,
+        "endLine": 640,
+        "endChar": 28
+      },
+      "revId": "375d2b780feeaed7486db382dfaa318386b4c877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86160cff_08a11774",
+        "filename": "core/java/android/widget/ImageView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-03-21T20:26:25Z",
+      "side": 1,
+      "message": "could you remove this extra ws while you\u0027re here?",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 4
+      },
+      "revId": "375d2b780feeaed7486db382dfaa318386b4c877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6a1e40d_5d0e4735",
+        "filename": "core/java/android/widget/ImageView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-03-21T20:26:25Z",
+      "side": 1,
+      "message": "could you change this to Log.w(\"ImageView\", ...) while you\u0027re here?",
+      "revId": "375d2b780feeaed7486db382dfaa318386b4c877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a69cf0d8_c25530a9",
+        "filename": "core/java/android/widget/ImageView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-03-21T20:26:25Z",
+      "side": 1,
+      "message": "remove, no-op",
+      "range": {
+        "startLine": 680,
+        "startChar": 9,
+        "endLine": 682,
+        "endChar": 9
+      },
+      "revId": "375d2b780feeaed7486db382dfaa318386b4c877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
