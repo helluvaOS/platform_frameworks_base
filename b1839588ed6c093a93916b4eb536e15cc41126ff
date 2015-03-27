@@ -22,6 +22,30 @@
       "revId": "b1839588ed6c093a93916b4eb536e15cc41126ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83335ef4_124cec4d",
+        "filename": "core/java/com/android/internal/os/BinderInternal.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1047895
+      },
+      "writtenOn": "2015-03-27T06:55:00Z",
+      "side": 1,
+      "message": "I can’t find VMRuntime.getRuntime().requestConcurrentGC() method, I can only find VMRuntime.getRuntime().concurrentGC() method, is it typo? \nWhat I request is that gc will not block the caller thread, if we call VMRuntime.getRuntime().concurrentGC() or Runtime.getRuntime().gc(), it will block the caller thread. So I want to reuse the daemon thread to do gc so that caller thread will not be blocked",
+      "parentUuid": "2362b2ee_01c135ad",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "b1839588ed6c093a93916b4eb536e15cc41126ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
