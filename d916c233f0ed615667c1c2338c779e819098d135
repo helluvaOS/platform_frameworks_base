@@ -22,6 +22,30 @@
       "revId": "d916c233f0ed615667c1c2338c779e819098d135",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f06142bc_eb24b967",
+        "filename": "core/java/com/android/internal/os/BinderInternal.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1022530
+      },
+      "writtenOn": "2015-05-01T21:07:17Z",
+      "side": 1,
+      "message": "Good point. Maybe we should force partial/full in this case?",
+      "parentUuid": "105fb6fa_e18f7c2d",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "d916c233f0ed615667c1c2338c779e819098d135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
