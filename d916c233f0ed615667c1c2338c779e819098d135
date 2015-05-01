@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "105fb6fa_e18f7c2d",
+        "filename": "core/java/com/android/internal/os/BinderInternal.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1015378
+      },
+      "writtenOn": "2015-05-01T20:50:25Z",
+      "side": 1,
+      "message": "Is there any concern if this ends up being a sticky GC and not freeing enough binder resources?",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 17
+      },
+      "revId": "d916c233f0ed615667c1c2338c779e819098d135",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
