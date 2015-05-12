@@ -483,6 +483,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
     boolean mShowingDream;
     boolean mDreamingLockscreen;
     boolean mKeyguardSecure;
+    boolean mPreviousKeyguardSecure;
     boolean mKeyguardSecureIncludingHidden;
     volatile boolean mKeyguardOccluded;
     boolean mHomePressed;
@@ -4247,6 +4248,11 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                             mKeyguardDelegate.dismiss();
                         }
                     });
+                } else if (mKeyguardSecure != mPreviousKeyguardSecure) {
+                    if (DEBUG_KEYGUARD) {
+                        Slog.d(TAG, "keyguard secure state change, reset mDismissKeyguard");
+                        mWinDismissingKeyguard = null;
+                    }
                 }
             } else {
                 mWinDismissingKeyguard = null;
@@ -4257,6 +4263,7 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                             | FINISH_LAYOUT_REDO_WALLPAPER;
                 }
             }
+            mPreviousKeyguardSecure = mKeyguardSecure;
         }
 
         if ((updateSystemUiVisibilityLw()&SYSTEM_UI_CHANGING_LAYOUT) != 0) {
