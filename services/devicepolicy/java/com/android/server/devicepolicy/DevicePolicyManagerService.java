@@ -161,6 +161,8 @@ public class DevicePolicyManagerService extends IDevicePolicyManager.Stub {
     private static final String ATTR_PERMISSION_PROVIDER = "permission-provider";
     private static final String ATTR_SETUP_COMPLETE = "setup-complete";
 
+    private static final String TYPE_GOOGLE_ACCOUNT = "com.google";
+
     private static final Set<String> DEVICE_OWNER_USER_RESTRICTIONS;
     static {
         DEVICE_OWNER_USER_RESTRICTIONS = new HashSet();
@@ -4048,7 +4050,7 @@ public class DevicePolicyManagerService extends IDevicePolicyManager.Stub {
     private boolean allowedToSetDeviceOwnerOnDevice() {
         int callingId = Binder.getCallingUid();
         if (callingId == Process.SHELL_UID || callingId == Process.ROOT_UID) {
-            return AccountManager.get(mContext).getAccounts().length == 0;
+            return AccountManager.get(mContext).getAccountsByType(TYPE_GOOGLE_ACCOUNT).length == 0;
         } else {
             return !hasUserSetupCompleted(UserHandle.USER_OWNER);
         }
