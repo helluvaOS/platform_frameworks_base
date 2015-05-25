@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d162dff_a8ef43b2",
+        "filename": "core/java/android/widget/MediaController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-05-25T17:48:25Z",
+      "side": 1,
+      "message": "Please refactor the existing mFfwdListener and eliminate the duplicated code here. This should no-op if the MediaController does not have fast forward enabled.",
+      "revId": "acdfa28150c5eb84ef0cc58d10d6013ad308dcb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4daef5fa_cc19e333",
+        "filename": "core/java/android/widget/MediaController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-05-25T17:48:25Z",
+      "side": 1,
+      "message": "Similarly, refactor the mRwdListener and eliminate duplicated code here. This should no-op if the MediaController does not have fast forward enabled.",
+      "revId": "acdfa28150c5eb84ef0cc58d10d6013ad308dcb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d11f908_396a6719",
+        "filename": "core/java/android/widget/MediaController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-05-25T17:48:25Z",
+      "side": 1,
+      "message": "This should call through to the mNextListener if set, or no-op otherwise.",
+      "revId": "acdfa28150c5eb84ef0cc58d10d6013ad308dcb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d162dff_08e597d2",
+        "filename": "core/java/android/widget/MediaController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-05-25T17:48:25Z",
+      "side": 1,
+      "message": "Similarly, this should call through to the mPrevListener if set, or no-op otherwise.",
+      "revId": "acdfa28150c5eb84ef0cc58d10d6013ad308dcb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d162dff_e8e93bae",
+        "filename": "core/java/android/widget/VideoView.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1044446
+      },
+      "writtenOn": "2015-05-25T17:48:25Z",
+      "side": 1,
+      "message": "This is inconsistent with what next/previous means in the media framework. This should call through to the media controller and let its listeners handle the event.",
+      "range": {
+        "startLine": 722,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 40
+      },
+      "revId": "acdfa28150c5eb84ef0cc58d10d6013ad308dcb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
