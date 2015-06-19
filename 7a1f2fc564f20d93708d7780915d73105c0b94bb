@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5e6dc2eb_81a0b9af",
+        "filename": "services/core/java/com/android/server/wm/WindowStateAnimator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1377,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-06-19T14:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9262c9c_2067b61b",
+      "revId": "7a1f2fc564f20d93708d7780915d73105c0b94bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be4dde87_05c5d27f",
         "filename": "services/core/java/com/android/server/wm/WindowStateAnimator.java",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2015-06-18T00:21:35Z",
       "side": 1,
       "message": "not needed, see below re: applying scaling factor",
+      "revId": "7a1f2fc564f20d93708d7780915d73105c0b94bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e700ec3_e5aae106",
+        "filename": "services/core/java/com/android/server/wm/WindowStateAnimator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-06-19T14:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be4dde87_05c5d27f",
       "revId": "7a1f2fc564f20d93708d7780915d73105c0b94bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1e67ca0f_ce86dc99",
+        "filename": "services/core/java/com/android/server/wm/WindowStateAnimator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-06-19T14:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99203484_8d2509b8",
+      "revId": "7a1f2fc564f20d93708d7780915d73105c0b94bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99203484_ad2ac584",
         "filename": "services/core/java/com/android/server/wm/WindowStateAnimator.java",
         "patchSetId": 2
@@ -64,6 +118,30 @@
       "writtenOn": "2015-06-18T00:21:35Z",
       "side": 1,
       "message": "this runs infrequently, so just always apply the scaling factor (normally 1f). this will clean this up a bit, as well.",
+      "range": {
+        "startLine": 1389,
+        "startChar": 0,
+        "endLine": 1399,
+        "endChar": 9
+      },
+      "revId": "7a1f2fc564f20d93708d7780915d73105c0b94bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e67ca0f_ee83a086",
+        "filename": "services/core/java/com/android/server/wm/WindowStateAnimator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-06-19T14:57:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99203484_ad2ac584",
       "range": {
         "startLine": 1389,
         "startChar": 0,
