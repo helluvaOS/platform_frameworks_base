@@ -6284,6 +6284,10 @@ public class PackageManagerService extends IPackageManager.Stub {
 
                     ps.primaryCpuAbiString = adjustedAbi;
                     if (ps.pkg != null && ps.pkg.applicationInfo != null) {
+                        String oldAbi = ps.pkg.applicationInfo.primaryCpuAbi;
+                        if (oldAbi == null) {
+                            oldAbi = getPreferredInstructionSet();
+                        }
                         ps.pkg.applicationInfo.primaryCpuAbi = adjustedAbi;
                         Slog.i(TAG, "Adjusting ABI for : " + ps.name + " to " + adjustedAbi);
 
@@ -6294,8 +6298,12 @@ public class PackageManagerService extends IPackageManager.Stub {
                             ps.pkg.applicationInfo.primaryCpuAbi = null;
                             return;
                         } else {
-                            mInstaller.rmdex(ps.codePathString,
-                                    getDexCodeInstructionSet(getPreferredInstructionSet()));
+                            if (!oldAbi.equals(VMRuntime.getInstructionSet(adjustedAbi))) {
+                                List<String> allCodePaths = ps.pkg.getAllCodePaths();
+                                for (String codePath : allCodePaths) {
+                                    mInstaller.rmdex(codePath, getDexCodeInstructionSet(oldAbi));
+                                }
+                            }
                         }
                     }
                 }
