@@ -1,6 +1,9 @@
 #ifndef AIDL_AIDL_LANGUAGE_H_
 #define AIDL_AIDL_LANGUAGE_H_
 
+#include <string>
+
+using std::string;
 
 typedef enum {
     NO_EXTRA_TEXT = 0,
@@ -141,12 +144,6 @@ typedef struct ParserCallbacks {
 
 extern ParserCallbacks* g_callbacks;
 
-// true if there was an error parsing, false otherwise
-extern int g_error;
-
-// the name of the file we're currently parsing
-extern char const* g_currentFilename;
-
 // the package name for our current file
 extern char const* g_currentPackage;
 
@@ -156,6 +153,32 @@ typedef enum {
 
 void init_buffer_type(buffer_type* buf, int lineno);
 
+
+class ParseState {
+ public:
+  ParseState();
+  ParseState(string filename);
+
+  void ReportError(char *err);
+  bool FoundNoErrors();
+  const char *FileName();
+  char *FileNameDup();
+  const char *Package();
+  char *PackageDup();
+  void *Scanner();
+  bool OpenFileFromDisk();
+  int RunParser();
+
+  virtual void ProcessDocument(document_item_type* items);
+  virtual void ProcessImport(buffer_type* statement);
+
+  ~ParseState();
+ protected:
+  int error_ = 0;
+  char *filename_;
+  char *package_;
+  void *scanner_;
+};
 
 #if __cplusplus
 }
