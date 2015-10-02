@@ -1601,9 +1601,15 @@ public class RenderScript {
             InterruptTask task = new InterruptTask(Thread.currentThread());
             timer.schedule(task, 200);
 
-            try {
-                mMessageThread.join();
-            } catch(InterruptedException e) {
+            // Wait for mMessageThread to join.  Try in a loop, in case this thread gets interrupted
+            // during the wait.
+            boolean hasJoined = false;
+            while (!hasJoined) {
+              try {
+                  mMessageThread.join();
+                  hasJoined = true;
+              } catch(InterruptedException e) {
+              }
             }
 
             nContextDestroy();
