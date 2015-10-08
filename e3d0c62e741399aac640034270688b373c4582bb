@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0435d80_a82e945e",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1063563
+      },
+      "writtenOn": "2015-10-08T18:24:45Z",
+      "side": 1,
+      "message": "Is the web documentation generated from this comment?",
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_57c047b2",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1063563
+      },
+      "writtenOn": "2015-10-08T18:24:45Z",
+      "side": 1,
+      "message": "Follow with a \".\"?",
+      "range": {
+        "startLine": 247,
+        "startChar": 48,
+        "endLine": 247,
+        "endChar": 58
+      },
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_e817fc0f",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1063563
+      },
+      "writtenOn": "2015-10-08T18:24:45Z",
+      "side": 1,
+      "message": "What happens if a dimension is present in the type that is not present in the allocation?  I suspect this is illegal.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 6
+      },
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d00a915c_ae6b326c",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1063563
+      },
+      "writtenOn": "2015-10-08T18:24:45Z",
+      "side": 1,
+      "message": "What happens if the selected value plus the dimension from the type exceeds the dimension from the allocation?  I suspect this is illegal.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 47
+      },
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
