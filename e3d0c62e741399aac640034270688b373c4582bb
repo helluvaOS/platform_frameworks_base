@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d00a915c_8e410ecf",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2015-10-08T18:46:46Z",
+      "side": 1,
+      "message": "I don\u0027t know.  I\u0027ll check with Jean-Luc and ensure that this gets pushed to the web documentation.",
+      "parentUuid": "b0435d80_a82e945e",
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90673931_57c047b2",
         "filename": "rs/java/android/renderscript/AllocationAdapter.java",
         "patchSetId": 2
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "105c2963_0e8197c0",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2015-10-08T18:46:46Z",
+      "side": 1,
+      "message": "Yes, this is illegal.  The documentation for setY and setZ mention this.",
+      "parentUuid": "b0435d80_e817fc0f",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 6
+      },
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d00a915c_ae6b326c",
         "filename": "rs/java/android/renderscript/AllocationAdapter.java",
         "patchSetId": 2
@@ -76,6 +118,30 @@
       "writtenOn": "2015-10-08T18:24:45Z",
       "side": 1,
       "message": "What happens if the selected value plus the dimension from the type exceeds the dimension from the allocation?  I suspect this is illegal.",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 47
+      },
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0435d80_a84174ce",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2015-10-08T18:46:46Z",
+      "side": 1,
+      "message": "It is illegal and enforced in setX and setY.  The documentation does not mention this constraint, however.  I\u0027ll add that as well.",
+      "parentUuid": "d00a915c_ae6b326c",
       "range": {
         "startLine": 257,
         "startChar": 0,
