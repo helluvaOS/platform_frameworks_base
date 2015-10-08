@@ -151,6 +151,30 @@
       "revId": "e3d0c62e741399aac640034270688b373c4582bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90673931_b22569e7",
+        "filename": "rs/java/android/renderscript/AllocationAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1058860
+      },
+      "writtenOn": "2015-10-08T19:43:30Z",
+      "side": 1,
+      "message": "Upon further examination, I think the semantics of setX, setY and setZ can be made consistent and cleaned up.  Let\u0027s just fix the language in ths CL and track the semantic cleanup in another bug.",
+      "parentUuid": "b0435d80_a84174ce",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 47
+      },
+      "revId": "e3d0c62e741399aac640034270688b373c4582bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
