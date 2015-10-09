@@ -15896,7 +15896,7 @@ public class View implements Drawable.Callback, KeyEvent.Callback,
                 mRenderNode.setAnimationMatrix(null);
                 mPrivateFlags3 &= ~PFLAG3_VIEW_IS_ANIMATING_TRANSFORM;
             }
-            if (!drawingWithRenderNode
+            if (!(mAttachInfo != null && mAttachInfo.mHardwareAccelerated)
                     && (parentFlags & ViewGroup.FLAG_SUPPORT_STATIC_TRANSFORMATIONS) != 0) {
                 final Transformation t = parent.getChildTransformation();
                 final boolean hasTransform = parent.getChildStaticTransformation(this, t);
