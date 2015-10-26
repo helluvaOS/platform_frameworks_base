@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6d8bd3b_53624495",
+        "filename": "services/core/java/com/android/server/am/ActivityStackSupervisor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1057059
+      },
+      "writtenOn": "2015-10-26T14:59:56Z",
+      "side": 1,
+      "message": "Can we stick with the for loop here and just reserve the processing order?",
+      "range": {
+        "startLine": 2673,
+        "startChar": 0,
+        "endLine": 2674,
+        "endChar": 35
+      },
+      "revId": "4e7050a0750d78d51a111a3064972262d8e96ce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
