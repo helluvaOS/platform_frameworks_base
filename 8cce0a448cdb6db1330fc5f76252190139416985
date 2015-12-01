@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3bf75749_03e012e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1018371
+      },
+      "writtenOn": "2015-12-01T04:25:57Z",
+      "side": 1,
+      "message": "I think explaining when the deadlock happens would be enough without the following deadlock sample.\n\nWhat about follows?\n--------------\nMediaSession: Use mHandler for sending a pending intent\n\nWhen PendingIntent.send() is called with a null handler, onSendFinished() will be called inside of the send() method. Therefore in this case, if a thread holds a lock before calling send(), and onSendFinished() also requires the lock, a deadlock could happen.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 63
+      },
+      "revId": "8cce0a448cdb6db1330fc5f76252190139416985",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b5c6f36_96133242",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1018371
+      },
+      "writtenOn": "2015-12-01T04:25:57Z",
+      "side": 1,
+      "message": "This doesn\u0027t look necessary. Please remove.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "8cce0a448cdb6db1330fc5f76252190139416985",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
