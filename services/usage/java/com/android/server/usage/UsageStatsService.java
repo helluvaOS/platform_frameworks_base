@@ -569,6 +569,10 @@ public class UsageStatsService extends SystemService implements
         synchronized (mLock) {
             mHandler.removeMessages(MSG_REPORT_EVENT);
             flushToDiskLocked();
+
+            long now = System.currentTimeMillis();
+            mScreenOnTime += now - mScreenOnSystemTimeSnapshot;
+            writeScreenOnTimeLocked(mScreenOnTime);
         }
     }
 
