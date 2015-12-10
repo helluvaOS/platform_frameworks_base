@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6553ee27_b55aaaca",
+        "filename": "core/java/android/security/FrameworkNetworkSecurityPolicy.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1018773
+      },
+      "writtenOn": "2015-12-10T16:53:43Z",
+      "side": 1,
+      "message": "I found this comment pretty confusing. Do we need it here at all?",
+      "revId": "8efb7400166eb8726e4769575175b0c48570bb0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
