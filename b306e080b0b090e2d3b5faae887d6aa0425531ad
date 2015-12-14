@@ -22,6 +22,30 @@
       "revId": "b306e080b0b090e2d3b5faae887d6aa0425531ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5a406bb_306ce8b2",
+        "filename": "wifi/java/android/net/wifi/WifiSsid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1090168
+      },
+      "writtenOn": "2015-12-14T13:11:44Z",
+      "side": 1,
+      "message": "Good, i will try to fix and verify according to suggestion.",
+      "parentUuid": "c55c9a66_79bd8723",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "b306e080b0b090e2d3b5faae887d6aa0425531ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
