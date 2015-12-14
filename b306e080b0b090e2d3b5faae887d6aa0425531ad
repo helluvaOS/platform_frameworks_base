@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c55c9a66_79bd8723",
+        "filename": "wifi/java/android/net/wifi/WifiSsid.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2015-12-14T12:30:06Z",
+      "side": 1,
+      "message": "The better fix would be to check the index ahead of time (i.e, before calling parseInt).",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 29
+      },
+      "revId": "b306e080b0b090e2d3b5faae887d6aa0425531ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
