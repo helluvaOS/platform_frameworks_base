@@ -28689,6 +28689,254 @@ package android.provider {
     field public static final java.lang.String _ID = "_id";
   }
 
+  public final class BluetoothMapContract {
+    method public static android.net.Uri buildAccountUri(java.lang.String);
+    method public static android.net.Uri buildAccountUriwithId(java.lang.String, java.lang.String);
+    method public static android.net.Uri buildConversationUri(java.lang.String, java.lang.String);
+    method public static android.net.Uri buildConvoContactsUri(java.lang.String);
+    method public static android.net.Uri buildConvoContactsUri(java.lang.String, java.lang.String);
+    method public static android.net.Uri buildConvoContactsUriWithId(java.lang.String, java.lang.String, java.lang.String);
+    method public static android.net.Uri buildFolderUri(java.lang.String, java.lang.String);
+    method public static android.net.Uri buildMessageUri(java.lang.String);
+    method public static android.net.Uri buildMessageUri(java.lang.String, java.lang.String);
+    method public static android.net.Uri buildMessageUriWithId(java.lang.String, java.lang.String, java.lang.String);
+    field public static final java.lang.String[] BT_ACCOUNT_PROJECTION;
+    field public static final java.lang.String[] BT_CHATSTATUS_PROJECTION;
+    field public static final java.lang.String[] BT_CONTACT_CHATSTATE_PRESENCE_PROJECTION;
+    field public static final java.lang.String[] BT_CONTACT_PROJECTION;
+    field public static final java.lang.String[] BT_CONVERSATION_PROJECTION;
+    field public static final java.lang.String[] BT_FOLDER_PROJECTION;
+    field public static final java.lang.String[] BT_IM_ACCOUNT_PROJECTION;
+    field public static final java.lang.String[] BT_INSTANT_MESSAGE_PROJECTION;
+    field public static final java.lang.String[] BT_MESSAGE_PROJECTION;
+    field public static final java.lang.String[] BT_PRESENCE_PROJECTION;
+    field public static final java.lang.String DELIVERY_STATE_DELIVERED = "delivered";
+    field public static final java.lang.String DELIVERY_STATE_SENT = "sent";
+    field public static final java.lang.String EXTRA_ACCOUNT_ID = "AccountId";
+    field public static final java.lang.String EXTRA_BLUETOOTH_STATE = "BluetoothState";
+    field public static final java.lang.String EXTRA_CHAT_STATE = "ChatState";
+    field public static final java.lang.String EXTRA_CONVERSATION_ID = "ConversationId";
+    field public static final java.lang.String EXTRA_LAST_ACTIVE = "LastActive";
+    field public static final java.lang.String EXTRA_MESSAGE_ID = "MessageId";
+    field public static final java.lang.String EXTRA_PRESENCE_STATE = "PresenceState";
+    field public static final java.lang.String EXTRA_PRESENCE_STATUS = "PresenceStatus";
+    field public static final java.lang.String EXTRA_UPDATE_ACCOUNT_ID = "UpdateAccountId";
+    field public static final java.lang.String EXTRA_UPDATE_FOLDER_ID = "UpdateFolderId";
+    field public static final java.lang.String FILE_MSG_DOWNLOAD = "DOWNLOAD";
+    field public static final java.lang.String FILE_MSG_DOWNLOAD_NO_ATTACHMENTS = "DOWNLOAD_NO_ATTACHMENTS";
+    field public static final java.lang.String FILE_MSG_NO_ATTACHMENTS = "NO_ATTACHMENTS";
+    field public static final java.lang.String FILTER_ORIGINATOR_SUBSTRING = "org_sub_str";
+    field public static final java.lang.String FILTER_PERIOD_BEGIN = "t_begin";
+    field public static final java.lang.String FILTER_PERIOD_END = "t_end";
+    field public static final java.lang.String FILTER_READ_STATUS = "read";
+    field public static final java.lang.String FILTER_RECIPIENT_SUBSTRING = "rec_sub_str";
+    field public static final java.lang.String FILTER_THREAD_ID = "thread_id";
+    field public static final long FOLDER_ID_DELETED = 5L; // 0x5L
+    field public static final long FOLDER_ID_DRAFT = 3L; // 0x3L
+    field public static final long FOLDER_ID_INBOX = 1L; // 0x1L
+    field public static final long FOLDER_ID_OTHER = 0L; // 0x0L
+    field public static final long FOLDER_ID_OUTBOX = 4L; // 0x4L
+    field public static final long FOLDER_ID_SENT = 2L; // 0x2L
+    field public static final java.lang.String FOLDER_NAME_DELETED = "DELETED";
+    field public static final java.lang.String FOLDER_NAME_DRAFT = "DRAFT";
+    field public static final java.lang.String FOLDER_NAME_INBOX = "INBOX";
+    field public static final java.lang.String FOLDER_NAME_OTHER = "OTHER";
+    field public static final java.lang.String FOLDER_NAME_OUTBOX = "OUTBOX";
+    field public static final java.lang.String FOLDER_NAME_SENT = "SENT";
+    field public static final java.lang.String METHOD_SEND_MESSAGE = "SendMessage";
+    field public static final java.lang.String METHOD_SET_BLUETOOTH_STATE = "SetBtState";
+    field public static final java.lang.String METHOD_SET_OWNER_STATUS = "SetOwnerStatus";
+    field public static final java.lang.String METHOD_UPDATE_FOLDER = "UpdateFolder";
+    field public static final java.lang.String PROVIDER_INTERFACE_EMAIL = "android.bluetooth.action.BLUETOOTH_MAP_PROVIDER";
+    field public static final java.lang.String PROVIDER_INTERFACE_IM = "android.bluetooth.action.BLUETOOTH_MAP_IM_PROVIDER";
+    field public static final java.lang.String RECEPTION_STATE_COMPLETE = "complete";
+    field public static final java.lang.String RECEPTION_STATE_FRACTIONED = "fractioned";
+    field public static final java.lang.String RECEPTION_STATE_NOTIFICATION = "notification";
+    field public static final java.lang.String TABLE_CONVERSATION = "Conversation";
+    field public static final java.lang.String TABLE_CONVOCONTACT = "ConvoContact";
+    field public static final java.lang.String TABLE_FOLDER = "Folder";
+    field public static final java.lang.String TABLE_MESSAGE = "Message";
+    field public static final java.lang.String TABLE_MESSAGE_PART = "Part";
+  }
+
+  public static abstract interface BluetoothMapContract.AccountColumns {
+    field public static final java.lang.String ACCOUNT_DISPLAY_NAME = "account_display_name";
+    field public static final java.lang.String ACCOUNT_UCI = "account_uci";
+    field public static final java.lang.String ACCOUNT_UCI_PREFIX = "account_uci_PREFIX";
+    field public static final java.lang.String FLAG_EXPOSE = "flag_expose";
+    field public static final java.lang.String _ID = "_id";
+  }
+
+  public static abstract interface BluetoothMapContract.ChatState {
+    field public static final int ACITVE = 2; // 0x2
+    field public static final int COMPOSING = 3; // 0x3
+    field public static final int GONE = 5; // 0x5
+    field public static final int INACITVE = 1; // 0x1
+    field public static final int PAUSED = 4; // 0x4
+    field public static final int UNKNOWN = 0; // 0x0
+  }
+
+  public static abstract interface BluetoothMapContract.ChatStatusColumns {
+    field public static final java.lang.String CHAT_STATE = "chat_state";
+    field public static final java.lang.String LAST_ACTIVE = "last_active";
+  }
+
+  public static abstract interface BluetoothMapContract.ConversationColumns implements android.provider.BluetoothMapContract.ConvoContactColumns {
+    field public static final java.lang.String LAST_THREAD_ACTIVITY = "last_thread_activity";
+    field public static final java.lang.String READ_STATUS = "read_status";
+    field public static final java.lang.String SUMMARY = "convo_summary";
+    field public static final java.lang.String THREAD_ID = "thread_id";
+    field public static final java.lang.String THREAD_NAME = "thread_name";
+    field public static final java.lang.String VERSION_COUNTER = "version_counter";
+  }
+
+  public static abstract interface BluetoothMapContract.ConvoContactColumns implements android.provider.BluetoothMapContract.ChatStatusColumns android.provider.BluetoothMapContract.PresenceColumns {
+    field public static final java.lang.String CONVO_ID = "convo_id";
+    field public static final java.lang.String NAME = "name";
+    field public static final java.lang.String NICKNAME = "nickname";
+    field public static final java.lang.String UCI = "x_bt_uci";
+    field public static final java.lang.String X_BT_UID = "x_bt_uid";
+  }
+
+  public static abstract interface BluetoothMapContract.EmailMessageColumns {
+    field public static final java.lang.String BCC_LIST = "bcc_list";
+    field public static final java.lang.String CC_LIST = "cc_list";
+    field public static final java.lang.String REPLY_TO_LIST = "reply_to_List";
+  }
+
+  public static abstract interface BluetoothMapContract.FolderColumns {
+    field public static final java.lang.String ACCOUNT_ID = "account_id";
+    field public static final java.lang.String NAME = "name";
+    field public static final java.lang.String PARENT_FOLDER_ID = "parent_id";
+    field public static final java.lang.String _ID = "_id";
+  }
+
+  public static abstract interface BluetoothMapContract.ImMessageColumns {
+    field public static final java.lang.String EXTENTED_DATA = "extended_data";
+  }
+
+  public static abstract interface BluetoothMapContract.MessageColumns implements android.provider.BluetoothMapContract.EmailMessageColumns android.provider.BluetoothMapContract.ImMessageColumns {
+    field public static final java.lang.String ACCOUNT_ID = "account_id";
+    field public static final java.lang.String ATTACHMENT_MINE_TYPES = "attachment_mime_types";
+    field public static final java.lang.String ATTACHMENT_SIZE = "attachment_size";
+    field public static final java.lang.String BODY = "body";
+    field public static final java.lang.String DATE = "date";
+    field public static final java.lang.String DEVILERY_STATE = "delivery_state";
+    field public static final java.lang.String FLAG_ATTACHMENT = "flag_attachment";
+    field public static final java.lang.String FLAG_FORWARDED = "flag_forwarded";
+    field public static final java.lang.String FLAG_HIGH_PRIORITY = "high_priority";
+    field public static final java.lang.String FLAG_PROTECTED = "flag_protected";
+    field public static final java.lang.String FLAG_READ = "flag_read";
+    field public static final java.lang.String FOLDER_ID = "folder_id";
+    field public static final java.lang.String FROM_LIST = "from_list";
+    field public static final java.lang.String MESSAGE_SIZE = "message_size";
+    field public static final java.lang.String RECEPTION_STATE = "reception_state";
+    field public static final java.lang.String SUBJECT = "subject";
+    field public static final java.lang.String THREAD_ID = "thread_id";
+    field public static final java.lang.String THREAD_NAME = "thread_name";
+    field public static final java.lang.String TO_LIST = "to_list";
+    field public static final java.lang.String _ID = "_id";
+  }
+
+  public static abstract interface BluetoothMapContract.MessagePartColumns {
+    field public static final java.lang.String BODY_TEXT = "body";
+    field public static final java.lang.String CHARSET = "charset";
+    field public static final java.lang.String CONTENT_DISPOSITION = "content_disposition";
+    field public static final java.lang.String CONTENT_ID = "cid";
+    field public static final java.lang.String CONTENT_TYPE = "content_type";
+    field public static final java.lang.String FILENAME = "filename";
+    field public static final java.lang.String MESSAGE_ID = "mid";
+    field public static final java.lang.String TEXT_ONLY = "text";
+    field public static final java.lang.String _ID = "_id";
+  }
+
+  public static abstract interface BluetoothMapContract.PresenceColumns {
+    field public static final java.lang.String LAST_ONLINE = "last_online";
+    field public static final java.lang.String PRESENCE_STATE = "presence_state";
+    field public static final java.lang.String PRESENCE_TEXT = "presence_text";
+    field public static final java.lang.String PRIORITY = "priority";
+  }
+
+  public static abstract interface BluetoothMapContract.PresenceState {
+    field public static final int AWAY = 3; // 0x3
+    field public static final int BUSY = 5; // 0x5
+    field public static final int DO_NOT_DISTURB = 4; // 0x4
+    field public static final int IN_A_MEETING = 6; // 0x6
+    field public static final int OFFLINE = 1; // 0x1
+    field public static final int ONLINE = 2; // 0x2
+    field public static final int UNKNOWN = 0; // 0x0
+  }
+
+  public abstract class BluetoothMapEmailProvider extends android.content.ContentProvider {
+    ctor public BluetoothMapEmailProvider();
+    method protected abstract void UpdateMimeMessageFromStream(java.io.FileInputStream, long, long) throws java.io.IOException;
+    method protected abstract void WriteMessageToStream(long, long, boolean, boolean, java.io.FileOutputStream) throws java.io.IOException;
+    method protected java.lang.String[] convertProjection(java.lang.String[], java.util.Map<java.lang.String, java.lang.String>);
+    method public int delete(android.net.Uri, java.lang.String, java.lang.String[]);
+    method protected abstract int deleteMessage(java.lang.String, java.lang.String);
+    method public static java.lang.String getAccountId(android.net.Uri);
+    method protected abstract android.net.Uri getContentUri();
+    method public java.lang.String getType(android.net.Uri);
+    method public android.net.Uri insert(android.net.Uri, android.content.ContentValues);
+    method protected abstract java.lang.String insertMessage(java.lang.String, java.lang.String);
+    method protected void onAccountChanged(java.lang.String);
+    method protected void onMessageChanged(java.lang.String, java.lang.String);
+    method public android.database.Cursor query(android.net.Uri, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryAccount(java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryConversation(java.lang.String, java.lang.Long, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryConvoContact(java.lang.String, java.lang.Long, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryFolder(java.lang.String, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryMessage(java.lang.String, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract int syncFolder(long, long);
+    method public int update(android.net.Uri, android.content.ContentValues, java.lang.String, java.lang.String[]);
+    method protected abstract int updateAccount(java.lang.String, int);
+    method protected abstract int updateMessage(java.lang.String, java.lang.Long, java.lang.Long, java.lang.Boolean);
+    field protected android.content.ContentResolver mResolver;
+  }
+
+  public static abstract interface BluetoothMapEmailProvider.PipeDataReader {
+    method public abstract void readDataFromPipe(android.os.ParcelFileDescriptor, android.net.Uri, java.lang.String, android.os.Bundle, T);
+  }
+
+  public class BluetoothMapEmailProvider.PipeReader implements android.provider.BluetoothMapEmailProvider.PipeDataReader {
+    ctor public BluetoothMapEmailProvider.PipeReader();
+    method public void readDataFromPipe(android.os.ParcelFileDescriptor, android.net.Uri, java.lang.String, android.os.Bundle, android.database.Cursor);
+  }
+
+  public class BluetoothMapEmailProvider.PipeWriter implements android.content.ContentProvider.PipeDataWriter {
+    ctor public BluetoothMapEmailProvider.PipeWriter();
+    method public void writeDataToPipe(android.os.ParcelFileDescriptor, android.net.Uri, java.lang.String, android.os.Bundle, android.database.Cursor);
+  }
+
+  public abstract class BluetoothMapIMProvider extends android.content.ContentProvider {
+    ctor public BluetoothMapIMProvider();
+    method protected java.lang.String[] convertProjection(java.lang.String[], java.util.Map<java.lang.String, java.lang.String>);
+    method protected android.content.ContentValues createContentValues(java.util.Set<java.util.Map.Entry<java.lang.String, java.lang.Object>>, java.util.Map<java.lang.String, java.lang.String>);
+    method public int delete(android.net.Uri, java.lang.String, java.lang.String[]);
+    method protected abstract int deleteMessage(java.lang.String, java.lang.String);
+    method public static java.lang.String getAccountId(android.net.Uri);
+    method protected abstract android.net.Uri getContentUri();
+    method public java.lang.String getType(android.net.Uri);
+    method public android.net.Uri insert(android.net.Uri, android.content.ContentValues);
+    method protected abstract java.lang.String insertMessage(java.lang.String, android.content.ContentValues);
+    method protected void onAccountChanged(java.lang.String);
+    method protected void onContactChanged(java.lang.String, java.lang.String);
+    method protected void onMessageChanged(java.lang.String, java.lang.String);
+    method public android.database.Cursor query(android.net.Uri, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryAccount(java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryConversation(java.lang.String, java.lang.Long, java.lang.Boolean, java.lang.Long, java.lang.Long, java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryConvoContact(java.lang.String, java.lang.Long, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract android.database.Cursor queryMessage(java.lang.String, java.lang.String[], java.lang.String, java.lang.String[], java.lang.String);
+    method protected abstract int sendMessage(long);
+    method protected abstract int setBluetoothStatus(boolean);
+    method protected abstract int setOwnerStatus(int, java.lang.String, long, int, java.lang.String);
+    method protected abstract int syncFolder(long, long);
+    method public int update(android.net.Uri, android.content.ContentValues, java.lang.String, java.lang.String[]);
+    method protected abstract int updateAccount(java.lang.String, java.lang.Integer);
+    method protected abstract int updateMessage(java.lang.String, java.lang.Long, java.lang.Long, java.lang.Boolean);
+    field protected android.content.ContentResolver mResolver;
+  }
+
   public class Browser {
     ctor public Browser();
     method public static final void sendString(android.content.Context, java.lang.String);
@@ -63286,3 +63534,4 @@ package org.xmlpull.v1.sax2 {
   }
 
 }
+
