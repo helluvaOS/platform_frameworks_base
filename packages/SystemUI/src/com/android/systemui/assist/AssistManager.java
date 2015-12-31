@@ -123,6 +123,9 @@ public class AssistManager {
     }
 
     public void startAssist(Bundle args) {
+        if(mView == null) {
+           onConfigurationChanged();
+        }
         updateAssistInfo();
         if (mAssistComponent == null) {
             return;
