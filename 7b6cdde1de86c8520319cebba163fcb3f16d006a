@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "87f38ae9_98e079b9",
+        "filename": "services/core/java/com/android/server/media/MediaSessionService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1090168
+      },
+      "writtenOn": "2016-01-19T03:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70fe6af_cdc75d6d",
+      "range": {
+        "startLine": 964,
+        "startChar": 58,
+        "endLine": 964,
+        "endChar": 62
+      },
+      "revId": "7b6cdde1de86c8520319cebba163fcb3f16d006a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27e49e25_efc45dbc",
         "filename": "services/core/java/com/android/server/media/MediaSessionService.java",
         "patchSetId": 3
