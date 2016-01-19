@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27e49e25_efc45dbc",
+        "filename": "services/core/java/com/android/server/media/MediaSessionService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1018371
+      },
+      "writtenOn": "2016-01-19T02:45:19Z",
+      "side": 1,
+      "message": "Undefined variable.",
+      "range": {
+        "startLine": 970,
+        "startChar": 51,
+        "endLine": 970,
+        "endChar": 57
+      },
+      "revId": "7b6cdde1de86c8520319cebba163fcb3f16d006a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
