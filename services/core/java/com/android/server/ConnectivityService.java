@@ -5206,6 +5206,16 @@ public class ConnectivityService extends IConnectivityManager.Stub
                 }
             }
 
+            // Turn Always-on VPN off
+            if (mLockdownEnabled) {
+                mKeyStore.delete(Credentials.LOCKDOWN_VPN);
+                final long ident = Binder.clearCallingIdentity();
+                try {
+                    updateLockdownVpn();
+                } finally {
+                    Binder.restoreCallingIdentity(ident);
+                }
+            }
             // Turn VPN off
             VpnConfig vpnConfig = getVpnConfig(userId);
             if (vpnConfig != null) {
