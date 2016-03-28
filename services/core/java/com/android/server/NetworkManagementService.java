@@ -1895,12 +1895,20 @@ public class NetworkManagementService extends INetworkManagementService.Stub
         if (servers.length > 0) {
             cmd = new Command("resolver", "setnetdns", netId,
                     (domains == null ? "" : domains));
+            StringBuilder builder = new StringBuilder();
+            boolean first = true;
             for (String s : servers) {
                 InetAddress a = NetworkUtils.numericToInetAddress(s);
                 if (a.isAnyLocalAddress() == false) {
-                    cmd.appendArg(a.getHostAddress());
+                    if (first) {
+                        first = false;
+                    } else {
+                        builder.append(" ");
+                    }
+                    builder.append(a.getHostAddress());
                 }
             }
+            cmd.appendArg(builder.toString());
         } else {
             cmd = new Command("resolver", "clearnetdns", netId);
         }
