@@ -2345,4 +2345,8 @@
 
   <java-symbol type="string" name="config_iccHotswapPromptForRestartDialogComponent" />
   <java-symbol type="string" name="config_packagedKeyboardName" />
+
+  <!-- From telephony_common -->
+  <java-symbol type="bool" name="config_use_capital_timezone" />
+  <java-symbol type="xml" name="capital_city_time_zone" />
 </resources>

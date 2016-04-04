@@ -2379,4 +2379,8 @@
     <!-- The BT name of the keyboard packaged with the device. If this is defined, SystemUI will
          automatically try to pair with it when the device exits tablet mode. -->
     <string translatable="false" name="config_packagedKeyboardName"></string>
+
+    <!-- If true, when timezone info cannot obtain from network,
+         multi timezones country will use capital city timezone.  -->
+    <bool name="config_use_capital_timezone">false</bool>
 </resources>
