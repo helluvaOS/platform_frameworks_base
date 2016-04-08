@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e22c08a_c8044ffb",
+        "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/MultiUserSwitch.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2016-04-08T17:17:18Z",
+      "side": 1,
+      "message": "You can just use: \n\nmQsPanel.getHost().startActivityDismissingKeyguard(intent);\n\n(which will also remove the need for manually collapsing the panels below)",
+      "range": {
+        "startLine": 132,
+        "startChar": 16,
+        "endLine": 132,
+        "endChar": 61
+      },
+      "revId": "ae35458539a8b634222177cd67816788bc8b059d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
