@@ -22,6 +22,30 @@
       "revId": "ae35458539a8b634222177cd67816788bc8b059d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2e22c08a_046e4b8b",
+        "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/MultiUserSwitch.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1077031
+      },
+      "writtenOn": "2016-04-11T03:31:37Z",
+      "side": 1,
+      "message": "Thank you for your comments.\nI will use mQsPanel.getHost().startActivityDismissingKeyguard().",
+      "parentUuid": "2e22c08a_c8044ffb",
+      "range": {
+        "startLine": 132,
+        "startChar": 16,
+        "endLine": 132,
+        "endChar": 61
+      },
+      "revId": "ae35458539a8b634222177cd67816788bc8b059d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
