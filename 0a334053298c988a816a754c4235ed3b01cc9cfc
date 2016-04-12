@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "eb4c1a16_de59410c",
+        "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2016-04-12T23:40:55Z",
+      "side": 1,
+      "message": "Oh forgot about that case, we should definitely keep this then.",
+      "parentUuid": "6b3d8aed_f30a5841",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "0a334053298c988a816a754c4235ed3b01cc9cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e22c08a_5678f4c7",
         "filename": "packages/SystemUI/src/com/android/systemui/statusbar/phone/PhoneStatusBar.java",
         "patchSetId": 2
