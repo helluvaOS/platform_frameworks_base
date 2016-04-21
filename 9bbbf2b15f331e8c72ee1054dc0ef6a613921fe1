@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2874787a_d58f9c1c",
+        "filename": "packages/PrintSpooler/src/com/android/printspooler/model/PrintSpoolerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2016-04-21T13:07:02Z",
+      "side": 1,
+      "message": "The very next thing Bundle does is box it, but at least we save an unboxing here, and I think using putSerializable would be unclear.",
+      "range": {
+        "startLine": 1171,
+        "startChar": 60,
+        "endLine": 1171,
+        "endChar": 68
+      },
+      "revId": "9bbbf2b15f331e8c72ee1054dc0ef6a613921fe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
