@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2874787a_b5aea05d",
+        "filename": "core/java/android/service/notification/ZenModeConfig.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2016-04-21T16:34:55Z",
+      "side": 1,
+      "message": ":-)",
+      "range": {
+        "startLine": 367,
+        "startChar": 24,
+        "endLine": 367,
+        "endChar": 33
+      },
+      "revId": "4bd017d6a5437f153b2b0a149a5dde0b85bf6907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
