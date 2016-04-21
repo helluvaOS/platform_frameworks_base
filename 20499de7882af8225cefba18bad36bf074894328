@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2874787a_55846cfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2016-04-21T13:25:46Z",
+      "side": 1,
+      "message": "This doesn\u0027t describe what you\u0027re doing at all.\n\nCan you rewrite the commit message to explain what\u0027s happening here?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "20499de7882af8225cefba18bad36bf074894328",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
