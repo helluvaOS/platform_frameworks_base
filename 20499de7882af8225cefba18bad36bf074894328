@@ -22,6 +22,30 @@
       "revId": "20499de7882af8225cefba18bad36bf074894328",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e85340c8_e74f9e3a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1097598
+      },
+      "writtenOn": "2016-04-22T14:44:54Z",
+      "side": 1,
+      "message": "OK. I will fix at next patch-set.",
+      "parentUuid": "2874787a_55846cfe",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 58
+      },
+      "revId": "20499de7882af8225cefba18bad36bf074894328",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
