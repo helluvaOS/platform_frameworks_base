@@ -146,8 +146,10 @@ public class ChooseAccountTypeActivity extends Activity {
                     Log.w(TAG, "No icon resource for account type " + desc.type);
                 }
             }
-            AuthInfo authInfo = new AuthInfo(desc, name, icon);
-            mTypeToAuthenticatorInfo.put(desc.type, authInfo);
+            if (name != null && icon != null) {
+                AuthInfo authInfo = new AuthInfo(desc, name, icon);
+                mTypeToAuthenticatorInfo.put(desc.type, authInfo);
+            }
         }
     }
 
