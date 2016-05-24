@@ -70,6 +70,30 @@
       "revId": "1d0b9e2f46b680c4530dd89d5331d3a482bb21b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cc61f31_0eaceb93",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1413,
+      "author": {
+        "id": 1093208
+      },
+      "writtenOn": "2016-05-24T01:25:21Z",
+      "side": 0,
+      "message": "Please do not delete this, as racoon might get stuck under some error conditions we\u0027re not aware of. I propose something like the following instead:\nfor (LocalSocket socket : mSockets) {\n  IoUtils.closeQuietly(socket);\n}\nThread.sleep(100);\nfor (String daemon : mDaemons) {\n  SystemService.stop(daemon);\n}\n\nPlease keep the sleep delay as low as possible, while guaranteeing that the shutdown messages are actually sent. 50ms might be fine, 100ms is a bit safer.",
+      "parentUuid": "4880cd13_0deef59b",
+      "range": {
+        "startLine": 1411,
+        "startChar": 0,
+        "endLine": 1413,
+        "endChar": 17
+      },
+      "revId": "1d0b9e2f46b680c4530dd89d5331d3a482bb21b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
