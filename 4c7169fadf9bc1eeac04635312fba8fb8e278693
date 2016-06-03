@@ -22,6 +22,30 @@
       "revId": "4c7169fadf9bc1eeac04635312fba8fb8e278693",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "463d26ed_7f0e0f85",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2016-06-03T04:46:14Z",
+      "side": 0,
+      "message": "For instance, if exit() is called asynchronously before the legacy vpn runner thread enters monitorDaemons(), the sockets are not closed.\n\n\nThere is another code path that will not close the sockets: if execute fails and finishes with initFinished !\u003d true, the current code would have it call exit() which would close the socket. With this change the sockets are not closed anymore.",
+      "parentUuid": "463d26ed_ffd85f32",
+      "range": {
+        "startLine": 1160,
+        "startChar": 0,
+        "endLine": 1162,
+        "endChar": 13
+      },
+      "revId": "4c7169fadf9bc1eeac04635312fba8fb8e278693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
