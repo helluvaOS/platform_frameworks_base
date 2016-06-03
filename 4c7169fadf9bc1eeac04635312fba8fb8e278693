@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "463d26ed_ffd85f32",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2016-06-03T03:39:55Z",
+      "side": 0,
+      "message": "If the exit() is called while the VPN thread is connecting, who closes these sockets?",
+      "range": {
+        "startLine": 1160,
+        "startChar": 0,
+        "endLine": 1162,
+        "endChar": 13
+      },
+      "revId": "4c7169fadf9bc1eeac04635312fba8fb8e278693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
