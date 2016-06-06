@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "838710d1_67210690",
+        "filename": "services/core/java/com/android/server/pm/PackageManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4082,
+      "author": {
+        "id": 1003338
+      },
+      "writtenOn": "2016-06-06T17:25:32Z",
+      "side": 1,
+      "message": "This implementation creates an additional array list for every call even though having an uninstalled package in an UID is a more rare case. Can you use an array implementation and ArrayUtils.removeElement() which will recreate the array if we need to remove hence performing new object created only in the more rare case?",
+      "range": {
+        "startLine": 4082,
+        "startChar": 16,
+        "endLine": 4082,
+        "endChar": 66
+      },
+      "revId": "f23cd19d8be40ceb1f13056f0830baa46570d077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
