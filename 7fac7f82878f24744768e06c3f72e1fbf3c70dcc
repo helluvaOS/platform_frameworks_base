@@ -22,6 +22,30 @@
       "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3e4a8f9_fbbb2fc5",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1097598
+      },
+      "writtenOn": "2016-06-07T03:24:28Z",
+      "side": 1,
+      "message": "Thank you. I understand there is the case that cleaning block is not executed with the current solution and this needs to be fixed.\nI think 1) solution seems to work. Thus, I am now verifying the solution and will inform you when the verification result is ready.\nSince I am not clear on the detail of solution 2), if we should take 2), could you give me the concrete solution if you already have?",
+      "parentUuid": "463d26ed_5f134ba7",
+      "range": {
+        "startLine": 1407,
+        "startChar": 14,
+        "endLine": 1407,
+        "endChar": 21
+      },
+      "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
