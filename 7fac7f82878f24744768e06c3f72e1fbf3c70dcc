@@ -70,6 +70,30 @@
       "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3e4a8f9_1b7e1bcf",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1097598
+      },
+      "writtenOn": "2016-06-07T09:39:58Z",
+      "side": 1,
+      "message": "Thank you. I want to ask you a question about your solution. The finally block of execute() should also be deleted by placing cleaning block in run()?",
+      "parentUuid": "c3e4a8f9_5be423ef",
+      "range": {
+        "startLine": 1407,
+        "startChar": 14,
+        "endLine": 1407,
+        "endChar": 21
+      },
+      "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
