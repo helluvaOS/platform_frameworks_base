@@ -190,6 +190,30 @@
       "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "235f44cd_a6654633",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1097598
+      },
+      "writtenOn": "2016-06-08T12:49:41Z",
+      "side": 1,
+      "message": "We have completed our verification. The verification includes the following confirmation.\n- Original problem - VPN reconnection failure, is fixed with the current solution\n- Socket is properly closed in run() in case exception inside execute() is manually triggered",
+      "parentUuid": "235f44cd_c6140295",
+      "range": {
+        "startLine": 1407,
+        "startChar": 14,
+        "endLine": 1407,
+        "endChar": 21
+      },
+      "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
