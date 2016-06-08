@@ -118,6 +118,30 @@
       "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c3c9089e_b3aa5879",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1097598
+      },
+      "writtenOn": "2016-06-08T00:09:06Z",
+      "side": 1,
+      "message": "Thanks. Now I am verifying the solution 2) and update you when the result is ready.",
+      "parentUuid": "c3c9089e_f3b0d0ec",
+      "range": {
+        "startLine": 1407,
+        "startChar": 14,
+        "endLine": 1407,
+        "endChar": 21
+      },
+      "revId": "7fac7f82878f24744768e06c3f72e1fbf3c70dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
