@@ -46,6 +46,30 @@
       "revId": "6053f924c3849297fa71a355b20ffd0c11bdbc46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef927013_fdbe07c8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2016-06-09T05:27:23Z",
+      "side": 1,
+      "message": "Yes this is another corner case.\n\nMy general opinion is that execute() should probably not call exit(), because exit() exists only to close LegacyVpnRunner from another thread.\n\nBut such a change would be out of scope for the purpose of this patch.\n\nsleep(1) would work in practice but it does not convey explicitly its purpose of forcing the InterruptedException. Somebody in the future could easily miss this and remove it.\n\nInstead I suggest to use interrupted(): https://docs.oracle.com/javase/7/docs/api/java/lang/Thread.html#interrupted().",
+      "parentUuid": "ef927013_7db3d703",
+      "range": {
+        "startLine": 1172,
+        "startChar": 16,
+        "endLine": 1172,
+        "endChar": 23
+      },
+      "revId": "6053f924c3849297fa71a355b20ffd0c11bdbc46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
