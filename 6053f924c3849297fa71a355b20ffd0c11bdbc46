@@ -70,6 +70,30 @@
       "revId": "6053f924c3849297fa71a355b20ffd0c11bdbc46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef927013_7ddaf725",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1097598
+      },
+      "writtenOn": "2016-06-09T07:48:26Z",
+      "side": 1,
+      "message": "Thanks. I agree on the point that execute() should probably not call exit() and also agree that such change should be handled apart from this patch. As interrupted() seems work, we will use that and verify. When verification is done, I will upload new patch-set.",
+      "parentUuid": "ef927013_fdbe07c8",
+      "range": {
+        "startLine": 1172,
+        "startChar": 16,
+        "endLine": 1172,
+        "endChar": 23
+      },
+      "revId": "6053f924c3849297fa71a355b20ffd0c11bdbc46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
