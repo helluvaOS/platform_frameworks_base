@@ -22,6 +22,30 @@
       "revId": "6053f924c3849297fa71a355b20ffd0c11bdbc46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef927013_7db3d703",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1097598
+      },
+      "writtenOn": "2016-06-09T05:13:20Z",
+      "side": 1,
+      "message": "Thank you very much for your review and the detail explanation. I understand what the problem you described is. We also found another case which should be taken care of. That is that exception within execute() occurs, exit() is called in catch clause of execute() and then interrupt() is called in exit() by LegacyVpnRunner thread. In this case, we think sleep(50) still breaks causing InterruptedException and monitorDaemons() is called immediately after closing socket even if we apply your solution - wrap execute and monitorDaemons with catch. Therefore, we think we must add sleep(1) after monitorDaemons() as described in the code snippet below. Although we are now verifying this solution and have not completed yet, could you review in parallel?\n\ntry {\n    execute()\n    monitorDaemons()\n    sleep(1)  // \u003c\u003d This sleep is necessary \n} catch (InterruptedException e) {\n} finally {\n    for (LocalSocket socket : mSockets) {\n        IoUtils.closeQuietly(socket);\n    }\n    // This sleep is necessary for racoon to successfully complete sending delete\n    // message to server.\n    try {\n        Thread.sleep(50);\n    } catch (InterruptedException e) {}\n    for (String daemon : mDaemons) {\n            SystemService.stop(daemon);\n        }\n        agentDisconnect();\n    }\n}",
+      "parentUuid": "ef927013_9da4a3bd",
+      "range": {
+        "startLine": 1172,
+        "startChar": 16,
+        "endLine": 1172,
+        "endChar": 23
+      },
+      "revId": "6053f924c3849297fa71a355b20ffd0c11bdbc46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
