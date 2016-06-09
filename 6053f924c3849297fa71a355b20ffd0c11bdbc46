@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef927013_9da4a3bd",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2016-06-09T01:20:07Z",
+      "side": 1,
+      "message": "There is a final subtlety here that can cause the daemons to close too early. Sorry for not catching it earlier when I suggested the current solution: \n\nIf execute() returns early from a failure and mNetworkInfo.isConnected() is false, then monitorDaemons() will not enter the try catch InterruptedExceptions. If in this situation exit() is called asynchronously just in-between execute() and monitorDaemons(), then the interrupt flag is set on the LegacyVpnRunner thread after execute() returns and the first blocking call will fail immediately. Therefore, the Thread.sleep(50) at line 1181 will not sleep 50 ms but return immediately.\n\nThis is I think an unlikely race condition. Anyway to fix this issue, I suggest to:\n- remove the try catch block inside monitorDeamons()\n- wrap lines 1172~1173 execute() and monitorDeamons() with try { } catch (InterruptedException e) and add a finally block wrapping lines 1175~1187.\n\nIn summary this just moves the old finally block of monitorDaemons up one level in run().",
+      "range": {
+        "startLine": 1172,
+        "startChar": 16,
+        "endLine": 1172,
+        "endChar": 23
+      },
+      "revId": "6053f924c3849297fa71a355b20ffd0c11bdbc46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
