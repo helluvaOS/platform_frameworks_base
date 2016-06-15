@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540315bf_1bb67fa0",
+        "filename": "services/core/java/com/android/server/pm/PackageManagerService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4089,
+      "author": {
+        "id": 1041833
+      },
+      "writtenOn": "2016-06-15T02:54:54Z",
+      "side": 1,
+      "message": "Not a function, only a field.",
+      "range": {
+        "startLine": 4089,
+        "startChar": 42,
+        "endLine": 4089,
+        "endChar": 44
+      },
+      "revId": "649c6d852de9978ec48efff5ec470c54542a2361",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
