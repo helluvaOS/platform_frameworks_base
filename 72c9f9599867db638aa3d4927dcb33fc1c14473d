@@ -34,6 +34,24 @@
       "revId": "72c9f9599867db638aa3d4927dcb33fc1c14473d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8030eb13_6268369f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-06-29T16:57:34Z",
+      "side": 1,
+      "message": "It\u0027s a bit more than style - It\u0027s a convention. Lots of git tools and commands (\"git shortlog\" as an example) expect it. \n\nYour inbox will say the subject of this change is \"Change subject: Changes for upgrade to OkHttp 2.7.5:  - Use com.android.okhttp.Dns in place of com.android.okhttp.internal.Network  - Specify TimeUnit.MILLISECONDS for timeouts which 2.7.5 allows and    brings us closer to 3+\"\n\nThe change subject should be \"Changes for upgrade to OkHttp 2.7.5\"",
+      "parentUuid": "8030eb13_624f9654",
+      "revId": "72c9f9599867db638aa3d4927dcb33fc1c14473d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
