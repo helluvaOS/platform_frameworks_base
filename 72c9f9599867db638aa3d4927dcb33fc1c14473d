@@ -16,6 +16,24 @@
       "revId": "72c9f9599867db638aa3d4927dcb33fc1c14473d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8030eb13_624f9654",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2016-06-29T16:44:30Z",
+      "side": 1,
+      "message": "Newline added. I know the style is to add a newline, I don\u0027t know what to search for to find out why it\u0027s important. I\u0027ll ask Neil :)",
+      "parentUuid": "8030eb13_22458e36",
+      "revId": "72c9f9599867db638aa3d4927dcb33fc1c14473d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
