@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8030eb13_22458e36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2016-06-29T16:38:42Z",
+      "side": 1,
+      "message": "blank line between change subject and description please.\n\nlook in your inbox for this change if you want to know why this is bad.",
+      "revId": "72c9f9599867db638aa3d4927dcb33fc1c14473d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
