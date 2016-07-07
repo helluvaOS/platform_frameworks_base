@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd76b211_06609a8a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2016-07-07T03:35:55Z",
+      "side": 1,
+      "message": "Should we unregister the BroadcastReceiver here? Should this call exit() instead of agentDisconnect()?",
+      "range": {
+        "startLine": 1191,
+        "startChar": 16,
+        "endLine": 1191,
+        "endChar": 31
+      },
+      "revId": "8c56b5104e12efa7626893394e377643251e5098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
