@@ -22,6 +22,30 @@
       "revId": "8c56b5104e12efa7626893394e377643251e5098",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd172efa_f5dc7822",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 1191,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2016-07-07T06:22:00Z",
+      "side": 1,
+      "message": "On the LegacyVpnRunner, the only codepath where exit() is called is if execute() throws an exception. That particular logic is not changed by this change.\n\nIt may be a bug to not call exit here, but then my understanding is that that bug would already been there in the original code: I propose to investigate and fix this if necessary in a separate change.",
+      "parentUuid": "fd76b211_06609a8a",
+      "range": {
+        "startLine": 1191,
+        "startChar": 16,
+        "endLine": 1191,
+        "endChar": 31
+      },
+      "revId": "8c56b5104e12efa7626893394e377643251e5098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
