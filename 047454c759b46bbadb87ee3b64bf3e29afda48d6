@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f48172c9_07283688",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1176,
+      "author": {
+        "id": 1112331
+      },
+      "writtenOn": "2016-08-03T06:46:39Z",
+      "side": 1,
+      "message": "I think it would be better to write little comment for empty catch block. Thanks.",
+      "range": {
+        "startLine": 1176,
+        "startChar": 49,
+        "endLine": 1176,
+        "endChar": 50
+      },
+      "revId": "047454c759b46bbadb87ee3b64bf3e29afda48d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54d87e08_a0d5a40d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1112331
+      },
+      "writtenOn": "2016-08-03T06:46:39Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1185,
+        "startChar": 53,
+        "endLine": 1185,
+        "endChar": 54
+      },
+      "revId": "047454c759b46bbadb87ee3b64bf3e29afda48d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
