@@ -18573,6 +18573,10 @@ public final class ActivityManagerService extends ActivityManagerNative
 
     @Override
     public void updatePersistentConfiguration(Configuration values) {
+        updatePersistentConfigurationInternal(values, -1);
+    }
+
+    private void updatePersistentConfigurationInternal(Configuration values, int currentUserId) {
         enforceCallingPermission(android.Manifest.permission.CHANGE_CONFIGURATION,
                 "updateConfiguration()");
         enforceWriteSettingsPermission("updateConfiguration()");
@@ -18580,7 +18584,10 @@ public final class ActivityManagerService extends ActivityManagerNative
             throw new NullPointerException("Configuration must not be null");
         }
 
-        int userId = UserHandle.getCallingUserId();
+        int userId = currentUserId;
+        if (userId < 0) {
+            userId = UserHandle.getCallingUserId();
+        }
 
         synchronized(this) {
             final long origId = Binder.clearCallingIdentity();
@@ -18599,7 +18606,7 @@ public final class ActivityManagerService extends ActivityManagerNative
         if (mConfiguration.fontScale != scaleFactor) {
             final Configuration configuration = mWindowManager.computeNewConfiguration();
             configuration.fontScale = scaleFactor;
-            updatePersistentConfiguration(configuration);
+            updatePersistentConfigurationInternal(configuration, currentUserId);
         }
     }
 
