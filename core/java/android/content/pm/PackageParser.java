@@ -340,6 +340,7 @@ public class PackageParser {
         public final boolean multiArch;
         public final boolean use32bitAbi;
         public final boolean extractNativeLibs;
+        public final List<String> originalPackages;
 
         public PackageLite(String codePath, ApkLite baseApk, String[] splitNames,
                 String[] splitCodePaths, int[] splitRevisionCodes) {
@@ -357,6 +358,7 @@ public class PackageParser {
             this.multiArch = baseApk.multiArch;
             this.use32bitAbi = baseApk.use32bitAbi;
             this.extractNativeLibs = baseApk.extractNativeLibs;
+            this.originalPackages = baseApk.originalPackages;
         }
 
         public List<String> getAllCodePaths() {
@@ -386,11 +388,22 @@ public class PackageParser {
         public final boolean multiArch;
         public final boolean use32bitAbi;
         public final boolean extractNativeLibs;
+        public final List<String> originalPackages;
 
         public ApkLite(String codePath, String packageName, String splitName, int versionCode,
                 int revisionCode, int installLocation, List<VerifierInfo> verifiers,
                 Signature[] signatures, Certificate[][] certificates, boolean coreApp,
                 boolean multiArch, boolean use32bitAbi, boolean extractNativeLibs) {
+            this(codePath, packageName, splitName, versionCode, revisionCode,
+                    installLocation, verifiers, signatures, certificates, coreApp,
+                    multiArch, use32bitAbi, extractNativeLibs,  null);
+        }
+
+        public ApkLite(String codePath, String packageName, String splitName, int versionCode,
+                int revisionCode, int installLocation, List<VerifierInfo> verifiers,
+                Signature[] signatures, Certificate[][] certificates, boolean coreApp,
+                boolean multiArch, boolean use32bitAbi, boolean extractNativeLibs,
+                List<String> originalPackages) {
             this.codePath = codePath;
             this.packageName = packageName;
             this.splitName = splitName;
@@ -404,6 +417,7 @@ public class PackageParser {
             this.multiArch = multiArch;
             this.use32bitAbi = use32bitAbi;
             this.extractNativeLibs = extractNativeLibs;
+            this.originalPackages = originalPackages;
         }
     }
 
@@ -1456,6 +1470,7 @@ public class PackageParser {
         // Only search the tree when the tag is directly below <manifest>
         int type;
         final int searchDepth = parser.getDepth() + 1;
+        ArrayList<String> originalPackages = null;
 
         final List<VerifierInfo> verifiers = new ArrayList<VerifierInfo>();
         while ((type = parser.next()) != XmlPullParser.END_DOCUMENT
@@ -1485,11 +1500,26 @@ public class PackageParser {
                     }
                 }
             }
+
+            if (parser.getDepth() == searchDepth && "original-package".equals(parser.getName())) {
+                final String packageName = packageSplit.first;
+                final TypedArray sa = res.obtainAttributes(attrs,
+                        com.android.internal.R.styleable.AndroidManifestOriginalPackage);
+                String orig = sa.getNonConfigurationString(
+                        com.android.internal.R.styleable.AndroidManifestOriginalPackage_name, 0);
+                if (!packageName.equals(orig)) {
+                    if (originalPackages == null) {
+                        originalPackages = new ArrayList<String>();
+                    }
+                    originalPackages.add(orig);
+                }
+                sa.recycle();
+            }
         }
 
         return new ApkLite(codePath, packageSplit.first, packageSplit.second, versionCode,
                 revisionCode, installLocation, verifiers, signatures, certificates, coreApp,
-                multiArch, use32bitAbi, extractNativeLibs);
+                multiArch, use32bitAbi, extractNativeLibs, originalPackages);
     }
 
     /**

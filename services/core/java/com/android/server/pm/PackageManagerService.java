@@ -6805,6 +6805,38 @@ public class PackageManagerService extends IPackageManager.Stub {
         }
     }
 
+    private int derivePackageParseFlags(File scanFile, int parseFlags) throws PackageParserException {
+        if ((parseFlags & PackageParser.PARSE_IS_SYSTEM_DIR) != 0) {
+            return parseFlags;
+        }
+
+        final PackageLite pkgLite = PackageParser.parsePackageLite(scanFile, 0);
+
+        synchronized (mPackages) {
+            PackageSetting ps = null;
+            String oldName = mSettings.mRenamedPackages.get(pkgLite.packageName);
+
+            if (pkgLite.originalPackages != null && pkgLite.originalPackages.contains(oldName)) {
+                // This package has been renamed to its original name.  Let's use that.
+                ps = mSettings.peekPackageLPr(oldName);
+            }
+            // If there was no original package, see one for the real package name.
+            if (ps == null) {
+                ps = mSettings.peekPackageLPr(pkgLite.packageName);
+            }
+
+            if (ps != null && isSystemApp(ps)) {
+                parseFlags |= PackageParser.PARSE_IS_SYSTEM;
+
+                if ((ps.pkgPrivateFlags & ApplicationInfo.PRIVATE_FLAG_PRIVILEGED) != 0) {
+                    parseFlags |= PackageParser.PARSE_IS_PRIVILEGED;
+                }
+            }
+        }
+        return parseFlags;
+    }
+
+
     /**
      *  Scans a package and returns the newly parsed package.
      *  Returns {@code null} in case of errors and the error code is stored in mLastScanError
@@ -6824,7 +6856,7 @@ public class PackageManagerService extends IPackageManager.Stub {
         Trace.traceBegin(TRACE_TAG_PACKAGE_MANAGER, "parsePackage");
         final PackageParser.Package pkg;
         try {
-            pkg = pp.parsePackage(scanFile, parseFlags);
+            pkg = pp.parsePackage(scanFile, derivePackageParseFlags(scanFile, parseFlags));
         } catch (PackageParserException e) {
             throw PackageManagerException.from(e);
         } finally {
@@ -14880,7 +14912,10 @@ public class PackageManagerService extends IPackageManager.Stub {
         Trace.traceBegin(TRACE_TAG_PACKAGE_MANAGER, "parsePackage");
         final PackageParser.Package pkg;
         try {
-            pkg = pp.parsePackage(tmpPackageFile, parseFlags);
+            pkg = pp.parsePackage(tmpPackageFile,
+                    (installFlags & PackageManager.INSTALL_REPLACE_EXISTING) != 0 ?
+                    derivePackageParseFlags(tmpPackageFile, parseFlags) :
+                    parseFlags);
         } catch (PackageParserException e) {
             res.setError("Failed parse during installPackageLI", e);
             return;
