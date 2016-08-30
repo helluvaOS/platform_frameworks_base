@@ -2210,15 +2210,17 @@ public class AppOpsService extends IAppOpsService.Stub {
 
     private void setUserRestrictionNoCheck(int code, boolean restricted, IBinder token,
             int userHandle, String[] exceptionPackages) {
-        ClientRestrictionState restrictionState = mOpUserRestrictions.get(token);
-
-        if (restrictionState == null) {
-            try {
-                restrictionState = new ClientRestrictionState(token);
-            } catch (RemoteException e) {
-                return;
+        ClientRestrictionState restrictionState;
+        synchronized (this) {
+            restrictionState = mOpUserRestrictions.get(token);
+            if (restrictionState == null) {
+                try {
+                    restrictionState = new ClientRestrictionState(token);
+                } catch (RemoteException e) {
+                    return;
+                }
+                mOpUserRestrictions.put(token, restrictionState);
             }
-            mOpUserRestrictions.put(token, restrictionState);
         }
 
         if (restrictionState.setRestriction(code, restricted, exceptionPackages, userHandle)) {
@@ -2226,7 +2228,9 @@ public class AppOpsService extends IAppOpsService.Stub {
         }
 
         if (restrictionState.isDefault()) {
-            mOpUserRestrictions.remove(token);
+            synchronized (this) {
+                mOpUserRestrictions.remove(token);
+            }
             restrictionState.destroy();
         }
     }
