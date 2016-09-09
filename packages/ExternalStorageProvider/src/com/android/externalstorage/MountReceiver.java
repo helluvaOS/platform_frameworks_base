@@ -26,6 +26,11 @@ public class MountReceiver extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         final ContentProviderClient client = context.getContentResolver()
                 .acquireContentProviderClient(ExternalStorageProvider.AUTHORITY);
+        if (client == null) {
+            Log.e(TAG, "Failed to find provider info for "
+                                    + ExternalStorageProvider.AUTHORITY);
+            return;
+        }
         try {
             ((ExternalStorageProvider) client.getLocalContentProvider()).updateVolumes();
         } finally {
