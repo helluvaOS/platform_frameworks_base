@@ -117,7 +117,7 @@ import java.util.Arrays;
  * @hide PROPOSED_NAN_API
  */
 public class WifiNanManager {
-    private static final String TAG = "WifiNanManager";
+    private static final String TAGs = "WifiNanManager";
     private static final boolean DBG = false;
     private static final boolean VDBG = false; // STOPSHIP if true
 
