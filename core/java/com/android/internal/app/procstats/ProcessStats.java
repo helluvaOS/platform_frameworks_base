@@ -163,6 +163,7 @@ public final class ProcessStats implements Parcelable {
     public String mTimePeriodStartClockStr;
     public int mFlags;
 
+    final ActivityManagerService mAm;
     public final ProcessMap<SparseArray<PackageState>> mPackages
             = new ProcessMap<SparseArray<PackageState>>();
     public final ProcessMap<ProcessState> mProcesses = new ProcessMap<ProcessState>();
@@ -198,7 +199,8 @@ public final class ProcessStats implements Parcelable {
     private final ArrayList<String> mPageTypeLabels = new ArrayList<String>();
     private final ArrayList<int[]> mPageTypeSizes = new ArrayList<int[]>();
 
-    public ProcessStats(boolean running) {
+    public ProcessStats(ActivityManagerService am, boolean running) {
+        mAm = am;
         mRunning = running;
         reset();
         if (running) {
@@ -210,7 +212,8 @@ public final class ProcessStats implements Parcelable {
         }
     }
 
-    public ProcessStats(Parcel in) {
+    public ProcessStats(ActivityManagerService am, Parcel in) {
+        mAm = am;
         reset();
         readFromParcel(in);
     }
@@ -888,7 +891,9 @@ public final class ProcessStats implements Parcelable {
         final boolean hadData = mPackages.getMap().size() > 0
                 || mProcesses.getMap().size() > 0;
         if (hadData) {
-            resetSafely();
+            synchronized (mAm) {
+                resetSafely();
+            }
         }
 
         if (!readCheckedInt(in, MAGIC, "magic number")) {
