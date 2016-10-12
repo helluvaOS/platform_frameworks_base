@@ -7177,6 +7177,13 @@ public final class Settings {
        public static final String HDMI_ONE_TOUCH_PLAY_ENABLED = "hdmi_one_touch_play_enabled";
 
        /**
+        * Whether device is the active source in CEC bus.
+        * (0 = false, 1 = true)
+        * @hide
+        */
+       public static final String HDMI_CONTROL_IS_ACTIVE_SOURCE = "hdmi_control_is_active_source";
+
+       /**
         * Whether TV will switch to MHL port when a mobile device is plugged in.
         * (0 = false, 1 = true)
         * @hide

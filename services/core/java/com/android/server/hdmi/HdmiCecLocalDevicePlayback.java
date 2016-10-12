@@ -290,6 +290,7 @@ final class HdmiCecLocalDevicePlayback extends HdmiCecLocalDevice {
     void setActiveSource(boolean on) {
         assertRunOnServiceThread();
         mIsActiveSource = on;
+        mService.writeBooleanSetting(Global.HDMI_CONTROL_IS_ACTIVE_SOURCE, mIsActiveSource);
         if (on) {
             getWakeLock().acquire();
         } else {
