@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cbbb6d1_d9bf53a3",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1073753
+      },
+      "writtenOn": "2016-10-12T19:31:50Z",
+      "side": 1,
+      "message": "is there a reason we wouldn\u0027t just turn DBG to false, and take everything else that if (DBG) to just run here?  normally debug flags should be turned off in the repository / master",
+      "range": {
+        "startLine": 64,
+        "startChar": 33,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "ed8f85688c9a83235b4c7da758a2e532eee16d11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
