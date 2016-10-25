@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "610a305f_783bd532",
+        "filename": "packages/SystemUI/src/com/android/systemui/assist/AssistManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2016-10-25T14:00:35Z",
+      "side": 1,
+      "message": "can you use KeyguardUpdateMonitor.getCurrentUser here?",
+      "range": {
+        "startLine": 262,
+        "startChar": 54,
+        "endLine": 262,
+        "endChar": 69
+      },
+      "revId": "6066a42f2213c3442b237adf4eedd000829ae01a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
