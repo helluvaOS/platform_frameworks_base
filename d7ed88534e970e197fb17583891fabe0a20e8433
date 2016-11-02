@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a6dd1ea2_b20a0604",
+        "filename": "core/java/android/app/Dialog.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1112331
+      },
+      "writtenOn": "2016-11-02T08:09:30Z",
+      "side": 1,
+      "message": "Please replace the tabs (\\t) with 4 spaces.",
+      "range": {
+        "startLine": 1335,
+        "startChar": 0,
+        "endLine": 1347,
+        "endChar": 6
+      },
+      "revId": "d7ed88534e970e197fb17583891fabe0a20e8433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
