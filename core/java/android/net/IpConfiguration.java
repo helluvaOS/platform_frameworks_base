@@ -24,11 +24,11 @@ import java.util.Objects;
 
 /**
  * A class representing a configured network.
- * @hide
  */
 public class IpConfiguration implements Parcelable {
     private static final String TAG = "IpConfiguration";
 
+    /** @hide */
     public enum IpAssignment {
         /* Use statically configured IP settings. Configuration can be accessed
          * with staticIpConfiguration */
@@ -40,8 +40,10 @@ public class IpConfiguration implements Parcelable {
         UNASSIGNED
     }
 
+    /** @hide */
     public IpAssignment ipAssignment;
 
+    /** @hide */
     public StaticIpConfiguration staticIpConfiguration;
 
     public enum ProxySettings {
@@ -59,8 +61,10 @@ public class IpConfiguration implements Parcelable {
         PAC
     }
 
+    /** @hide */
     public ProxySettings proxySettings;
 
+    /** @hide */
     public ProxyInfo httpProxy;
 
     private void init(IpAssignment ipAssignment,
@@ -75,10 +79,12 @@ public class IpConfiguration implements Parcelable {
                 null : new ProxyInfo(httpProxy);
     }
 
+    /** @hide */
     public IpConfiguration() {
         init(IpAssignment.UNASSIGNED, ProxySettings.UNASSIGNED, null, null);
     }
 
+    /** @hide */
     public IpConfiguration(IpAssignment ipAssignment,
                            ProxySettings proxySettings,
                            StaticIpConfiguration staticIpConfiguration,
@@ -86,6 +92,7 @@ public class IpConfiguration implements Parcelable {
         init(ipAssignment, proxySettings, staticIpConfiguration, httpProxy);
     }
 
+    /** @hide */
     public IpConfiguration(IpConfiguration source) {
         this();
         if (source != null) {
@@ -94,38 +101,47 @@ public class IpConfiguration implements Parcelable {
         }
     }
 
+    /** @hide */
     public IpAssignment getIpAssignment() {
         return ipAssignment;
     }
 
+    /** @hide */
     public void setIpAssignment(IpAssignment ipAssignment) {
         this.ipAssignment = ipAssignment;
     }
 
+    /** @hide */
     public StaticIpConfiguration getStaticIpConfiguration() {
         return staticIpConfiguration;
     }
 
+    /** @hide */
     public void setStaticIpConfiguration(StaticIpConfiguration staticIpConfiguration) {
         this.staticIpConfiguration = staticIpConfiguration;
     }
 
+    /** @hide */
     public ProxySettings getProxySettings() {
         return proxySettings;
     }
 
+    /** @hide */
     public void setProxySettings(ProxySettings proxySettings) {
         this.proxySettings = proxySettings;
     }
 
+    /** @hide */
     public ProxyInfo getHttpProxy() {
         return httpProxy;
     }
 
+    /** @hide */
     public void setHttpProxy(ProxyInfo httpProxy) {
         this.httpProxy = httpProxy;
     }
 
+    /** @hide */
     @Override
     public String toString() {
         StringBuilder sbuf = new StringBuilder();
@@ -145,6 +161,7 @@ public class IpConfiguration implements Parcelable {
         return sbuf.toString();
     }
 
+    /** @hide */
     @Override
     public boolean equals(Object o) {
         if (o == this) {
@@ -162,6 +179,7 @@ public class IpConfiguration implements Parcelable {
                 Objects.equals(this.httpProxy, other.httpProxy);
     }
 
+    /** @hide */
     @Override
     public int hashCode() {
         return 13 + (staticIpConfiguration != null ? staticIpConfiguration.hashCode() : 0) +
@@ -170,12 +188,14 @@ public class IpConfiguration implements Parcelable {
                83 * httpProxy.hashCode();
     }
 
-    /** Implement the Parcelable interface */
+    /** Implement the Parcelable interface
+     *  @hide */
     public int describeContents() {
         return 0;
     }
 
-    /** Implement the Parcelable interface  */
+    /** Implement the Parcelable interface
+     *  @hide */
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(ipAssignment.name());
         dest.writeString(proxySettings.name());
@@ -183,7 +203,8 @@ public class IpConfiguration implements Parcelable {
         dest.writeParcelable(httpProxy, flags);
     }
 
-    /** Implement the Parcelable interface */
+    /** Implement the Parcelable interface
+     *  @hide */
     public static final Creator<IpConfiguration> CREATOR =
         new Creator<IpConfiguration>() {
             public IpConfiguration createFromParcel(Parcel in) {
