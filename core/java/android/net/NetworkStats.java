@@ -642,7 +642,7 @@ public class NetworkStats implements Parcelable {
             // find remote row that matches, and subtract
             final int j = right.findIndexHinted(entry.iface, entry.uid, entry.set, entry.tag,
                     entry.roaming, i);
-            if (j == -1) {
+           if (j == -1) {
                 // newly appearing row, return entire value
                 entry.rxBytes = left.rxBytes[i];
                 entry.rxPackets = left.rxPackets[i];
