@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7037600d_102510cf",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2016-11-16T20:00:09Z",
+      "side": 1,
+      "message": "If we have to use a flag, could this be VERBOSE as oppose to VERBOSE DEBUG?",
+      "range": {
+        "startLine": 67,
+        "startChar": 33,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "a44a2c1c9934061aa50b96d213856175a00db6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7037600d_50edd844",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2016-11-16T20:00:09Z",
+      "side": 1,
+      "message": "Use Slog.v() instead.",
+      "range": {
+        "startLine": 1702,
+        "startChar": 21,
+        "endLine": 1702,
+        "endChar": 22
+      },
+      "revId": "a44a2c1c9934061aa50b96d213856175a00db6a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
