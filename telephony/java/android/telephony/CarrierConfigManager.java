@@ -1040,6 +1040,14 @@ public class CarrierConfigManager {
     public static final String KEY_EDITABLE_WFC_ROAMING_MODE_BOOL =
             "editable_wfc_roaming_mode_bool";
 
+    /**
+     * When true, the HD audio icon in the InCallUI will never be shown. Equivalently, the
+     * {@link android.telecom.Call.Details#PROPERTY_HIGH_DEF_AUDIO} property will never be set on
+     * any call when this is true.
+     * @hide
+     */
+    public static final String KEY_DISABLE_HD_AUDIO_ICON = "disable_hd_audio_icon";
+
     /** The default value for every variable. */
     private final static PersistableBundle sDefaults;
 
@@ -1229,6 +1237,7 @@ public class CarrierConfigManager {
         sDefaults.putBoolean(KEY_NOTIFY_VT_HANDOVER_TO_WIFI_FAILURE_BOOL, false);
         sDefaults.putStringArray(FILTERED_CNAP_NAMES_STRING_ARRAY, null);
         sDefaults.putBoolean(KEY_EDITABLE_WFC_ROAMING_MODE_BOOL, false);
+        sDefaults.putBoolean(KEY_DISABLE_HD_AUDIO_ICON, false);
     }
 
     /**
