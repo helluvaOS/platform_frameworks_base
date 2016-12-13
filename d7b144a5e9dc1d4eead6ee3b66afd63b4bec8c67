@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a2b0780_2141b45b",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1836,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2016-12-13T20:18:30Z",
+      "side": 0,
+      "message": "why not these others too?  Seems like all the values that come out of a public function should be defined.\n\nThoughts?",
+      "range": {
+        "startLine": 1836,
+        "startChar": 7,
+        "endLine": 1836,
+        "endChar": 11
+      },
+      "revId": "d7b144a5e9dc1d4eead6ee3b66afd63b4bec8c67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
