@@ -215,6 +215,8 @@ public class Hprof implements ClassDataRetriever {
             return analyzeHprof(hprofLocalFile);
         } catch (Exception e) {
             throw new RuntimeException(e);
+        } finally {
+            hprofLocalFile.delete();
         }
     }
 }
