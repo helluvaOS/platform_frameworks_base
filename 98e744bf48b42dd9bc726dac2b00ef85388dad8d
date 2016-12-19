@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a51fff3_f1fad0c1",
+        "filename": "services/core/java/com/android/server/pm/DefaultPermissionGrantPolicy.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2016-12-19T20:11:12Z",
+      "side": 1,
+      "message": "if this is a disabled system package and you\u0027ve lost your package object, something else has gone wrong.",
+      "range": {
+        "startLine": 901,
+        "startChar": 33,
+        "endLine": 901,
+        "endChar": 50
+      },
+      "revId": "98e744bf48b42dd9bc726dac2b00ef85388dad8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
