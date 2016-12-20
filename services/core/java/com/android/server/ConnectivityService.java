@@ -110,6 +110,7 @@ import android.os.ServiceSpecificException;
 import android.os.ShellCallback;
 import android.os.ShellCommand;
 import android.os.SystemClock;
+import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.os.UserManager;
 import android.provider.Settings;
@@ -5837,6 +5838,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
     @VisibleForTesting
     public NetworkMonitor createNetworkMonitor(Context context, Handler handler,
             NetworkAgentInfo nai, NetworkRequest defaultRequest) {
+        mLingerDelayMs = SystemProperties.getInt(
+                LINGER_DELAY_PROPERTY, DEFAULT_LINGER_DELAY_MS);
         return new NetworkMonitor(context, handler, nai, defaultRequest);
     }
 
