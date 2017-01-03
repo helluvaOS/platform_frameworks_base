@@ -22,6 +22,30 @@
       "revId": "b1453a95ca52a8058cc3bc4d427428b855bff1c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "372b2280_d7d3f6ec",
+        "filename": "core/tests/hosttests/test-apps/MultiDexLegacyAndException/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1023201
+      },
+      "writtenOn": "2017-01-03T11:06:46Z",
+      "side": 1,
+      "message": "True, in fact this CL is just aligning mk to the manifests so I just tested on the one pre L version that was easy for me.",
+      "parentUuid": "f71b4a68_3d27b3e5",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "b1453a95ca52a8058cc3bc4d427428b855bff1c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
