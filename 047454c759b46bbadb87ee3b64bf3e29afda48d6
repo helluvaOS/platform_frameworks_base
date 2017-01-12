@@ -45,6 +45,29 @@
       "revId": "047454c759b46bbadb87ee3b64bf3e29afda48d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7783da87_c6ca965f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-01-12T17:17:45Z",
+      "side": 1,
+      "message": "If a call to interrupt() happens while one of these operations is executing, then the method will not terminate, because only the sleep call throws InterruptedException.\n\nThis should probably check interrupted() for safety.",
+      "range": {
+        "startLine": 1403,
+        "startChar": 0,
+        "endLine": 1407,
+        "endChar": 17
+      },
+      "revId": "047454c759b46bbadb87ee3b64bf3e29afda48d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
