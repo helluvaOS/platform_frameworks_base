@@ -68,6 +68,30 @@
       "revId": "047454c759b46bbadb87ee3b64bf3e29afda48d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63787d00_a65b4663",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-01-16T16:09:58Z",
+      "side": 1,
+      "message": "Never mind. Thread.sleep() throws InterruptedException even if interrupt() was called before it is invoked. Tested using the following code:\n\n  $ cat Interrupt.java \u0026\u0026 javac Interrupt.java \u0026\u0026 java Interrupt\n  public class Interrupt {\n      public static void main(String[] args) {\n          Thread.currentThread().interrupt();\n          try {\n              Thread.sleep(100);\n              throw new IllegalStateException(\"Expected interruption.\");\n          } catch (InterruptedException e) {\n              System.out.println(\"interrupt() before sleep interrupts sleep\");\n          }\n      }\n  }\n  interrupt() before sleep interrupts sleep\n  $",
+      "parentUuid": "7783da87_c6ca965f",
+      "range": {
+        "startLine": 1403,
+        "startChar": 0,
+        "endLine": 1407,
+        "endChar": 17
+      },
+      "revId": "047454c759b46bbadb87ee3b64bf3e29afda48d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
