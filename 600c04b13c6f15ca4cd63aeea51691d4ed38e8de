@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "284ae270_0b6a48c5",
+        "filename": "packages/CarrierDefaultApp/src/com/android/carrierdefaultapp/ProvisionObserver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2017-01-23T21:00:41Z",
+      "side": 1,
+      "message": "hmm - this may not give you the network you expect.\n\ngetNetworkForType perhaps?  or getAllNetworks and inspect them?",
+      "range": {
+        "startLine": 53,
+        "startChar": 61,
+        "endLine": 53,
+        "endChar": 77
+      },
+      "revId": "600c04b13c6f15ca4cd63aeea51691d4ed38e8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "284ae270_6b62dcea",
+        "filename": "packages/CarrierDefaultApp/src/com/android/carrierdefaultapp/ProvisionObserver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2017-01-23T21:00:41Z",
+      "side": 1,
+      "message": "I normally like booleans like this to be named for what question is being asked.  perhaps isDeferredForProvisioning?\n\nAlso is there a way to tell if we already have a sob scheduled so we don\u0027t schedule multiple copies?",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "600c04b13c6f15ca4cd63aeea51691d4ed38e8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
