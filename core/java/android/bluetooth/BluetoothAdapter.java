@@ -1183,6 +1183,19 @@ public final class BluetoothAdapter {
         }
     }
 
+    /** @hide */
+    public long getLastDiscovering() {
+        try {
+            mServiceLock.readLock().lock();
+            if (mService != null) return mService.getLastDiscovering();
+        } catch (RemoteException e) {
+            Log.e(TAG, "", e);
+        } finally {
+            mServiceLock.readLock().unlock();
+        }
+        return -1;
+    }
+
     /**
      * Start the remote device discovery process.
      * <p>The discovery process usually involves an inquiry scan of about 12
