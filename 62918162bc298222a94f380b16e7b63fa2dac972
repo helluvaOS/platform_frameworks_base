@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1709ab6_08897938",
+        "filename": "core/java/android/service/quicksettings/TileService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1042886
+      },
+      "writtenOn": "2017-01-31T14:26:16Z",
+      "side": 1,
+      "message": "So this is for internal use only?",
+      "revId": "62918162bc298222a94f380b16e7b63fa2dac972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
