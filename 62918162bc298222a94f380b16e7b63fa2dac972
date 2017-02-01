@@ -16,6 +16,23 @@
       "revId": "62918162bc298222a94f380b16e7b63fa2dac972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2d2cae7_6754c7be",
+        "filename": "core/java/android/service/quicksettings/TileService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1077031
+      },
+      "writtenOn": "2017-02-01T03:37:40Z",
+      "side": 1,
+      "message": "I think that this should be a public API because it is useful for developers.\nIf there is no objection, I will change it from \"state\" to \"android.service.quicksettngs.extra.STATE\" and remove @hide of both EXTRA_COMPONENT and EXTRA_STATE.\nWhat do you think?",
+      "revId": "62918162bc298222a94f380b16e7b63fa2dac972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
