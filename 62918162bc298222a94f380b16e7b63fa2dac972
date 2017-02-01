@@ -33,6 +33,23 @@
       "revId": "62918162bc298222a94f380b16e7b63fa2dac972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df14f93c_5231a5b2",
+        "filename": "core/java/android/service/quicksettings/TileService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1042886
+      },
+      "writtenOn": "2017-02-01T18:11:05Z",
+      "side": 1,
+      "message": "Well we can\u0027t change the API without an official API bump, but I would like to try to fix this in the next release. I\u0027d be ok with submitting this as @hide if you are only looking to use it internally until the next release when we figure this out permanently.",
+      "revId": "62918162bc298222a94f380b16e7b63fa2dac972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
