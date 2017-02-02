@@ -50,6 +50,23 @@
       "revId": "62918162bc298222a94f380b16e7b63fa2dac972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "32705c29_c1eaf92e",
+        "filename": "core/java/android/service/quicksettings/TileService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1077031
+      },
+      "writtenOn": "2017-02-02T05:51:28Z",
+      "side": 1,
+      "message": "We would like to use it internally until it is an official API.\nCould you merge this commit and then update b/34832801?",
+      "revId": "62918162bc298222a94f380b16e7b63fa2dac972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
