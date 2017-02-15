@@ -5311,14 +5311,23 @@ public class ConnectivityService extends IConnectivityManager.Stub
         sendUpdatedScoreToFactories(nai);
     }
 
-    // notify only this one new request of the current state
+    // Notify only this one new request of the current state. Transfer all the
+    // current state by calling NetworkCapabilities and LinkProperties callbacks
+    // so that callers can be guaranteed to have as close to atomicity in state
+    // transfer as can be supported by this current API.
     protected void notifyNetworkCallback(NetworkAgentInfo nai, NetworkRequestInfo nri) {
-        int notifyType = ConnectivityManager.CALLBACK_AVAILABLE;
         mHandler.removeMessages(EVENT_TIMEOUT_NETWORK_REQUEST, nri);
-        if (nri.mPendingIntent == null) {
-            callCallbackForRequest(nri, nai, notifyType, 0);
-        } else {
-            sendPendingIntentForRequest(nri, nai, notifyType);
+        final int[] notificationTypes = {
+                ConnectivityManager.CALLBACK_AVAILABLE,
+                ConnectivityManager.CALLBACK_CAP_CHANGED,
+                ConnectivityManager.CALLBACK_IP_CHANGED
+        };
+        for (int notifyType : notificationTypes) {
+            if (nri.mPendingIntent == null) {
+                callCallbackForRequest(nri, nai, notifyType, 0);
+            } else {
+                sendPendingIntentForRequest(nri, nai, notifyType);
+            }
         }
     }
 
