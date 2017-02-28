@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0a45aac_4ce7b698",
+        "filename": "core/java/android/bluetooth/BluetoothDevicePicker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1073753
+      },
+      "writtenOn": "2017-02-28T19:31:10Z",
+      "side": 1,
+      "message": "I would much rather this not be added, and instead for DEVICE_SELECTED with a null device be broadcast instead, which makes sense semantically to me and doesn\u0027t require an extra intent.",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "a0b1fdbcc270451c48fbe5c7fc697ae5af491998",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
