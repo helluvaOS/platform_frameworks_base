@@ -22,6 +22,30 @@
       "revId": "a0b1fdbcc270451c48fbe5c7fc697ae5af491998",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d165a7_49e8a066",
+        "filename": "core/java/android/bluetooth/BluetoothDevicePicker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1043980
+      },
+      "writtenOn": "2017-03-01T10:06:43Z",
+      "side": 1,
+      "message": "we will remove this CL altogether. Please abandon this.",
+      "parentUuid": "f0a45aac_4ce7b698",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 59
+      },
+      "revId": "a0b1fdbcc270451c48fbe5c7fc697ae5af491998",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
