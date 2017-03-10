@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c0124844_7c5d31ef",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1094383
+      },
+      "writtenOn": "2017-03-10T07:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f3d822_f9ba7bc1",
+      "range": {
+        "startLine": 808,
+        "startChar": 19,
+        "endLine": 810,
+        "endChar": 17
+      },
+      "revId": "f328e8c8c781bf24abde2573a5b87bd57cc8051f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "63dfd701_0f536af3",
         "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2017-03-03T23:17:06Z",
       "side": 1,
       "message": "use sendBrEdrDownCallback() instead please.",
+      "range": {
+        "startLine": 812,
+        "startChar": 15,
+        "endLine": 827,
+        "endChar": 17
+      },
+      "revId": "f328e8c8c781bf24abde2573a5b87bd57cc8051f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ecf1996_7d741b33",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1094383
+      },
+      "writtenOn": "2017-03-10T07:41:54Z",
+      "side": 1,
+      "message": "onBrEdr should be called only when the bluetooth state is BLE_ON. Else sendDisableMsg should be executed. \nSo we cannot directly call sendBrEdrDownCallback() .",
+      "parentUuid": "63dfd701_0f536af3",
       "range": {
         "startLine": 812,
         "startChar": 15,
