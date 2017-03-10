@@ -93,6 +93,30 @@
       "revId": "f328e8c8c781bf24abde2573a5b87bd57cc8051f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1632eb6_7d03c179",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1073753
+      },
+      "writtenOn": "2017-03-10T15:42:02Z",
+      "side": 1,
+      "message": "I mean to use it instead of wrapping with the try/catch. sendBrEdrDownCallback will just send a clean mBluetooth.onBrderDown() in this state so you can do: \nmEnableExternal \u003d false;\nif (mBluetooth !\u003d null \u0026\u0026 (mBluetooth.getState() \u003d\u003d BluetothAdapter.STATE_BLE_ON)) {\n  sendBrEdrDownCallback();\n} else {\n  sendDisableMsg(packageName);\n}\n\nand not have to deal with duplicated locking / exception catching code.  it is much cleaner.\n\nsendBrEdrDownCallback() and disableBleScanMode() are doing to be unified *very* soon to clarify this (and we wlil use disableBleScanMode() everywhere)",
+      "parentUuid": "2ecf1996_7d741b33",
+      "range": {
+        "startLine": 812,
+        "startChar": 15,
+        "endLine": 827,
+        "endChar": 17
+      },
+      "revId": "f328e8c8c781bf24abde2573a5b87bd57cc8051f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
