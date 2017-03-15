@@ -106,6 +106,12 @@ public class ImsReasonInfo implements Parcelable {
     public static final int CODE_FDN_BLOCKED = 241;
 
     /**
+     * The network does not accept the emergency call request because IMEI was used as
+     * identification and this cability is not supported by the network.
+     */
+    public static final int CODE_IMEI_NOT_ACCEPTED = 243;
+
+    /**
      * STATUSCODE (SIP response code) (IMS -> Telephony)
      */
     // 3xx responses
