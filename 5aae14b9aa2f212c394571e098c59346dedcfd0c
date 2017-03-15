@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "990bcce6_89f3f348",
+        "filename": "services/core/java/com/android/server/fingerprint/AuthenticationClient.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2017-03-15T02:10:43Z",
+      "side": 1,
+      "message": "Please change to:\n\nSlog.w(TAG, \"AuthenticationClient.stop(): already canceled\");",
+      "range": {
+        "startLine": 134,
+        "startChar": 25,
+        "endLine": 134,
+        "endChar": 31
+      },
+      "revId": "5aae14b9aa2f212c394571e098c59346dedcfd0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
