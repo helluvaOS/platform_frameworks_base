@@ -117,6 +117,30 @@
       "revId": "f328e8c8c781bf24abde2573a5b87bd57cc8051f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "504e4841_59b1b430",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1094383
+      },
+      "writtenOn": "2017-03-17T12:37:04Z",
+      "side": 1,
+      "message": "We have made the change to ensure there is no duplicated locking /exception catching code. Could you please check.",
+      "parentUuid": "c1632eb6_7d03c179",
+      "range": {
+        "startLine": 812,
+        "startChar": 15,
+        "endLine": 827,
+        "endChar": 17
+      },
+      "revId": "f328e8c8c781bf24abde2573a5b87bd57cc8051f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
