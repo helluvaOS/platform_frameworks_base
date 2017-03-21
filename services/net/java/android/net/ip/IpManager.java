@@ -44,6 +44,7 @@ import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.ServiceSpecificException;
 import android.os.SystemClock;
+import android.os.SystemProperties;
 import android.system.OsConstants;
 import android.text.TextUtils;
 import android.util.LocalLog;
@@ -62,9 +63,10 @@ import java.io.PrintWriter;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
+import java.net.UnknownHostException;
+import java.security.SecureRandom;
 import java.util.Objects;
 import java.util.StringJoiner;
-
 
 /**
  * IpManager
@@ -388,6 +390,9 @@ public class IpManager extends StateMachine {
     // This must match the interface prefix in clatd.c.
     // TODO: Revert this hack once IpManager and Nat464Xlat work in concert.
     private static final String CLAT_PREFIX = "v4-";
+
+    @VisibleForTesting
+    public static final String STABLE_SECRET_PROP = "persist.net.stable_secret";
 
     private final State mStoppedState = new StoppedState();
     private final State mStoppingState = new StoppingState();
@@ -1031,6 +1036,46 @@ public class IpManager extends StateMachine {
         return true;
     }
 
+    @VisibleForTesting
+    public String getOrGenerateStableSecret() {
+        String ss = SystemProperties.get(STABLE_SECRET_PROP, "");
+        if (ss != "") {
+          return ss;
+        }
+        // This is the first call to getOrGenerateStableSecret() since factory reset;
+        // generate 16 bytes of entropy.
+        byte[] entropy = new byte[16];
+        new SecureRandom().nextBytes(entropy);
+        try {
+            // /proc/sys/net/ipv6/conf/<iface>/stable_secret expects a 128 bit
+            // secret formatted as an IPv6 address.
+            ss = InetAddress.getByAddress(entropy).getHostAddress().toString();
+        } catch (UnknownHostException ex) {
+            // I promise that entropy has length == 16 so getByAddress() will
+            // never throw an exception.
+        }
+        SystemProperties.set(STABLE_SECRET_PROP, ss);
+        return ss;
+    }
+
+    private void setInterfaceIPv6StableSecret(String stable_secret) {
+        // Setting stable_secret is best effort. Catch and ignore most exceptions.
+        try {
+            NetdService.run((INetd netd) -> {
+                    netd.setProcSysNet(
+                            INetd.IPV6, INetd.CONF, mInterfaceName, "stable_secret",
+                            stable_secret);
+                });
+        } catch (ServiceSpecificException e) {
+            // Old kernel versions without support for RFC7217 do not export stable_secret
+            // in the /proc filesystem. If the kernel supports RIOs we should never see any other
+            // type of error.
+            if (e.errorCode != OsConstants.ENOENT) {
+                logError("unexpected error setting stable_secret %s", e);
+            }
+        }
+    }
+
     private void enableInterfaceIPv6PrivacyExtensions() {
         final String PREFER_TEMPADDRS = "2";
         NetdService.run((INetd netd) -> {
@@ -1060,6 +1105,7 @@ public class IpManager extends StateMachine {
     private boolean startIPv6() {
         try {
             enableInterfaceIPv6PrivacyExtensions();
+            setInterfaceIPv6StableSecret(getOrGenerateStableSecret());
             setInterfaceIPv6RaRtInfoMaxPlen(RFC7421_PREFIX_LENGTH);
             mNwService.enableIpv6(mInterfaceName);
         } catch (IllegalStateException|RemoteException|ServiceSpecificException e) {
