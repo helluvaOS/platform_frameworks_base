@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb378c62_8cfc5fab",
+        "filename": "core/java/android/util/IntArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-05T10:50:39Z",
+      "side": 1,
+      "message": "Int",
+      "range": {
+        "startLine": 74,
+        "startChar": 32,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c31357b3_c5be524f",
+        "filename": "core/java/android/util/IntArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-05T10:50:39Z",
+      "side": 1,
+      "message": "Int",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42f0bc20_eb4b1448",
+        "filename": "core/java/android/util/IntArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-05T10:50:39Z",
+      "side": 1,
+      "message": "I don\u0027t know why I\u0027m confused, but I think these operands should be reversed, no?  (and in the fill(...) below)",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d189e62_04ac9c38",
+        "filename": "core/java/android/util/LongArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-05T10:50:39Z",
+      "side": 1,
+      "message": "reverse?",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74532899_5bf8c066",
+        "filename": "core/java/android/util/LongArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-05T10:50:39Z",
+      "side": 1,
+      "message": "Same here: reverse?",
+      "range": {
+        "startLine": 85,
+        "startChar": 33,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
