@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef9aae58_b0a67070",
+        "filename": "core/java/android/util/IntArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-04-07T00:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb378c62_8cfc5fab",
+      "range": {
+        "startLine": 74,
+        "startChar": 32,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c31357b3_c5be524f",
         "filename": "core/java/android/util/IntArray.java",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-04-05T10:50:39Z",
       "side": 1,
       "message": "Int",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 11
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "806b6d1a_e85e2145",
+        "filename": "core/java/android/util/IntArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-04-07T00:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31357b3_c5be524f",
       "range": {
         "startLine": 77,
         "startChar": 7,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9a9f8fc8_71a3acab",
+        "filename": "core/java/android/util/IntArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-04-07T00:03:27Z",
+      "side": 1,
+      "message": "Fixed.\n\nThis is actually so that when extending the effective size of the array but the backing array is identical, the previously unused right segment gets cleared correctly.\n\nAlso ensureCapacity is only needed on the else branch.",
+      "parentUuid": "42f0bc20_eb4b1448",
+      "range": {
+        "startLine": 83,
+        "startChar": 12,
+        "endLine": 83,
+        "endChar": 29
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d189e62_04ac9c38",
         "filename": "core/java/android/util/LongArray.java",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "d5d1975f_e89d9665",
+        "filename": "core/java/android/util/LongArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-04-07T00:03:27Z",
+      "side": 1,
+      "message": "fixed.",
+      "parentUuid": "8d189e62_04ac9c38",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 29
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74532899_5bf8c066",
         "filename": "core/java/android/util/LongArray.java",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2017-04-05T10:50:39Z",
       "side": 1,
       "message": "Same here: reverse?",
+      "range": {
+        "startLine": 85,
+        "startChar": 33,
+        "endLine": 85,
+        "endChar": 49
+      },
+      "revId": "42431e9da5e6c22fd0dd42e5908c2b6f4f3508cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6647ec6e_83a98d92",
+        "filename": "core/java/android/util/LongArray.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-04-07T00:03:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74532899_5bf8c066",
       "range": {
         "startLine": 85,
         "startChar": 33,
