@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "867768ac_112d4472",
+        "filename": "core/java/android/util/IntArray.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-07T03:28:06Z",
+      "side": 1,
+      "message": "Oh I see now: this method is unfortunately named.  I should have been \"insert()\", probably.",
+      "range": {
+        "startLine": 101,
+        "startChar": 16,
+        "endLine": 101,
+        "endChar": 19
+      },
+      "revId": "ef8557869416463466feeecd8a764b4a39720f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "306fe35f_31ae5fb3",
+        "filename": "core/tests/utiltests/src/android/util/IntArrayTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-07T03:28:06Z",
+      "side": 1,
+      "message": "You could also add test for shrinking and zeroing behaviour:\n\n    a.resize(2);\n    assertEquals(0, backingArray[2]);\n    assertEquals(0, backingArray[3]);",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "ef8557869416463466feeecd8a764b4a39720f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f76c002a_6eec7ed2",
+        "filename": "core/tests/utiltests/src/android/util/LongArrayTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-04-07T03:28:06Z",
+      "side": 1,
+      "message": "Same shrinking and zeroing test?",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 39
+      },
+      "revId": "ef8557869416463466feeecd8a764b4a39720f84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
