@@ -90,6 +90,7 @@ class BluetoothManagerService extends IBluetoothManager.Stub {
     private static final String REASON_SYSTEM_BOOT = "system boot";
     private static final String REASON_UNEXPECTED = "unexpected crash";
     private static final String REASON_USER_SWITCH = "user switch";
+    private static final String REASON_SYSTEM_RESTORE = "restore BluetoothOn setting";
 
     private static final int TIMEOUT_BIND_MS = 3000; //Maximum msec to wait for a bind
     //Maximum msec to wait for service restart
@@ -118,6 +119,7 @@ class BluetoothManagerService extends IBluetoothManager.Stub {
     private static final int MESSAGE_USER_UNLOCKED = 301;
     private static final int MESSAGE_ADD_PROXY_DELAYED = 400;
     private static final int MESSAGE_BIND_PROFILE_SERVICE = 401;
+    private static final int MESSAGE_RESTORE_ON_SETTING = 500;
 
     private static final int MAX_SAVE_RETRIES = 3;
     private static final int MAX_ERROR_RESTART_RETRIES = 6;
@@ -315,6 +317,24 @@ class BluetoothManagerService extends IBluetoothManager.Stub {
                 } else {
                     if (DBG) Slog.e(TAG, "No Bluetooth Adapter address parameter found");
                 }
+            } else if (Intent.ACTION_SETTING_RESTORED.equals(action)) {
+                final String name = intent.getStringExtra(Intent.EXTRA_SETTING_NAME);
+                if (Settings.Global.BLUETOOTH_ON.equals(name)) {
+                    // The Bluetooth On state may be changed during system restore.
+                    final String prevValue = intent.getStringExtra(
+                            Intent.EXTRA_SETTING_PREVIOUS_VALUE);
+                    final String newValue = intent.getStringExtra(
+                            Intent.EXTRA_SETTING_NEW_VALUE);
+
+                    if (DBG) Slog.d(TAG, "ACTION_SETTING_RESTORED with BLUETOOTH_ON, prevValue=" +
+                                    prevValue + ", newValue=" + newValue);
+
+                    if ((newValue != null) && (prevValue != null) && !prevValue.equals(newValue)) {
+                        mHandler.sendMessage(
+                            mHandler.obtainMessage(MESSAGE_RESTORE_ON_SETTING, 
+                                                   newValue.equals("0") ? 0 : 1, 0));
+                    }
+                }
             }
         }
     };
@@ -354,6 +374,9 @@ class BluetoothManagerService extends IBluetoothManager.Stub {
         filter = new IntentFilter(BluetoothAdapter.ACTION_BLUETOOTH_ADDRESS_CHANGED);
         filter.setPriority(IntentFilter.SYSTEM_HIGH_PRIORITY);
         mContext.registerReceiver(mReceiver, filter);
+        filter = new IntentFilter(Intent.ACTION_SETTING_RESTORED);
+        mContext.registerReceiver(mReceiver, filter);
+
         loadStoredNameAndAddress();
         if (isBluetoothPersistedStateOn()) {
             if (DBG) Slog.d(TAG, "Startup: Bluetooth persisted state is ON.");
@@ -1421,6 +1444,22 @@ class BluetoothManagerService extends IBluetoothManager.Stub {
                     } else {
                         mEnable = false;
                         handleDisable();
+                    }
+                    break;
+
+                case MESSAGE_RESTORE_ON_SETTING:
+                    try {
+                        if (msg.arg1 == 0) {
+                            // Disable Bluetooth
+                            if (DBG) Slog.d(TAG, "Restore to disable Bluetooth");
+                            disable(REASON_RESTORE_ON_SETTING, true);
+                        } else {
+                            // Enable Bluetooth
+                            if (DBG) Slog.d(TAG, "Restore to enable Bluetooth");
+                            enable(REASON_RESTORE_ON_SETTING);
+                        }
+                    } catch (RemoteException e) {
+                        Slog.e(TAG,"Unable to change Bluetooth On setting",e);
                     }
                     break;
 
