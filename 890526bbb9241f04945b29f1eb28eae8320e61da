@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "3e8dc04f_ee0b6a11",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-05-19T00:51:37Z",
+      "side": 1,
+      "message": "Ok. I can do that.",
+      "parentUuid": "c659815e_79c5c8a0",
+      "range": {
+        "startLine": 3477,
+        "startChar": 52,
+        "endLine": 3477,
+        "endChar": 73
+      },
+      "revId": "890526bbb9241f04945b29f1eb28eae8320e61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5133b36f_e108467b",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2017-05-18T08:32:09Z",
       "side": 1,
       "message": "Would be nice to have an enforceNetworkSettingsPermission too. Again, probably not in this CL.",
+      "range": {
+        "startLine": 2766,
+        "startChar": 8,
+        "endLine": 2766,
+        "endChar": 45
+      },
+      "revId": "890526bbb9241f04945b29f1eb28eae8320e61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1751d759_1bbe65bf",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2766,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-05-19T00:51:37Z",
+      "side": 1,
+      "message": "Ack. I recorded b/38434022 about it to not forget.",
+      "parentUuid": "5133b36f_e108467b",
       "range": {
         "startLine": 2766,
         "startChar": 8,
