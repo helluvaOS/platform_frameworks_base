@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fd7ee343_b4f2f056",
+        "filename": "core/java/android/net/ConnectivityManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3477,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-05-19T00:57:32Z",
+      "side": 1,
+      "message": "Doesn\u0027t build, but I did not realize the import was not even there. Added import. let\u0027s see if it builds.",
+      "parentUuid": "3a417ae7_32eab758",
+      "range": {
+        "startLine": 3477,
+        "startChar": 5,
+        "endLine": 3477,
+        "endChar": 23
+      },
+      "revId": "890526bbb9241f04945b29f1eb28eae8320e61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5133b36f_e108467b",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 1
