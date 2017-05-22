@@ -18,6 +18,7 @@ package android.net;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.util.Log;
+import java.lang.StringBuilder;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 
@@ -47,6 +48,13 @@ public final class IpSecConfig implements Parcelable {
 
         // Authentication Algorithm
         IpSecAlgorithm authentication;
+
+        @Override
+        public String toString() {
+            return "{spiResourceId=" + spiResourceId
+                    + " encryption=" + encryption
+                    + " authentication=" + authentication + "}";
+        }
     }
 
     Flow[] flow = new Flow[] {new Flow(), new Flow()};
@@ -164,6 +172,26 @@ public final class IpSecConfig implements Parcelable {
         encapType = in.readInt();
         encapLocalPortResourceId = in.readInt();
         encapRemotePort = in.readInt();
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder strBuilder = new StringBuilder();
+        strBuilder.append("{mode="
+            + (mode == IpSecTransform.MODE_TUNNEL ? "TUNNEL" : "TRANSPORT"));
+        strBuilder.append(" localAddress=" + localAddress);
+        strBuilder.append(" remoteAddress=" + remoteAddress);
+        strBuilder.append(" network=" + network);
+        strBuilder.append(" encapType=" + encapType);
+        strBuilder.append(" encapLocalPortResourceId=" + encapLocalPortResourceId);
+        strBuilder.append(" encapRemotePort=" + encapRemotePort);
+        strBuilder.append(" nattKeepaliveInterval=" + nattKeepaliveInterval);
+
+        strBuilder.append(" flow[OUT]=" + flow[1]);
+        strBuilder.append(" flow[IN]=" + flow[0]);
+        strBuilder.append("}");
+
+        return strBuilder.toString();
     }
 
     public static final Parcelable.Creator<IpSecConfig> CREATOR =
