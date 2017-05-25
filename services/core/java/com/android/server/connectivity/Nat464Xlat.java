@@ -24,6 +24,7 @@ import android.net.ConnectivityManager;
 import android.net.LinkAddress;
 import android.net.LinkProperties;
 import android.net.NetworkAgent;
+import android.net.NetworkCapabilities;
 import android.net.RouteInfo;
 import android.os.Handler;
 import android.os.Message;
@@ -94,9 +95,14 @@ public class Nat464Xlat extends BaseNetworkObserver {
         final boolean connected = nai.networkInfo.isConnected();
         final boolean hasIPv4Address =
                 (nai.linkProperties != null) ? nai.linkProperties.hasIPv4Address() : false;
+        final boolean isIms = (nai.networkCapabilities != null)
+                ? nai.networkCapabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_IMS)
+                : false;
         // Only support clat on mobile and wifi for now, because these are the only IPv6-only
         // networks we can connect to.
-        return connected && !hasIPv4Address && ArrayUtils.contains(NETWORK_TYPES, netType);
+        // Also, not start clat on IMS PDN
+        return connected && !hasIPv4Address && !isIms &&
+                ArrayUtils.contains(NETWORK_TYPES, netType);
     }
 
     /**
