@@ -523,6 +523,7 @@ public class PackageManagerService extends IPackageManager.Stub {
     public static final int REASON_SHARED_APK = 6;
     public static final int REASON_FORCED_DEXOPT = 7;
     public static final int REASON_CORE_APP = 8;
+    public static final int REASON_INACTIVE_PACKAGE_DOWNGRADE = 9;
 
     public static final int REASON_LAST = REASON_CORE_APP;
 
@@ -2264,7 +2265,8 @@ public class PackageManagerService extends IPackageManager.Stub {
                             int dexoptNeeded = DexFile.getDexOptNeeded(
                                     lib, dexCodeInstructionSet,
                                     getCompilerFilterForReason(REASON_SHARED_APK),
-                                    false /* newProfile */);
+                                    false /* newProfile */,
+                                    false /* downgrade */);
                             if (dexoptNeeded != DexFile.NO_DEXOPT_NEEDED) {
                                 mInstaller.dexopt(lib, Process.SYSTEM_UID, "*",
                                         dexCodeInstructionSet, dexoptNeeded, null,
@@ -13377,7 +13379,7 @@ public class PackageManagerService extends IPackageManager.Stub {
         }
     }
 
-    private void removeDexFiles(List<String> allCodePaths, String[] instructionSets) {
+    void removeDexFiles(List<String> allCodePaths, String[] instructionSets) {
         if (!allCodePaths.isEmpty()) {
             if (instructionSets == null) {
                 throw new IllegalStateException("instructionSet == null");
