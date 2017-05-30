@@ -16,6 +16,24 @@
       "revId": "6b752db47c029720d199fe2b2bfc9e6212db3665",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb3dc13c_c9b75ada",
+        "filename": "core/java/com/android/internal/os/KernelCpuSpeedReader.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1092708
+      },
+      "writtenOn": "2017-05-30T20:01:05Z",
+      "side": 1,
+      "message": "Right, the issue I am experiencing is that the sysfs stats nodes don\u0027t come back even after the cpu is hotplugged back in.",
+      "parentUuid": "ed30cdd5_22a74f91",
+      "revId": "6b752db47c029720d199fe2b2bfc9e6212db3665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
