@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed30cdd5_22a74f91",
+        "filename": "core/java/com/android/internal/os/KernelCpuSpeedReader.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1043034
+      },
+      "writtenOn": "2017-05-30T19:58:54Z",
+      "side": 1,
+      "message": "What if the cpu is hotplugged back in? We would never read these values again.",
+      "revId": "6b752db47c029720d199fe2b2bfc9e6212db3665",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
