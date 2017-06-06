@@ -945,10 +945,11 @@ public final class BluetoothHeadset implements BluetoothProfile {
      * @hide
      */
     public void phoneStateChanged(int numActive, int numHeld, int callState, String number,
-                                  int type) {
+                                  int type, String name) {
         if (mService != null && isEnabled()) {
             try {
-                mService.phoneStateChanged(numActive, numHeld, callState, number, type);
+                mService.phoneStateChanged(numActive, numHeld, callState, number,
+                                                         type, name);
             } catch (RemoteException e) {
                 Log.e(TAG, e.toString());
             }
