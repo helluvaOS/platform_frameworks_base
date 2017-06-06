@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1dfadbdd_56ffa93b",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-06-06T02:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a1e283_d010bf2b",
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37e9acd4_6bdab747",
         "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2017-06-06T02:03:07Z",
       "side": 1,
       "message": "Is this a TODO ?",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd99268d_56501892",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-06-06T02:41:23Z",
+      "side": 1,
+      "message": "No.  Stacked links are not useful for hardware forwarding as all current implementations are software interfaces (clatd\u0027s tun/tap interface, specifically).\n\nI\u0027ll try to clarify this comment.",
+      "parentUuid": "37e9acd4_6bdab747",
       "range": {
         "startLine": 130,
         "startChar": 11,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "bd7ee7cb_b44c01b7",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-06-06T02:41:23Z",
+      "side": 1,
+      "message": "I attempted to clarify.",
+      "parentUuid": "6ed48e69_87db3a4c",
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c82d343_abb8de1d",
         "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadHardwareInterface.java",
         "patchSetId": 3
@@ -70,6 +130,30 @@
       "writtenOn": "2017-06-06T02:03:07Z",
       "side": 1,
       "message": "Nit: since there is already a line break, maybe changing \"gw\" to \"gateway\" would help readability.",
+      "range": {
+        "startLine": 109,
+        "startChar": 50,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "645a2aa4_a24d10bb",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadHardwareInterface.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-06-06T02:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c82d343_abb8de1d",
       "range": {
         "startLine": 109,
         "startChar": 50,
