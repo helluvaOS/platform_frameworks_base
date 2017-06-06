@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "4475d982_04de4aa2",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-06-06T02:48:19Z",
+      "side": 1,
+      "message": "Given that all you do is pass this to setUpstreamParameters, maybe make the copy and set mUpstreamLinkProperties inside that method?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 79
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4a1e283_d010bf2b",
         "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
         "patchSetId": 3
@@ -159,6 +182,29 @@
         "startChar": 50,
         "endLine": 109,
         "endChar": 52
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c56c33b_dadde01c",
+        "filename": "tests/net/java/com/android/server/connectivity/tethering/OffloadControllerTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-06-06T02:48:19Z",
+      "side": 1,
+      "message": "Do you want to test a stacked interface as well?",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 5
       },
       "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
