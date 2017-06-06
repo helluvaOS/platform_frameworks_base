@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "f4a1e283_d010bf2b",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1121773
+      },
+      "writtenOn": "2017-06-06T02:23:00Z",
+      "side": 1,
+      "message": "consider renaming to something along the lines of pushUpstreamParameters().  A name of the form set*() makes this look like a setter that takes zero arguments.",
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37e9acd4_6bdab747",
         "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
         "patchSetId": 3
@@ -19,6 +36,23 @@
         "endLine": 130,
         "endChar": 40
       },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ed48e69_87db3a4c",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1121773
+      },
+      "writtenOn": "2017-06-06T02:23:00Z",
+      "side": 1,
+      "message": "consider moving this comment down to the conditional statement that ignores such links. Also clarify that we\u0027re ignoring anything that is missing a gateway and that routes on stacked links are a subset of these.",
       "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
