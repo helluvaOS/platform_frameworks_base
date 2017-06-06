@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37e9acd4_6bdab747",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-06-06T02:03:07Z",
+      "side": 1,
+      "message": "Is this a TODO ?",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c82d343_abb8de1d",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadHardwareInterface.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-06-06T02:03:07Z",
+      "side": 1,
+      "message": "Nit: since there is already a line break, maybe changing \"gw\" to \"gateway\" would help readability.",
+      "range": {
+        "startLine": 109,
+        "startChar": 50,
+        "endLine": 109,
+        "endChar": 52
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
