@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cfa0da30_67a77c0a",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-06-06T03:02:32Z",
+      "side": 1,
+      "message": "The pushUpstreamParameters() call will be called from one of the offload event callbacks when moving from a RAT that doesn\u0027t support offload back to one that does.  At that time we are supposed to re-program the HAL with all of the current state.",
+      "parentUuid": "4475d982_04de4aa2",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 79
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4a1e283_d010bf2b",
         "filename": "services/core/java/com/android/server/connectivity/tethering/OffloadController.java",
         "patchSetId": 3
@@ -200,6 +224,30 @@
       "writtenOn": "2017-06-06T02:48:19Z",
       "side": 1,
       "message": "Do you want to test a stacked interface as well?",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "c8305d7a9c973c439b4ec9f9b7c26a8b879b39ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "453cb7d2_41c60a37",
+        "filename": "tests/net/java/com/android/server/connectivity/tethering/OffloadControllerTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-06-06T03:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c56c33b_dadde01c",
       "range": {
         "startLine": 196,
         "startChar": 4,
