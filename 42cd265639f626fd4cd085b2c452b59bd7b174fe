@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceac288f_303282a1",
+        "filename": "core/jni/AndroidRuntime.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2017-06-08T09:27:17Z",
+      "side": 1,
+      "message": "you sure you don\u0027t want this to be dalvik.vm.ps-hot-startup... ? There is no length limit on property names any more and dropping those 3 characters doesn\u0027t really make this property name any more readable...",
+      "range": {
+        "startLine": 753,
+        "startChar": 34,
+        "endLine": 753,
+        "endChar": 37
+      },
+      "revId": "42cd265639f626fd4cd085b2c452b59bd7b174fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
