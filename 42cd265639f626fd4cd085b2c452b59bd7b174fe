@@ -22,6 +22,30 @@
       "revId": "42cd265639f626fd4cd085b2c452b59bd7b174fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94d4150f_672fde07",
+        "filename": "core/jni/AndroidRuntime.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1015378
+      },
+      "writtenOn": "2017-06-08T16:12:56Z",
+      "side": 1,
+      "message": "Good question, this is cherry pick so we can change it later.",
+      "parentUuid": "ceac288f_303282a1",
+      "range": {
+        "startLine": 753,
+        "startChar": 34,
+        "endLine": 753,
+        "endChar": 37
+      },
+      "revId": "42cd265639f626fd4cd085b2c452b59bd7b174fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
