@@ -21008,6 +21008,9 @@ Slog.v(TAG, ":: stepped forward, applying functor at tag " + parser.getName());
         public void grantDefaultPermissionsToDefaultDialerApp(String packageName, int userId) {
             synchronized (mPackages) {
                 mSettings.setDefaultDialerPackageNameLPw(packageName, userId);
+                updateIntentVerificationStatus(packageName,
+                         PackageManager.INTENT_FILTER_DOMAIN_VERIFICATION_STATUS_ALWAYS,
+                         userId);
                 mDefaultPermissionPolicy.grantDefaultPermissionsToDefaultDialerAppLPr(
                         packageName, userId);
             }
