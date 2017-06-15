@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1a335d5_c33978d8",
+        "filename": "packages/SystemUI/res/xml/tuner_prefs.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1042886
+      },
+      "writtenOn": "2017-06-15T14:07:49Z",
+      "side": 1,
+      "message": "Can you default off this icon in AOSP, so it has to be turned on by the user to see it?",
+      "revId": "eb8189de8efe4fbca4fb5c73af6919ab4c2df599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
