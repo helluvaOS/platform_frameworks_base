@@ -24,7 +24,7 @@ import java.util.List;
  * The interface the clients top-level streaming listener will satisfy.
  * @hide
  */
-interface IMbmsStreamingManagerCallback
+oneway interface IMbmsStreamingManagerCallback
 {
     void error(int errorCode, String message);
 
@@ -50,4 +50,6 @@ interface IMbmsStreamingManagerCallback
      *                 there are no active StreamingServices
      */
     void activeStreamingServicesUpdated(in List<StreamingServiceInfo> services);
+
+    void middlewareReady();
 }
