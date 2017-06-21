@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32f0fa29_31abe163",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-06-21T15:23:12Z",
+      "side": 1,
+      "message": "Should we say that 9 is always prepended if not present, and that either 0 and 5 or 4 are always appended if not present?",
+      "range": {
+        "startLine": 394,
+        "startChar": 9,
+        "endLine": 394,
+        "endChar": 27
+      },
+      "revId": "3226ce589f48095a63f01a4518ca87069d3173f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
