@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d16ba892_f1e696fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2017-06-22T20:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d405dd6f_a4eadd2f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "ecbb2beae05364a8488135e899b1e9a51f332bf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6e88f52f_3e100b09",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2017-06-22T20:16:38Z",
       "side": 1,
       "message": "I\u0027m finding it really hard to parse this. (It wasn\u0027t clear to me whether a method was misbehaving / who the thing was that attempted to return to the original version and how they\u0027d go about it).\n\nHow about something like:\n\n\"Before this CL topic, timezone data was only ever allowed to increase in version. This means that uninstalling the timezone data APK (reverting to the system image version of the APK) would not revert to the original timezone data.\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "ecbb2beae05364a8488135e899b1e9a51f332bf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee5a30a_51cff413",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2017-06-22T20:26:42Z",
+      "side": 1,
+      "message": "Simplified. There was too much in there. It was a bug. It\u0027s now fixed.",
+      "parentUuid": "6e88f52f_3e100b09",
       "range": {
         "startLine": 10,
         "startChar": 0,
