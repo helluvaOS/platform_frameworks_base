@@ -46,6 +46,30 @@
       "revId": "3226ce589f48095a63f01a4518ca87069d3173f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85e59d40_4a5db8c1",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-06-29T08:28:23Z",
+      "side": 1,
+      "message": "Updated comment to say both things, in effect.",
+      "parentUuid": "5bfdef9e_6bc0460d",
+      "range": {
+        "startLine": 394,
+        "startChar": 9,
+        "endLine": 394,
+        "endChar": 27
+      },
+      "revId": "3226ce589f48095a63f01a4518ca87069d3173f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
