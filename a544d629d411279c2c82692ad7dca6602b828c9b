@@ -22,6 +22,30 @@
       "revId": "a544d629d411279c2c82692ad7dca6602b828c9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2afe3f25_dd607160",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiControlService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1170164
+      },
+      "writtenOn": "2017-07-05T12:52:54Z",
+      "side": 1,
+      "message": "Both the reboot and shutdown broadcast the ACTION_SHUTDOWN intent. To get a better user experience, Android should not turn the TV off during reboot.",
+      "parentUuid": "3db7a0bb_28496a1e",
+      "range": {
+        "startLine": 170,
+        "startChar": 37,
+        "endLine": 170,
+        "endChar": 41
+      },
+      "revId": "a544d629d411279c2c82692ad7dca6602b828c9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
