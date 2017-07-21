@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ba9c257_f670f2de",
+        "filename": "core/res/res/xml/sms_short_codes.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1060968
+      },
+      "writtenOn": "2017-07-21T00:18:44Z",
+      "side": 1,
+      "message": "I actually have concern about changing the pattern part. According to the file doc, if the short code matching the pattern or premium, and does not match \"free\" or \"standard\", a warning will be shown. Changing pattern will fail the existing short code.",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 44
+      },
+      "revId": "8ef918943119e776b97ae3a015ec315def4aed6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
