@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1af2c2ad_fa9ff78a",
+        "filename": "core/res/res/xml/sms_short_codes.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1060968
+      },
+      "writtenOn": "2017-07-21T00:47:12Z",
+      "side": 1,
+      "message": "nit: do we need to move this to the end to keep the ascending order of the sequence?",
+      "range": {
+        "startLine": 256,
+        "startChar": 780,
+        "endLine": 256,
+        "endChar": 786
+      },
+      "revId": "8ee6a6cbceb036b56772033937dd61fd246207ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
