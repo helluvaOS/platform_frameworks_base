@@ -22,6 +22,29 @@
       "revId": "8ef918943119e776b97ae3a015ec315def4aed6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ed0ce5f_cd87988c",
+        "filename": "core/res/res/xml/sms_short_codes.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1060832
+      },
+      "writtenOn": "2017-07-21T01:18:59Z",
+      "side": 1,
+      "message": "Is this now blacklisting rest of short codes \u003e5 digits?",
+      "range": {
+        "startLine": 136,
+        "startChar": 28,
+        "endLine": 136,
+        "endChar": 83
+      },
+      "revId": "8ef918943119e776b97ae3a015ec315def4aed6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
