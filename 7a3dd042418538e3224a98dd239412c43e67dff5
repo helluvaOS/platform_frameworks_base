@@ -22,6 +22,30 @@
       "revId": "7a3dd042418538e3224a98dd239412c43e67dff5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "845d929d_79be6ae2",
+        "filename": "graphics/tests/graphicstests/src/android/graphics/TypefaceTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1071688
+      },
+      "writtenOn": "2017-08-07T11:08:31Z",
+      "side": 1,
+      "message": "Sure, I will change it in next patch",
+      "parentUuid": "7893363b_9d32e822",
+      "range": {
+        "startLine": 80,
+        "startChar": 44,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "7a3dd042418538e3224a98dd239412c43e67dff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
