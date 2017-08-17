@@ -275,6 +275,13 @@ public final class BluetoothClass implements Parcelable {
         return (mClass & Device.BITMASK);
     }
 
+    /**
+     * @hide
+     */
+    public int getClassOfDevice() {
+        return mClass;
+    }
+
     /** @hide */
     public static final int PROFILE_HEADSET = 0;
     /** @hide */
