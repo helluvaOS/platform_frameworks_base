@@ -18,14 +18,14 @@ package android.net;
 
 import android.annotation.NonNull;
 import android.annotation.Nullable;
-import android.net.ProxyInfo;
-import android.os.Parcelable;
 import android.os.Parcel;
+import android.os.Parcelable;
 import android.text.TextUtils;
+import android.util.ArraySet;
 
-import java.net.InetAddress;
 import java.net.Inet4Address;
 import java.net.Inet6Address;
+import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -33,6 +33,7 @@ import java.util.Collections;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 /**
  * Describes the properties of a network link.
@@ -73,6 +74,22 @@ public final class LinkProperties implements Parcelable {
     public static class CompareResult<T> {
         public List<T> removed = new ArrayList<T>();
         public List<T> added = new ArrayList<T>();
+
+
+        public CompareResult() {}
+
+        public CompareResult(Collection<T> newItems, Collection<T> oldItems) {
+            if (oldItems != null) {
+                removed.addAll(oldItems);
+            }
+            if (newItems != null) {
+                for (T newItem : newItems) {
+                    if (!removed.remove(newItem)) {
+                        added.add(newItem);
+                    }
+                }
+            }
+        }
 
         @Override
         public String toString() {
@@ -504,16 +521,52 @@ public final class LinkProperties implements Parcelable {
     }
 
     /**
+     * Returns a list of routes that covers the local subnets of the link addresses, not including
+     * any stacked links.
+     */
+    private List<RouteInfo> getDirectConnectedRoutes() {
+        List<RouteInfo> routes = new ArrayList<>(mLinkAddresses.size());
+        for (LinkAddress address : mLinkAddresses) {
+            RouteInfo route = new RouteInfo(address, null, mIfaceName);
+            routes.add(route);
+        }
+        return routes;
+    }
+
+    /**
      * Returns all the routes on this link and all the links stacked above it.
      * @hide
      */
     public List<RouteInfo> getAllRoutes() {
-        List<RouteInfo> routes = new ArrayList();
+        return getAllRoutes(false);
+    }
+
+    /**
+     * Returns all the routes on this link and all the links stacked above it.
+     * The result will include routes covering local subnet for this link and all stacked links
+     * even if they weren't explicitly declared by this LinkProperties.
+     * @hide
+     */
+    public List<RouteInfo> getAllRoutesIncludingDirectConnected() {
+        return getAllRoutes(true);
+    }
+
+    /**
+     * Returns all the routes on this link and all the links stacked above it.
+     * If includeDirectConnectedRoutes is true, the result will also contain implicit routes
+     * that cover the local subnets of this link and all stacked links if they were not part
+     * of the existing routes.
+     */
+    private List<RouteInfo> getAllRoutes(boolean includeDirectConnectedRoutes) {
+        Set<RouteInfo> routes = new ArraySet<>();
         routes.addAll(mRoutes);
+        if (includeDirectConnectedRoutes) {
+            routes.addAll(getDirectConnectedRoutes());
+        }
         for (LinkProperties stacked: mStackedLinks.values()) {
             routes.addAll(stacked.getAllRoutes());
         }
-        return routes;
+        return new ArrayList<RouteInfo>(routes);
     }
 
     /**
@@ -990,17 +1043,8 @@ public final class LinkProperties implements Parcelable {
          * are in target but not in mLinkAddresses are placed in the
          * addedAddresses.
          */
-        CompareResult<LinkAddress> result = new CompareResult<LinkAddress>();
-        result.removed = new ArrayList<LinkAddress>(mLinkAddresses);
-        result.added.clear();
-        if (target != null) {
-            for (LinkAddress newAddress : target.getLinkAddresses()) {
-                if (! result.removed.remove(newAddress)) {
-                    result.added.add(newAddress);
-                }
-            }
-        }
-        return result;
+        return new CompareResult<>(target != null ? target.getLinkAddresses() : null,
+                getLinkAddresses());
     }
 
     /**
@@ -1019,18 +1063,7 @@ public final class LinkProperties implements Parcelable {
          * are in target but not in mDnses are placed in the
          * addedAddresses.
          */
-        CompareResult<InetAddress> result = new CompareResult<InetAddress>();
-
-        result.removed = new ArrayList<InetAddress>(mDnses);
-        result.added.clear();
-        if (target != null) {
-            for (InetAddress newAddress : target.getDnsServers()) {
-                if (! result.removed.remove(newAddress)) {
-                    result.added.add(newAddress);
-                }
-            }
-        }
-        return result;
+        return new CompareResult<>(target != null ? target.getDnsServers() : null, mDnses);
     }
 
     /**
@@ -1048,18 +1081,7 @@ public final class LinkProperties implements Parcelable {
          * leaving the routes that are different. And route address which
          * are in target but not in mRoutes are placed in added.
          */
-        CompareResult<RouteInfo> result = new CompareResult<RouteInfo>();
-
-        result.removed = getAllRoutes();
-        result.added.clear();
-        if (target != null) {
-            for (RouteInfo r : target.getAllRoutes()) {
-                if (! result.removed.remove(r)) {
-                    result.added.add(r);
-                }
-            }
-        }
-        return result;
+        return new CompareResult<>(target != null ? target.getAllRoutes() : null, getAllRoutes());
     }
 
     /**
@@ -1077,18 +1099,8 @@ public final class LinkProperties implements Parcelable {
          * leaving the interface names that are different. And interface names which
          * are in target but not in this are placed in added.
          */
-        CompareResult<String> result = new CompareResult<String>();
-
-        result.removed = getAllInterfaceNames();
-        result.added.clear();
-        if (target != null) {
-            for (String r : target.getAllInterfaceNames()) {
-                if (! result.removed.remove(r)) {
-                    result.added.add(r);
-                }
-            }
-        }
-        return result;
+        return new CompareResult<>(target != null ? target.getAllInterfaceNames() : null,
+                getAllInterfaceNames());
     }
 
 

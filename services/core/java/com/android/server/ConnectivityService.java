@@ -4593,12 +4593,14 @@ public class ConnectivityService extends IConnectivityManager.Stub
      * @return true if routes changed between oldLp and newLp
      */
     private boolean updateRoutes(LinkProperties newLp, LinkProperties oldLp, int netId) {
-        CompareResult<RouteInfo> routeDiff = new CompareResult<RouteInfo>();
-        if (oldLp != null) {
-            routeDiff = oldLp.compareAllRoutes(newLp);
-        } else if (newLp != null) {
-            routeDiff.added = newLp.getAllRoutes();
-        }
+        // Compare the route diff to determine which routes should be added and removed.
+        // For some networks (mobile data connection for example), their LinkProperties
+        // do no contain direct routes covering the local subnet, we explicitly take these
+        // routes into consideration here to make sure they are added to the interface's
+        // routing table.
+        CompareResult<RouteInfo> routeDiff = new CompareResult<RouteInfo>(
+                newLp != null ? newLp.getAllRoutesIncludingDirectConnected() : null,
+                oldLp != null ? oldLp.getAllRoutesIncludingDirectConnected() : null);
 
         // add routes before removing old in case it helps with continuous connectivity
 
