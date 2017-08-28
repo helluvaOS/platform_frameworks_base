@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "396483a1_f1569b34",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-08-28T14:09:00Z",
+      "side": 1,
+      "message": "Done. Actually I made a mistake where in this method I only need to return routes covering link addresses of itself and not stacked links (stacked interfaces are processed by getAllRoutes() below) so fixed that as well.",
+      "parentUuid": "f813f8cf_2c86e558",
+      "range": {
+        "startLine": 527,
+        "startChar": 47,
+        "endLine": 527,
+        "endChar": 56
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47ca7987_7a4dfbf2",
         "filename": "core/java/android/net/LinkProperties.java",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2017-08-28T05:20:46Z",
       "side": 1,
       "message": "not necessary",
+      "range": {
+        "startLine": 560,
+        "startChar": 45,
+        "endLine": 560,
+        "endChar": 54
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71a69e10_578e4996",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-08-28T14:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ca7987_7a4dfbf2",
       "range": {
         "startLine": 560,
         "startChar": 45,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "86df9a48_b66bdd5c",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-08-28T14:09:00Z",
+      "side": 1,
+      "message": "Done here and below.",
+      "parentUuid": "a3c3a82a_869b70db",
+      "range": {
+        "startLine": 1045,
+        "startChar": 33,
+        "endLine": 1045,
+        "endChar": 44
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ca3ceed_3e061443",
         "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
         "patchSetId": 1
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "aa0956d7_8c8e98e7",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-08-28T14:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca3ceed_3e061443",
+      "range": {
+        "startLine": 696,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 78
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24bce455_5a890b21",
         "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
         "patchSetId": 1
@@ -128,6 +224,30 @@
       "writtenOn": "2017-08-28T05:20:46Z",
       "side": 1,
       "message": "Can assertEquals be used here ? That would be more information in case of failure.",
+      "range": {
+        "startLine": 734,
+        "startChar": 18,
+        "endLine": 734,
+        "endChar": 22
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "135d4bd6_e257ca52",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-08-28T14:09:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24bce455_5a890b21",
       "range": {
         "startLine": 734,
         "startChar": 18,
