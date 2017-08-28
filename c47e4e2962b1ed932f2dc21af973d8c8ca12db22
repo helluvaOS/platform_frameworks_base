@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c349934_9341904b",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-08-28T05:20:46Z",
+      "side": 1,
+      "message": "You can presize the receiving array by doing mLinkAddresses.size() + mStackedLinks.size().",
+      "range": {
+        "startLine": 527,
+        "startChar": 57,
+        "endLine": 527,
+        "endChar": 59
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f813f8cf_2c86e558",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-08-28T05:20:46Z",
+      "side": 1,
+      "message": "not necessary.",
+      "range": {
+        "startLine": 527,
+        "startChar": 47,
+        "endLine": 527,
+        "endChar": 56
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "47ca7987_7a4dfbf2",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-08-28T05:20:46Z",
+      "side": 1,
+      "message": "not necessary",
+      "range": {
+        "startLine": 560,
+        "startChar": 45,
+        "endLine": 560,
+        "endChar": 54
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3c3a82a_869b70db",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-08-28T05:20:46Z",
+      "side": 1,
+      "message": "do you need this type hint ? The compiler should manage with just the \u003c\u003e notation.",
+      "range": {
+        "startLine": 1045,
+        "startChar": 33,
+        "endLine": 1045,
+        "endChar": 44
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6ca3ceed_3e061443",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-08-28T05:20:46Z",
+      "side": 1,
+      "message": "I would prefer avoiding asserts on the size of collection, because this is in my experience very fragile and not very information as a failure anway.\n\nI would prefer to see the expected list of routes created as a value, then a collection equality on that expected set and on getAllRoutesIncludingDirectConnected().\n\nYou can convert to a set to avoid depending on the insertion order.",
+      "range": {
+        "startLine": 696,
+        "startChar": 0,
+        "endLine": 696,
+        "endChar": 78
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "24bce455_5a890b21",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-08-28T05:20:46Z",
+      "side": 1,
+      "message": "Can assertEquals be used here ? That would be more information in case of failure.",
+      "range": {
+        "startLine": 734,
+        "startChar": 18,
+        "endLine": 734,
+        "endChar": 22
+      },
+      "revId": "c47e4e2962b1ed932f2dc21af973d8c8ca12db22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
