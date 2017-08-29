@@ -16,7 +16,10 @@
 
 package com.android.server;
 
+import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.mockito.Matchers.anyInt;
 import static org.mockito.Matchers.anyLong;
 import static org.mockito.Matchers.anyString;
@@ -37,8 +40,10 @@ import android.net.NetworkUtils;
 import android.os.Binder;
 import android.os.ParcelFileDescriptor;
 import android.support.test.filters.SmallTest;
+import android.system.Os;
 import android.system.OsConstants;
 
+import java.net.InetAddress;
 import java.net.Socket;
 import java.util.Arrays;
 import java.util.Collection;
@@ -47,6 +52,7 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
+import org.mockito.ArgumentCaptor;
 
 /** Unit tests for {@link IpSecService}. */
 @SmallTest
@@ -272,5 +278,29 @@ public class IpSecServiceParameterizedTest {
         mIpSecService.removeTransportModeTransform(pfd, 1);
 
         verify(mMockNetd).ipSecRemoveTransportModeTransform(pfd.getFileDescriptor());
+    }
+
+    @Test
+    public void testBinderDeathPathUserRecord() throws Exception {
+        Binder binderMock = mock(Binder.class);
+        ArgumentCaptor<IpSecService.UserManager.UserRecord> argument =
+                ArgumentCaptor.forClass(IpSecService.UserManager.UserRecord.class);
+
+        mIpSecService.mUserManager.mUserRecords.remove(Os.getuid());
+        assertEquals("mUserManager was an incorrect size", 0, mIpSecService.mUserManager.mUserRecords.size());
+        mIpSecService.mUserManager.getUserRecord(Os.getuid(), binderMock);
+
+        IpSecConfig config = buildIpSecConfig();        
+        mIpSecService.createTransportModeTransform(config, binderMock);
+        
+        verify(binderMock).linkToDeath(argument.capture(), anyInt());
+        IpSecService.UserManager.UserRecord record = argument.getValue();
+
+        assertEquals("mUserManager was an incorrect size", 1, mIpSecService.mUserManager.mUserRecords.size());
+        assertEquals("mSpiRecords was an incorrect size", 2, mIpSecService.mUserManager.getUserRecord(Os.getuid()).mSpiRecords.mArray.size());
+        assertEquals("mTransformRecords was an incorrect size", 1, mIpSecService.mUserManager.getUserRecord(Os.getuid()).mTransformRecords.mArray.size());
+        
+        record.binderDied();
+        assertEquals("mUserManager was an incorrect size", 0, mIpSecService.mUserManager.mUserRecords.size());
     }
 }

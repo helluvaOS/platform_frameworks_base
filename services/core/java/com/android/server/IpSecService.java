@@ -91,17 +91,6 @@ public class IpSecService extends IIpSecService.Stub {
     /** Should be a never-repeating global ID for resources */
     private static AtomicInteger mNextResourceId = new AtomicInteger(0x00FADED0);
 
-    @GuardedBy("this")
-    private final ManagedResourceArray<SpiRecord> mSpiRecords = new ManagedResourceArray<>();
-
-    @GuardedBy("this")
-    private final ManagedResourceArray<TransformRecord> mTransformRecords =
-            new ManagedResourceArray<>();
-
-    @GuardedBy("this")
-    private final ManagedResourceArray<UdpSocketRecord> mUdpSocketRecords =
-            new ManagedResourceArray<>();
-
     interface IpSecServiceConfiguration {
         INetd getNetdInstance() throws RemoteException;
 
@@ -160,55 +149,151 @@ public class IpSecService extends IIpSecService.Stub {
         }
     }
 
-    private static final class UserQuotaTracker {
+    /* Record for one users's IpSecService-managed objects */
+    static class UserQuotaRecord {
         /* Maximum number of UDP Encap Sockets that a single UID may possess */
-        public static final int MAX_NUM_ENCAP_SOCKETS = 2;
+        private static final int MAX_NUM_ENCAP_SOCKETS = 2;
 
         /* Maximum number of IPsec Transforms that a single UID may possess */
-        public static final int MAX_NUM_TRANSFORMS = 4;
+        private static final int MAX_NUM_TRANSFORMS = 4;
 
         /* Maximum number of IPsec Transforms that a single UID may possess */
-        public static final int MAX_NUM_SPIS = 8;
+        private static final int MAX_NUM_SPIS = 8;
 
-        /* Record for one users's IpSecService-managed objects */
-        public static class UserRecord {
-            public final ResourceTracker socket = new ResourceTracker(MAX_NUM_ENCAP_SOCKETS);
-            public final ResourceTracker transform = new ResourceTracker(MAX_NUM_TRANSFORMS);
-            public final ResourceTracker spi = new ResourceTracker(MAX_NUM_SPIS);
+        private final ResourceTracker socket = new ResourceTracker(MAX_NUM_ENCAP_SOCKETS);
+        private final ResourceTracker transform = new ResourceTracker(MAX_NUM_TRANSFORMS);
+        private final ResourceTracker spi = new ResourceTracker(MAX_NUM_SPIS);
 
-            @Override
-            public String toString() {
-                return new StringBuilder()
-                        .append("{socket=")
-                        .append(socket)
-                        .append(", transform=")
-                        .append(transform)
-                        .append(", spi=")
-                        .append(spi)
-                        .append("}")
-                        .toString();
-            }
+        @Override
+        public String toString() {
+            return new StringBuilder()
+                    .append("{socket=")
+                    .append(socket)
+                    .append(", transform=")
+                    .append(transform)
+                    .append(", spi=")
+                    .append(spi)
+                    .append("}")
+                    .toString();
         }
+    }
 
-        private final SparseArray<UserRecord> mUserRecords = new SparseArray<>();
+    final UserManager mUserManager = new UserManager();
+
+    @VisibleForTesting
+    class UserManager {
+        @VisibleForTesting
+        final SparseArray<UserRecord> mUserRecords = new SparseArray<>();
 
         /* a never-fail getter so that we can populate the list of UIDs as-needed */
-        public synchronized UserRecord getUserRecord(int uid) {
+        synchronized UserRecord getUserRecord(int uid, IBinder binder) {
             UserRecord r = mUserRecords.get(uid);
             if (r == null) {
-                r = new UserRecord();
+                r = new UserRecord(uid, binder);
+                Log.v(TAG, "Adding user record for UID:" + uid);
                 mUserRecords.put(uid, r);
             }
             return r;
         }
 
+        /* an internal getter used for cases where we have no reference to an app's binder */
+        synchronized UserRecord getUserRecord(int uid) {
+            UserRecord r = mUserRecords.get(uid);
+            if (r == null) {
+                throw new IllegalArgumentException("No records found for provided UID");
+            }
+            return r;
+        }
+
+        @VisibleForTesting
+        class UserRecord implements IBinder.DeathRecipient {
+            IBinder mBinder;
+            private int mUid;
+
+            @VisibleForTesting
+            final ManagedResourceArray<SpiRecord> mSpiRecords = new ManagedResourceArray<>();
+
+            @VisibleForTesting
+            final ManagedResourceArray<TransformRecord> mTransformRecords = new ManagedResourceArray<>();
+
+            @VisibleForTesting
+            final ManagedResourceArray<UdpSocketRecord> mUdpSocketRecords = new ManagedResourceArray<>();
+
+            @VisibleForTesting
+            final UserQuotaRecord mUserQuotaRecord = new UserQuotaRecord();
+
+            private UserRecord(int uid, IBinder binder){
+                super();
+                mBinder = binder;
+                mUid = uid;
+
+                try {
+                    mBinder.linkToDeath(this, 0);
+                } catch (RemoteException e) {
+                    binderDied();
+                }
+            }
+
+            /**
+            * If the Binder object dies, this function is called to free the system resources that are
+            * being managed by this record and to subsequently release this record for garbage
+            * collection
+            */
+            public final void binderDied() {
+                try {
+                    releaseUserResources();
+                } catch (Exception e) {
+                    Log.e(TAG, "Failed to release user resources: " + e);
+                }
+            }
+
+            private void releaseUserResources() throws RemoteException {
+                releaseResourcesInArray(mTransformRecords);
+                releaseResourcesInArray(mUdpSocketRecords);
+                releaseResourcesInArray(mSpiRecords);
+
+                if (mBinder != null) {
+                    mBinder.unlinkToDeath(this, 0);
+                }
+                mBinder = null;
+
+                mUserRecords.remove(mUid);
+            }
+
+            private <T extends ManagedResource> void releaseResourcesInArray(ManagedResourceArray<T> array) throws RemoteException {
+                SparseArray<T> sparseArray = array.mArray;
+
+                for(int i=sparseArray.size()-1; i>= 0; i--){
+                    T resource = sparseArray.valueAt(i);
+                    resource.release();
+                }
+            }
+
+            @Override
+            public String toString() {
+                return new StringBuilder()
+                        .append("{mSpiRecords=")
+                        .append(mSpiRecords.toString())
+                        .append(", mTransformRecords=")
+                        .append(mTransformRecords.toString())
+                        .append(", mUdpSocketRecords=")
+                        .append(mUdpSocketRecords.toString())
+                        .append(", mUserQuotaRecord=")
+                        .append(mUserQuotaRecord.toString())
+                        .append("}")
+                        .toString();
+            }
+        }
+
         @Override
         public String toString() {
-            return mUserRecords.toString();
+            return new StringBuilder()
+                    .append("{mUserRecords=")
+                    .append(mUserRecords.toString())
+                    .append("}")
+                    .toString();
         }
     }
-
-    private final UserQuotaTracker mUserQuotaTracker = new UserQuotaTracker();
 
     /**
      * The ManagedResource class provides a facility to cleanly and reliably release system
@@ -217,30 +302,23 @@ public class IpSecService extends IIpSecService.Stub {
      * uniquely identify the managed resource. To use this class, the user should implement the
      * releaseResources() method that is responsible for releasing system resources when invoked.
      */
-    private abstract class ManagedResource implements IBinder.DeathRecipient {
+    private abstract class ManagedResource {
         final int pid;
         final int uid;
-        private IBinder mBinder;
         protected int mResourceId;
 
         private AtomicInteger mReferenceCount = new AtomicInteger(0);
 
-        ManagedResource(int resourceId, IBinder binder) {
+        ManagedResource(int resourceId) {
             super();
             if (resourceId == INVALID_RESOURCE_ID) {
                 throw new IllegalArgumentException("Resource ID must not be INVALID_RESOURCE_ID");
             }
-            mBinder = binder;
             mResourceId = resourceId;
             pid = Binder.getCallingPid();
             uid = Binder.getCallingUid();
 
             getResourceTracker().take();
-            try {
-                mBinder.linkToDeath(this, 0);
-            } catch (RemoteException e) {
-                binderDied();
-            }
         }
 
         public void addReference() {
@@ -279,7 +357,7 @@ public class IpSecService extends IIpSecService.Stub {
             synchronized (IpSecService.this) {
                 if (isReferenced()) {
                     throw new IllegalStateException(
-                            "Cannot release a resource that has active references!");
+                            this.getClass().toString() + ": Cannot release a resource that has active references!");
                 }
 
                 if (mResourceId == INVALID_RESOURCE_ID) {
@@ -288,25 +366,8 @@ public class IpSecService extends IIpSecService.Stub {
 
                 releaseResources();
                 getResourceTracker().give();
-                if (mBinder != null) {
-                    mBinder.unlinkToDeath(this, 0);
-                }
-                mBinder = null;
 
                 mResourceId = INVALID_RESOURCE_ID;
-            }
-        }
-
-        /**
-         * If the Binder object dies, this function is called to free the system resources that are
-         * being managed by this record and to subsequently release this record for garbage
-         * collection
-         */
-        public final void binderDied() {
-            try {
-                release();
-            } catch (Exception e) {
-                Log.e(TAG, "Failed to release resource: " + e);
             }
         }
 
@@ -341,7 +402,8 @@ public class IpSecService extends IIpSecService.Stub {
     /**
      * Minimal wrapper around SparseArray that performs ownership validation on element accesses.
      */
-    private class ManagedResourceArray<T extends ManagedResource> {
+    @VisibleForTesting
+    class ManagedResourceArray<T extends ManagedResource> {
         SparseArray<T> mArray = new SparseArray<>();
 
         T getAndCheckOwner(int key) {
@@ -369,18 +431,18 @@ public class IpSecService extends IIpSecService.Stub {
         }
     }
 
-    private final class TransformRecord extends ManagedResource {
+    @VisibleForTesting
+    final class TransformRecord extends ManagedResource {
         private final IpSecConfig mConfig;
         private final SpiRecord[] mSpis;
         private final UdpSocketRecord mSocket;
 
         TransformRecord(
                 int resourceId,
-                IBinder binder,
                 IpSecConfig config,
                 SpiRecord[] spis,
                 UdpSocketRecord socket) {
-            super(resourceId, binder);
+            super(resourceId);
             mConfig = config;
             mSpis = spis;
             mSocket = socket;
@@ -422,6 +484,8 @@ public class IpSecService extends IIpSecService.Stub {
                 } catch (RemoteException e) {
                     Log.e(TAG, "Failed to delete SA with ID: " + mResourceId);
                 }
+
+                mUserManager.getUserRecord(Binder.getCallingUid()).mTransformRecords.remove(mResourceId);
             }
 
             for (int direction : DIRECTIONS) {
@@ -434,7 +498,7 @@ public class IpSecService extends IIpSecService.Stub {
         }
 
         protected ResourceTracker getResourceTracker() {
-            return mUserQuotaTracker.getUserRecord(this.uid).transform;
+            return mUserManager.getUserRecord(this.uid).mUserQuotaRecord.transform;
         }
 
         @Override
@@ -456,7 +520,8 @@ public class IpSecService extends IIpSecService.Stub {
         }
     }
 
-    private final class SpiRecord extends ManagedResource {
+    @VisibleForTesting
+    final class SpiRecord extends ManagedResource {
         private final int mDirection;
         private final String mLocalAddress;
         private final String mRemoteAddress;
@@ -466,12 +531,11 @@ public class IpSecService extends IIpSecService.Stub {
 
         SpiRecord(
                 int resourceId,
-                IBinder binder,
                 int direction,
                 String localAddress,
                 String remoteAddress,
                 int spi) {
-            super(resourceId, binder);
+            super(resourceId);
             mDirection = direction;
             mLocalAddress = localAddress;
             mRemoteAddress = remoteAddress;
@@ -481,16 +545,6 @@ public class IpSecService extends IIpSecService.Stub {
         /** always guarded by IpSecService#this */
         @Override
         protected void releaseResources() {
-            if (mOwnedByTransform) {
-                Log.d(TAG, "Cannot release Spi " + mSpi + ": Currently locked by a Transform");
-                // Because SPIs are "handed off" to transform, objects, they should never be
-                // freed from the SpiRecord once used in a transform. (They refer to the same SA,
-                // thus ownership and responsibility for freeing these resources passes to the
-                // Transform object). Thus, we should let the user free them without penalty once
-                // they are applied in a Transform object.
-                return;
-            }
-
             try {
                 mSrvConfig
                         .getNetdInstance()
@@ -503,11 +557,13 @@ public class IpSecService extends IIpSecService.Stub {
             }
 
             mSpi = IpSecManager.INVALID_SECURITY_PARAMETER_INDEX;
+
+            mUserManager.getUserRecord(this.uid).mSpiRecords.remove(mResourceId);
         }
 
         @Override
         protected ResourceTracker getResourceTracker() {
-            return mUserQuotaTracker.getUserRecord(this.uid).spi;
+            return mUserManager.getUserRecord(this.uid).mUserQuotaRecord.spi;
         }
 
         public int getSpi() {
@@ -544,12 +600,13 @@ public class IpSecService extends IIpSecService.Stub {
         }
     }
 
-    private final class UdpSocketRecord extends ManagedResource {
+    @VisibleForTesting
+    final class UdpSocketRecord extends ManagedResource {
         private FileDescriptor mSocket;
         private final int mPort;
 
-        UdpSocketRecord(int resourceId, IBinder binder, FileDescriptor socket, int port) {
-            super(resourceId, binder);
+        UdpSocketRecord(int resourceId, FileDescriptor socket, int port) {
+            super(resourceId);
             mSocket = socket;
             mPort = port;
         }
@@ -560,11 +617,13 @@ public class IpSecService extends IIpSecService.Stub {
             Log.d(TAG, "Closing port " + mPort);
             IoUtils.closeQuietly(mSocket);
             mSocket = null;
+
+            mUserManager.getUserRecord(this.uid).mUdpSocketRecords.remove(mResourceId);
         }
 
         @Override
         protected ResourceTracker getResourceTracker() {
-            return mUserQuotaTracker.getUserRecord(this.uid).socket;
+            return mUserManager.getUserRecord(this.uid).mUserQuotaRecord.socket;
         }
 
         public int getPort() {
@@ -677,6 +736,7 @@ public class IpSecService extends IIpSecService.Stub {
     public synchronized IpSecSpiResponse reserveSecurityParameterIndex(
             int direction, String remoteAddress, int requestedSpi, IBinder binder)
             throws RemoteException {
+        UserManager.UserRecord userRecord = mUserManager.getUserRecord(Binder.getCallingUid(), binder);
         checkDirection(direction);
         checkInetAddress(remoteAddress);
         /* requestedSpi can be anything in the int range, so no check is needed. */
@@ -688,7 +748,7 @@ public class IpSecService extends IIpSecService.Stub {
         String localAddress = "";
 
         try {
-            if (!mUserQuotaTracker.getUserRecord(Binder.getCallingUid()).spi.isAvailable()) {
+            if (!userRecord.mUserQuotaRecord.spi.isAvailable()) {
                 return new IpSecSpiResponse(
                         IpSecManager.Status.RESOURCE_UNAVAILABLE, INVALID_RESOURCE_ID, spi);
             }
@@ -702,9 +762,9 @@ public class IpSecService extends IIpSecService.Stub {
                                     remoteAddress,
                                     requestedSpi);
             Log.d(TAG, "Allocated SPI " + spi);
-            mSpiRecords.put(
+            userRecord.mSpiRecords.put(
                     resourceId,
-                    new SpiRecord(resourceId, binder, direction, localAddress, remoteAddress, spi));
+                    new SpiRecord(resourceId, direction, localAddress, remoteAddress, spi));
         } catch (ServiceSpecificException e) {
             // TODO: Add appropriate checks when other ServiceSpecificException types are supported
             return new IpSecSpiResponse(
@@ -731,13 +791,12 @@ public class IpSecService extends IIpSecService.Stub {
         }
 
         record.release();
-        resArray.remove(resourceId);
     }
 
     /** Release a previously allocated SPI that has been registered with the system server */
     @Override
     public void releaseSecurityParameterIndex(int resourceId) throws RemoteException {
-        releaseManagedResource(mSpiRecords, resourceId, "SecurityParameterIndex");
+        releaseManagedResource(mUserManager.getUserRecord(Binder.getCallingUid()).mSpiRecords, resourceId, "SecurityParameterIndex");
     }
 
     /**
@@ -784,6 +843,7 @@ public class IpSecService extends IIpSecService.Stub {
     @Override
     public synchronized IpSecUdpEncapResponse openUdpEncapsulationSocket(int port, IBinder binder)
             throws RemoteException {
+        UserManager.UserRecord userRecord = mUserManager.getUserRecord(Binder.getCallingUid(), binder);
         if (port != 0 && (port < FREE_PORT_MIN || port > PORT_MAX)) {
             throw new IllegalArgumentException(
                     "Specified port number must be a valid non-reserved UDP port");
@@ -793,7 +853,7 @@ public class IpSecService extends IIpSecService.Stub {
         int resourceId = mNextResourceId.getAndIncrement();
         FileDescriptor sockFd = null;
         try {
-            if (!mUserQuotaTracker.getUserRecord(Binder.getCallingUid()).socket.isAvailable()) {
+            if (!userRecord.mUserQuotaRecord.socket.isAvailable()) {
                 return new IpSecUdpEncapResponse(IpSecManager.Status.RESOURCE_UNAVAILABLE);
             }
 
@@ -812,8 +872,8 @@ public class IpSecService extends IIpSecService.Stub {
                     OsConstants.UDP_ENCAP,
                     OsConstants.UDP_ENCAP_ESPINUDP);
 
-            mUdpSocketRecords.put(
-                    resourceId, new UdpSocketRecord(resourceId, binder, sockFd, port));
+            userRecord.mUdpSocketRecords.put(
+                    resourceId, new UdpSocketRecord(resourceId, sockFd, port));
             return new IpSecUdpEncapResponse(IpSecManager.Status.OK, resourceId, port, sockFd);
         } catch (IOException | ErrnoException e) {
             IoUtils.closeQuietly(sockFd);
@@ -827,7 +887,7 @@ public class IpSecService extends IIpSecService.Stub {
     @Override
     public void closeUdpEncapsulationSocket(int resourceId) throws RemoteException {
 
-        releaseManagedResource(mUdpSocketRecords, resourceId, "UdpEncapsulationSocket");
+        releaseManagedResource(mUserManager.getUserRecord(Binder.getCallingUid()).mUdpSocketRecords, resourceId, "UdpEncapsulationSocket");
     }
 
     /**
@@ -835,6 +895,8 @@ public class IpSecService extends IIpSecService.Stub {
      * IllegalArgumentException if they are not.
      */
     private void checkIpSecConfig(IpSecConfig config) {
+        UserManager.UserRecord userRecord = mUserManager.getUserRecord(Binder.getCallingUid());
+
         if (config.getLocalAddress() == null) {
             throw new IllegalArgumentException("Invalid null Local InetAddress");
         }
@@ -863,7 +925,7 @@ public class IpSecService extends IIpSecService.Stub {
                 break;
             case IpSecTransform.ENCAP_ESPINUDP:
             case IpSecTransform.ENCAP_ESPINUDP_NON_IKE:
-                if (mUdpSocketRecords.getAndCheckOwner(
+                if (userRecord.mUdpSocketRecords.getAndCheckOwner(
                             config.getEncapSocketResourceId()) == null) {
                     throw new IllegalStateException(
                             "No Encapsulation socket for Resource Id: "
@@ -886,7 +948,7 @@ public class IpSecService extends IIpSecService.Stub {
                 throw new IllegalArgumentException("Encryption and Authentication are both null");
             }
 
-            if (mSpiRecords.getAndCheckOwner(config.getSpiResourceId(direction)) == null) {
+            if (userRecord.mSpiRecords.getAndCheckOwner(config.getSpiResourceId(direction)) == null) {
                 throw new IllegalStateException("No SPI for specified Resource Id");
             }
         }
@@ -902,10 +964,11 @@ public class IpSecService extends IIpSecService.Stub {
     @Override
     public synchronized IpSecTransformResponse createTransportModeTransform(
             IpSecConfig c, IBinder binder) throws RemoteException {
+        UserManager.UserRecord userRecord = mUserManager.getUserRecord(Binder.getCallingUid(), binder);
         checkIpSecConfig(c);
         checkNotNull(binder, "Null Binder passed to createTransportModeTransform");
         int resourceId = mNextResourceId.getAndIncrement();
-        if (!mUserQuotaTracker.getUserRecord(Binder.getCallingUid()).transform.isAvailable()) {
+        if (!userRecord.mUserQuotaRecord.transform.isAvailable()) {
             return new IpSecTransformResponse(IpSecManager.Status.RESOURCE_UNAVAILABLE);
         }
         SpiRecord[] spis = new SpiRecord[DIRECTIONS.length];
@@ -914,7 +977,7 @@ public class IpSecService extends IIpSecService.Stub {
         UdpSocketRecord socketRecord = null;
         encapType = c.getEncapType();
         if (encapType != IpSecTransform.ENCAP_NONE) {
-            socketRecord = mUdpSocketRecords.getAndCheckOwner(c.getEncapSocketResourceId());
+            socketRecord = userRecord.mUdpSocketRecords.getAndCheckOwner(c.getEncapSocketResourceId());
             encapLocalPort = socketRecord.getPort();
             encapRemotePort = c.getEncapRemotePort();
         }
@@ -923,7 +986,7 @@ public class IpSecService extends IIpSecService.Stub {
             IpSecAlgorithm auth = c.getAuthentication(direction);
             IpSecAlgorithm crypt = c.getEncryption(direction);
 
-            spis[direction] = mSpiRecords.getAndCheckOwner(c.getSpiResourceId(direction));
+            spis[direction] = userRecord.mSpiRecords.getAndCheckOwner(c.getSpiResourceId(direction));
             int spi = spis[direction].getSpi();
             try {
                 mSrvConfig
@@ -951,8 +1014,8 @@ public class IpSecService extends IIpSecService.Stub {
             }
         }
         // Both SAs were created successfully, time to construct a record and lock it away
-        mTransformRecords.put(
-                resourceId, new TransformRecord(resourceId, binder, c, spis, socketRecord));
+        userRecord.mTransformRecords.put(
+                resourceId, new TransformRecord(resourceId, c, spis, socketRecord));
         return new IpSecTransformResponse(IpSecManager.Status.OK, resourceId);
     }
 
@@ -964,7 +1027,7 @@ public class IpSecService extends IIpSecService.Stub {
      */
     @Override
     public void deleteTransportModeTransform(int resourceId) throws RemoteException {
-        releaseManagedResource(mTransformRecords, resourceId, "IpSecTransform");
+        releaseManagedResource(mUserManager.getUserRecord(Binder.getCallingUid()).mTransformRecords, resourceId, "IpSecTransform");
     }
 
     /**
@@ -977,7 +1040,7 @@ public class IpSecService extends IIpSecService.Stub {
         // Synchronize liberally here because we are using ManagedResources in this block
         TransformRecord info;
         // FIXME: this code should be factored out into a security check + getter
-        info = mTransformRecords.getAndCheckOwner(resourceId);
+        info = mUserManager.getUserRecord(Binder.getCallingUid()).mTransformRecords.getAndCheckOwner(resourceId);
 
         if (info == null) {
             throw new IllegalArgumentException("Transform " + resourceId + " is not active");
@@ -1032,13 +1095,7 @@ public class IpSecService extends IIpSecService.Stub {
         pw.println("NetdNativeService Connection: " + (isNetdAlive() ? "alive" : "dead"));
         pw.println();
 
-        pw.println("mUserQuotaTracker:");
-        pw.println(mUserQuotaTracker);
-        pw.println("mTransformRecords:");
-        pw.println(mTransformRecords);
-        pw.println("mUdpSocketRecords:");
-        pw.println(mUdpSocketRecords);
-        pw.println("mSpiRecords:");
-        pw.println(mSpiRecords);
+        pw.println("mUserManager:");
+        pw.println(mUserManager);
     }
 }
