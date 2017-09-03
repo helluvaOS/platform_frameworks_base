@@ -17,7 +17,6 @@
 package android.accounts;
 
 import android.Manifest;
-import android.annotation.SystemApi;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -165,17 +164,15 @@ public abstract class AbstractAccountAuthenticator {
             checkBinderPermission();
             try {
                 final Bundle result = AbstractAccountAuthenticator.this.addAccount(
-                    new AccountAuthenticatorResponse(response),
-                        accountType, authTokenType, features, options);
+                        new AccountAuthenticatorResponse(response),
+                            accountType, authTokenType, features, options);
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
                     if (result != null) {
                         result.keySet(); // force it to be unparcelled
                     }
                     Log.v(TAG, "addAccount: result " + AccountManager.sanitizeResult(result));
                 }
-                if (result != null) {
-                    response.onResult(result);
-                }
+                response.onResult(result);
             } catch (Exception e) {
                 handleException(response, "addAccount", accountType, e);
             }
@@ -190,7 +187,7 @@ public abstract class AbstractAccountAuthenticator {
             checkBinderPermission();
             try {
                 final Bundle result = AbstractAccountAuthenticator.this.confirmCredentials(
-                    new AccountAuthenticatorResponse(response), account, options);
+                        new AccountAuthenticatorResponse(response), account, options);
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
                     if (result != null) {
                         result.keySet(); // force it to be unparcelled
@@ -269,8 +266,8 @@ public abstract class AbstractAccountAuthenticator {
             checkBinderPermission();
             try {
                 final Bundle result = AbstractAccountAuthenticator.this.updateCredentials(
-                    new AccountAuthenticatorResponse(response), account,
-                        authTokenType, loginOptions);
+                        new AccountAuthenticatorResponse(response), account,
+                            authTokenType, loginOptions);
                 if (Log.isLoggable(TAG, Log.VERBOSE)) {
                     // Result may be null.
                     if (result != null) {
@@ -294,7 +291,7 @@ public abstract class AbstractAccountAuthenticator {
             checkBinderPermission();
             try {
                 final Bundle result = AbstractAccountAuthenticator.this.editProperties(
-                    new AccountAuthenticatorResponse(response), accountType);
+                        new AccountAuthenticatorResponse(response), accountType);
                 if (result != null) {
                     response.onResult(result);
                 }
@@ -309,7 +306,7 @@ public abstract class AbstractAccountAuthenticator {
             checkBinderPermission();
             try {
                 final Bundle result = AbstractAccountAuthenticator.this.hasFeatures(
-                    new AccountAuthenticatorResponse(response), account, features);
+                        new AccountAuthenticatorResponse(response), account, features);
                 if (result != null) {
                     response.onResult(result);
                 }
@@ -324,7 +321,7 @@ public abstract class AbstractAccountAuthenticator {
             checkBinderPermission();
             try {
                 final Bundle result = AbstractAccountAuthenticator.this.getAccountRemovalAllowed(
-                    new AccountAuthenticatorResponse(response), account);
+                        new AccountAuthenticatorResponse(response), account);
                 if (result != null) {
                     response.onResult(result);
                 }
