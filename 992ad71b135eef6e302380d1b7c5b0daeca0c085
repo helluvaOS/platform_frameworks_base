@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "afa7ec08_d4e34820",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-05T17:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d321829b_0374635e",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "435cb6e4_c18deaea",
         "filename": "core/java/android/net/LinkProperties.java",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-05T15:06:40Z",
       "side": 1,
       "message": "Any reason to have new be the first argument and old be the second? I\u0027d have thought putting the old data first would be more intuitive.",
+      "range": {
+        "startLine": 79,
+        "startChar": 29,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e336728a_4076cc5a",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-05T17:47:35Z",
+      "side": 1,
+      "message": "Swapped. I was modelling the CompareResult class as a prefix subtract operator hence newItems comes first, but that\u0027s just in my head :)",
+      "parentUuid": "435cb6e4_c18deaea",
       "range": {
         "startLine": 79,
         "startChar": 29,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b5467ecb_008667bb",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-05T17:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc57b9df_7e147e5d",
+      "range": {
+        "startLine": 1020,
+        "startChar": 16,
+        "endLine": 1020,
+        "endChar": 34
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d009050_f9992d44",
         "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2017-09-05T15:06:40Z",
       "side": 1,
       "message": "Use the string constructor?\n\n    new LinkAddress(\"10.0.0.2/8\")\n\nalso elsewhere.",
+      "range": {
+        "startLine": 693,
+        "startChar": 30,
+        "endLine": 693,
+        "endChar": 69
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2d1ec52_7e0a1a43",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-05T17:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d009050_f9992d44",
       "range": {
         "startLine": 693,
         "startChar": 30,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "94c72138_2e475a9e",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-05T17:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159d2ca9_0f87db6b",
+      "range": {
+        "startLine": 694,
+        "startChar": 47,
+        "endLine": 694,
+        "endChar": 85
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9c39e50_d20bdbdd",
         "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
         "patchSetId": 4
@@ -134,6 +254,24 @@
     },
     {
       "key": {
+        "uuid": "fd30e464_99ec19a3",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-05T17:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c39e50_d20bdbdd",
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97706882_14b1234e",
         "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
         "patchSetId": 4
@@ -145,6 +283,30 @@
       "writtenOn": "2017-09-05T15:06:40Z",
       "side": 1,
       "message": "I think this might be easier to read if you used \"new ArrayList()\" here. That\u0027s what removed actually ends up being, right? Also elsewhere.",
+      "range": {
+        "startLine": 727,
+        "startChar": 40,
+        "endLine": 727,
+        "endChar": 44
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abfd95fa_6b62e627",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-05T17:47:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97706882_14b1234e",
       "range": {
         "startLine": 727,
         "startChar": 40,
