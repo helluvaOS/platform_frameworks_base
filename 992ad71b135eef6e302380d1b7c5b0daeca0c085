@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d321829b_0374635e",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T15:06:40Z",
+      "side": 1,
+      "message": "Can these be final, or are there users of this class that modify them?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "435cb6e4_c18deaea",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T15:06:40Z",
+      "side": 1,
+      "message": "Any reason to have new be the first argument and old be the second? I\u0027d have thought putting the old data first would be more intuitive.",
+      "range": {
+        "startLine": 79,
+        "startChar": 29,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dc57b9df_7e147e5d",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T15:06:40Z",
+      "side": 1,
+      "message": "Given how unmodifiableList appears to work I don\u0027t think it matters, but the existing code used mLinkAddresses here, and you might want to preserve that like you do elsewhere.",
+      "range": {
+        "startLine": 1020,
+        "startChar": 16,
+        "endLine": 1020,
+        "endChar": 34
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d009050_f9992d44",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T15:06:40Z",
+      "side": 1,
+      "message": "Use the string constructor?\n\n    new LinkAddress(\"10.0.0.2/8\")\n\nalso elsewhere.",
+      "range": {
+        "startLine": 693,
+        "startChar": 30,
+        "endLine": 693,
+        "endChar": 69
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "159d2ca9_0f87db6b",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T15:06:40Z",
+      "side": 1,
+      "message": "Similarly:\n\n    new IpPrefix(\"10.0.0.0/8\")",
+      "range": {
+        "startLine": 694,
+        "startChar": 47,
+        "endLine": 694,
+        "endChar": 85
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c39e50_d20bdbdd",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T15:06:40Z",
+      "side": 1,
+      "message": "Please add one or more IPv6 testcases as well. Appropriate addresses to use might be 2001:db8::1/64 or 2001:db8:cafe:1::2/64.",
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97706882_14b1234e",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T15:06:40Z",
+      "side": 1,
+      "message": "I think this might be easier to read if you used \"new ArrayList()\" here. That\u0027s what removed actually ends up being, right? Also elsewhere.",
+      "range": {
+        "startLine": 727,
+        "startChar": 40,
+        "endLine": 727,
+        "endChar": 44
+      },
+      "revId": "992ad71b135eef6e302380d1b7c5b0daeca0c085",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
