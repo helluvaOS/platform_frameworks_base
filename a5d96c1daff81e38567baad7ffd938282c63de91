@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "706881c1_7044eb34",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4600,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-05T01:10:31Z",
+      "side": 1,
+      "message": "I think we could simplify this code if instead of doing this here, we just ensured that we fix up all LinkProperties on input to ConnectivityService.\n\nBasically, whenever a NetworkAgent gives us LinkProperties, in EVENT_NETWORK_PROPERTIES_CHANGED, just after making our copy of it and assigning it to nai.linkProperties, we\u0027d add any missing directly-connected routes to those if they weren\u0027t already there.\n\nBecause LinkProperties is mutable, and there\u0027s only one input path for them into CS (EVENT_NETWORK_PROPERTIES_CHANGED) which is already a copy made in NetworkAgent, I think this change could just be simplified to:\n\n    case NetworkAgent.EVENT_NETWORK_PROPERTIES_CHANGED: {\n...\n        LinkProperties oldLp \u003d nai.linkProperties;\n        synchronized (nai) {\n            nai.linkProperties \u003d (LinkProperties)msg.obj;\n        }\n        // msg.obj is already a defensive copy.\n        nai.linkProperties.ensureDirectlyConnectedRoutes();\n        if (nai.everConnected) updateLinkProperties(nai, oldLp);\n        break;\n\nwith the following in LinkProperties:\n\n    public void ensureDirectlyConnectedRoutes {\n        for (LinkAddress addr: mLinkAddresses) {\n            addRoute(new RouteInfo(addr, null, mIfaceName));\n        }\n    }\n\n\nThat has the added advantage that when apps get LinkProperties, they see the directly connected routes as well, which I think is good since that\u0027s what the system is actually configuring. Also, when we inspect the LinkProperties using e.g., \"adb shell dumpsys connectivity --short\" we see them too.",
+      "range": {
+        "startLine": 4596,
+        "startChar": 0,
+        "endLine": 4600,
+        "endChar": 25
+      },
+      "revId": "a5d96c1daff81e38567baad7ffd938282c63de91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
