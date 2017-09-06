@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a14f81eb_28ff0b4c",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-06T15:42:12Z",
+      "side": 1,
+      "message": "Can you also add a test that ensureDirectlyConnectedRoutes() doesn\u0027t blow up if the interface name is null?",
+      "range": {
+        "startLine": 737,
+        "startChar": 4,
+        "endLine": 737,
+        "endChar": 5
+      },
+      "revId": "1e347a6b998769bbe5d735e253796a49cacf0537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
