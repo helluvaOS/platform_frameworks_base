@@ -128,6 +128,30 @@
       "revId": "0687833787c53aaafbdff6c5203afef77c0b51c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc18ea92_18a50683",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4632,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-09-06T12:18:13Z",
+      "side": 1,
+      "message": "Yes that\u0027s the intent. Exactly as you said, we don\u0027t touch at all LinkProperties content in this class. However ensureDirectlyConnectedRoutes() is technically a mutating call, so I was wondering if we should not do so that it is done in a single place that we can easily inspect and reason about.\n\nAlternatively, NetworkAgent and IpManager which sends LinkProperties updates to ConnectivityService could be modified to do ensureDirectlyConnectedRoutes themselves. This way ConnectivityService can treat LP as read only has it was always done. This might be a cleaner design.\n\nLorenzo wdyt ?",
+      "parentUuid": "55bf66e0_03881ade",
+      "range": {
+        "startLine": 4631,
+        "startChar": 0,
+        "endLine": 4632,
+        "endChar": 59
+      },
+      "revId": "0687833787c53aaafbdff6c5203afef77c0b51c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
