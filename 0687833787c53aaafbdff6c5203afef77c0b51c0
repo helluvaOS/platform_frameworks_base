@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "892c4727_80f94d14",
+        "filename": "core/java/android/net/LinkProperties.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-06T09:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0daf98f4_3a0d6a19",
+      "revId": "0687833787c53aaafbdff6c5203afef77c0b51c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8e7099_6e34dc67",
         "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1b1da4ef_29961ca4",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-06T09:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c8e7099_6e34dc67",
+      "range": {
+        "startLine": 771,
+        "startChar": 34,
+        "endLine": 771,
+        "endChar": 35
+      },
+      "revId": "0687833787c53aaafbdff6c5203afef77c0b51c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d551c119_911b5d7d",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 6
@@ -53,6 +95,30 @@
       "writtenOn": "2017-09-06T04:33:19Z",
       "side": 1,
       "message": "I wonder if this should not be done at the very top of updateLinkProperties.\n\nThat way it does not need to be done and here, and in handleRegisterNetworkAgent.",
+      "range": {
+        "startLine": 4631,
+        "startChar": 0,
+        "endLine": 4632,
+        "endChar": 59
+      },
+      "revId": "0687833787c53aaafbdff6c5203afef77c0b51c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "55bf66e0_03881ade",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4632,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-06T09:40:32Z",
+      "side": 1,
+      "message": "I thought updateLinkProperties() is meant to update system state to be in sync with the latest LinkProperties so it might be surprising if updateLinkProperties() modifies its input argument LinkProperties. But I\u0027ll leave the decision to Lorenzo.",
+      "parentUuid": "d551c119_911b5d7d",
       "range": {
         "startLine": 4631,
         "startChar": 0,
