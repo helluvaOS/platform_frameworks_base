@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ec82ea6f_1e226fcd",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-06T13:52:49Z",
+      "side": 1,
+      "message": "To make this more realistic, use two IPv6 ranges:\n\n    rmnet2.setInterfaceName(\"rmnet2\");\n    rmnet2.addLinkAddress(new LinkAddress(\"fe80::cafe/64\"));\n    rmnet2.addLinkAddress(new LinkAddress(\"2001:db8::2/64\"));\n    RouteInfo defaultRoute2 \u003d new RouteInfo((IpPrefix) null,\n            NetworkUtils.numericToInetAddress(\"fe80::1\"), rmnet2.getInterfaceName());\n    RouteInfo directRoute2 \u003d ...\n    RouteInfo linkLocalRoute2 \u003d New RouteInfo(new IpPrefix(\"fe80::/64\"), ...)\n\nThis will also check that ensureDirectlyConnectedRoutes supports multiple addresses.",
+      "range": {
+        "startLine": 725,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 93
+      },
+      "revId": "e435dd2f4738d4286e19a0dc9e5bafee2a65391e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9f78246_31764905",
+        "filename": "core/tests/coretests/src/android/net/LinkPropertiesTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-06T13:52:49Z",
+      "side": 1,
+      "message": ":: compresses as many zeros as necessary, so this can just be \"2001:db8::/64\"",
+      "range": {
+        "startLine": 729,
+        "startChar": 60,
+        "endLine": 729,
+        "endChar": 76
+      },
+      "revId": "e435dd2f4738d4286e19a0dc9e5bafee2a65391e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c5eea41_26650f1a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-06T13:52:49Z",
+      "side": 1,
+      "message": "This seems out of place here. Maybe put it where the LinkProperties first enter the system, in registerNetworkAgent?\n\n    enforceConnectivityInternalPermission();\n\n    LinkProperties lp \u003d new LinkProperties(linkProperties);\n    lp.ensureDirectlyConnectedRoutes();\n    ...\n    final NetworkAgentInfo nai \u003d new NetworkAgentInfo(messenger, new AsyncChannel(),\n            new Network(reserveNetId()), new NetworkInfo(networkInfo), lp,\n    ...",
+      "range": {
+        "startLine": 4344,
+        "startChar": 0,
+        "endLine": 4346,
+        "endChar": 9
+      },
+      "revId": "e435dd2f4738d4286e19a0dc9e5bafee2a65391e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

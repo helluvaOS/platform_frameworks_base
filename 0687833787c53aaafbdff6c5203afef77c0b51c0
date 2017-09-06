@@ -152,6 +152,30 @@
       "revId": "0687833787c53aaafbdff6c5203afef77c0b51c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c0e0c48_6655ad7e",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4632,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-06T13:52:49Z",
+      "side": 1,
+      "message": "In the long term hopefully we\u0027ll have IpManager everywhere and there will be no need to do this here.\n\nI\u0027m not sure I like the idea of doing this in updateLinkProperties. Among other things, that\u0027s only called on networks that have entered CONNECTED state at least once. What that means is that if we have a LinkProperties in CS, it\u0027s not guaranteed to have the directly-connected routes unless the network is connected. I think the code would be correct, because when we enter connected state we force apply the current LinkProperties, but I think the result would be harder to follow.\n\nIt would also mean that the LinkProperties seen in dumpsys connectivity and in the registerNetworkAgent log messages are incorrect, possibly causing confusion at debug time.\n\nI think I\u0027d prefer to see this transformation applied as soon as possible, right after the information arrives in CS. That means registerNetworkAgent (not handleRegisterNetworkAgent) and handleUpdateLinkProperties.\n\nYes, there are two ways that the information can get into CS, but once we\u0027ve done that we have the invariant that every LinkProperties object owned by ConnectivityService will have the directly-connected routes applied all the time.",
+      "parentUuid": "bc18ea92_18a50683",
+      "range": {
+        "startLine": 4631,
+        "startChar": 0,
+        "endLine": 4632,
+        "endChar": 59
+      },
+      "revId": "0687833787c53aaafbdff6c5203afef77c0b51c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
