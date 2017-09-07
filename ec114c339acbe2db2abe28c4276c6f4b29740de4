@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3816249_11b19d49",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 3355,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-07T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbde9b57_193177fb",
+      "range": {
+        "startLine": 3355,
+        "startChar": 12,
+        "endLine": 3355,
+        "endChar": 26
+      },
+      "revId": "ec114c339acbe2db2abe28c4276c6f4b29740de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb93da7_bc28f355",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 10
@@ -36,6 +60,30 @@
       "writtenOn": "2017-09-06T23:38:10Z",
       "side": 1,
       "message": "In addition to checking the return value of getLinkProperties() after the fact, would suggest explicitly confirming that the very first callback is correct as well. Something like this might work:\n\n    networkAgent.connect(true);\n    networkCallback.expectCallback(CallbackState.AVAILABLE, networkAgent);\n    networkCallback.expectCallback(CallbackState.NETWORK_CAPABILITIES, networkAgent);\n    CallbackInfo cbi \u003d networkCallback.expectCallback(CallbackState.LINK_PROPERTIES,\n                networkAgent);\n  \n  checkDirectlyConnectedRoutes(cbi.arg, ...)    checkDirectlyConnectedRoutes(mCm.getLinkProperties(networkAgent.getNetwork()), ...",
+      "range": {
+        "startLine": 3369,
+        "startChar": 0,
+        "endLine": 3372,
+        "endChar": 81
+      },
+      "revId": "ec114c339acbe2db2abe28c4276c6f4b29740de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6223493a_3dd6f455",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 3372,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2017-09-07T09:08:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb93da7_bc28f355",
       "range": {
         "startLine": 3369,
         "startChar": 0,
