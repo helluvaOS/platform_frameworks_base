@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5d5f1b1_83009d41",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 3392,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-09-07T09:30:40Z",
+      "side": 1,
+      "message": "mCm.unregisterNetworkCallback(networkCallback);",
+      "range": {
+        "startLine": 3392,
+        "startChar": 4,
+        "endLine": 3392,
+        "endChar": 5
+      },
+      "revId": "102d8fed152eea093c326501b2291535c4c318af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
