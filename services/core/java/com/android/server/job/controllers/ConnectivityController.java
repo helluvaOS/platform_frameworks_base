@@ -99,6 +99,20 @@ public final class ConnectivityController extends StateController implements
         }
     }
 
+    private boolean isConnectionValid(NetworkCapabilities capabilities) {
+        if (capabilities == null) {
+            return false;
+        }
+        boolean captive =
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL);
+        boolean validated =
+                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        if (captive && !validated) {
+            return false;
+        }
+        return true;
+    }
+
     private boolean updateConstraintsSatisfied(JobStatus jobStatus) {
         final int jobUid = jobStatus.getSourceUid();
         final boolean ignoreBlocked = (jobStatus.getFlags() & JobInfo.FLAG_WILL_BE_FOREGROUND) != 0;
@@ -107,8 +121,7 @@ public final class ConnectivityController extends StateController implements
         final NetworkCapabilities capabilities = (network != null)
                 ? mConnManager.getNetworkCapabilities(network) : null;
 
-        final boolean validated = (capabilities != null)
-                && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        final boolean validated = isConnectionValid(capabilities);
         final boolean connected = (info != null) && info.isConnected();
         final boolean connectionUsable = connected && validated;
 
