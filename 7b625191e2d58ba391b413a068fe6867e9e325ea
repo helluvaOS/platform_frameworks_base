@@ -22,6 +22,30 @@
       "revId": "7b625191e2d58ba391b413a068fe6867e9e325ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bea8b5d3_7f89dcf6",
+        "filename": "core/java/android/os/ZygoteProcess.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1038443
+      },
+      "writtenOn": "2017-09-12T14:48:54Z",
+      "side": 0,
+      "message": "yes. I\u0027ve changed it so that everything passed through --runtime-flags now.",
+      "parentUuid": "fb845031_473a4358",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 66
+      },
+      "revId": "7b625191e2d58ba391b413a068fe6867e9e325ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
