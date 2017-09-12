@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb845031_473a4358",
+        "filename": "core/java/android/os/ZygoteProcess.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2017-09-12T14:45:16Z",
+      "side": 0,
+      "message": "maybe i\u0027m being dense, but why did this all go away ? Is it because we were converting this into a command line argument flag here and then converting it back into a masked flag ?",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 66
+      },
+      "revId": "7b625191e2d58ba391b413a068fe6867e9e325ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
