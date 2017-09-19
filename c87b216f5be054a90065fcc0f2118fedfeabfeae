@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49b98193_392520f5",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-09-19T06:48:51Z",
+      "side": 1,
+      "message": "line length here (and below)",
+      "range": {
+        "startLine": 121,
+        "startChar": 110,
+        "endLine": 121,
+        "endChar": 111
+      },
+      "revId": "c87b216f5be054a90065fcc0f2118fedfeabfeae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
