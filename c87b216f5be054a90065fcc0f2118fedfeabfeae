@@ -22,6 +22,30 @@
       "revId": "c87b216f5be054a90065fcc0f2118fedfeabfeae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b48cf61f_c8cf2253",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-09-19T07:11:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49b98193_392520f5",
+      "range": {
+        "startLine": 121,
+        "startChar": 110,
+        "endLine": 121,
+        "endChar": 111
+      },
+      "revId": "c87b216f5be054a90065fcc0f2118fedfeabfeae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
