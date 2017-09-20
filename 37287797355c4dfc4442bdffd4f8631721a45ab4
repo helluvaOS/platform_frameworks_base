@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "5fa951db_8e6f8a8d",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-09-20T05:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34f322d7_7e04b01f",
+      "range": {
+        "startLine": 45,
+        "startChar": 71,
+        "endLine": 45,
+        "endChar": 72
+      },
+      "revId": "37287797355c4dfc4442bdffd4f8631721a45ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "760a9efb_b22d6a87",
         "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "d2e99fd1_7de3df9f",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-09-20T05:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "760a9efb_b22d6a87",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "37287797355c4dfc4442bdffd4f8631721a45ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21a62527_fb2f322d",
         "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
         "patchSetId": 4
@@ -82,6 +130,30 @@
       "writtenOn": "2017-09-20T02:19:00Z",
       "side": 1,
       "message": "I think you should test for exact overwriting behavior by first leaving just 1 value out (write capacity - 1) and making sure \"e\" is still there in first position",
+      "range": {
+        "startLine": 104,
+        "startChar": 26,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "37287797355c4dfc4442bdffd4f8631721a45ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aaf09811_016a2f22",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-09-20T05:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21a62527_fb2f322d",
       "range": {
         "startLine": 104,
         "startChar": 26,
