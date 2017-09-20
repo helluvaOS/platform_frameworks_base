@@ -22,6 +22,30 @@
       "revId": "f17e72a23ffbee208ffb59b098da66167be4ac07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9514a01d_71899fb9",
+        "filename": "core/java/com/android/internal/util/RingBuffer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2017-09-20T02:20:11Z",
+      "side": 1,
+      "message": "Please disregard this comment, it\u0027s left over from last week before I had time to take a real look",
+      "parentUuid": "35bdb15b_38e4aca9",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "f17e72a23ffbee208ffb59b098da66167be4ac07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
