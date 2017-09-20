@@ -195,6 +195,10 @@ public final class ScanRecord {
                 if (length == 0) {
                     break;
                 }
+
+                // If the field would exceed the data, stop parsing
+                if (currentPos + length > scanRecord.length) break;
+
                 // Note the length includes the length of the field type itself.
                 int dataLength = length - 1;
                 // fieldType is unsigned int.
