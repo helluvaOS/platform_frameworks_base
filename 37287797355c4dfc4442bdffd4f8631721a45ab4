@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1e1ad0c_df4fdaf6",
+        "filename": "core/java/com/android/internal/util/RingBuffer.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2017-09-20T02:19:00Z",
+      "side": 1,
+      "message": "As this is meant to be a generic tool available to anyone, I suggest naming it something that makes clear it overwrites data (as opposed to blocking or increasing the size), so as not to confuse it with android.support.v4.util.CircularArray\u003cT\u003e (which implements the size increase strategy).\n\nOverwritingRingBuffer ? BoundedRingBuffer ?",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "37287797355c4dfc4442bdffd4f8631721a45ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34f322d7_7e04b01f",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2017-09-20T02:19:00Z",
+      "side": 1,
+      "message": "Let\u0027s also test a negative value, just in case",
+      "range": {
+        "startLine": 45,
+        "startChar": 71,
+        "endLine": 45,
+        "endChar": 72
+      },
+      "revId": "37287797355c4dfc4442bdffd4f8631721a45ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "760a9efb_b22d6a87",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2017-09-20T02:19:00Z",
+      "side": 1,
+      "message": "capacity",
+      "range": {
+        "startLine": 46,
+        "startChar": 51,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "37287797355c4dfc4442bdffd4f8631721a45ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21a62527_fb2f322d",
+        "filename": "tests/net/java/com/android/internal/util/RingBufferTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2017-09-20T02:19:00Z",
+      "side": 1,
+      "message": "I think you should test for exact overwriting behavior by first leaving just 1 value out (write capacity - 1) and making sure \"e\" is still there in first position",
+      "range": {
+        "startLine": 104,
+        "startChar": 26,
+        "endLine": 104,
+        "endChar": 35
+      },
+      "revId": "37287797355c4dfc4442bdffd4f8631721a45ab4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

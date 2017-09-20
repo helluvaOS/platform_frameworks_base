@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35bdb15b_38e4aca9",
+        "filename": "core/java/com/android/internal/util/RingBuffer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2017-09-20T02:19:00Z",
+      "side": 1,
+      "message": "The name RingBuffer evokes for me something that does not forget about the data falling off its edge ; something like \nandroid.support.v4.util.CircularArray\u003cE\u003e.\n\nMaybe BoundedArrayQueue is more appropriate ?",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "f17e72a23ffbee208ffb59b098da66167be4ac07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
