@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fbfc2d4_c41229e8",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-09-22T22:44:43Z",
+      "side": 0,
+      "message": "is std::string \u0027aligned\u0027 properly?",
+      "range": {
+        "startLine": 1163,
+        "startChar": 24,
+        "endLine": 1163,
+        "endChar": 84
+      },
+      "revId": "8f61ca6480f4598a97b3b1b038ce09a91ef6dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
