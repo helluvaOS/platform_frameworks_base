@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "009df676_4a7137e9",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1155,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-09-25T20:40:09Z",
+      "side": 1,
+      "message": "This is also coincidentally the same path if pollResult internally is \u003c 0 :-(",
+      "range": {
+        "startLine": 1155,
+        "startChar": 8,
+        "endLine": 1155,
+        "endChar": 47
+      },
+      "revId": "9b0c693721968e240841dd0563a2c5c575dbf775",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
