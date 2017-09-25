@@ -22,6 +22,30 @@
       "revId": "8f61ca6480f4598a97b3b1b038ce09a91ef6dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cacc13f_5943e637",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1032276
+      },
+      "writtenOn": "2017-09-25T16:10:26Z",
+      "side": 0,
+      "message": "Answer: no, the allocator does _not_ guarantee alignment, however it is aligned on Android to largest standard type (long long) which will work (and confirmed by rudimentary smoke test).\n\nDo we want to (excuse un-compile-able linguistic license) convert the std::string into aligned POD:\n\nstd::aligned_storage\u003ccontent.length(), sizeof(inotify_event)\u003e::inotify_event[content.length() / sizeof(inotify_event)] buff(std::move(content));\n\nto make sure though?",
+      "parentUuid": "3fbfc2d4_c41229e8",
+      "range": {
+        "startLine": 1163,
+        "startChar": 24,
+        "endLine": 1163,
+        "endChar": 84
+      },
+      "revId": "8f61ca6480f4598a97b3b1b038ce09a91ef6dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
