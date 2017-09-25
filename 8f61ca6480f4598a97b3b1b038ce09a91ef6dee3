@@ -46,6 +46,30 @@
       "revId": "8f61ca6480f4598a97b3b1b038ce09a91ef6dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "86bdb5ba_d59c81c2",
+        "filename": "cmds/bootanimation/BootAnimation.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2017-09-25T16:28:13Z",
+      "side": 0,
+      "message": "I still don\u0027t think ReadFdToString() is a good idea overall as I mentioned on the parent CL.  This just proves to be another example where the operation isn\u0027t as cut and dry as poll() followed by read() on a string, since as you point out, alignment would become an issue.\n\nI\u0027m not sure the aligned_storage\u003c\u003e would be the right idea either.  It doesn\u0027t save us from any copy\u0027ing even with the std::move() since by definition we\u0027ll always need to do a copy if we\u0027re moving data from an unaligned address to an aligned one.",
+      "parentUuid": "5cacc13f_5943e637",
+      "range": {
+        "startLine": 1163,
+        "startChar": 24,
+        "endLine": 1163,
+        "endChar": 84
+      },
+      "revId": "8f61ca6480f4598a97b3b1b038ce09a91ef6dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
