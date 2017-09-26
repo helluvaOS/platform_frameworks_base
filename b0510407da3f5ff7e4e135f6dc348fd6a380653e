@@ -22,6 +22,30 @@
       "revId": "b0510407da3f5ff7e4e135f6dc348fd6a380653e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "baf3198b_1e239bdf",
+        "filename": "services/core/java/com/android/server/connectivity/IpConnectivityMetrics.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1107893
+      },
+      "writtenOn": "2017-09-26T05:14:56Z",
+      "side": 0,
+      "message": "Reverted. That went away by mistake when I added the comment.",
+      "parentUuid": "d3de9d56_0d13d6f5",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "b0510407da3f5ff7e4e135f6dc348fd6a380653e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
