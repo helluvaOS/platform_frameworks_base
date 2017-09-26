@@ -6104,6 +6104,11 @@ public class PackageParser {
             return applicationInfo.isUpdatedSystemApp();
         }
 
+        /** @hide */
+        public boolean isExternal() {
+            return applicationInfo.isExternal();
+        }
+
         /**
          * @hide
          */

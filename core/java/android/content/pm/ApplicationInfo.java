@@ -1436,6 +1436,11 @@ public class ApplicationInfo extends PackageItemInfo implements Parcelable {
     public boolean isInternal() {
         return (flags & ApplicationInfo.FLAG_EXTERNAL_STORAGE) == 0;
     }
+    
+    /** @hide */
+    public boolean isExternal() {
+        return (flags & ApplicationInfo.FLAG_EXTERNAL_STORAGE) != 0;
+    }
 
     /** @hide */
     public boolean isExternalAsec() {

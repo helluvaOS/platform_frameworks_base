@@ -23,13 +23,15 @@ import android.content.pm.UserInfo;
 import android.service.pm.PackageProto;
 import android.util.proto.ProtoOutputStream;
 
+import com.android.server.pm.permission.PermissionsState;
+
 import java.io.File;
 import java.util.List;
 
 /**
  * Settings data for a particular package we know about.
  */
-final class PackageSetting extends PackageSettingBase {
+public final class PackageSetting extends PackageSettingBase {
     int appId;
     PackageParser.Package pkg;
     /**
@@ -103,6 +105,7 @@ final class PackageSetting extends PackageSettingBase {
         sharedUserId = orig.sharedUserId;
     }
 
+    @Override
     public PermissionsState getPermissionsState() {
         return (sharedUser != null)
                 ? sharedUser.getPermissionsState()
@@ -130,6 +133,10 @@ final class PackageSetting extends PackageSettingBase {
             return isSystem();
         }
         return true;
+    }
+
+    public boolean isExternal() {
+        return (pkgFlags & ApplicationInfo.FLAG_EXTERNAL_STORAGE) != 0;
     }
 
     public void writeToProto(ProtoOutputStream proto, long fieldId, List<UserInfo> users) {

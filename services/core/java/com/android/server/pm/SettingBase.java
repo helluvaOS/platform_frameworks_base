@@ -18,7 +18,9 @@ package com.android.server.pm;
 
 import android.content.pm.ApplicationInfo;
 
-abstract class SettingBase {
+import com.android.server.pm.permission.PermissionsState;
+
+public abstract class SettingBase {
     int pkgFlags;
     int pkgPrivateFlags;
 
