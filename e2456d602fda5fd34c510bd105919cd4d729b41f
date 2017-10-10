@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18c54987_31edb904",
+        "filename": "core/java/com/android/internal/os/LoggingPrintStream.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1041833
+      },
+      "writtenOn": "2017-10-10T16:14:16Z",
+      "side": 1,
+      "message": "Seeking guidance. There\u0027s an @hide here, but it seemed prudent to document that it is public for testing.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 69
+      },
+      "revId": "e2456d602fda5fd34c510bd105919cd4d729b41f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
