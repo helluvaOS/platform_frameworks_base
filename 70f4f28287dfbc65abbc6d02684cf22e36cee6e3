@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "047ae902_5ebb7b51",
+        "filename": "core/jni/android_os_HwBinder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2017-10-23T08:20:20Z",
+      "side": 1,
+      "message": "need to rebase this as well and make it actually respect the value -- bad cherry pick",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 0
+      },
+      "revId": "70f4f28287dfbc65abbc6d02684cf22e36cee6e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
