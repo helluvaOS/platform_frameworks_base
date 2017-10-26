@@ -22,6 +22,30 @@
       "revId": "3c849d2631b49902f1d3bbd6c19696bce8ebba0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b94edb2b_1cbef62c",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1175698
+      },
+      "writtenOn": "2017-10-26T03:51:03Z",
+      "side": 1,
+      "message": "http://androidxref.com/8.0.0_r4/xref/packages/apps/Dialer/java/com/android/voicemail/impl/OmtpVvmCarrierConfigHelper.java#110\n\nHere even though telephonyManager is created using phoneAccountHandle. The method getSimOperator is returning default sub\u0027s mccmnc.\nBecause of this wrong carrierConfig is loaded and sms is sent on both subs.\n\n\nhttp://androidxref.com/8.0.0_r4/xref/frameworks/base/telephony/java/android/telephony/TelephonyManager.java#2082\n\n2082    public String getSimOperator() {\n2083        return getSimOperatorNumeric();\n2084    }\n\ngetSimOperatorNumeric() in turn is returning for default sub instead of returning for mSubId for which this TelephonyManager object is created.",
+      "parentUuid": "b913d974_caf637b9",
+      "range": {
+        "startLine": 2118,
+        "startChar": 2,
+        "endLine": 2118,
+        "endChar": 27
+      },
+      "revId": "3c849d2631b49902f1d3bbd6c19696bce8ebba0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
