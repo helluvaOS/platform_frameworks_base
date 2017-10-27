@@ -46,6 +46,30 @@
       "revId": "3c849d2631b49902f1d3bbd6c19696bce8ebba0d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a599b60d_9474f24f",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2118,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-10-27T21:28:10Z",
+      "side": 1,
+      "message": "Is this mean the SMS will be sent twice if the telephonyManager.getSimOperatorNumeric returns mSubId? Could you please figure out the code that send this SMS?",
+      "parentUuid": "b94edb2b_1cbef62c",
+      "range": {
+        "startLine": 2118,
+        "startChar": 2,
+        "endLine": 2118,
+        "endChar": 27
+      },
+      "revId": "3c849d2631b49902f1d3bbd6c19696bce8ebba0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
