@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ec465c4_5d3dd9e9",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 9161,
+      "author": {
+        "id": 1161323
+      },
+      "writtenOn": "2017-10-27T14:13:49Z",
+      "side": 1,
+      "message": "I think this comment should be expanded to note that the default value is treated as \"enabled\", which is highly unusual.",
+      "revId": "c8125893b1806585cee2ee97bad0fd2834d683dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
