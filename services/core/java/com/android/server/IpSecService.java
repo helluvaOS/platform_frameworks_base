@@ -47,18 +47,16 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.util.Slog;
 import android.util.SparseArray;
-
 import com.android.internal.annotations.GuardedBy;
 import com.android.internal.annotations.VisibleForTesting;
-
 import java.io.FileDescriptor;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import libcore.io.IoUtils;
 
 /** @hide */
@@ -863,8 +861,7 @@ public class IpSecService extends IIpSecService.Stub {
                 break;
             case IpSecTransform.ENCAP_ESPINUDP:
             case IpSecTransform.ENCAP_ESPINUDP_NON_IKE:
-                if (mUdpSocketRecords.getAndCheckOwner(
-                            config.getEncapSocketResourceId()) == null) {
+                if (mUdpSocketRecords.getAndCheckOwner(config.getEncapSocketResourceId()) == null) {
                     throw new IllegalStateException(
                             "No Encapsulation socket for Resource Id: "
                                     + config.getEncapSocketResourceId());
@@ -1026,10 +1023,23 @@ public class IpSecService extends IIpSecService.Stub {
     public void removeTransportModeTransform(ParcelFileDescriptor socket, int resourceId)
             throws RemoteException {
         try {
-            mSrvConfig
-                    .getNetdInstance()
-                    .ipSecRemoveTransportModeTransform(socket.getFileDescriptor());
+            InetAddress addr =
+                    ((InetSocketAddress) Os.getsockname(socket.getFileDescriptor())).getAddress();
+            for (int direction : DIRECTIONS) {
+                mSrvConfig
+                        .getNetdInstance()
+                        .ipSecApplyTransportModeTransform(
+                                socket.getFileDescriptor(),
+                                0,
+                                direction,
+                                (addr instanceof Inet4Address) ? "0.0.0.0" : "::",
+                                (addr instanceof Inet4Address) ? "0.0.0.0" : "::",
+                                0);
+            }
         } catch (ServiceSpecificException e) {
+            // FIXME: get the error code and throw is at an IOException from Service Specific
+            // Exception
+        } catch (ErrnoException e) {
             // FIXME: get the error code and throw is at an IOException from Errno Exception
         }
     }
