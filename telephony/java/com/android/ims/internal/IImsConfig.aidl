@@ -120,4 +120,12 @@ interface IImsConfig {
      * @throws ImsException if calling the IMS service results in an error.
      */
      oneway void setVideoQuality(int quality, ImsConfigListener listener);
+
+    /**
+     * Triggers to update ImsConfig values.
+     *
+     * @return void
+     * @throws ImsException if calling the IMS service results in an error.
+     */
+     oneway void updateImsConfig();
 }
