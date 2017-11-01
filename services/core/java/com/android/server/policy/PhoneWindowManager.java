@@ -3659,6 +3659,15 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                 msg.sendToTarget();
             }
             return -1;
+        } else if (keyCode == KeyEvent.KEYCODE_NETFLIX) {
+            if(down && repeatCount == 0) {
+                Intent intent = new Intent();
+                intent.setAction("com.netflix.ninja.intent.action.NETFLIX_KEY");
+                intent.setPackage("com.netflix.ninja");
+                intent.addFlags(Intent.FLAG_INCLUDE_STOPPED_PACKAGES);
+                mContext.sendBroadcast(intent, "com.netflix.ninja.permission.NETFLIX_KEY");
+                return -1;
+            }
         }
 
         // Toggle Caps Lock on META-ALT.

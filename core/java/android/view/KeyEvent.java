@@ -808,7 +808,14 @@ public class KeyEvent extends InputEvent implements Parcelable {
      * @hide */
     public static final int KEYCODE_ALL_APPS = 284;
 
-    private static final int LAST_KEYCODE = KEYCODE_ALL_APPS;
+    /** Key code constant: Netflix key.
+     * On TV remotes, corresponds to the Netflix key.
+     * @hide
+     */
+    public static final int KEYCODE_NETFLIX                       = 285;
+
+    private static final int LAST_KEYCODE = KEYCODE_NETFLIX;
+    // MStar Android Patch End
 
     // NOTE: If you add a new keycode here you must also add it to:
     //  isSystem()
