@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9745a150_99eac6ae",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2017-11-06T20:41:21Z",
+      "side": 1,
+      "message": "You can use String#contains https://docs.oracle.com/javase/7/docs/api/java/lang/String.html#contains(java.lang.CharSequence)\n\nif (!address.contains(\u0027+\u0027) \u0026\u0026 filteredAddr !\u003d null) {",
+      "range": {
+        "startLine": 206,
+        "startChar": 12,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "1bcfe64a558abb0b550e33410dad5613609817f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e51ccb1_446c2d04",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2017-11-06T20:41:21Z",
+      "side": 1,
+      "message": "if (address.contains(\u0027@\u0027)) {",
+      "range": {
+        "startLine": 215,
+        "startChar": 16,
+        "endLine": 215,
+        "endChar": 42
+      },
+      "revId": "1bcfe64a558abb0b550e33410dad5613609817f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19f670d8_74dcadc5",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2017-11-06T20:41:21Z",
+      "side": 1,
+      "message": "Same thing,\n\nelse if (address.contains(\u0027+\u0027)) {",
+      "range": {
+        "startLine": 218,
+        "startChar": 23,
+        "endLine": 218,
+        "endChar": 43
+      },
+      "revId": "1bcfe64a558abb0b550e33410dad5613609817f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
