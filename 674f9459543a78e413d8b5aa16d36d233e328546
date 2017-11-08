@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e17ef26_5587ec96",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2017-11-08T05:11:56Z",
+      "side": 1,
+      "message": "TON_INTERNATIONAL_OR_IP",
+      "range": {
+        "startLine": 226,
+        "startChar": 27,
+        "endLine": 226,
+        "endChar": 44
+      },
+      "revId": "674f9459543a78e413d8b5aa16d36d233e328546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c971699d_1a579a70",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2017-11-08T05:11:56Z",
+      "side": 1,
+      "message": "If (address.contains(\"+\")) \u003d\u003d true, I think we have to use the filteredAddr in line#206 instead of filterWhitespace(address).\nAnd \u0027+\u0027 will be removed after filterNumericSugar() but it\u0027s ok because of ton\u003dInternational.",
+      "range": {
+        "startLine": 229,
+        "startChar": 51,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "674f9459543a78e413d8b5aa16d36d233e328546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
