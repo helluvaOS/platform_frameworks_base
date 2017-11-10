@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d990e08a_0e4dd4ca",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-11-10T01:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2bb4f0_23c76911",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 10
+      },
+      "revId": "d6e56c84d55d72778b326e8cc1329aee06d4526c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b951fc24_7b28f311",
         "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fd85b328_df336294",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-11-10T01:43:50Z",
+      "side": 1,
+      "message": "If filteredAddr is null, we will use DIGIT_MODE_8BIT_CHAR that supports non-numeric characters. if UserData.stringToAscii(filteredAddr) can\u0027t convert the address, it will return null and we do nothing then.",
+      "parentUuid": "b951fc24_7b28f311",
+      "range": {
+        "startLine": 207,
+        "startChar": 38,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "d6e56c84d55d72778b326e8cc1329aee06d4526c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aea775da_a525d29a",
         "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2017-11-07T18:13:42Z",
       "side": 1,
       "message": "digit",
+      "range": {
+        "startLine": 222,
+        "startChar": 19,
+        "endLine": 222,
+        "endChar": 26
+      },
+      "revId": "d6e56c84d55d72778b326e8cc1329aee06d4526c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e1b49bc_33d9eb26",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-11-10T01:43:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea775da_a525d29a",
       "range": {
         "startLine": 222,
         "startChar": 19,

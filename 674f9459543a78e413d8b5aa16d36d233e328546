@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa973aa8_b7fb0c4a",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-11-10T01:43:50Z",
+      "side": 1,
+      "message": "Actually, they have the same value, and the table 2.7.1.3.2.4-2 of 3GPP2 C.S005-D does not have internaltional_or_ip. But I can change back to TON_INTERNATIONAL_OR_IP.",
+      "parentUuid": "2e17ef26_5587ec96",
+      "range": {
+        "startLine": 226,
+        "startChar": 27,
+        "endLine": 226,
+        "endChar": 44
+      },
+      "revId": "674f9459543a78e413d8b5aa16d36d233e328546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c971699d_1a579a70",
         "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-08T05:11:56Z",
       "side": 1,
       "message": "If (address.contains(\"+\")) \u003d\u003d true, I think we have to use the filteredAddr in line#206 instead of filterWhitespace(address).\nAnd \u0027+\u0027 will be removed after filterNumericSugar() but it\u0027s ok because of ton\u003dInternational.",
+      "range": {
+        "startLine": 229,
+        "startChar": 51,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "674f9459543a78e413d8b5aa16d36d233e328546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf4706a_77b1a423",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-11-10T01:43:50Z",
+      "side": 1,
+      "message": "You are right, in the spec A.S0014-C 4.2.40 states: \"Prefix or escape digits shall not be included\" Thanks!",
+      "parentUuid": "c971699d_1a579a70",
       "range": {
         "startLine": 229,
         "startChar": 51,
