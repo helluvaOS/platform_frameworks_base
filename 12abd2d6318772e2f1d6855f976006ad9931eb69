@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bbec0e55_9e82b182",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2017-11-10T02:02:09Z",
+      "side": 1,
+      "message": "if (address.contains(\"+\")) and addr.digitMode \u003d DIGIT_MODE_8BIT_CHAR;, then UserData.stringToAscii(filteredAddr) should be used",
+      "range": {
+        "startLine": 215,
+        "startChar": 34,
+        "endLine": 215,
+        "endChar": 63
+      },
+      "revId": "12abd2d6318772e2f1d6855f976006ad9931eb69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
