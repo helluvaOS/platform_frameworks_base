@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef1a1cc9_11a8e085",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-11-10T07:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3cc8fec_6d3a7ca6",
+      "range": {
+        "startLine": 220,
+        "startChar": 39,
+        "endLine": 220,
+        "endChar": 45
+      },
+      "revId": "fe9b225f80803b134250c9d0ad9ca63cb33f413a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc3477b_823211e5",
         "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2017-11-10T05:49:26Z",
       "side": 1,
       "message": "No need to set it again. Line#213",
+      "range": {
+        "startLine": 226,
+        "startChar": 53,
+        "endLine": 226,
+        "endChar": 54
+      },
+      "revId": "fe9b225f80803b134250c9d0ad9ca63cb33f413a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "207ee3fd_191cb40d",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-11-10T07:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc3477b_823211e5",
       "range": {
         "startLine": 226,
         "startChar": 53,
