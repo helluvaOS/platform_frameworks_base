@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00f1c968_b77e0486",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2017-11-10T07:43:44Z",
+      "side": 1,
+      "message": "If we move addr.ton \u003d TON_INTERNATIONAL_OR_IP to line#215, IP also can be handled.",
+      "range": {
+        "startLine": 224,
+        "startChar": 46,
+        "endLine": 224,
+        "endChar": 49
+      },
+      "revId": "77d7eff9d9729bbc957396fd199fef9279ab9ba1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
