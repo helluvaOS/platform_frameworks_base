@@ -94,6 +94,30 @@
       "revId": "70b600d45683b574104d10198da9bce49aa6be23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d09bde_7c8b209b",
+        "filename": "core/java/android/app/SharedPreferencesImpl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1041833
+      },
+      "writtenOn": "2017-11-22T22:24:33Z",
+      "side": 1,
+      "message": "As mentioned, yes, only field and method annotations are actually analyzed by the checkers I know. :-(",
+      "parentUuid": "db7b622e_97bf220b",
+      "range": {
+        "startLine": 219,
+        "startChar": 12,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "70b600d45683b574104d10198da9bce49aa6be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
