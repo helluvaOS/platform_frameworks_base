@@ -70,6 +70,30 @@
       "revId": "70b600d45683b574104d10198da9bce49aa6be23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db7b622e_97bf220b",
+        "filename": "core/java/android/app/SharedPreferencesImpl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1084818
+      },
+      "writtenOn": "2017-11-22T22:12:10Z",
+      "side": 1,
+      "message": "I see. I thought it was a method annotation. I have never seen anyone use guardedby quite this way.\n\nI\u0027ve only seen people put it on fields.",
+      "parentUuid": "1d615ffa_fe4f9dec",
+      "range": {
+        "startLine": 219,
+        "startChar": 12,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "70b600d45683b574104d10198da9bce49aa6be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
