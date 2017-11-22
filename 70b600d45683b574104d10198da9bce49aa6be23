@@ -46,6 +46,30 @@
       "revId": "70b600d45683b574104d10198da9bce49aa6be23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d615ffa_fe4f9dec",
+        "filename": "core/java/android/app/SharedPreferencesImpl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1041833
+      },
+      "writtenOn": "2017-11-22T17:16:22Z",
+      "side": 1,
+      "message": "It\u0027s a type annotation, however GuardedBy checkers do *not* handle type annotations, AFAIK (and you can\u0027t annotate local variable types with GuardedBy). So this is for documentation purposes, only. :-(\n\n+irogers +cushon\n\n\nHowever, I don\u0027t understand. getString does a synchronized(mLock) before accessing the map, just as before.",
+      "parentUuid": "f502d4e8_e2e402d8",
+      "range": {
+        "startLine": 219,
+        "startChar": 12,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "70b600d45683b574104d10198da9bce49aa6be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
