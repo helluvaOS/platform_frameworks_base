@@ -22,6 +22,30 @@
       "revId": "70b600d45683b574104d10198da9bce49aa6be23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f502d4e8_e2e402d8",
+        "filename": "core/java/android/app/SharedPreferencesImpl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1084818
+      },
+      "writtenOn": "2017-11-22T16:59:56Z",
+      "side": 1,
+      "message": "What does guardedBy mean in this case? I appears that e.g. getString does not do any locking.",
+      "parentUuid": "3a59aee2_97d3b1f1",
+      "range": {
+        "startLine": 219,
+        "startChar": 12,
+        "endLine": 219,
+        "endChar": 31
+      },
+      "revId": "70b600d45683b574104d10198da9bce49aa6be23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
