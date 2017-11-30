@@ -46,6 +46,30 @@
       "revId": "6dabb40ae352c57571f23a04716bd4045a8e50ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b677344_c61be399",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/CdmaSmsAddress.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2017-11-30T01:03:41Z",
+      "side": 1,
+      "message": "I think Patch Set 8 can support IP address anyway.",
+      "parentUuid": "f99bc3e2_48525652",
+      "range": {
+        "startLine": 226,
+        "startChar": 12,
+        "endLine": 226,
+        "endChar": 13
+      },
+      "revId": "6dabb40ae352c57571f23a04716bd4045a8e50ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
