@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7a6162b_88d68363",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/datetime/ZoneGetter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2017-12-04T13:48:28Z",
+      "side": 1,
+      "message": "This is in a try (resource) {} block so close() will be called automatically.",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 21
+      },
+      "revId": "f8c183e279663e15482751e0552e1720930d1936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
