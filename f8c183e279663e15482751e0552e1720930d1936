@@ -22,6 +22,30 @@
       "revId": "f8c183e279663e15482751e0552e1720930d1936",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f64959e_5839e9d7",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/datetime/ZoneGetter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1143183
+      },
+      "writtenOn": "2017-12-04T16:48:32Z",
+      "side": 1,
+      "message": "Oh, i found that XmlResourceParser implements AutoCloseable. Sorry for the carelessness.",
+      "parentUuid": "b7a6162b_88d68363",
+      "range": {
+        "startLine": 174,
+        "startChar": 16,
+        "endLine": 174,
+        "endChar": 21
+      },
+      "revId": "f8c183e279663e15482751e0552e1720930d1936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
