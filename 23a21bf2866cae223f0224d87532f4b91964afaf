@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "612e14da_b9cd0f37",
+        "filename": "packages/SettingsLib/res/values/strings.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1214924
+      },
+      "writtenOn": "2017-12-08T20:15:28Z",
+      "side": 1,
+      "message": "Do we still need this old string now that you\u0027re switching to the new one?",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 82
+      },
+      "revId": "23a21bf2866cae223f0224d87532f4b91964afaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
