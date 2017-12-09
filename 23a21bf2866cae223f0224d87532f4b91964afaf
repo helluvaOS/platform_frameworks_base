@@ -22,6 +22,30 @@
       "revId": "23a21bf2866cae223f0224d87532f4b91964afaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e44476f_6dccc499",
+        "filename": "packages/SettingsLib/res/values/strings.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2017-12-09T08:02:59Z",
+      "side": 1,
+      "message": "We don\u0027t. Should I remove them in the same CL and do I need to remove them from all languages?",
+      "parentUuid": "612e14da_b9cd0f37",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 82
+      },
+      "revId": "23a21bf2866cae223f0224d87532f4b91964afaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
