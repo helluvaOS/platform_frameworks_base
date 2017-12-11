@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcfb25dd_817c642c",
+        "filename": "telephony/java/com/android/internal/telephony/RILConstants.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2017-12-11T21:50:11Z",
+      "side": 1,
+      "message": "Why we use the telephonyProperty as the default prefered_network_mode?",
+      "range": {
+        "startLine": 164,
+        "startChar": 33,
+        "endLine": 165,
+        "endChar": 88
+      },
+      "revId": "3e0c25b15611376ee0378894cd019f95742270f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
