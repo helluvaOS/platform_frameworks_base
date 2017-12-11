@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8d34c35_c35199da",
+        "filename": "services/core/java/com/android/server/NativeDaemonConnector.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-12-11T06:42:22Z",
+      "side": 1,
+      "message": "Any reason to not just check shuttingDown() twice, once before listenToSocket() and once inside the Exception block (no need to sleep for 5 seconds if we\u0027re shutting down, ne?).\n\nI\u0027m basically wondering if we can rewrite the run() method something like:\n\n    public void run() {\n        mCallbackHandler \u003d new Handler(mLooper, this);\n\n        while (true) {\n            if (shuttingDown()) break;\n\n            try {\n                listenToSocket();\n            } catch (Exception e) {\n                loge(...);\n                if (shuttingDown()) break;\n                SystemClock.sleep(5000);\n            }\n        }\n    }",
+      "range": {
+        "startLine": 136,
+        "startChar": 21,
+        "endLine": 136,
+        "endChar": 22
+      },
+      "revId": "31081921991aa343d9d8532f7a8322fc468a8c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f547013_426e5b3f",
+        "filename": "services/core/java/com/android/server/NativeDaemonConnector.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2017-12-11T06:42:22Z",
+      "side": 1,
+      "message": "This might make a nice separate method, e.g.\n\n    private static boolean shuttingDown() {\n        ...\n    }",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 64
+      },
+      "revId": "31081921991aa343d9d8532f7a8322fc468a8c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
