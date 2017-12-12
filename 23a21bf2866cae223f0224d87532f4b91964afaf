@@ -46,6 +46,30 @@
       "revId": "23a21bf2866cae223f0224d87532f4b91964afaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c691a44_903abeaa",
+        "filename": "packages/SettingsLib/res/values/strings.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1214924
+      },
+      "writtenOn": "2017-12-12T18:45:04Z",
+      "side": 1,
+      "message": "I asked Fan about this - we can remove just the string here, and at the next translation run all the translations will be removed. \n\nNote that settingslib is used by more than just settings (I\u0027m pretty sure auto and watch code uses some stuff from here, and tv may as well), so just make sure to double-check that the string isn\u0027t used anywhere else.",
+      "parentUuid": "5e44476f_6dccc499",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 82
+      },
+      "revId": "23a21bf2866cae223f0224d87532f4b91964afaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
