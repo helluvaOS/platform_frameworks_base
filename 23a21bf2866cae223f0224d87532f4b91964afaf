@@ -70,6 +70,30 @@
       "revId": "23a21bf2866cae223f0224d87532f4b91964afaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553e2966_7bd3558d",
+        "filename": "packages/SettingsLib/res/values/strings.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2017-12-17T02:53:45Z",
+      "side": 1,
+      "message": "Thanks for checking on this. I\u0027ll remove them in the next patch.",
+      "parentUuid": "6c691a44_903abeaa",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 82
+      },
+      "revId": "23a21bf2866cae223f0224d87532f4b91964afaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
