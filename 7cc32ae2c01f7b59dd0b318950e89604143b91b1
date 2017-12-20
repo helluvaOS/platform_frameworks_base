@@ -70,6 +70,30 @@
       "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01e76e81_bfb74824",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2017-12-20T18:34:54Z",
+      "side": 1,
+      "message": "That just adds one more case and throws a remote exception at the end anyway. The point of not trying to fully fix the exceptions was to avoid scope creep. The mismatched AF in the socket causes EINVAL (which we were dropping on the floor), hence fixing EINVAL and leaving the rest for future.",
+      "parentUuid": "0646759a_9ef61948",
+      "range": {
+        "startLine": 1019,
+        "startChar": 26,
+        "endLine": 1019,
+        "endChar": 41
+      },
+      "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
