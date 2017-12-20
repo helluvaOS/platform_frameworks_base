@@ -46,6 +46,30 @@
       "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0646759a_9ef61948",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-12-20T05:15:50Z",
+      "side": 1,
+      "message": "Pretty much anything except RemoteException is fine by me. The obvious candidates being IllegalState and IllegalArgument. Anything wrong with the following?\n\n    if (e.errorCode \u003d\u003d EINVAL) {\n        throw new IllegalArgumentException(e.toString());\n    } else if (e.errorCode \u003d\u003d ENOSYS) {\n        ...\n    } else {\n        throw new RemoteException(e.toString());\n    }",
+      "parentUuid": "354f4276_88353195",
+      "range": {
+        "startLine": 1019,
+        "startChar": 26,
+        "endLine": 1019,
+        "endChar": 41
+      },
+      "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
