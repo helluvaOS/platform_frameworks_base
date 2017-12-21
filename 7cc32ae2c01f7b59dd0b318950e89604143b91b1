@@ -94,6 +94,30 @@
       "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a067a63e_084c539b",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2017-12-21T05:53:35Z",
+      "side": 1,
+      "message": "Oops. Yes, sorry, that was a bad suggestion.\n\nWhat I meant was - in general we should never throw RemoteException in any other case than a binder transport failure. https://groups.google.com/a/google.com/d/msg/android-chatty-eng/_PIgCqKWFhc/4DVzTCWUCgAJ\n\nISE and IAE are two such exceptions that could be used here. If you want to pass some more detail to the caller, I think you also just not catch the SSE, since it\u0027s parcelable and unchecked.",
+      "parentUuid": "01e76e81_bfb74824",
+      "range": {
+        "startLine": 1019,
+        "startChar": 26,
+        "endLine": 1019,
+        "endChar": 41
+      },
+      "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
