@@ -118,6 +118,30 @@
       "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d663075_188989ca",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1019,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2017-12-21T18:09:05Z",
+      "side": 1,
+      "message": "I think that\u0027s a solid plan for now... we can re-throw SSE to at least ensure we don\u0027t lose info. We still have cleanup work to do here.",
+      "parentUuid": "a067a63e_084c539b",
+      "range": {
+        "startLine": 1019,
+        "startChar": 26,
+        "endLine": 1019,
+        "endChar": 41
+      },
+      "revId": "7cc32ae2c01f7b59dd0b318950e89604143b91b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
