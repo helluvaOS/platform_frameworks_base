@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "036a1d5b_614009c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2018-01-03T02:30:16Z",
+      "side": 1,
+      "message": "jsharkey@ changed the API generating tool so only one corresponding txt will be updated.",
+      "parentUuid": "cbebad3d_49f2cd9e",
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca628340_92c9d972",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 1
