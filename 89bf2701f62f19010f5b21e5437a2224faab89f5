@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "2f4268cd_c402bed5",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2018-01-03T02:34:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca628340_92c9d972",
+      "range": {
+        "startLine": 1216,
+        "startChar": 25,
+        "endLine": 1216,
+        "endChar": 48
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "602a7b81_c37da348",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 1
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "9810b006_6bdc40fb",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2018-01-03T02:34:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "602a7b81_c37da348",
+      "range": {
+        "startLine": 1216,
+        "startChar": 80,
+        "endLine": 1218,
+        "endChar": 66
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7735318a_8cab8010",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 1
@@ -94,6 +142,30 @@
       "writtenOn": "2018-01-03T02:15:36Z",
       "side": 1,
       "message": "nit: unless this distinction is official, it seems like we should be consistent with identity vs. identification in these two functions.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 32,
+        "endLine": 1226,
+        "endChar": 46
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2613e8d3_a43cdf0e",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2018-01-03T02:34:11Z",
+      "side": 1,
+      "message": "great catch. I think the official term is identification.",
+      "parentUuid": "7735318a_8cab8010",
       "range": {
         "startLine": 1226,
         "startChar": 32,
