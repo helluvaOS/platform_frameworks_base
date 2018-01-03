@@ -57,6 +57,7 @@ import static android.provider.Settings.Global.NETSTATS_UID_TAG_BUCKET_DURATION;
 import static android.provider.Settings.Global.NETSTATS_UID_TAG_DELETE_AGE;
 import static android.provider.Settings.Global.NETSTATS_UID_TAG_PERSIST_BYTES;
 import static android.provider.Settings.Global.NETSTATS_UID_TAG_ROTATE_AGE;
+import static android.provider.Settings.Global.NETSTATS_USE_BPF;
 import static android.text.format.DateUtils.DAY_IN_MILLIS;
 import static android.text.format.DateUtils.HOUR_IN_MILLIS;
 import static android.text.format.DateUtils.MINUTE_IN_MILLIS;
@@ -890,22 +891,25 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
 
     @Override
     public long getUidStats(int uid, int type) {
-        return nativeGetUidStat(uid, type, mHasBpfKernelSupport);
+        return nativeGetUidStat(uid, type, checkBpfStatsEnable());
     }
 
     @Override
     public long getIfaceStats(String iface, int type) {
-        return nativeGetIfaceStat(iface, type, mHasBpfKernelSupport);
+        return nativeGetIfaceStat(iface, type, checkBpfStatsEnable());
     }
 
     @Override
     public long getTotalStats(int type) {
-        return nativeGetTotalStat(type, mHasBpfKernelSupport);
+        return nativeGetTotalStat(type, checkBpfStatsEnable());
     }
 
     @Override
     public boolean checkBpfStatsEnable() {
-        return mHasBpfKernelSupport;
+        return mHasBpfKernelSupport
+            && (Settings.Global.getInt(
+                    mContext.getContentResolver(), Settings.Global.NETSTATS_USE_BPF, 0)
+                   == 1);
     }
 
     /**

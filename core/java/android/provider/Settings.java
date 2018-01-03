@@ -8078,6 +8078,8 @@ public final class Settings {
        public static final String NETSTATS_UID_TAG_ROTATE_AGE = "netstats_uid_tag_rotate_age";
        /** {@hide} */
        public static final String NETSTATS_UID_TAG_DELETE_AGE = "netstats_uid_tag_delete_age";
+        /** @hide */
+        public static final String NETSTATS_USE_BPF = "netstats_use_bpf";
 
        /**
         * User preference for which network(s) should be used. Only the
