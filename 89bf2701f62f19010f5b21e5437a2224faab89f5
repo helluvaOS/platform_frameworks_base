@@ -84,6 +84,29 @@
     },
     {
       "key": {
+        "uuid": "81f3b28b_15f96108",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-03T02:34:45Z",
+      "side": 1,
+      "message": "This whole thing can be:\n\nGet the 16-bit CDMA NID (Network Identification Number). The format is specified in 3gpp2 CS.XYZ.\n\n@return The NID if available or -1\n\nWhat does this return if the NID is unavailable?",
+      "range": {
+        "startLine": 1216,
+        "startChar": 7,
+        "endLine": 1216,
+        "endChar": 92
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "602a7b81_c37da348",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 1
@@ -124,6 +147,52 @@
         "startChar": 80,
         "endLine": 1218,
         "endChar": 66
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b18036b_ada5801a",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-03T02:34:45Z",
+      "side": 1,
+      "message": "Better than explaining all this in the Android doc is to link to the 3gpp2 specification that describes this. Then our doc can never be wrong. :-)",
+      "range": {
+        "startLine": 1216,
+        "startChar": 6,
+        "endLine": 1218,
+        "endChar": 66
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b48b4ea2_9cc0dcae",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-03T02:34:45Z",
+      "side": 1,
+      "message": "Once the abbreviation is defined, you can use it everywhere.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 15,
+        "endLine": 1219,
+        "endChar": 42
       },
       "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -172,6 +241,46 @@
         "endLine": 1226,
         "endChar": 46
       },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a0f0cf00_096d25ee",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-03T02:34:45Z",
+      "side": 1,
+      "message": "Suggest that the wording mirror the wording of NID.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 7,
+        "endLine": 1227,
+        "endChar": 54
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5641e071_aa147bef",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1228,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-03T02:34:45Z",
+      "side": 1,
+      "message": "What does this return if the SID is unavailable?",
       "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
