@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbebad3d_49f2cd9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2018-01-03T02:15:36Z",
+      "side": 1,
+      "message": "I\u0027m surprised system_current.txt and test_current.txt weren\u0027t updated too, but I guess treehugger will catch any issues there?",
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca628340_92c9d972",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2018-01-03T02:15:36Z",
+      "side": 1,
+      "message": "nit: capitalize these consistently throughout the Javadoc. Either \"Network Identity Number\" everywhere or \"network identity number\" everywhere. Same for \"System Identification Number\".",
+      "range": {
+        "startLine": 1216,
+        "startChar": 25,
+        "endLine": 1216,
+        "endChar": 48
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "602a7b81_c37da348",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2018-01-03T02:15:36Z",
+      "side": 1,
+      "message": "should these magic constants have well defined values that clients can reference?",
+      "range": {
+        "startLine": 1216,
+        "startChar": 80,
+        "endLine": 1218,
+        "endChar": 66
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7735318a_8cab8010",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2018-01-03T02:15:36Z",
+      "side": 1,
+      "message": "nit: unless this distinction is official, it seems like we should be consistent with identity vs. identification in these two functions.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 32,
+        "endLine": 1226,
+        "endChar": 46
+      },
+      "revId": "89bf2701f62f19010f5b21e5437a2224faab89f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
