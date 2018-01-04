@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "024fec26_e9cf17b4",
+        "filename": "core/java/android/bluetooth/BluetoothHeadset.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1071489
+      },
+      "writtenOn": "2018-01-04T22:59:01Z",
+      "side": 1,
+      "message": "\"this\" -\u003e \"a\"",
+      "range": {
+        "startLine": 1014,
+        "startChar": 19,
+        "endLine": 1014,
+        "endChar": 23
+      },
+      "revId": "91713092849db39114e51d9a774764be1f7a1897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
