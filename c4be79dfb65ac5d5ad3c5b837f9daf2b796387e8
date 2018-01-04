@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70db6744_ca96714e",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-04T03:07:16Z",
+      "side": 1,
+      "message": "Given that this is a public API, I think we should throw an exception that\u0027s part of the public API. That rules out ServiceSpecificException since it\u0027s not public API. IAE is probably our best bet.",
+      "range": {
+        "startLine": 1227,
+        "startChar": 16,
+        "endLine": 1227,
+        "endChar": 24
+      },
+      "revId": "c4be79dfb65ac5d5ad3c5b837f9daf2b796387e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
