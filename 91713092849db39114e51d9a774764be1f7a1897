@@ -22,6 +22,30 @@
       "revId": "91713092849db39114e51d9a774764be1f7a1897",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8842dc4f_171f7a2f",
+        "filename": "core/java/android/bluetooth/BluetoothHeadset.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2018-01-04T23:02:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "024fec26_e9cf17b4",
+      "range": {
+        "startLine": 1014,
+        "startChar": 19,
+        "endLine": 1014,
+        "endChar": 23
+      },
+      "revId": "91713092849db39114e51d9a774764be1f7a1897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
