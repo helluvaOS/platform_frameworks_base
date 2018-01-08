@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7deb3a30_fc0e373f",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 2568,
+      "author": {
+        "id": 1148298
+      },
+      "writtenOn": "2018-01-08T17:59:18Z",
+      "side": 1,
+      "message": "Isn\u0027t this something device specific?",
+      "range": {
+        "startLine": 2568,
+        "startChar": 19,
+        "endLine": 2568,
+        "endChar": 44
+      },
+      "revId": "f7bb888c10896dc61bc5c16dd964c88103d6133c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
