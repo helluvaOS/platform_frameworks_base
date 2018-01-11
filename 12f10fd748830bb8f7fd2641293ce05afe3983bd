@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1996c109_70f3eebb",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-01-11T22:37:53Z",
+      "side": 1,
+      "message": "let\u0027s say\n\n\"network accessibility\" here so that these aren\u0027t confused with accessibility (as in interface enhancements to assist users with disabilities)",
+      "range": {
+        "startLine": 180,
+        "startChar": 43,
+        "endLine": 180,
+        "endChar": 56
+      },
+      "revId": "12f10fd748830bb8f7fd2641293ce05afe3983bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
