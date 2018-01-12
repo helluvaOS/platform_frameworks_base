@@ -40913,6 +40913,41 @@ package android.telephony {
     method public void onResults(java.util.List<android.telephony.CellInfo>);
   }
 
+  public class UiccSlotInfo implements android.os.Parcelable {
+    method public int describeContents();
+    method public java.lang.String getCardId();
+    method public int getCardStateInfo();
+    method public boolean getIsActive();
+    method public boolean getIsEuicc();
+    method public void writeToParcel(android.os.Parcel, int);
+    field public static final int CARD_STATE_INFO_ABSENT = 1; // 0x1
+    field public static final int CARD_STATE_INFO_ERROR = 3; // 0x3
+    field public static final int CARD_STATE_INFO_PRESENT = 2; // 0x2
+    field public static final int CARD_STATE_INFO_RESTRICTED = 4; // 0x4
+    field public static final android.os.Parcelable.Creator<android.telephony.UiccSlotInfo> CREATOR;
+    field public final java.lang.String cardId;
+    field public final int cardStateInfo;
+    field public final boolean isActive;
+    field public final boolean isEuicc;
+  }
+
+  public static final class UiccSlotInfo.Builder {
+    ctor public UiccSlotInfo.Builder();
+    ctor public UiccSlotInfo.Builder(android.telephony.UiccSlotInfo);
+    method public android.telephony.UiccSlotInfo build();
+    method public android.telephony.UiccSlotInfo.Builder setCardId(java.lang.String);
+    method public android.telephony.UiccSlotInfo.Builder setCardState(int);
+    method public android.telephony.UiccSlotInfo.Builder setIsActive(boolean);
+    method public android.telephony.UiccSlotInfo.Builder setIsEuicc(boolean);
+    field public java.lang.String cardId;
+    field public int cardState;
+    field public boolean isActive;
+    field public boolean isEuicc;
+  }
+
+  public static abstract class UiccSlotInfo.CardStateInfo implements java.lang.annotation.Annotation {
+  }
+
   public abstract class VisualVoicemailService extends android.app.Service {
     ctor public VisualVoicemailService();
     method public android.os.IBinder onBind(android.content.Intent);
