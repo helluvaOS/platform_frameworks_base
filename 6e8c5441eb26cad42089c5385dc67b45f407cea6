@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b1b78f4_087bbee1",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-01-16T10:26:29Z",
+      "side": 1,
+      "message": "I\u0027m puzzled ; isn\u0027t this exactly what lines 4641~4643 do ?",
+      "range": {
+        "startLine": 4612,
+        "startChar": 23,
+        "endLine": 4612,
+        "endChar": 63
+      },
+      "revId": "6e8c5441eb26cad42089c5385dc67b45f407cea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
