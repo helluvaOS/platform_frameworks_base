@@ -62,6 +62,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.List;
 
 import libcore.io.IoUtils;
@@ -347,6 +348,7 @@ public class IpSecService extends IIpSecService.Stub {
         public static final String TYPENAME_ENCAP_SOCKET = "UdpEncapSocket";
 
         /* Maximum number of each type of resource that a single UID may possess */
+        public static final int MAX_NUM_TUNNEL_INTFS = 2;
         public static final int MAX_NUM_ENCAP_SOCKETS = 2;
         public static final int MAX_NUM_TRANSFORMS = 4;
         public static final int MAX_NUM_SPIS = 8;
@@ -358,6 +360,10 @@ public class IpSecService extends IIpSecService.Stub {
         final RefcountedResourceArray<TransformRecord> mTransformRecords =
                 new RefcountedResourceArray<>(TYPENAME_TRANSFORM);
         final ResourceTracker mTransformQuotaTracker = new ResourceTracker(MAX_NUM_TRANSFORMS);
+
+        final RefcountedResourceArray<TunnelInterfaceRecord> mTunnelInterfaceRecords =
+                new RefcountedResourceArray<>(TunnelInterfaceRecord.class.getSimpleName());
+        final ResourceTracker mTunnelQuotaTracker = new ResourceTracker(MAX_NUM_TUNNEL_INTFS);
 
         final RefcountedResourceArray<EncapSocketRecord> mEncapSocketRecords =
                 new RefcountedResourceArray<>(TYPENAME_ENCAP_SOCKET);
@@ -692,6 +698,174 @@ public class IpSecService extends IIpSecService.Stub {
         }
     }
 
+    @VisibleForTesting
+    public static class ReserveKeyTracker {
+        private final int mRangeStart;
+        private final BitSet mBitSet;
+        private final int mSize;
+
+        private int mNextIndex = 0;
+
+        /**
+         * Creates a ReserveKeyTracker
+         *
+         * @param rangeStart the start of the keying range to be reserved, inclusive
+         * @param numBits the size of the key space
+         */
+        ReserveKeyTracker(int rangeStart, int numBits){
+            mRangeStart = rangeStart;
+            mBitSet = new BitSet(numBits);
+            mSize = numBits; // Needs to be stored separately to prevent bitset from growing
+        }
+
+        /**
+         * Reserves a key within this ReserveKeyTracker's key space
+         *
+         * @return a integer key, if successful
+         * @throws IllegalStateException if all keys are currently reserved.
+         */
+        synchronized int reserve() {
+            int current = mNextIndex;
+
+            // Go through all bits, and try to find an unused one
+            for (int i = 0; i < mSize; i++, current = (++current % mSize)) {
+                // If unused, set it and return it.
+                if (!mBitSet.get(current)) {
+                    mBitSet.set(current);
+                    mNextIndex = (current + 1) % mSize;
+                    return mRangeStart + current;
+                }
+            }
+
+            // No unreserved bits; throw an error.
+            throw new IllegalStateException("Out of VTI interfaces");
+        }
+
+        /**
+         * Releases a key within the keying range of this tracker
+         *
+         * @throws IllegalArgumentException if key is not within the keying range of this tracker
+         */
+        synchronized void release(int i) {
+            if (i < 0 || i >= mRangeStart + numBits) {
+                throw new IllegalArgumentException();
+            }
+            mBitSet.clear(i - mRangeStart);
+        }
+    }
+
+    // TODO: Reserve these values in netd
+    private int startNetid = 61440;
+    private int netidSize = 4096;
+    private ReserveKeyTracker mReserveKeyTracker = new ReserveKeyTracker(startNetid, netidSize);
+
+    private final class TunnelInterfaceRecord extends KernelResourceRecord {
+        private final String mInterfaceName;
+        private final Network mUnderlyingNetwork;
+        private final List<String> mLocalAddresses;
+        private final String mRemoteAddress;
+
+        private final int[] mKeys = new int[2];
+
+        TunnelInterfaceRecord(
+                int resourceId,
+                String interfaceName,
+                Network underlyingNetwork,
+                String localAddr,
+                String remoteAddr,
+                int ikey,
+                int okey) {
+            super(resourceId);
+
+            mInterfaceName = interfaceName;
+            mUnderlyingNetwork = underlyingNetwork;
+            mLocalAddress = localAddr;
+            mRemoteAddress = remoteAddr;
+            mKeys[IpSecManager.DIRECTION_IN] = ikey;
+            mKeys[IpSecManager.DIRECTION_OUT] = okey;
+
+            // // Reserve ikey and okey - move to createvti method
+            // mKeys[IpSecManager.DIRECTION_IN] = mReserveKeyTracker.reserve();
+            // mKeys[IpSecManager.DIRECTION_OUT] = mReserveKeyTracker.reserve();
+        }
+
+        /** always guarded by IpSecService#this */
+        @Override
+        public void freeUnderlyingResources() {
+            try {
+                mSrvConfig.getNetdInstance().removeVirtualTunnelInterface(mInterfaceName);
+            } catch (ServiceSpecificException e) {
+                // FIXME: get the error code and throw is at an IOException from Errno Exception
+            } catch (RemoteException e) {
+                Log.e(
+                        TAG,
+                        "Failed to delete VTI with interface name: "
+                                + mInterfaceName
+                                + " and id: "
+                                + mResourceId);
+            }
+
+            getResourceTracker().give();
+        }
+
+        public String getInterfaceName() {
+            return mInterfaceName;
+        }
+
+        public Network getUnderlyingNetwork() {
+            return mUnderlyingNetwork;
+        }
+
+        /**
+         * Returns the list of local addresses.
+         *
+         * <p>Since this is called over a binder interface, malicious modification of the list
+         * should be impossible.
+         */
+        public List<String> getLocalAddresses() {
+            return mLocalAddresses;
+        }
+
+        public String getRemoteAddress() {
+            return mRemoteAddress;
+        }
+
+        public int getIKey() {
+            return mKeys[IpSecManager.DIRECTION_IN];
+        }
+
+        public int getOKey() {
+            return mKeys[IpSecManager.DIRECTION_OUT];
+        }
+
+        @Override
+        protected ResourceTracker getResourceTracker() {
+            return getUserRecord().mSocketQuotaTracker;
+        }
+
+        @Override
+        public void invalidate() {
+            getUserRecord().removeEncapSocketRecord(mResourceId);
+        }
+
+        @Override
+        public String toString() {
+            return new StringBuilder()
+                    .append("{super=")
+                    .append(super.toString())
+                    .append(", mInterfaceName=")
+                    .append(mInterfaceName)
+                    .append(", mUnderlyingNetwork=")
+                    .append(mUnderlyingNetwork)
+                    .append(", mLocalAddresses=")
+                    .append(mLocalAddresses)
+                    .append(", mRemoteAddress=")
+                    .append(mRemoteAddress)
+                    .append("}")
+                    .toString();
+        }
+    }
+
     private final class EncapSocketRecord extends KernelResourceRecord {
         private FileDescriptor mSocket;
         private final int mPort;
@@ -1015,6 +1189,59 @@ public class IpSecService extends IIpSecService.Stub {
         releaseResource(userRecord.mEncapSocketRecords, resourceId);
     }
 
+    public IpSecTunnelInterfaceResponse createTunnelInterface(
+            Network underlyingNetwork, String localAddr, String remoteAddr) {
+        checkNotNull(binder, "Null Binder passed to openUdpEncapsulationSocket");
+        checkNotNull(underlyingNetwork, "No underlying network was specified");
+        checkNotNull(localAddr, "No local address was specified");
+        checkNotNull(remoteAddr, "No remote address was specified");
+        checkInetAddress(localAddr);
+        checkInetAddress(remoteAddr);
+
+        UserRecord userRecord = mUserResourceTracker.getUserRecord(Binder.getCallingUid());
+        final int resourceId = mNextResourceId++;
+
+        final int ikey = mReserveKeyTracker.reserve();
+        final int okey = mReserveKeyTracker.reserve();
+
+        try {
+            if (!userRecord.mTunnelQuotaTracker.isAvailable()) {
+                return new IpSecTransformResponse(IpSecManager.Status.RESOURCE_UNAVAILABLE);
+            }
+
+            String intfName = ""; // placeholder
+            // TODO: Call down to netd to add VTI
+
+            userRecord.mTunnelInterfaceRecords.put(
+                    resourceId,
+                    new RefcountedResource<TunnelInterfaceRecord>(
+                            new TunnelInterfaceRecord(
+                                    resourceId,
+                                    intfName,
+                                    underlyingNetwork,
+                                    localAddr,
+                                    remoteAddr,
+                                    ikey,
+                                    okey),
+                            binder));
+            return new IpSecTransformResponse(IpSecManager.Status.OK, resourceId);
+        } catch (IOException | ErrnoException e) {
+            IoUtils.closeQuietly(sockFd);
+        }
+        // If we make it to here, then something has gone wrong and we couldn't create a VTI
+        return new IpSecTransformResponse(IpSecManager.Status.RESOURCE_UNAVAILABLE);
+    }
+
+    /**
+     * Destroy a TunnelInterface that has been been allocated by and registered with the system
+     * server
+     */
+    @Override
+    public synchronized void destroyTunnelInterface(int resourceId) throws RemoteException {
+        UserRecord userRecord = mUserResourceTracker.getUserRecord(Binder.getCallingUid());
+        releaseResource(userRecord.mTunnelInterfaceRecords, resourceId);
+    }
+
     @VisibleForTesting
     void validateAlgorithms(IpSecConfig config) throws IllegalArgumentException {
         IpSecAlgorithm auth = config.getAuthentication();
@@ -1209,6 +1436,10 @@ public class IpSecService extends IIpSecService.Stub {
         }
 
         IpSecConfig c = info.getConfig();
+        Preconditions.checkArgument(
+                c.getMode() == IpSecmanager.MODE_TRANSPORT,
+                "Transform mode was not Transport mode; cannot be applied to a socket");
+
         try {
             mSrvConfig
                     .getNetdInstance()
@@ -1243,6 +1474,53 @@ public class IpSecService extends IIpSecService.Stub {
                     .ipSecRemoveTransportModeTransform(socket.getFileDescriptor());
         } catch (ServiceSpecificException e) {
             // FIXME: get the error code and throw is at an IOException from Errno Exception
+        }
+    }
+
+    /**
+     * Apply an active tunnel mode transform to a TunnelInterface, which will apply the IPsec
+     * security association as a correspondent policy to the provided interface
+     */
+    @Override
+    public synchronized void applyTunnelModeTransform(
+            int direction, int transformResourceId, int tunnelResourceId) throws RemoteException {
+        UserRecord userRecord = mUserResourceTracker.getUserRecord(Binder.getCallingUid());
+        checkDirection(direction);
+
+        // Get transform record; if no transform is found, will throw IllegalArgumentException
+        TransformRecord transformInfo =
+                userRecord.mTransformRecords.getResourceOrThrow(transformResourceId);
+
+        // Get tunnelInterface record; if no such interface is found, will throw
+        // IllegalArgumentException
+        TunnelInterfaceRecord tunIntfInfo =
+                userRecord.mTunnelInterfaceRecords.getResourceOrThrow(tunnelResourceId);
+
+        // Get config and check correct mode
+        IpSecConfig c = transformInfo.getConfig();
+        Preconditions.checkArgument(
+                c.getMode() == IpSecmanager.MODE_TUNNEL,
+                "Transform mode was not Tunnel mode; cannot be applied to a tunnel interface");
+        // Apply socket policy with new SPI
+
+        // TODO: in netd, set reqid = 0, set policies and update SA with marks
+        try {
+            mSrvConfig
+                    .getNetdInstance()
+                    .ipSecApplyTunnelModeTransform(
+                            direction,
+                            c.getSourceAddress(),
+                            c.getDestinationAddress(),
+                            transformInfo.getSpiRecord().getSpi(),
+                            tunIntfInfo.getIKey(),
+                            tunIntfInfo.getOKey(),
+                            tunIntfInfo.getUnderlyingNetwork());
+        } catch (ServiceSpecificException e) {
+            if (e.errorCode == EINVAL) {
+                throw new IllegalArgumentException(e.toString());
+            } else {
+                throw e;
+            }
         }
     }
 
