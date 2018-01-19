@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c87755c_c13e2490",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-19T19:50:03Z",
+      "side": 1,
+      "message": "Opted for -1 over MAX_INT since that\u0027s what the rest of the ints in this method are set to.",
+      "range": {
+        "startLine": 951,
+        "startChar": 8,
+        "endLine": 951,
+        "endChar": 28
+      },
+      "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
