@@ -588,7 +588,7 @@ public class EuiccManager {
         }
     }
 
-    private static IEuiccController getIEuiccController() {
+    protected IEuiccController getIEuiccController() {
         return IEuiccController.Stub.asInterface(ServiceManager.getService("econtroller"));
     }
 }
