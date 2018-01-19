@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07ab70b7_e79a859b",
+        "filename": "packages/SystemUI/src/com/android/systemui/pip/tv/PipManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1018371
+      },
+      "writtenOn": "2018-01-19T00:23:09Z",
+      "side": 1,
+      "message": "What about this?\n\nif (packageAndClassName[1] !\u003d null) {\n    entry \u003d Pair.\u003cString, String\u003ecreate(packageAndClassName[0],\n            packageAndClassName[1].startsWith(\".\")\n                    ? packageAndClassName[0] + packageAndClassName[1]\n                    : packageAndClassName[1]);\n}",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 29
+      },
+      "revId": "b930ba80f527cf477cf84fbca3e0fced2caee99e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
