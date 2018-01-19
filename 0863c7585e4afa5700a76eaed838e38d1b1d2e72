@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "3cde08b5_caba87be",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-19T20:24:44Z",
+      "side": 1,
+      "message": "@return docstring please. Please use the @IntDef annotation and reference in the documentation. for the valid values.",
+      "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d359abc_b3a5efea",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-19T20:24:44Z",
+      "side": 1,
+      "message": "or -1 if unknown\n\n@return docstring please.",
+      "range": {
+        "startLine": 512,
+        "startChar": 7,
+        "endLine": 512,
+        "endChar": 65
+      },
+      "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2f968ca6_f4afb89d",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-19T20:24:44Z",
+      "side": 1,
+      "message": "suggest an @Nullable annotation\n\n@return docstring please.",
+      "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c87755c_c13e2490",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 3
