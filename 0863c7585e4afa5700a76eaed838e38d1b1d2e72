@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cc2d88e4_8f359654",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-19T22:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cde08b5_caba87be",
+      "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d359abc_b3a5efea",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "30246602_bf4e2261",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-19T22:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d359abc_b3a5efea",
+      "range": {
+        "startLine": 512,
+        "startChar": 7,
+        "endLine": 512,
+        "endChar": 65
+      },
+      "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f968ca6_f4afb89d",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 3
@@ -53,6 +95,24 @@
       "writtenOn": "2018-01-19T20:24:44Z",
       "side": 1,
       "message": "suggest an @Nullable annotation\n\n@return docstring please.",
+      "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "adace8bd_13b0a108",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-19T22:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f968ca6_f4afb89d",
       "revId": "0863c7585e4afa5700a76eaed838e38d1b1d2e72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
