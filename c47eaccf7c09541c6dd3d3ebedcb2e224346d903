@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fa0a896_3ad3959c",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-19T05:30:46Z",
+      "side": 1,
+      "message": "address",
+      "range": {
+        "startLine": 722,
+        "startChar": 37,
+        "endLine": 722,
+        "endChar": 43
+      },
+      "revId": "c47eaccf7c09541c6dd3d3ebedcb2e224346d903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a697e9aa_d1a49381",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-19T05:30:46Z",
+      "side": 1,
+      "message": "address",
+      "range": {
+        "startLine": 723,
+        "startChar": 38,
+        "endLine": 723,
+        "endChar": 44
+      },
+      "revId": "c47eaccf7c09541c6dd3d3ebedcb2e224346d903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5c20068_a5cf2a5d",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-19T05:30:46Z",
+      "side": 1,
+      "message": "I don\u0027t  think this is true. It will need an IP address for sure.",
+      "range": {
+        "startLine": 725,
+        "startChar": 14,
+        "endLine": 725,
+        "endChar": 96
+      },
+      "revId": "c47eaccf7c09541c6dd3d3ebedcb2e224346d903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
