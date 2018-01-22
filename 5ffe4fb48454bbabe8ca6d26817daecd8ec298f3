@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a0f6b15_ffdb50d0",
+        "filename": "telephony/java/android/telephony/data/DataService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-01-22T22:54:55Z",
+      "side": 1,
+      "message": "You should define a separate IntDef for each of these; the set of allowable values is not the same.",
+      "range": {
+        "startLine": 158,
+        "startChar": 48,
+        "endLine": 158,
+        "endChar": 62
+      },
+      "revId": "5ffe4fb48454bbabe8ca6d26817daecd8ec298f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
