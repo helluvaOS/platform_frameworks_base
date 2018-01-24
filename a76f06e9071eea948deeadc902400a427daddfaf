@@ -46,6 +46,30 @@
       "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30097151_4b2dff03",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002609
+      },
+      "writtenOn": "2018-01-24T03:27:59Z",
+      "side": 1,
+      "message": "I\u0027m ok with that.  I thought maybe if we\u0027re just using for F/T determination we keep channel hidden, but, why?\n\nWe can continue to iterate.",
+      "parentUuid": "97bdaf8f_8bd4d785",
+      "range": {
+        "startLine": 307,
+        "startChar": 16,
+        "endLine": 307,
+        "endChar": 30
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
