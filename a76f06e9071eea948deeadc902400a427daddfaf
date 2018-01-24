@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8977007_ec74e85e",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-24T19:34:13Z",
+      "side": 1,
+      "message": "It\u0027s a way of using integers as logical types without all the bad overhead of using enums. It basically turns static final ints into enums. If you look below at getDuplexMode() you see that it\u0027s annotated with @DuplexMode, indicating that even though it returns an int, it should actually be one of the listed constants.\n\ndocs:\nhttps://developer.android.com/reference/android/support/annotation/IntDef.html\n\nrationale:\nhttps://stackoverflow.com/questions/34583663/enum-vs-android-intdef-which-one-is-better-optimized",
+      "parentUuid": "0f2d8448_01e5961a",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50da8fd3_48684bde",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 6
