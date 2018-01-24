@@ -26,7 +26,9 @@ import com.android.systemui.Dependency;
 import com.android.systemui.R;
 import com.android.systemui.plugins.qs.QS;
 import com.android.systemui.qs.QSFooter;
+import com.android.systemui.SysUiServiceProvider;
 import com.android.systemui.statusbar.car.UserGridView;
+import com.android.systemui.statusbar.phone.StatusBar;
 import com.android.systemui.statusbar.policy.UserSwitcherController;
 
 /**
@@ -38,6 +40,7 @@ public class CarQSFragment extends Fragment implements QS {
     private View mHeader;
     private CarQSFooter mFooter;
     private UserGridView mUserGridView;
+    private StatusBar mStatusBar;
 
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,
@@ -51,8 +54,9 @@ public class CarQSFragment extends Fragment implements QS {
         mHeader = view.findViewById(R.id.header);
         mFooter = view.findViewById(R.id.qs_footer);
 
+        mStatusBar = SysUiServiceProvider.getComponent(getContext(), StatusBar.class);
         mUserGridView = view.findViewById(R.id.user_grid);
-        mUserGridView.init(null, Dependency.get(UserSwitcherController.class),
+        mUserGridView.init(mStatusBar, Dependency.get(UserSwitcherController.class),
                 false /* showInitially */);
 
         mFooter.setUserGridView(mUserGridView);
