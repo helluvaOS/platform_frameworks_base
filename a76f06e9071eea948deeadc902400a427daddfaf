@@ -22,6 +22,30 @@
       "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97bdaf8f_8bd4d785",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-01-24T03:05:40Z",
+      "side": 1,
+      "message": "mChannelNumber is coming from the CellIdentity field that\u0027s in REGISTRATION_STATE, which gives the channel number of the primary cell... and which is sufficient to tell if it\u0027s FDD or TDD.\n\nThe only thing that we are piping newly here is the cell bandwidths. Mr Naveen would love for us to provide all the channel numbers though. He just made the request earlier today. My suggestion is to consider that in a follow-up CL since it would require changes to the proposed HAL (that we just checked in).",
+      "parentUuid": "50da8fd3_48684bde",
+      "range": {
+        "startLine": 307,
+        "startChar": 16,
+        "endLine": 307,
+        "endChar": 30
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
