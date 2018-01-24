@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b3a22e0_c3b23285",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-01-24T08:07:25Z",
+      "side": 1,
+      "message": "Unfortunately, SSE doesn\u0027t have e.rethrowFromSystemServer();\n\nI guess this\u0027ll get fixed with b/72420898 anyways?",
+      "parentUuid": "df68b148_d50ca7f8",
+      "range": {
+        "startLine": 1292,
+        "startChar": 8,
+        "endLine": 1292,
+        "endChar": 37
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95d49175_d06ad099",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "f0d284521b345518210b77cf584819611fd5b341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5955608d_006dfb05",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-01-24T08:07:25Z",
+      "side": 1,
+      "message": "In xfrmcontroller, AddSecurityAssociation ends up using UPDSA.\n\nWe\u0027re calling this same method when we create the transform, and when we update it with the new marks.",
+      "parentUuid": "95d49175_d06ad099",
+      "range": {
+        "startLine": 1440,
+        "startChar": 17,
+        "endLine": 1440,
+        "endChar": 40
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d9743f4f_436574ba",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-01-24T08:07:25Z",
+      "side": 1,
+      "message": "Done; b/72420898",
+      "parentUuid": "8fe4338b_24a06df5",
+      "range": {
+        "startLine": 1516,
+        "startChar": 12,
+        "endLine": 1516,
+        "endChar": 92
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e18e8daa_852dfa8f",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 14
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b72038cb_09feaba5",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-01-24T08:07:25Z",
+      "side": 1,
+      "message": "Yep, that sounds correct. Thanks for catching that. I was thinking about it wrong.",
+      "parentUuid": "e18e8daa_852dfa8f",
+      "range": {
+        "startLine": 1642,
+        "startChar": 26,
+        "endLine": 1642,
+        "endChar": 30
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3f0e206_38c796c9",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 14
@@ -114,6 +210,30 @@
       "revId": "f0d284521b345518210b77cf584819611fd5b341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad797bd3_d527cdb5",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-01-24T08:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f0e206_38c796c9",
+      "range": {
+        "startLine": 1658,
+        "startChar": 32,
+        "endLine": 1658,
+        "endChar": 36
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
