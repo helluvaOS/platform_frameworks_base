@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df68b148_d50ca7f8",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-24T07:51:21Z",
+      "side": 1,
+      "message": "Can you put SSE in this same catch clause as well? Then we\u0027ll at least release the keys and send the exception to the user.",
+      "range": {
+        "startLine": 1292,
+        "startChar": 8,
+        "endLine": 1292,
+        "endChar": 37
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95d49175_d06ad099",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1440,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-24T07:51:21Z",
+      "side": 1,
+      "message": "Why is this called createOrUpdate if it always calls addSecurityAssociation?",
+      "range": {
+        "startLine": 1440,
+        "startChar": 17,
+        "endLine": 1440,
+        "endChar": 40
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fe4338b_24a06df5",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-24T07:51:21Z",
+      "side": 1,
+      "message": "Can you file a bug for this?",
+      "range": {
+        "startLine": 1516,
+        "startChar": 12,
+        "endLine": 1516,
+        "endChar": 92
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e18e8daa_852dfa8f",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-24T07:51:21Z",
+      "side": 1,
+      "message": "Why is this not 0xffffffff ? If the okey is 0xfc00, then we set a mark/mask of 0xfc00/0xfc00, which matches anything that starts with 0xfc00, including 0xfc01, 0xfc02...\n\nAm I misreading this?",
+      "range": {
+        "startLine": 1642,
+        "startChar": 26,
+        "endLine": 1642,
+        "endChar": 30
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3f0e206_38c796c9",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1658,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-24T07:51:21Z",
+      "side": 1,
+      "message": "0xffffffff",
+      "range": {
+        "startLine": 1658,
+        "startChar": 32,
+        "endLine": 1658,
+        "endChar": 36
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
