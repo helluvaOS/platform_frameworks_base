@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6bf34bdd_bd4e9e5f",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-24T22:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "430a20f3_0710e67d",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "671a9864_6a9231d1",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 6
@@ -95,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c584eb18_6ab9c589",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-24T22:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "671a9864_6a9231d1",
+      "range": {
+        "startLine": 83,
+        "startChar": 36,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d565c4c_758992e8",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 6
@@ -106,6 +154,30 @@
       "writtenOn": "2018-01-24T21:45:37Z",
       "side": 1,
       "message": "Can you expand the acronym in the docs?",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc773380_98b5b016",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-24T22:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d565c4c_758992e8",
       "range": {
         "startLine": 88,
         "startChar": 36,
@@ -200,6 +272,30 @@
       "writtenOn": "2018-01-24T21:45:37Z",
       "side": 1,
       "message": "Can\u0027t @link to the interface since its @hide.  \nBUT, can just change to @code so it is formatted differently.",
+      "range": {
+        "startLine": 514,
+        "startChar": 25,
+        "endLine": 514,
+        "endChar": 29
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "508aedc5_3e59c408",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1244217
+      },
+      "writtenOn": "2018-01-24T22:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a6c94ad_4fb03cd3",
       "range": {
         "startLine": 514,
         "startChar": 25,
