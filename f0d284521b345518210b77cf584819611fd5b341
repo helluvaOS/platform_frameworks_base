@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "0c796751_ffccde3f",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 1292,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-01-24T08:09:28Z",
+      "side": 1,
+      "message": "Then for now let\u0027s ensure that if an SSE happens we release the netids and throw ISE or something.",
+      "parentUuid": "0b3a22e0_c3b23285",
+      "range": {
+        "startLine": 1292,
+        "startChar": 8,
+        "endLine": 1292,
+        "endChar": 37
+      },
+      "revId": "f0d284521b345518210b77cf584819611fd5b341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95d49175_d06ad099",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 14
