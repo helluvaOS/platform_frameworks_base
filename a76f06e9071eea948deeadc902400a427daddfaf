@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0f2d8448_01e5961a",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-01-24T19:24:33Z",
+      "side": 1,
+      "message": "can you explain why this is needed?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50da8fd3_48684bde",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 6
