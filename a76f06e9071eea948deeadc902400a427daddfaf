@@ -49,6 +49,75 @@
     },
     {
       "key": {
+        "uuid": "430a20f3_0710e67d",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-01-24T21:45:37Z",
+      "side": 1,
+      "message": "The interface should be @hide.  The idea is its not part of the API, but the annotation is used by IDEs to help developers.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "671a9864_6a9231d1",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-01-24T21:45:37Z",
+      "side": 1,
+      "message": "Can you expand the acronym in the docs?",
+      "range": {
+        "startLine": 83,
+        "startChar": 36,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d565c4c_758992e8",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-01-24T21:45:37Z",
+      "side": 1,
+      "message": "Can you expand the acronym in the docs?",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "50da8fd3_48684bde",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 6
@@ -113,6 +182,29 @@
         "startChar": 16,
         "endLine": 307,
         "endChar": 30
+      },
+      "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a6c94ad_4fb03cd3",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-01-24T21:45:37Z",
+      "side": 1,
+      "message": "Can\u0027t @link to the interface since its @hide.  \nBUT, can just change to @code so it is formatted differently.",
+      "range": {
+        "startLine": 514,
+        "startChar": 25,
+        "endLine": 514,
+        "endChar": 29
       },
       "revId": "a76f06e9071eea948deeadc902400a427daddfaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
