@@ -68,13 +68,10 @@ static jlong android_view_RenderNode_create(JNIEnv* env, jobject, jstring name) 
     return reinterpret_cast<jlong>(renderNode);
 }
 
-static void releaseRenderNode(RenderNode* renderNode) {
+static void android_view_RenderNode_free(JNIEnv* env,
+        jobject clazz, jlong addr) {
+    RenderNode* renderNode = reinterpret_cast<RenderNode*>(static_cast<uintptr_t>(addr));
     renderNode->decStrong(0);
-}
-
-static jlong android_view_RenderNode_getNativeFinalizer(JNIEnv* env,
-        jobject clazz) {
-    return static_cast<jlong>(reinterpret_cast<uintptr_t>(&releaseRenderNode));
 }
 
 static void android_view_RenderNode_setDisplayList(JNIEnv* env,
@@ -537,7 +534,7 @@ static const JNINativeMethod gMethods[] = {
 // Regular JNI
 // ----------------------------------------------------------------------------
     { "nCreate",               "(Ljava/lang/String;)J", (void*) android_view_RenderNode_create },
-    { "nGetNativeFinalizer",   "()J",    (void*) android_view_RenderNode_getNativeFinalizer },
+    { "nFree",                 "(J)V",     (void*) android_view_RenderNode_free },
     { "nOutput",               "(J)V",    (void*) android_view_RenderNode_output },
     { "nGetDebugSize",         "(J)I",    (void*) android_view_RenderNode_getDebugSize },
     { "nAddAnimator",              "(JJ)V", (void*) android_view_RenderNode_addAnimator },

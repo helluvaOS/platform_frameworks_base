@@ -225,7 +225,7 @@ public class Matrix {
 
     private static class NoImagePreloadHolder {
         public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                Matrix.class.getClassLoader(), nGetNativeFinalizer(), NATIVE_ALLOCATION_SIZE);
+                NATIVE_ALLOCATION_SIZE, (addr) -> { nFree(addr); });
     }
 
     /**
@@ -846,7 +846,7 @@ public class Matrix {
     // ------------------ Regular JNI ------------------------
 
     private static native long nCreate(long nSrc_or_zero);
-    private static native long nGetNativeFinalizer();
+    private static native void nFree(long addr);
 
 
     // ------------------ Fast JNI ------------------------

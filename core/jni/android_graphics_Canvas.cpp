@@ -38,12 +38,8 @@ static Canvas* get_canvas(jlong canvasHandle) {
     return reinterpret_cast<Canvas*>(canvasHandle);
 }
 
-static void delete_canvas(Canvas* canvas) {
-    delete canvas;
-}
-
-static jlong getNativeFinalizer(JNIEnv* env, jobject clazz) {
-    return static_cast<jlong>(reinterpret_cast<uintptr_t>(&delete_canvas));
+static void freeRaster(JNIEnv* env, jobject clazz, jlong addr) {
+    delete reinterpret_cast<Canvas*>(static_cast<uintptr_t>(addr));
 }
 
 // Native wrapper constructor used by Canvas(Bitmap)
@@ -577,7 +573,7 @@ static void freeTextLayoutCaches(JNIEnv* env, jobject) {
 }; // namespace CanvasJNI
 
 static const JNINativeMethod gMethods[] = {
-    {"nGetNativeFinalizer", "()J", (void*) CanvasJNI::getNativeFinalizer},
+    {"nFreeRaster", "(J)V", (void*) CanvasJNI::freeRaster},
     {"nInitRaster", "(Landroid/graphics/Bitmap;)J", (void*) CanvasJNI::initRaster},
     {"nFreeCaches", "()V", (void*) CanvasJNI::freeCaches},
     {"nFreeTextLayoutCaches", "()V", (void*) CanvasJNI::freeTextLayoutCaches},

@@ -229,18 +229,16 @@ status_t JHwBinder::onTransact(
 
 using namespace android;
 
-static void releaseNativeContext(void *nativeContext) {
-    sp<JHwBinderHolder> context = static_cast<JHwBinderHolder *>(nativeContext);
+static void JHwBinder_native_init(JNIEnv *env) {
+    JHwBinder::InitClass(env);
+}
+
+static void JHwBinder_native_free(JNIEnv *, jclass, jlong addr) {
+    sp<JHwBinderHolder> context = reinterpret_cast<JHwBinderHolder *>(static_cast<uintptr_t>(addr));
 
     if (context != NULL) {
         context->decStrong(NULL /* id */);
     }
-}
-
-static jlong JHwBinder_native_init(JNIEnv *env) {
-    JHwBinder::InitClass(env);
-
-    return reinterpret_cast<jlong>(&releaseNativeContext);
 }
 
 static void JHwBinder_native_setup(JNIEnv *env, jobject thiz) {
@@ -350,7 +348,8 @@ static void JHwBinder_report_sysprop_change(JNIEnv * /*env*/, jclass /*clazz*/)
 }
 
 static JNINativeMethod gMethods[] = {
-    { "native_init", "()J", (void *)JHwBinder_native_init },
+    { "native_init", "()V", (void *)JHwBinder_native_init },
+    { "native_free", "(J)V", (void *)JHwBinder_native_free },
     { "native_setup", "()V", (void *)JHwBinder_native_setup },
 
     { "transact",

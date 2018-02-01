@@ -244,18 +244,16 @@ jobject JHwBlob::NewObject(JNIEnv *env, size_t size) {
 
 using namespace android;
 
-static void releaseNativeContext(void *nativeContext) {
-    sp<JHwBlob> parcel = (JHwBlob *)nativeContext;
+static void JHwBlob_native_init(JNIEnv *env) {
+    JHwBlob::InitClass(env);
+}
+
+static void JHwBlob_native_free(JNIEnv *, jclass, jlong addr) {
+    sp<JHwBlob> parcel = (JHwBlob *)addr;
 
     if (parcel != nullptr) {
         parcel->decStrong(nullptr /* id */);
     }
-}
-
-static jlong JHwBlob_native_init(JNIEnv *env) {
-    JHwBlob::InitClass(env);
-
-    return reinterpret_cast<jlong>(&releaseNativeContext);
 }
 
 static void JHwBlob_native_setup(
@@ -535,7 +533,8 @@ static jlong JHwBlob_native_handle(JNIEnv *env, jobject thiz) {
 }
 
 static JNINativeMethod gMethods[] = {
-    { "native_init", "()J", (void *)JHwBlob_native_init },
+    { "native_init", "()V", (void *)JHwBlob_native_init },
+    { "native_free", "(J)V", (void *)JHwBlob_native_free },
     { "native_setup", "(I)V", (void *)JHwBlob_native_setup },
 
     { "getBool", "(J)Z", (void *)JHwBlob_native_getBool },

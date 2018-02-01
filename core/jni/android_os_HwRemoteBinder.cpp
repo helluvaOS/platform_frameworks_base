@@ -304,18 +304,16 @@ sp<HwBinderDeathRecipientList> JHwRemoteBinder::getDeathRecipientList() const {
 
 using namespace android;
 
-static void releaseNativeContext(void *nativeContext) {
-    sp<JHwRemoteBinder> binder = (JHwRemoteBinder *)nativeContext;
+static void JHwRemoteBinder_native_init(JNIEnv *env) {
+    JHwRemoteBinder::InitClass(env);
+}
+
+static void JHwRemoteBinder_native_free(JNIEnv *, jclass, jlong addr) {
+    sp<JHwRemoteBinder> binder = (JHwRemoteBinder *)addr;
 
     if (binder != NULL) {
         binder->decStrong(NULL /* id */);
     }
-}
-
-static jlong JHwRemoteBinder_native_init(JNIEnv *env) {
-    JHwRemoteBinder::InitClass(env);
-
-    return reinterpret_cast<jlong>(&releaseNativeContext);
 }
 
 static void JHwRemoteBinder_native_setup_empty(JNIEnv *env, jobject thiz) {
@@ -456,7 +454,8 @@ static jint JHwRemoteBinder_hashCode(JNIEnv* env, jobject thiz) {
 }
 
 static JNINativeMethod gMethods[] = {
-    { "native_init", "()J", (void *)JHwRemoteBinder_native_init },
+    { "native_init", "()V", (void *)JHwRemoteBinder_native_init },
+    { "native_free", "(J)V", (void *)JHwRemoteBinder_native_free },
 
     { "native_setup_empty", "()V",
         (void *)JHwRemoteBinder_native_setup_empty },

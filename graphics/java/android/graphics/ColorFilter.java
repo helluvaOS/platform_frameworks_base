@@ -25,10 +25,8 @@ import libcore.util.NativeAllocationRegistry;
  */
 public class ColorFilter {
 
-    private static class NoImagePreloadHolder {
-        public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                ColorFilter.class.getClassLoader(), nativeGetFinalizer(), 50);
-    }
+    private static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
+            50, (addr) -> { nativeFree(addr); });
 
     /**
      * @deprecated Use subclass constructors directly instead.
@@ -64,13 +62,12 @@ public class ColorFilter {
                 // Note: we must check for null here, since it's possible for createNativeInstance()
                 // to return nullptr if the native SkColorFilter would be a no-op at draw time.
                 // See native implementations of subclass create methods for more info.
-                mCleaner = NoImagePreloadHolder.sRegistry.registerNativeAllocation(
-                        this, mNativeInstance);
+                mCleaner = sRegistry.registerNativeAllocation(this, mNativeInstance);
             }
         }
         return mNativeInstance;
 
     }
 
-    private static native long nativeGetFinalizer();
+    private static native void nativeFree(long addr);
 }

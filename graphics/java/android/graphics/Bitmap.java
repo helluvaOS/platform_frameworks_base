@@ -51,6 +51,10 @@ public final class Bitmap implements Parcelable {
     // pixel data.
     private static final long NATIVE_ALLOCATION_SIZE = 32;
 
+    private static final NativeAllocationRegistry.Destructor nativeDestructor = (addr) -> {
+        nativeFree(addr);
+    };
+
     // Convenience for JNI access
     private final long mNativePtr;
 
@@ -133,7 +137,7 @@ public final class Bitmap implements Parcelable {
         mNativePtr = nativeBitmap;
         long nativeSize = NATIVE_ALLOCATION_SIZE + getAllocationByteCount();
         NativeAllocationRegistry registry = new NativeAllocationRegistry(
-            Bitmap.class.getClassLoader(), nativeGetNativeFinalizer(), nativeSize);
+            nativeSize, nativeDestructor);
         registry.registerNativeAllocation(this, nativeBitmap);
 
         if (ResourcesImpl.TRACE_FOR_DETAILED_PRELOAD) {
@@ -1935,7 +1939,7 @@ public final class Bitmap implements Parcelable {
                                             boolean isMutable);
     private static native Bitmap nativeCopyAshmem(long nativeSrcBitmap);
     private static native Bitmap nativeCopyAshmemConfig(long nativeSrcBitmap, int nativeConfig);
-    private static native long nativeGetNativeFinalizer();
+    private static native void nativeFree(long addr);
     private static native boolean nativeRecycle(long nativeBitmap);
     private static native void nativeReconfigure(long nativeBitmap, int width, int height,
                                                  int config, boolean isPremultiplied);

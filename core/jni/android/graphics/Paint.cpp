@@ -75,12 +75,8 @@ namespace PaintGlue {
         AFTER, AT_OR_AFTER, BEFORE, AT_OR_BEFORE, AT
     };
 
-    static void deletePaint(Paint* paint) {
-        delete paint;
-    }
-
-    static jlong getNativeFinalizer(JNIEnv*, jobject) {
-        return static_cast<jlong>(reinterpret_cast<uintptr_t>(&deletePaint));
+    static void free(JNIEnv*, jobject, jlong addr) {
+        delete reinterpret_cast<Paint*>(static_cast<uintptr_t>(addr));
     }
 
     static jlong init(JNIEnv* env, jobject) {
@@ -1015,7 +1011,7 @@ namespace PaintGlue {
 }; // namespace PaintGlue
 
 static const JNINativeMethod methods[] = {
-    {"nGetNativeFinalizer", "()J", (void*) PaintGlue::getNativeFinalizer},
+    {"nFree", "(J)V", (void*) PaintGlue::free},
     {"nInit","()J", (void*) PaintGlue::init},
     {"nInitWithPaint","(J)J", (void*) PaintGlue::initWithPaint},
     {"nBreakText","(JJ[CIIFI[F)I", (void*) PaintGlue::breakTextC},

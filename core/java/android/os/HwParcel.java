@@ -224,18 +224,16 @@ public class HwParcel {
 
     public native final void send();
 
-    // Returns address of the "freeFunction".
-    private static native final long native_init();
+    private static native final void native_init();
+    private static native final void native_free(long addr);
 
     private native final void native_setup(boolean allocate);
 
     static {
-        long freeFunction = native_init();
-
+        native_init();
         sNativeRegistry = new NativeAllocationRegistry(
-                HwParcel.class.getClassLoader(),
-                freeFunction,
-                128 /* size */);
+                128 /* size */,
+                (addr) -> { native_free(addr); });
     }
 
     private long mNativeContext;

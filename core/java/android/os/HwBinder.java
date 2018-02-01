@@ -63,18 +63,17 @@ public abstract class HwBinder implements IHwBinder {
 
     public static native final void joinRpcThreadpool();
 
-    // Returns address of the "freeFunction".
-    private static native final long native_init();
+    private static native final void native_init();
+    private static native final void native_free(long addr);
 
     private native final void native_setup();
 
     static {
-        long freeFunction = native_init();
+        native_init();
 
         sNativeRegistry = new NativeAllocationRegistry(
-                HwBinder.class.getClassLoader(),
-                freeFunction,
-                128 /* size */);
+                128 /* size */,
+                (addr) -> { native_free(addr); });
     }
 
     private long mNativeContext;

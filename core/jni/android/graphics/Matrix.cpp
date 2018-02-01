@@ -35,13 +35,9 @@ public:
 
     // ---------------- Regular JNI -----------------------------
 
-    static void finalizer(jlong objHandle) {
+    static void free(JNIEnv* env, jobject clazz, jlong objHandle) {
         SkMatrix* obj = reinterpret_cast<SkMatrix*>(objHandle);
         delete obj;
-    }
-
-    static jlong getNativeFinalizer(JNIEnv* env, jobject clazz) {
-        return static_cast<jlong>(reinterpret_cast<uintptr_t>(&finalizer));
     }
 
     static jlong create(JNIEnv* env, jobject clazz, jlong srcHandle) {
@@ -332,7 +328,7 @@ public:
 };
 
 static const JNINativeMethod methods[] = {
-    {"nGetNativeFinalizer", "()J", (void*) SkMatrixGlue::getNativeFinalizer},
+    {"nFree", "(J)V", (void*) SkMatrixGlue::free},
     {"nCreate","(J)J", (void*) SkMatrixGlue::create},
 
     // ------- @FastNative below here ---------------

@@ -101,6 +101,11 @@ public final class HardwareBuffer implements Parcelable, AutoCloseable {
 
     // The approximate size of a native AHardwareBuffer object.
     private static final long NATIVE_HARDWARE_BUFFER_SIZE = 232;
+
+    private static final NativeAllocationRegistry.Destructor NATIVE_DESTRUCTOR = (addr) -> {
+        nFree(addr);
+    };
+
     /**
      * Creates a new <code>HardwareBuffer</code> instance.
      *
@@ -158,8 +163,11 @@ public final class HardwareBuffer implements Parcelable, AutoCloseable {
         mNativeObject = nativeObject;
 
         ClassLoader loader = HardwareBuffer.class.getClassLoader();
+        // TODO: Reuse a static instance of NativeAllocationRegistry for all
+        // registered HardwareBuffers, rather than allocating a new registry
+        // for each one.
         NativeAllocationRegistry registry = new NativeAllocationRegistry(
-                loader, nGetNativeFinalizer(), NATIVE_HARDWARE_BUFFER_SIZE);
+                NATIVE_HARDWARE_BUFFER_SIZE, NATIVE_DESTRUCTOR);
         mCleaner = registry.registerNativeAllocation(this, mNativeObject);
         mCloseGuard.open("close");
     }
@@ -336,7 +344,7 @@ public final class HardwareBuffer implements Parcelable, AutoCloseable {
 
     private static native long nCreateHardwareBuffer(int width, int height, int format, int layers,
             long usage);
-    private static native long nGetNativeFinalizer();
+    private static native void nFree(long addr);
     private static native void nWriteHardwareBufferToParcel(long nativeObject, Parcel dest);
     private static native long nReadHardwareBufferFromParcel(Parcel in);
     @FastNative

@@ -30,12 +30,9 @@ using namespace uirenderer;
 
 class SkColorFilterGlue {
 public:
-    static void SafeUnref(SkShader* shader) {
+    static void NativeFree(JNIEnv*, jobject, jlong addr) {
+        SkShader* shader = reinterpret_cast<SkShader*>(static_cast<uintptr_t>(addr));
         SkSafeUnref(shader);
-    }
-
-    static jlong GetNativeFinalizer(JNIEnv*, jobject) {
-        return static_cast<jlong>(reinterpret_cast<uintptr_t>(&SafeUnref));
     }
 
     static jlong CreatePorterDuffFilter(JNIEnv* env, jobject, jint srcColor, jint modeHandle) {
@@ -60,7 +57,7 @@ public:
 };
 
 static const JNINativeMethod colorfilter_methods[] = {
-    {"nativeGetFinalizer", "()J", (void*) SkColorFilterGlue::GetNativeFinalizer }
+    {"nativeFree", "(J)V", (void*) SkColorFilterGlue::NativeFree }
 };
 
 static const JNINativeMethod porterduff_methods[] = {

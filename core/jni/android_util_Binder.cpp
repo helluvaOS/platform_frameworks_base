@@ -888,15 +888,10 @@ static jlong android_os_Binder_getNativeBBinderHolder(JNIEnv* env, jobject clazz
     return (jlong) jbh;
 }
 
-static void Binder_destroy(void* rawJbh)
-{
-    JavaBBinderHolder* jbh = (JavaBBinderHolder*) rawJbh;
+JNIEXPORT void JNICALL android_os_Binder_nativeFree(JNIEnv*, jclass, jlong addr) {
+    JavaBBinderHolder* jbh = (JavaBBinderHolder*) addr;
     ALOGV("Java Binder: deleting holder %p", jbh);
     delete jbh;
-}
-
-JNIEXPORT jlong JNICALL android_os_Binder_getNativeFinalizer(JNIEnv*, jclass) {
-    return (jlong) Binder_destroy;
 }
 
 static void android_os_Binder_blockUntilThreadAvailable(JNIEnv* env, jobject clazz)
@@ -916,7 +911,7 @@ static const JNINativeMethod gBinderMethods[] = {
     { "getThreadStrictModePolicy", "()I", (void*)android_os_Binder_getThreadStrictModePolicy },
     { "flushPendingCommands", "()V", (void*)android_os_Binder_flushPendingCommands },
     { "getNativeBBinderHolder", "()J", (void*)android_os_Binder_getNativeBBinderHolder },
-    { "getNativeFinalizer", "()J", (void*)android_os_Binder_getNativeFinalizer },
+    { "nativeFree", "(J)V", (void*)android_os_Binder_nativeFree },
     { "blockUntilThreadAvailable", "()V", (void*)android_os_Binder_blockUntilThreadAvailable }
 };
 
@@ -1285,21 +1280,16 @@ static jboolean android_os_BinderProxy_unlinkToDeath(JNIEnv* env, jobject obj,
     return res;
 }
 
-static void BinderProxy_destroy(void* rawNativeData)
-{
+JNIEXPORT void JNICALL android_os_BinderProxy_nativeFree(JNIEnv*, jclass, jlong addr) {
     // Don't race with construction/initialization
     AutoMutex _l(gProxyLock);
 
-    BinderProxyNativeData * nativeData = (BinderProxyNativeData *) rawNativeData;
+    BinderProxyNativeData * nativeData = (BinderProxyNativeData *) addr;
     LOGDEATH("Destroying BinderProxy: binder=%p drl=%p\n",
             nativeData->mObject.get(), nativeData->mOrgue.get());
     delete nativeData;
     IPCThreadState::self()->flushCommands();
     --gNumProxies;
-}
-
-JNIEXPORT jlong JNICALL android_os_BinderProxy_getNativeFinalizer(JNIEnv*, jclass) {
-    return (jlong) BinderProxy_destroy;
 }
 
 // ----------------------------------------------------------------------------
@@ -1312,7 +1302,7 @@ static const JNINativeMethod gBinderProxyMethods[] = {
     {"transactNative",      "(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z", (void*)android_os_BinderProxy_transact},
     {"linkToDeath",         "(Landroid/os/IBinder$DeathRecipient;I)V", (void*)android_os_BinderProxy_linkToDeath},
     {"unlinkToDeath",       "(Landroid/os/IBinder$DeathRecipient;I)Z", (void*)android_os_BinderProxy_unlinkToDeath},
-    {"getNativeFinalizer",  "()J", (void*)android_os_BinderProxy_getNativeFinalizer},
+    {"nativeFree",          "(J)V", (void*)android_os_BinderProxy_nativeFree},
 };
 
 const char* const kBinderProxyPathName = "android/os/BinderProxy";

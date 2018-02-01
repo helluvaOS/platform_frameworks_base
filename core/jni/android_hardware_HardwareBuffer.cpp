@@ -96,12 +96,8 @@ static jlong android_hardware_HardwareBuffer_create(JNIEnv* env, jobject clazz,
     return reinterpret_cast<jlong>(wrapper);
 }
 
-static void destroyWrapper(GraphicBufferWrapper* wrapper) {
-    delete wrapper;
-}
-
-static jlong android_hardware_HardwareBuffer_getNativeFinalizer(JNIEnv* env, jobject clazz) {
-    return static_cast<jlong>(reinterpret_cast<uintptr_t>(&destroyWrapper));
+static void android_hardware_HardwareBuffer_nFree(JNIEnv* env, jobject clazz, jlong addr) {
+    delete reinterpret_cast<GraphicBufferWrapper*>(static_cast<uintptr_t>(addr));
 }
 
 //----------------------------------------------------------------------------
@@ -228,8 +224,8 @@ const char* const kClassPathName = "android/hardware/HardwareBuffer";
 static const JNINativeMethod gMethods[] = {
     { "nCreateHardwareBuffer",  "(IIIIJ)J",
             (void*) android_hardware_HardwareBuffer_create },
-    { "nGetNativeFinalizer", "()J",
-            (void*) android_hardware_HardwareBuffer_getNativeFinalizer },
+    { "nFree", "(J)V",
+            (void*) android_hardware_HardwareBuffer_nFree },
     { "nWriteHardwareBufferToParcel",  "(JLandroid/os/Parcel;)V",
             (void*) android_hardware_HardwareBuffer_write },
     { "nReadHardwareBufferFromParcel", "(Landroid/os/Parcel;)J",

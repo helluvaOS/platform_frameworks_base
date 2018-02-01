@@ -100,14 +100,10 @@ public class Binder implements IBinder {
      */
     private static final int NATIVE_ALLOCATION_SIZE = 500;
 
-    private static native long getNativeFinalizer();
+    private static native void nativeFree(long addr);
 
-    // Use a Holder to allow static initialization of Binder in the boot image, and
-    // possibly to avoid some initialization ordering issues.
-    private static class NoImagePreloadHolder {
-        public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                Binder.class.getClassLoader(), getNativeFinalizer(), NATIVE_ALLOCATION_SIZE);
-    }
+    private static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
+            NATIVE_ALLOCATION_SIZE, (addr) -> { nativeFree(addr); });
 
     // Transaction tracking code.
 
@@ -383,7 +379,7 @@ public class Binder implements IBinder {
      */
     public Binder() {
         mObject = getNativeBBinderHolder();
-        NoImagePreloadHolder.sRegistry.registerNativeAllocation(this, mObject);
+        sRegistry.registerNativeAllocation(this, mObject);
 
         if (FIND_POTENTIAL_LEAKS) {
             final Class<? extends Binder> klass = getClass();
@@ -1013,7 +1009,7 @@ final class BinderProxy implements IBinder {
 
     private BinderProxy(long nativeData) {
         mNativeData = nativeData;
-        NoImagePreloadHolder.sRegistry.registerNativeAllocation(this, mNativeData);
+        sRegistry.registerNativeAllocation(this, mNativeData);
     }
 
     /**
@@ -1024,12 +1020,8 @@ final class BinderProxy implements IBinder {
      */
     private static final int NATIVE_ALLOCATION_SIZE = 1000;
 
-    // Use a Holder to allow static initialization of BinderProxy in the boot image, and
-    // to avoid some initialization ordering issues.
-    private static class NoImagePreloadHolder {
-        public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                BinderProxy.class.getClassLoader(), getNativeFinalizer(), NATIVE_ALLOCATION_SIZE);
-    }
+    public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
+            NATIVE_ALLOCATION_SIZE, (addr) -> { nativeFree(addr); });
 
     public native boolean pingBinder();
     public native boolean isBinderAlive();
@@ -1066,7 +1058,7 @@ final class BinderProxy implements IBinder {
         }
     }
 
-    private static native long getNativeFinalizer();
+    private static native void nativeFree(long addr);
     public native String getInterfaceDescriptor() throws RemoteException;
     public native boolean transactNative(int code, Parcel data, Parcel reply,
             int flags) throws RemoteException;

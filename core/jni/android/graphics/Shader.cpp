@@ -50,12 +50,9 @@ static jint Color_HSVToColor(JNIEnv* env, jobject, jint alpha, jfloatArray hsvAr
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-static void Shader_safeUnref(SkShader* shader) {
+static void Shader_nativeFree(JNIEnv*, jobject, jlong addr) {
+    SkShader* shader = reinterpret_cast<SkShader*>(static_cast<uintptr_t>(addr));
     SkSafeUnref(shader);
-}
-
-static jlong Shader_getNativeFinalizer(JNIEnv*, jobject) {
-    return static_cast<jlong>(reinterpret_cast<uintptr_t>(&Shader_safeUnref));
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -290,7 +287,7 @@ static const JNINativeMethod gColorMethods[] = {
 };
 
 static const JNINativeMethod gShaderMethods[] = {
-    { "nativeGetFinalizer",   "()J",    (void*)Shader_getNativeFinalizer },
+    { "nativeFree",   "(J)V",    (void*)Shader_nativeFree },
 };
 
 static const JNINativeMethod gBitmapShaderMethods[] = {

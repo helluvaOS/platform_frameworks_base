@@ -838,12 +838,9 @@ static jobject Bitmap_copyAshmemConfig(JNIEnv* env, jobject, jlong srcHandle, ji
     return ret;
 }
 
-static void Bitmap_destruct(BitmapWrapper* bitmap) {
+static void Bitmap_nativeFree(JNIEnv*, jobject, jlong addr) {
+    BitmapWrapper* bitmap = reinterpret_cast<BitmapWrapper*>(static_cast<uintptr_t>(addr));
     delete bitmap;
-}
-
-static jlong Bitmap_getNativeFinalizer(JNIEnv*, jobject) {
-    return static_cast<jlong>(reinterpret_cast<uintptr_t>(&Bitmap_destruct));
 }
 
 static jboolean Bitmap_recycle(JNIEnv* env, jobject, jlong bitmapHandle) {
@@ -1549,7 +1546,7 @@ static const JNINativeMethod gBitmapMethods[] = {
         (void*)Bitmap_copyAshmem },
     {   "nativeCopyAshmemConfig",   "(JI)Landroid/graphics/Bitmap;",
         (void*)Bitmap_copyAshmemConfig },
-    {   "nativeGetNativeFinalizer", "()J", (void*)Bitmap_getNativeFinalizer },
+    {   "nativeFree",               "(J)V", (void*)Bitmap_nativeFree },
     {   "nativeRecycle",            "(J)Z", (void*)Bitmap_recycle },
     {   "nativeReconfigure",        "(JIIIZ)V", (void*)Bitmap_reconfigure },
     {   "nativeCompress",           "(JIILjava/io/OutputStream;[B)Z",

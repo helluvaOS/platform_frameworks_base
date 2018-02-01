@@ -75,10 +75,8 @@ public class Canvas extends BaseCanvas {
     private static final long NATIVE_ALLOCATION_SIZE = 525;
 
     // Use a Holder to allow static initialization of Canvas in the boot image.
-    private static class NoImagePreloadHolder {
-        public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                Canvas.class.getClassLoader(), nGetNativeFinalizer(), NATIVE_ALLOCATION_SIZE);
-    }
+    private static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
+            NATIVE_ALLOCATION_SIZE, (addr) -> { nFreeRaster(addr); });
 
     // This field is used to finalize the native Canvas properly
     private Runnable mFinalizer;
@@ -93,8 +91,7 @@ public class Canvas extends BaseCanvas {
         if (!isHardwareAccelerated()) {
             // 0 means no native bitmap
             mNativeCanvasWrapper = nInitRaster(null);
-            mFinalizer = NoImagePreloadHolder.sRegistry.registerNativeAllocation(
-                    this, mNativeCanvasWrapper);
+            mFinalizer = sRegistry.registerNativeAllocation(this, mNativeCanvasWrapper);
         } else {
             mFinalizer = null;
         }
@@ -115,8 +112,7 @@ public class Canvas extends BaseCanvas {
         }
         throwIfCannotDraw(bitmap);
         mNativeCanvasWrapper = nInitRaster(bitmap);
-        mFinalizer = NoImagePreloadHolder.sRegistry.registerNativeAllocation(
-                this, mNativeCanvasWrapper);
+        mFinalizer = sRegistry.registerNativeAllocation(this, mNativeCanvasWrapper);
         mBitmap = bitmap;
         mDensity = bitmap.mDensity;
     }
@@ -127,8 +123,7 @@ public class Canvas extends BaseCanvas {
             throw new IllegalStateException();
         }
         mNativeCanvasWrapper = nativeCanvas;
-        mFinalizer = NoImagePreloadHolder.sRegistry.registerNativeAllocation(
-                this, mNativeCanvasWrapper);
+        mFinalizer = sRegistry.registerNativeAllocation(this, mNativeCanvasWrapper);
         mDensity = Bitmap.getDefaultDensity();
     }
 
@@ -1227,7 +1222,7 @@ public class Canvas extends BaseCanvas {
     private static native void nFreeCaches();
     private static native void nFreeTextLayoutCaches();
     private static native long nInitRaster(Bitmap bitmap);
-    private static native long nGetNativeFinalizer();
+    private static native void nFreeRaster(long addr);
 
     // ---------------- @FastNative -------------------
 

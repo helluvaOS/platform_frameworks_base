@@ -54,11 +54,8 @@ public class Paint {
     // The approximate size of a native paint object.
     private static final long NATIVE_PAINT_SIZE = 98;
 
-    // Use a Holder to allow static initialization of Paint in the boot image.
-    private static class NoImagePreloadHolder {
-        public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                Paint.class.getClassLoader(), nGetNativeFinalizer(), NATIVE_PAINT_SIZE);
-    }
+    private static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
+            NATIVE_PAINT_SIZE, (addr) -> { nFree(addr); });
 
     /**
      * @hide
@@ -484,7 +481,7 @@ public class Paint {
      */
     public Paint(int flags) {
         mNativePaint = nInit();
-        NoImagePreloadHolder.sRegistry.registerNativeAllocation(this, mNativePaint);
+        sRegistry.registerNativeAllocation(this, mNativePaint);
         setFlags(flags | HIDDEN_DEFAULT_PAINT_FLAGS);
         // TODO: Turning off hinting has undesirable side effects, we need to
         //       revisit hinting once we add support for subpixel positioning
@@ -503,7 +500,7 @@ public class Paint {
      */
     public Paint(Paint paint) {
         mNativePaint = nInitWithPaint(paint.getNativeInstance());
-        NoImagePreloadHolder.sRegistry.registerNativeAllocation(this, mNativePaint);
+        sRegistry.registerNativeAllocation(this, mNativePaint);
         setClassVariablesFrom(paint);
     }
 
@@ -2844,7 +2841,7 @@ public class Paint {
     }
 
     // regular JNI
-    private static native long nGetNativeFinalizer();
+    private static native void nFree(long addr);
     private static native long nInit();
     private static native long nInitWithPaint(long paint);
     private static native int nBreakText(long nObject, long nTypeface,

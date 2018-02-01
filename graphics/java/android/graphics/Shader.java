@@ -29,10 +29,8 @@ import libcore.util.NativeAllocationRegistry;
  */
 public class Shader {
 
-    private static class NoImagePreloadHolder {
-        public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                Shader.class.getClassLoader(), nativeGetFinalizer(), 50);
-    }
+    private static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
+            50, (addr) -> { nativeFree(addr); });
 
     /**
      * @deprecated Use subclass constructors directly instead.
@@ -160,14 +158,13 @@ public class Shader {
             mNativeInstance = createNativeInstance(mLocalMatrix == null
                     ? 0 : mLocalMatrix.native_instance);
             if (mNativeInstance != 0) {
-                mCleaner = NoImagePreloadHolder.sRegistry.registerNativeAllocation(
-                        this, mNativeInstance);
+                mCleaner = sRegistry.registerNativeAllocation(this, mNativeInstance);
             }
         }
         return mNativeInstance;
     }
 
-    private static native long nativeGetFinalizer();
+    private static native void nativeFree(long addr);
 
 }
 

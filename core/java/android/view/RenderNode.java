@@ -133,11 +133,8 @@ import libcore.util.NativeAllocationRegistry;
  */
 public class RenderNode {
 
-    // Use a Holder to allow static initialization in the boot image.
-    private static class NoImagePreloadHolder {
-        public static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
-                RenderNode.class.getClassLoader(), nGetNativeFinalizer(), 1024);
-    }
+    private static final NativeAllocationRegistry sRegistry = new NativeAllocationRegistry(
+            1024, (addr) -> { nFree(addr); });
 
     // Do not access directly unless you are ThreadedRenderer
     final long mNativeRenderNode;
@@ -145,7 +142,7 @@ public class RenderNode {
 
     private RenderNode(String name, View owningView) {
         mNativeRenderNode = nCreate(name);
-        NoImagePreloadHolder.sRegistry.registerNativeAllocation(this, mNativeRenderNode);
+        sRegistry.registerNativeAllocation(this, mNativeRenderNode);
         mOwningView = owningView;
     }
 
@@ -154,7 +151,7 @@ public class RenderNode {
      */
     private RenderNode(long nativePtr) {
         mNativeRenderNode = nativePtr;
-        NoImagePreloadHolder.sRegistry.registerNativeAllocation(this, mNativeRenderNode);
+        sRegistry.registerNativeAllocation(this, mNativeRenderNode);
         mOwningView = null;
     }
 
@@ -824,7 +821,7 @@ public class RenderNode {
 
     private static native long nCreate(String name);
 
-    private static native long nGetNativeFinalizer();
+    private static native void nFree(long addr);
     private static native void nOutput(long renderNode);
     private static native int nGetDebugSize(long renderNode);
     private static native void nRequestPositionUpdates(long renderNode, SurfaceView callback);

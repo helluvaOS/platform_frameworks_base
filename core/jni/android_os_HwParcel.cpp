@@ -228,18 +228,16 @@ bool JHwParcel::wasSent() const {
 
 using namespace android;
 
-static void releaseNativeContext(void *nativeContext) {
-    sp<JHwParcel> parcel = (JHwParcel *)nativeContext;
+static void JHwParcel_native_init(JNIEnv *env) {
+    JHwParcel::InitClass(env);
+}
+
+static void JHwParcel_native_free(JNIEnv *, jclass, jlong addr) {
+    sp<JHwParcel> parcel = (JHwParcel *)addr;
 
     if (parcel != NULL) {
         parcel->decStrong(NULL /* id */);
     }
-}
-
-static jlong JHwParcel_native_init(JNIEnv *env) {
-    JHwParcel::InitClass(env);
-
-    return reinterpret_cast<jlong>(&releaseNativeContext);
 }
 
 static void JHwParcel_native_setup(
@@ -873,7 +871,8 @@ static void JHwParcel_native_writeBuffer(
 }
 
 static JNINativeMethod gMethods[] = {
-    { "native_init", "()J", (void *)JHwParcel_native_init },
+    { "native_init", "()V", (void *)JHwParcel_native_init },
+    { "native_free", "(J)V", (void *)JHwParcel_native_free },
     { "native_setup", "(Z)V", (void *)JHwParcel_native_setup },
 
     { "writeInterfaceToken", "(Ljava/lang/String;)V",
