@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c26999be_1f191824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2018-02-15T10:41:08Z",
+      "side": 1,
+      "message": "Add message to tell automerger to not merge this into internal:\n  Merged-In: \u003cChange-Id of the CL in internal\u003e",
+      "revId": "f3d6b8d2267c95880d0b3b89573e54d757d2a458",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
