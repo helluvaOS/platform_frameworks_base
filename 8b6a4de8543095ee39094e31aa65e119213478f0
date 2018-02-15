@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08c931e8_e7cfad00",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2018-02-15T15:19:16Z",
+      "side": 1,
+      "message": "I9a41a104742c9aaaf3a753e7b0f3a1106e37d4d3",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "8b6a4de8543095ee39094e31aa65e119213478f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
