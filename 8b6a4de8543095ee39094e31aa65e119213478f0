@@ -22,6 +22,30 @@
       "revId": "8b6a4de8543095ee39094e31aa65e119213478f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d30361_389eaac8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2018-02-15T16:29:10Z",
+      "side": 1,
+      "message": "Right, thanks. I assumed it wanted a git SHA rather then a Change-Id.",
+      "parentUuid": "08c931e8_e7cfad00",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "8b6a4de8543095ee39094e31aa65e119213478f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
