@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8038211c_abec331b",
+        "filename": "core/java/android/app/trust/TrustManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "This method should take an internal constant that tells it which biometric was used to unlock (IRIS, FINGERPRINT) since DevicePolicyManager may request the framework distinguish between them.",
+      "range": {
+        "startLine": 195,
+        "startChar": 16,
+        "endLine": 195,
+        "endChar": 43
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec7536be_527f3737",
+        "filename": "core/java/com/android/internal/widget/LockPatternUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "This is probably fine, but I expect all biometrics to share the same flags.",
+      "range": {
+        "startLine": 1673,
+        "startChar": 33,
+        "endLine": 1673,
+        "endChar": 46
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b451770e_2d6e969e",
+        "filename": "packages/SystemUI/AndroidManifest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "This is fine, but we should probably also have a single permission, \"USE_BIOMETRIC\" that grants the caller access to any biometric on the device.",
+      "range": {
+        "startLine": 122,
+        "startChar": 54,
+        "endLine": 122,
+        "endChar": 62
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e30b97c_4cb18257",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "This should probably take a constant that says which biometric unlocked it.",
+      "range": {
+        "startLine": 503,
+        "startChar": 26,
+        "endLine": 503,
+        "endChar": 53
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c4ff5d4_c8910e24",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "Please keep line length \u003c 100 chars.",
+      "range": {
+        "startLine": 1048,
+        "startChar": 0,
+        "endLine": 1048,
+        "endChar": 104
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaad62fe_c466d824",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1289,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "Why is this necessary?  This should probably use the generic updateBiometicListeningState().\n\nI think you\u0027re doing this to turn on the iris scanner?  If so, you should leave it authenticating state, like we do for fingerprint, and send another signal to go into high power mode to complete authentication.  This is what we do in fingerprint.",
+      "range": {
+        "startLine": 1289,
+        "startChar": 8,
+        "endLine": 1289,
+        "endChar": 32
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d546cafe_6cdf493e",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "Same question.",
+      "range": {
+        "startLine": 1302,
+        "startChar": 8,
+        "endLine": 1302,
+        "endChar": 38
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdef8f01_13c80683",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 1,
+      "message": "Remove.. unused.",
+      "range": {
+        "startLine": 1513,
+        "startChar": 0,
+        "endLine": 1513,
+        "endChar": 40
+      },
+      "revId": "44d90ba5cfdf5a37339594abce8687b7a21b1d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

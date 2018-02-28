@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38b831bf_bb013e21",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-02-28T02:53:27Z",
+      "side": 0,
+      "message": "Please restore this log and the one below.",
+      "range": {
+        "startLine": 1227,
+        "startChar": 0,
+        "endLine": 1227,
+        "endChar": 64
+      },
+      "revId": "771e229a23fa4edb2e5ec2c3f76271d0804f2f4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
