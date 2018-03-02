@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "d8a4ac1f_95111725",
+        "filename": "packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2018-03-02T22:27:15Z",
+      "side": 1,
+      "message": "We don\u0027t need to assign empty value to this string.",
+      "range": {
+        "startLine": 2617,
+        "startChar": 23,
+        "endLine": 2617,
+        "endChar": 28
+      },
+      "revId": "3e0c25b15611376ee0378894cd019f95742270f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec7f4334_bc698b2c",
+        "filename": "packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2635,
+      "author": {
+        "id": 1098848
+      },
+      "writtenOn": "2018-03-02T22:27:15Z",
+      "side": 1,
+      "message": "nit: \nint type \u003d SystemProperties.getInt(\"ro.telephony.default_cdma_sub\",\n                        Phone.PREFERRED_CDMA_SUBSCRIPTION);",
+      "range": {
+        "startLine": 2633,
+        "startChar": 1,
+        "endLine": 2635,
+        "endChar": 59
+      },
+      "revId": "3e0c25b15611376ee0378894cd019f95742270f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcfb25dd_817c642c",
         "filename": "telephony/java/com/android/internal/telephony/RILConstants.java",
         "patchSetId": 2
