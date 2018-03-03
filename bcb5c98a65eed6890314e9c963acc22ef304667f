@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1772ca81_c8b21b12",
+        "filename": "core/java/android/app/admin/DevicePolicyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3386,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-03T03:18:55Z",
+      "side": 1,
+      "message": "This needs to be @hidden until ratified by API council for Q.  \n(please add @hide to the comment, as above).",
+      "range": {
+        "startLine": 3386,
+        "startChar": 7,
+        "endLine": 3386,
+        "endChar": 14
+      },
+      "revId": "bcb5c98a65eed6890314e9c963acc22ef304667f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4517d0bb_824a8f75",
+        "filename": "core/java/android/content/Context.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2945,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-03T03:18:55Z",
+      "side": 1,
+      "message": "// @hide\n\n.. as above.",
+      "range": {
+        "startLine": 2945,
+        "startChar": 12,
+        "endLine": 2945,
+        "endChar": 24
+      },
+      "revId": "bcb5c98a65eed6890314e9c963acc22ef304667f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b8c0266_a7ce08bb",
+        "filename": "core/java/android/content/Context.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3531,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-03T03:18:55Z",
+      "side": 1,
+      "message": "@hide",
+      "range": {
+        "startLine": 3531,
+        "startChar": 31,
+        "endLine": 3531,
+        "endChar": 43
+      },
+      "revId": "bcb5c98a65eed6890314e9c963acc22ef304667f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b76f7467_9e323980",
+        "filename": "core/java/android/content/pm/PackageManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2218,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-03T03:18:55Z",
+      "side": 1,
+      "message": "@hide",
+      "range": {
+        "startLine": 2218,
+        "startChar": 31,
+        "endLine": 2218,
+        "endChar": 43
+      },
+      "revId": "bcb5c98a65eed6890314e9c963acc22ef304667f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15e677f2_f7dd6841",
+        "filename": "core/java/android/hardware/iris/IIrisService.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-03T03:18:55Z",
+      "side": 1,
+      "message": "Please remove all references to group in this interface. Groups were intended to be used by fingerprint, where the design allowed reserving some fingerprints for specific uses (e.g. keyguard, purchases, etc.)\n\nThis interface should only allow one set of irises to be registered, hence I don\u0027t think groups make sense.",
+      "range": {
+        "startLine": 38,
+        "startChar": 59,
+        "endLine": 38,
+        "endChar": 66
+      },
+      "revId": "bcb5c98a65eed6890314e9c963acc22ef304667f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bac8662_b0ead497",
+        "filename": "core/java/android/hardware/iris/IIrisServiceReceiver.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-03T03:18:55Z",
+      "side": 1,
+      "message": "Please remove references to groupId.",
+      "range": {
+        "startLine": 27,
+        "startChar": 55,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "bcb5c98a65eed6890314e9c963acc22ef304667f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489221fa_9e2f18cd",
+        "filename": "core/java/android/hardware/iris/Iris.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-03T03:18:55Z",
+      "side": 1,
+      "message": "Please remove references to groupId.",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "bcb5c98a65eed6890314e9c963acc22ef304667f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
