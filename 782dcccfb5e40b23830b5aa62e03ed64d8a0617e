@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a49d433_f1b966e8",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-03-05T20:10:44Z",
+      "side": 1,
+      "message": "nit: rethrow...()",
+      "range": {
+        "startLine": 1318,
+        "startChar": 17,
+        "endLine": 1318,
+        "endChar": 22
+      },
+      "revId": "782dcccfb5e40b23830b5aa62e03ed64d8a0617e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0cf7b0d0_d705e58f",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-03-05T20:10:44Z",
+      "side": 1,
+      "message": "We shouldn\u0027t throw runtime exceptions unless the system has crashed.\n\nIt\u0027s perfectly OK to move the TODO in to this function, but RuntimeException is not bueno.",
+      "range": {
+        "startLine": 1319,
+        "startChar": 18,
+        "endLine": 1319,
+        "endChar": 34
+      },
+      "revId": "782dcccfb5e40b23830b5aa62e03ed64d8a0617e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
