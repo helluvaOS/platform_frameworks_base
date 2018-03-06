@@ -22,6 +22,8 @@ import static org.mockito.Matchers.anyInt;
 import static org.mockito.Matchers.anyString;
 import static org.mockito.Matchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -31,7 +33,9 @@ import android.net.IpSecAlgorithm;
 import android.net.IpSecConfig;
 import android.net.IpSecManager;
 import android.net.IpSecSpiResponse;
+import android.net.IpSecTransform;
 import android.net.IpSecTransformResponse;
+import android.net.IpSecUdpEncapResponse;
 import android.net.NetworkUtils;
 import android.os.Binder;
 import android.os.ParcelFileDescriptor;
@@ -93,6 +97,7 @@ public class IpSecServiceParameterizedTest {
             new IpSecAlgorithm(IpSecAlgorithm.CRYPT_AES_CBC, CRYPT_KEY);
     private static final IpSecAlgorithm AEAD_ALGO =
             new IpSecAlgorithm(IpSecAlgorithm.AUTH_CRYPT_AES_GCM, AEAD_KEY, 128);
+    private static final int REMOTE_ENCAP_PORT = 4500;
 
     public IpSecServiceParameterizedTest(String sourceAddr, String destAddr) {
         mSourceAddr = sourceAddr;
@@ -212,6 +217,12 @@ public class IpSecServiceParameterizedTest {
         config.setAuthentication(AUTH_ALGO);
     }
 
+    private void addEncapSocketToIpSecConfig(int resourceId, IpSecConfig config) throws Exception {
+        config.setEncapType(IpSecTransform.ENCAP_ESPINUDP);
+        config.setEncapSocketResourceId(resourceId);
+        config.setEncapRemotePort(REMOTE_ENCAP_PORT);
+    }
+
     @Test
     public void testCreateTransform() throws Exception {
         IpSecConfig ipSecConfig = new IpSecConfig();
@@ -225,13 +236,13 @@ public class IpSecServiceParameterizedTest {
         verify(mMockNetd)
                 .ipSecAddSecurityAssociation(
                         eq(createTransformResp.resourceId),
-                        anyInt(),
+                        eq(IpSecTransform.MODE_TRANSPORT),
                         anyString(),
                         anyString(),
                         anyInt(),
                         eq(TEST_SPI),
-                        anyInt(),
-                        anyInt(),
+                        eq(0),
+                        eq(0),
                         eq(IpSecAlgorithm.AUTH_HMAC_SHA256),
                         eq(AUTH_KEY),
                         anyInt(),
@@ -241,9 +252,9 @@ public class IpSecServiceParameterizedTest {
                         eq(""),
                         eq(new byte[] {}),
                         eq(0),
-                        anyInt(),
-                        anyInt(),
-                        anyInt());
+                        eq(IpSecTransform.ENCAP_NONE),
+                        eq(0),
+                        eq(0));
     }
 
     @Test
@@ -260,13 +271,13 @@ public class IpSecServiceParameterizedTest {
         verify(mMockNetd)
                 .ipSecAddSecurityAssociation(
                         eq(createTransformResp.resourceId),
-                        anyInt(),
+                        eq(IpSecTransform.MODE_TRANSPORT),
                         anyString(),
                         anyString(),
                         anyInt(),
                         eq(TEST_SPI),
-                        anyInt(),
-                        anyInt(),
+                        eq(0),
+                        eq(0),
                         eq(""),
                         eq(new byte[] {}),
                         eq(0),
@@ -276,9 +287,75 @@ public class IpSecServiceParameterizedTest {
                         eq(IpSecAlgorithm.AUTH_CRYPT_AES_GCM),
                         eq(AEAD_KEY),
                         anyInt(),
-                        anyInt(),
-                        anyInt(),
-                        anyInt());
+                        eq(IpSecTransform.ENCAP_NONE),
+                        eq(0),
+                        eq(0));
+    }
+
+    @Test
+    public void testCreateTransportModeTransformWithEncap() throws Exception {
+        IpSecUdpEncapResponse udpSock =
+                mIpSecService.openUdpEncapsulationSocket(0, new Binder());
+
+        IpSecConfig ipSecConfig = new IpSecConfig();
+        ipSecConfig.setMode(IpSecTransform.MODE_TRANSPORT);
+        addDefaultSpisAndRemoteAddrToIpSecConfig(ipSecConfig);
+        addAuthAndCryptToIpSecConfig(ipSecConfig);
+        addEncapSocketToIpSecConfig(udpSock.resourceId, ipSecConfig);
+
+        IpSecTransformResponse createTransformResp =
+                mIpSecService.createTransform(ipSecConfig, new Binder());
+        assertEquals(IpSecManager.Status.OK, createTransformResp.status);
+
+        verify(mMockNetd, never())
+                .ipsecAddTunnelUdpEncapExemption(udpSock.port);
+    }
+
+    @Test
+    public void testCreateTunnelModeTransformWithEncap() throws Exception {
+        IpSecUdpEncapResponse udpSock =
+                mIpSecService.openUdpEncapsulationSocket(0, new Binder());
+
+        IpSecConfig ipSecConfig = new IpSecConfig();
+        ipSecConfig.setMode(IpSecTransform.MODE_TUNNEL);
+        addDefaultSpisAndRemoteAddrToIpSecConfig(ipSecConfig);
+        addAuthAndCryptToIpSecConfig(ipSecConfig);
+        addEncapSocketToIpSecConfig(udpSock.resourceId, ipSecConfig);
+
+        IpSecTransformResponse createTransformResp =
+                mIpSecService.createTransform(ipSecConfig, new Binder());
+        assertEquals(IpSecManager.Status.OK, createTransformResp.status);
+
+        verify(mMockNetd, times(1))
+                .ipsecAddTunnelUdpEncapExemption(udpSock.port);
+    }
+
+    @Test
+    public void testCreateTransformWithDualModeEncap() throws Exception {
+        IpSecUdpEncapResponse udpSock =
+                mIpSecService.openUdpEncapsulationSocket(0, new Binder());
+
+        IpSecConfig ipSecConfig = new IpSecConfig();
+        ipSecConfig.setMode(IpSecTransform.MODE_TUNNEL);
+        addDefaultSpisAndRemoteAddrToIpSecConfig(ipSecConfig);
+        addAuthAndCryptToIpSecConfig(ipSecConfig);
+        addEncapSocketToIpSecConfig(udpSock.resourceId, ipSecConfig);
+
+        IpSecTransformResponse createTransformResp =
+                mIpSecService.createTransform(ipSecConfig, new Binder());
+        assertEquals(IpSecManager.Status.OK, createTransformResp.status);
+
+        verify(mMockNetd, times(1))
+                .ipsecAddTunnelUdpEncapExemption(udpSock.port);
+
+        // Create a copy, so we don't modify the other config.
+        ipSecConfig = new IpSecConfig(ipSecConfig);
+        ipSecConfig.setMode(IpSecTransform.MODE_TRANSPORT);
+        try{
+            mIpSecService.createTransform(ipSecConfig, new Binder());
+            fail("Did not throw error for attempted dual-mode encap socket");
+        } catch (IllegalArgumentException expected){
+        }
     }
 
     public void testCreateTwoTransformsWithSameSpis() throws Exception {

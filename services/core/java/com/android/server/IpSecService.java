@@ -913,6 +913,7 @@ public class IpSecService extends IIpSecService.Stub {
     private final class EncapSocketRecord extends OwnedResourceRecord {
         private FileDescriptor mSocket;
         private final int mPort;
+        private int mMode = IpSecTransform.MODE_UNSET;
 
         EncapSocketRecord(int resourceId, FileDescriptor socket, int port) {
             super(resourceId);
@@ -925,9 +926,42 @@ public class IpSecService extends IIpSecService.Stub {
         public void freeUnderlyingResources() {
             Log.d(TAG, "Closing port " + mPort);
             IoUtils.closeQuietly(mSocket);
+
+            if (mMode == IpSecTransform.MODE_TUNNEL){
+                try {
+                    mSrvConfig
+                            .getNetdInstance()
+                            .ipsecRemoveTunnelUdpEncapExemption(mPort);
+                } catch (ServiceSpecificException e) {
+                    // FIXME: get the error code and throw as an IOException from Errno Exception
+                } catch (RemoteException e) {
+                    Log.e(TAG, "Failed to remove UDP encap exemption for port: " + mPort);
+                }
+            }
+
             mSocket = null;
 
             getResourceTracker().give();
+        }
+
+        public void setMode(int mode) throws RemoteException{
+            // Add UDP-encap exemptions for tunnel mode encap sockets. (Only set once)
+            if (mMode == IpSecTransform.MODE_UNSET && mode == IpSecTransform.MODE_TUNNEL){
+                try {
+                    mSrvConfig
+                            .getNetdInstance()
+                            .ipsecAddTunnelUdpEncapExemption(mPort);
+                } catch (ServiceSpecificException e) {
+                    throw new IllegalStateException(
+                            "Failed to initialize tunnel mode encap socket");
+                }
+            }
+
+            mMode = mode;
+        }
+
+        public int getMode() {
+            return mMode;
         }
 
         public int getPort() {
@@ -1396,13 +1430,20 @@ public class IpSecService extends IIpSecService.Stub {
             case IpSecTransform.ENCAP_ESPINUDP:
             case IpSecTransform.ENCAP_ESPINUDP_NON_IKE:
                 // Retrieve encap socket record; will throw IllegalArgumentException if not found
-                userRecord.mEncapSocketRecords.getResourceOrThrow(
+                EncapSocketRecord socketRecord = userRecord.mEncapSocketRecords.getResourceOrThrow(
                         config.getEncapSocketResourceId());
 
                 int port = config.getEncapRemotePort();
                 if (port <= 0 || port > 0xFFFF) {
                     throw new IllegalArgumentException("Invalid remote UDP port: " + port);
                 }
+
+                // Check to make sure encap socket has not been used with different transform type:
+                Preconditions.checkArgument(
+                        socketRecord.getMode() == IpSecTransform.MODE_UNSET ||
+                                config.getMode() == socketRecord.getMode(),
+                        "Encap socket already in use by transform with different mode.");
+
                 break;
             default:
                 throw new IllegalArgumentException("Invalid Encap Type: " + config.getEncapType());
@@ -1519,6 +1560,10 @@ public class IpSecService extends IIpSecService.Stub {
                             c.getEncapSocketResourceId());
             dependencies.add(refcountedSocketRecord);
             socketRecord = refcountedSocketRecord.getResource();
+
+            // Set encap socket mode. Overwriting will only occur on same mode, or first use,
+            // due to checks in checkIpSecConfig()
+            socketRecord.setMode(c.getMode());
         }
 
         RefcountedResource<SpiRecord> refcountedSpiRecord =

@@ -55,6 +55,9 @@ public final class IpSecTransform implements AutoCloseable {
     private static final String TAG = "IpSecTransform";
 
     /** @hide */
+    public static final int MODE_UNSET = -1;
+
+    /** @hide */
     public static final int MODE_TRANSPORT = 0;
 
     /** @hide */
