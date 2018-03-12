@@ -1187,6 +1187,33 @@ public class TelephonyManager {
     }
 
     /**
+     * Returns the Type Allocation Code from the IMEI. Return null if Type Allocation Code is not
+     * available.
+     */
+    public String getTypeAllocationCode() {
+        return getTypeAllocationCode(getPhoneIdOrDefault());
+    }
+
+    /**
+     * Returns the Type Allocation Code from the IMEI. Return null if Type Allocation Code is not
+     * available.
+     *
+     * @param phoneId of which Type Allocation Code is returned
+     */
+    public String getTypeAllocationCode(int phoneId) {
+        ITelephony telephony = getITelephony();
+        if (telephony == null) return null;
+
+        try {
+            return telephony.getTypeAllocationCodeForPhone(phoneId);
+        } catch (RemoteException ex) {
+            return null;
+        } catch (NullPointerException ex) {
+            return null;
+        }
+    }
+
+    /**
      * Returns the MEID (Mobile Equipment Identifier). Return null if MEID is not available.
      */
     @RequiresPermission(android.Manifest.permission.READ_PHONE_STATE)
@@ -1206,6 +1233,33 @@ public class TelephonyManager {
 
         try {
             return telephony.getMeidForSlot(slotIndex, getOpPackageName());
+        } catch (RemoteException ex) {
+            return null;
+        } catch (NullPointerException ex) {
+            return null;
+        }
+    }
+
+    /**
+     * Returns the Manufacturer Code from the MEID. Return null if Manufacturer Code is not
+     * available.
+     */
+    public String getManufacturerCode() {
+        return getManufacturerCode(getPhoneIdOrDefault());
+    }
+
+    /**
+     * Returns the Manufacturer Code from the MEID. Return null if Manufacturer Code is not
+     * available.
+     *
+     * @param phoneId of which Type Allocation Code is returned
+     */
+    public String getManufacturerCode(int phoneId) {
+        ITelephony telephony = getITelephony();
+        if (telephony == null) return null;
+
+        try {
+            return telephony.getManufacturerCodeForPhone(phoneId);
         } catch (RemoteException ex) {
             return null;
         } catch (NullPointerException ex) {
@@ -4611,6 +4665,22 @@ public class TelephonyManager {
      */
     private int getPhoneId(int preferredSubId) {
         return SubscriptionManager.getPhoneId(getSubId(preferredSubId));
+    }
+  
+    /**
+     * Return an appropriate phone id for any situation. If the phone id is invalid then the 
+     * default phone id is retruned.
+     *
+     * If this object has been created with {@link #createForSubscriptionId}, then the phoneId
+     * associated with the provided subId is returned. Otherwise, the default phoneId associated
+     * with the default subId will be returned.
+     */
+    private int getPhoneIdOrDefault() {
+        int phoneId =  getPhoneId();
+        if (phoneId == SubscriptionManager.INVALID_PHONE_INDEX) {
+            phoneId = SubscriptionManager.DEFAULT_PHONE_INDEX;
+        }
+        return phoneId;
     }
 
     /**
