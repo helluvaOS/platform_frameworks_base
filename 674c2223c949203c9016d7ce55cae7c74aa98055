@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a678988_76bafab6",
+        "filename": "core/java/android/hardware/iris/IrisManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2018-03-15T00:15:42Z",
+      "side": 1,
+      "message": "I would reduce this significantly for searching for iris or face if the power consumption is high.\n\nThis should probably document something about power use since both iris and face draw power throughout the authenticate()-\u003eerror() or recognized() cycle.",
+      "range": {
+        "startLine": 82,
+        "startChar": 70,
+        "endLine": 82,
+        "endChar": 80
+      },
+      "revId": "674c2223c949203c9016d7ce55cae7c74aa98055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
