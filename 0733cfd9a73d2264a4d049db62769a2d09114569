@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "11639841_87626116",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T17:31:01Z",
+      "side": 1,
+      "message": "I was having a decent amount of trouble returning an IOException over a binder interface. It seems like the AIDLs only support a very small subset of the exceptions, and basically all are runtime exceptions.",
+      "parentUuid": "4efad9e7_4cd34432",
+      "range": {
+        "startLine": 683,
+        "startChar": 55,
+        "endLine": 683,
+        "endChar": 73
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d4ebab2_4cc75b99",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 4

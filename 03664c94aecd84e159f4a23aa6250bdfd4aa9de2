@@ -22,6 +22,30 @@
       "revId": "03664c94aecd84e159f4a23aa6250bdfd4aa9de2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38717f8e_33be7a07",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T17:31:01Z",
+      "side": 0,
+      "message": "Ahh, apologies. Looks like I introduced this refactoring the rethrowFromSSE() out",
+      "parentUuid": "7c209cd8_3153911c",
+      "range": {
+        "startLine": 1533,
+        "startChar": 12,
+        "endLine": 1533,
+        "endChar": 88
+      },
+      "revId": "03664c94aecd84e159f4a23aa6250bdfd4aa9de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
