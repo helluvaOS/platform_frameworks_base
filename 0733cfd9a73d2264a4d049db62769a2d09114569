@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "950e41bd_0c730c21",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T06:00:03Z",
+      "side": 1,
+      "message": "Not for this CL, but does this need to be @SystemApi?",
+      "range": {
+        "startLine": 664,
+        "startChar": 11,
+        "endLine": 664,
+        "endChar": 16
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4eb77a_f13db15a",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T06:00:03Z",
+      "side": 1,
+      "message": "Does it really?",
+      "range": {
+        "startLine": 683,
+        "startChar": 55,
+        "endLine": 683,
+        "endChar": 73
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4ebab2_4cc75b99",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T06:00:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure that having this function is a good idea. What we need to do on error will likely depend on whether we\u0027re running an IPC on behalf of an app process or whether we\u0027re executing some other operation. In the former case we probably want rethrowFromSystemServer(). In the latter, we probably want Slog.wtf.",
+      "range": {
+        "startLine": 1318,
+        "startChar": 17,
+        "endLine": 1318,
+        "endChar": 52
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "297f0cbc_1d25b4d9",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T06:00:03Z",
+      "side": 1,
+      "message": "Please ensure that at least the new methods you\u0027re adding in this CL throw an exception before submitting.",
+      "range": {
+        "startLine": 1319,
+        "startChar": 8,
+        "endLine": 1319,
+        "endChar": 16
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c94f3ef_f7cc636c",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T06:00:03Z",
+      "side": 1,
+      "message": "This must enforce whatever permissions model we\u0027re applying for tunnel mode. Currently, this is NETWORK_STACK.",
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aec8579_9e41f1b0",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T06:00:03Z",
+      "side": 1,
+      "message": "Note that ifc_add_address doesn\u0027t return a correct errno value if the IP address is invalid. We probably want to fix that. See string_to_ip in system/core/libnetutils/ifc_utils.c.",
+      "range": {
+        "startLine": 1345,
+        "startChar": 17,
+        "endLine": 1345,
+        "endChar": 43
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae7b2c5a_8b682672",
+        "filename": "tests/net/java/android/net/IpSecManagerTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T06:00:03Z",
+      "side": 1,
+      "message": "Instead of when(), do you want to verify() that this function is actually called?",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 12
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
