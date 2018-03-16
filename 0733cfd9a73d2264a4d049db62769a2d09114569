@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7078b721_cbd2d91c",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T08:16:10Z",
+      "side": 1,
+      "message": "Yeaah. Filed a bug: b/75234273",
+      "parentUuid": "950e41bd_0c730c21",
+      "range": {
+        "startLine": 664,
+        "startChar": 11,
+        "endLine": 664,
+        "endChar": 16
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a4eb77a_f13db15a",
         "filename": "core/java/android/net/IpSecManager.java",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a3eb109_eab614c8",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T08:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4eb77a_f13db15a",
+      "range": {
+        "startLine": 683,
+        "startChar": 55,
+        "endLine": 683,
+        "endChar": 73
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "eb96bb90_8d90b1c5",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T08:16:10Z",
+      "side": 1,
+      "message": "Done; Left the FIXMEs where we\u0027d like to throw exceptions, but made the background/cleanup log properly.",
+      "parentUuid": "0d4ebab2_4cc75b99",
+      "range": {
+        "startLine": 1318,
+        "startChar": 17,
+        "endLine": 1318,
+        "endChar": 52
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "297f0cbc_1d25b4d9",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 4
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a665e4ed_bd9b25eb",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T08:16:10Z",
+      "side": 1,
+      "message": "Done; being thrown as IllegalArgumentException - It wasn\u0027t possible for it to be thrown as an IOException, unless we wrap it in a RuntimeException. (Binder doesn\u0027t support IOExceptions) Since the cases below where ServiceSpecificExceptions would be thrown had to be the result of a incorrect argument somewhere, IllegalArgumentException seemed to make sense.",
+      "parentUuid": "297f0cbc_1d25b4d9",
+      "range": {
+        "startLine": 1319,
+        "startChar": 8,
+        "endLine": 1319,
+        "endChar": 16
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c94f3ef_f7cc636c",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 4
@@ -108,6 +204,24 @@
       "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307cabde_922f2fa6",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T08:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c94f3ef_f7cc636c",
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "3f0a002d_dee35a42",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T08:16:10Z",
+      "side": 1,
+      "message": "Given that we\u0027re passing all this in via a LinkAddress, we should have some guarantees that the IP address is valid.",
+      "parentUuid": "1aec8579_9e41f1b0",
+      "range": {
+        "startLine": 1345,
+        "startChar": 17,
+        "endLine": 1345,
+        "endChar": 43
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae7b2c5a_8b682672",
         "filename": "tests/net/java/android/net/IpSecManagerTest.java",
         "patchSetId": 4
@@ -154,6 +292,30 @@
       "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7edf61f8_7e12ca98",
+        "filename": "tests/net/java/android/net/IpSecManagerTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2018-03-16T08:16:10Z",
+      "side": 1,
+      "message": "This needs to return the dummyResponse, and verify() doesn\u0027t seem to allow for that. \n\nIf this function is not called, the IpSecTunnelInterface would be null. I\u0027ve added a check to make enforce that explicitly.",
+      "parentUuid": "ae7b2c5a_8b682672",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 12
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
