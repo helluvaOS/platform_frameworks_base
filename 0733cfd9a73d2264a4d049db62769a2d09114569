@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "4efad9e7_4cd34432",
+        "filename": "core/java/android/net/IpSecManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T12:02:11Z",
+      "side": 1,
+      "message": "Actually it would probably be better to throw something IOException than to throw a runtime exception. General guidance is a checked exception is for failures outside the programmer\u0027s control, and unchecked exceptions for programming errors. Doesn\u0027t need to be in this CL.",
+      "parentUuid": "0a3eb109_eab614c8",
+      "range": {
+        "startLine": 683,
+        "startChar": 55,
+        "endLine": 683,
+        "endChar": 73
+      },
+      "revId": "0733cfd9a73d2264a4d049db62769a2d09114569",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0d4ebab2_4cc75b99",
         "filename": "services/core/java/com/android/server/IpSecService.java",
         "patchSetId": 4

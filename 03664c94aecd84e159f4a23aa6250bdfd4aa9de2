@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c209cd8_3153911c",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-03-16T12:02:11Z",
+      "side": 0,
+      "message": "Are you intentionally deleting this?",
+      "range": {
+        "startLine": 1533,
+        "startChar": 12,
+        "endLine": 1533,
+        "endChar": 88
+      },
+      "revId": "03664c94aecd84e159f4a23aa6250bdfd4aa9de2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
