@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaae3dca_ff5305eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2018-04-23T03:51:34Z",
+      "side": 1,
+      "message": "Because this is a cherry-pick you\u0027ll want Merged-In lines to avoid automerger and treehugger extra work.\n\nI suggest:\n\n    Merged-In: I3b940f5a3b795f85d244882eaa7eca56bd9e167d\n    Merged-In: I283fd5fb71f8a679911e58c487a4ac12a5190049",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "637d21e65da04022c1b1f21092ed625d10520b3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
