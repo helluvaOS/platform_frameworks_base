@@ -16,7 +16,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "szipinf"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <androidfw/StreamingZipInflater.h>
 #include <utils/FileMap.h>

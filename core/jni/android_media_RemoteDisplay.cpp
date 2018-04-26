@@ -34,7 +34,7 @@
 #include <media/IRemoteDisplay.h>
 #include <media/IRemoteDisplayClient.h>
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <nativehelper/ScopedUtfChars.h>
 

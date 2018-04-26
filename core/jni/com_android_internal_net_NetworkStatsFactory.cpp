@@ -28,7 +28,7 @@
 #include <nativehelper/ScopedLocalRef.h>
 #include <nativehelper/ScopedPrimitiveArray.h>
 
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/misc.h>
 
 #include "android-base/unique_fd.h"

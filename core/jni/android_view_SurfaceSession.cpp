@@ -20,7 +20,7 @@
 
 #include <android_runtime/AndroidRuntime.h>
 #include <android_runtime/android_view_SurfaceSession.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/RefBase.h>
 
 #include <gui/SurfaceComposerClient.h>

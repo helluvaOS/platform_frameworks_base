@@ -24,8 +24,8 @@
 #define LOG_TAG "ObbFile"
 
 #include <androidfw/ObbFile.h>
+#include <log/log.h>
 #include <utils/Compat.h>
-#include <utils/Log.h>
 
 //#define DEBUG 1
 

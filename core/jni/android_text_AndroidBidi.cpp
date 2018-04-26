@@ -20,7 +20,7 @@
 #include <nativehelper/JNIHelp.h>
 #include "core_jni_helpers.h"
 #include "utils/misc.h"
-#include "utils/Log.h"
+#include "log/log.h"
 #include "unicode/ubidi.h"
 #include <minikin/Emoji.h>
 

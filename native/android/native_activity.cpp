@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "native_activity"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <android_runtime/android_app_NativeActivity.h>
 

@@ -17,8 +17,8 @@
 #ifndef ANDROID_HWUI_PROGRAM_CACHE_H
 #define ANDROID_HWUI_PROGRAM_CACHE_H
 
+#include <log/log.h>
 #include <utils/KeyedVector.h>
-#include <utils/Log.h>
 #include <utils/String8.h>
 #include <map>
 

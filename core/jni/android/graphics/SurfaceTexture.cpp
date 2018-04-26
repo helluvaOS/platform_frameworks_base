@@ -30,7 +30,7 @@
 #include "core_jni_helpers.h"
 
 #include <cutils/atomic.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/misc.h>
 
 #include "jni.h"

@@ -18,7 +18,7 @@
 #define LOG_TAG "AndroidMediaUtils"
 
 #include <hardware/camera3.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include "android_media_Utils.h"
 
 #include <media/stagefright/foundation/ADebug.h>

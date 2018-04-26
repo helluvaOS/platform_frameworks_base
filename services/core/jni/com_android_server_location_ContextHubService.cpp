@@ -35,7 +35,7 @@
 
 #include <android-base/macros.h>
 #include <android/hardware/contexthub/1.0/IContexthub.h>
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include "core_jni_helpers.h"
 #include <nativehelper/JNIHelp.h>

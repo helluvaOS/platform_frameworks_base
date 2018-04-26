@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "MtpDatabaseJNI"
-#include "utils/Log.h"
+#include "log/log.h"
 
 #include "android_media_Utils.h"
 #include "mtp.h"

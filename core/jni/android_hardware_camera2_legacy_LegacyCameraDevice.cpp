@@ -16,7 +16,7 @@
 
 #define LOG_TAG "Legacy-CameraDevice-JNI"
 // #define LOG_NDEBUG 0
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Errors.h>
 #include <utils/Trace.h>
 #include <camera/CameraUtils.h>

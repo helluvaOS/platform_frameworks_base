@@ -16,7 +16,7 @@
 */
 
 #define LOG_TAG "ResampleInputStream"
-#include "utils/Log.h"
+#include "log/log.h"
 
 #include <media/mediarecorder.h>
 #include <stdio.h>

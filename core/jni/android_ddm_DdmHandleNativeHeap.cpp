@@ -22,7 +22,7 @@
 #include <jni.h>
 #include "core_jni_helpers.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/String8.h>
 
 #include <fcntl.h>

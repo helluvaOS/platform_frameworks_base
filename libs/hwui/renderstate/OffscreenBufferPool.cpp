@@ -21,8 +21,8 @@
 #include "utils/FatVector.h"
 #include "utils/TraceUtils.h"
 
+#include <log/log.h>
 #include <utils/Color.h>
-#include <utils/Log.h>
 
 #include <GLES2/gl2.h>
 

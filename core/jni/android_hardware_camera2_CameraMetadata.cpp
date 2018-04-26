@@ -17,8 +17,8 @@
 
 // #define LOG_NDEBUG 0
 #define LOG_TAG "CameraMetadata-JNI"
+#include <log/log.h>
 #include <utils/Errors.h>
-#include <utils/Log.h>
 #include <utils/RefBase.h>
 #include <utils/Vector.h>
 #include <utils/SortedVector.h>

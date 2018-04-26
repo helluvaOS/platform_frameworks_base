@@ -22,6 +22,6 @@
 #define  LOG_FRAME(...) if (LOG_EVERY_FRAME) __android_log_print(ANDROID_LOG_VERBOSE, LOG_TAG, __VA_ARGS__)
 
 #define  LOG_TAG "MCA"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #endif //  ANDROID_FILTERFW_BASE_LOGGING_H

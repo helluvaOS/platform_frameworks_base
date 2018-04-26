@@ -18,7 +18,7 @@
 //#define LOG_NDEBUG 0
 
 #define LOG_TAG "AudioSystem-JNI"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <sstream>
 #include <jni.h>

@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "common_time"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "utils.h"
 

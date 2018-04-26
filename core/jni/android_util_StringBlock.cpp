@@ -21,7 +21,7 @@
 #include <nativehelper/JNIHelp.h>
 #include <utils/misc.h>
 #include <core_jni_helpers.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <androidfw/ResourceTypes.h>
 

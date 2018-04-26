@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "MtpServerJNI"
-#include "utils/Log.h"
+#include "log/log.h"
 
 #include <stdio.h>
 #include <assert.h>

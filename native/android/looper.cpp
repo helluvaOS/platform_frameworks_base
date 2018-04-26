@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "ALooper"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <android/looper.h>
 #include <utils/Looper.h>

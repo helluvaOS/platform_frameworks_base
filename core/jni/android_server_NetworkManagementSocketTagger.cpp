@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "NMST_QTagUidNative"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <nativehelper/JNIHelp.h>
 

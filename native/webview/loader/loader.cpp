@@ -32,7 +32,7 @@
 #include <jni.h>
 #include <android/dlext.h>
 #include <nativeloader/native_loader.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #define NELEM(x) ((int) (sizeof(x) / sizeof((x)[0])))
 

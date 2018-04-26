@@ -20,7 +20,7 @@
 #include "unicode/locid.h"
 #include "unicode/brkiter.h"
 #include "utils/misc.h"
-#include "utils/Log.h"
+#include "log/log.h"
 #include <nativehelper/ScopedStringChars.h>
 #include <nativehelper/ScopedPrimitiveArray.h>
 #include <nativehelper/JNIHelp.h>

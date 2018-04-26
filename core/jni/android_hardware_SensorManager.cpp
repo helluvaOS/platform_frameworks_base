@@ -29,7 +29,7 @@
 #include <sensor/SensorEventQueue.h>
 #include <sensor/SensorManager.h>
 #include <cutils/native_handle.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Looper.h>
 #include <utils/Vector.h>
 

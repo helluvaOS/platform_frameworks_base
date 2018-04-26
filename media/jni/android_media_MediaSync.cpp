@@ -16,7 +16,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "MediaSync-JNI"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "android_media_MediaSync.h"
 

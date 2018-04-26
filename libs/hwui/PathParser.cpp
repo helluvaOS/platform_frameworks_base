@@ -19,7 +19,7 @@
 #include "jni.h"
 
 #include <errno.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <sstream>
 #include <stdlib.h>
 #include <string>

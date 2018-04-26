@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "input"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <android/input.h>
 #include <input/Input.h>

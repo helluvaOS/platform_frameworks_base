@@ -16,7 +16,7 @@
 
 #define LOG_TAG "ObbFile_test"
 #include <androidfw/BackupHelpers.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/String8.h>
 
 #include <gtest/gtest.h>

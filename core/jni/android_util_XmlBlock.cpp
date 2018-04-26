@@ -22,7 +22,7 @@
 #include <core_jni_helpers.h>
 #include <androidfw/AssetManager.h>
 #include <androidfw/ResourceTypes.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/misc.h>
 
 #include <stdio.h>

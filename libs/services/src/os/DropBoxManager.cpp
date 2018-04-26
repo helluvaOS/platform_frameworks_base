@@ -20,7 +20,7 @@
 
 #include <binder/IServiceManager.h>
 #include <com/android/internal/os/IDropBoxManagerService.h>
-#include <cutils/log.h>
+#include <log/log.h>
 
 #include <sys/types.h>
 #include <sys/stat.h>

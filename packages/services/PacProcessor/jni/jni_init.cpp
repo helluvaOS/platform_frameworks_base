@@ -16,7 +16,7 @@
 
 #define LOG_TAG "PacProcessor"
 
-#include <utils/Log.h>
+#include <log/log.h>
 #include "jni.h"
 
 namespace android {

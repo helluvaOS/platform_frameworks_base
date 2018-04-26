@@ -23,7 +23,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "MediaRecorderJNI"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <gui/Surface.h>
 #include <camera/Camera.h>

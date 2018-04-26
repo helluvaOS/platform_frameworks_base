@@ -16,7 +16,7 @@
 
 #define LOG_TAG "SerialPortJNI"
 
-#include "utils/Log.h"
+#include "log/log.h"
 
 #include "jni.h"
 #include <nativehelper/JNIHelp.h>

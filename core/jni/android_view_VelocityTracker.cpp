@@ -19,7 +19,7 @@
 #include <nativehelper/JNIHelp.h>
 
 #include <android_runtime/AndroidRuntime.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <input/Input.h>
 #include <input/VelocityTracker.h>
 #include "android_view_MotionEvent.h"

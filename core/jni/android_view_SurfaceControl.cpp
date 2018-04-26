@@ -40,7 +40,7 @@
 #include <ui/FrameStats.h>
 #include <ui/Rect.h>
 #include <ui/Region.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 // ----------------------------------------------------------------------------
 

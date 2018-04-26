@@ -16,7 +16,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "MediaProfilesJNI"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <stdio.h>
 #include <utils/threads.h>

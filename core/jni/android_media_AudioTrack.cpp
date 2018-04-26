@@ -25,7 +25,7 @@
 
 #include <nativehelper/ScopedBytes.h>
 
-#include <utils/Log.h>
+#include <log/log.h>
 #include <media/AudioSystem.h>
 #include <media/AudioTrack.h>
 

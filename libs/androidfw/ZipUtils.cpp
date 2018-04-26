@@ -22,7 +22,7 @@
 
 #include "android-base/file.h"
 #include <androidfw/ZipUtils.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Compat.h>
 #include <ziparchive/zip_archive.h>
 

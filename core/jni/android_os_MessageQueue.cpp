@@ -20,7 +20,7 @@
 #include <android_runtime/AndroidRuntime.h>
 
 #include <utils/Looper.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include "android_os_MessageQueue.h"
 
 #include "core_jni_helpers.h"

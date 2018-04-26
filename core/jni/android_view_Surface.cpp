@@ -44,8 +44,8 @@
 #include <SkImage.h>
 #include <SkRegion.h>
 
+#include <log/log.h>
 #include <utils/misc.h>
-#include <utils/Log.h>
 
 #include <nativehelper/ScopedUtfChars.h>
 

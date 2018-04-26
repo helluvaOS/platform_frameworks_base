@@ -16,7 +16,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "TestPlayerStub"
-#include "utils/Log.h"
+#include "log/log.h"
 
 #include <string.h>
 

@@ -17,7 +17,7 @@
 #define LOG_TAG "FullBackup_native"
 #include <sys/stat.h>
 
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/String8.h>
 
 #include <nativehelper/JNIHelp.h>

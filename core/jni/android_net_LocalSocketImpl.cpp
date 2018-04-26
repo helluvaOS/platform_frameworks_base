@@ -18,7 +18,7 @@
 
 #include <nativehelper/JNIHelp.h>
 #include "jni.h"
-#include "utils/Log.h"
+#include "log/log.h"
 #include "utils/misc.h"
 
 #include <stdio.h>

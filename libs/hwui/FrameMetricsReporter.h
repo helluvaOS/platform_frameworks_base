@@ -16,8 +16,8 @@
 
 #pragma once
 
+#include <log/log.h>
 #include <utils/RefBase.h>
-#include <utils/Log.h>
 
 #include "FrameInfo.h"
 #include "FrameMetricsObserver.h"

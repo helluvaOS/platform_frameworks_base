@@ -21,7 +21,7 @@
 #include "android-base/properties.h"
 #include "cutils/properties.h"
 #include "utils/misc.h"
-#include <utils/Log.h>
+#include <log/log.h>
 #include "jni.h"
 #include "core_jni_helpers.h"
 #include <nativehelper/JNIHelp.h>

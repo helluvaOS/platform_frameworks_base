@@ -22,7 +22,7 @@
 #include <android_hardware_display_DisplayViewport.h>
 #include <android_runtime/AndroidRuntime.h>
 #include <android_runtime/Log.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <nativehelper/ScopedUtfChars.h>
 

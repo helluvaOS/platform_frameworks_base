@@ -21,7 +21,7 @@
 #include <SkMatrix.h>
 #include <android_runtime/AndroidRuntime.h>
 #include <android_runtime/Log.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <input/Input.h>
 #include <nativehelper/ScopedUtfChars.h>
 #include "android_os_Parcel.h"

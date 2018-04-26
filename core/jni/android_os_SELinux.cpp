@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "SELinuxJNI"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <nativehelper/JNIHelp.h>
 #include "jni.h"

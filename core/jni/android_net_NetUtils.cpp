@@ -21,7 +21,7 @@
 #include "NetdClient.h"
 #include <utils/misc.h>
 #include <android_runtime/AndroidRuntime.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <arpa/inet.h>
 #include <net/if.h>
 #include <linux/filter.h>

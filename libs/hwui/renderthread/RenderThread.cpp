@@ -32,9 +32,9 @@
 #include <gui/DisplayEventReceiver.h>
 #include <gui/ISurfaceComposer.h>
 #include <gui/SurfaceComposerClient.h>
+#include <log/log.h>
 #include <sys/resource.h>
 #include <utils/Condition.h>
-#include <utils/Log.h>
 #include <utils/Mutex.h>
 
 namespace android {

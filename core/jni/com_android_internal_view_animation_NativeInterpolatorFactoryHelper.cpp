@@ -18,7 +18,7 @@
 
 #include "jni.h"
 #include <nativehelper/JNIHelp.h>
-#include <cutils/log.h>
+#include <log/log.h>
 #include "core_jni_helpers.h"
 
 #include <Interpolator.h>

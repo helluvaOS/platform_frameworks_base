@@ -19,7 +19,7 @@
 
 #include <inttypes.h>
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #define USE_SHARED_MEM_BUFFER
 

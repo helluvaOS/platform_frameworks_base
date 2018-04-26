@@ -19,7 +19,7 @@
 #include "utils/Color.h"
 #include "utils/VectorDrawableUtils.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 namespace android {
 namespace uirenderer {

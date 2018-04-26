@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "MemoryFile"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <cutils/ashmem.h>
 #include "core_jni_helpers.h"

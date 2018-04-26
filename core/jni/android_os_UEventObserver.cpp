@@ -17,7 +17,7 @@
 #define LOG_TAG "UEventObserver"
 //#define LOG_NDEBUG 0
 
-#include "utils/Log.h"
+#include "log/log.h"
 
 #include "hardware_legacy/uevent.h"
 #include "jni.h"

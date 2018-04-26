@@ -35,7 +35,7 @@
 #include <minikin/FontCollection.h>
 #include <minikin/FontFamily.h>
 #include <minikin/Layout.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/MathUtils.h>
 
 namespace android {

@@ -40,7 +40,7 @@
 #include <nativehelper/JNIHelp.h>
 #include <nativehelper/ScopedStringChars.h>
 #include <nativehelper/ScopedUtfChars.h>
-#include "utils/Log.h"
+#include "log/log.h"
 #include "utils/misc.h"
 #include "utils/String8.h"
 

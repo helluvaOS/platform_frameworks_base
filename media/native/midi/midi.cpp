@@ -20,8 +20,8 @@
 #include <unistd.h>
 
 #include <binder/Binder.h>
+#include <log/log.h>
 #include <utils/Errors.h>
-#include <utils/Log.h>
 
 #include "android/media/midi/BpMidiDeviceServer.h"
 #include "media/MidiDeviceInfo.h"

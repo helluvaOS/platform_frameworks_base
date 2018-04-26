@@ -24,7 +24,7 @@
 
 #include <GLES3/gl3.h>
 #include <SkGlyph.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 
 namespace android {

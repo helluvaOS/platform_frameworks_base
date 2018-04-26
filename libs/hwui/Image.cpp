@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "Caches.h"
 #include "Image.h"

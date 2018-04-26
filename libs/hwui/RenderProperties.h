@@ -34,7 +34,7 @@
 #include <vector>
 #include <cutils/compiler.h>
 #include <androidfw/ResourceTypes.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <ostream>
 
 class SkBitmap;

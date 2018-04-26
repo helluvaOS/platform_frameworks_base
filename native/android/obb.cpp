@@ -19,7 +19,7 @@
 #include <android/obb.h>
 
 #include <androidfw/ObbFile.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 using namespace android;
 

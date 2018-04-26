@@ -20,7 +20,7 @@
 
 #include <android_runtime/AndroidRuntime.h>
 #include <android_runtime/Log.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <input/Input.h>
 #include <nativehelper/ScopedUtfChars.h>
 #include "android_view_KeyEvent.h"

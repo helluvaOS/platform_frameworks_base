@@ -16,7 +16,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "MediaExtractor-JNI"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "android_media_MediaDataSource.h"
 #include "android_media_MediaExtractor.h"

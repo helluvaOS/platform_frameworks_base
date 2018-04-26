@@ -25,7 +25,7 @@
 
 #include "core_jni_helpers.h"
 #include <vector>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <unistd.h>
 #include <sys/types.h>
 #include <unistd.h>

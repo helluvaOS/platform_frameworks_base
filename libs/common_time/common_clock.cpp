@@ -17,7 +17,7 @@
 #define __STDC_LIMIT_MACROS
 
 #define LOG_TAG "common_time"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <inttypes.h>
 #include <stdint.h>

@@ -21,7 +21,6 @@
 #include <vector>
 
 #include <log/log.h>
-#include <utils/Log.h>
 
 #include "PdfUtils.h"
 

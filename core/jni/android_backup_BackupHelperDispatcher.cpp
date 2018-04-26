@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "BackupHelperDispatcher_native"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <nativehelper/JNIHelp.h>
 #include <android_runtime/AndroidRuntime.h>

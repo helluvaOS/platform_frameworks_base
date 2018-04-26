@@ -24,7 +24,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <sqlite3.h>
 

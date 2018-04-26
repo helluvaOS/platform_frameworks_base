@@ -19,7 +19,7 @@
 #define LOG_TAG "MediaMetadataRetrieverJNI"
 
 #include <assert.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/threads.h>
 #include <SkBitmap.h>
 #include <media/IMediaHTTPService.h>

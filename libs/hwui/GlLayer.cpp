@@ -21,7 +21,7 @@
 #include "renderstate/RenderState.h"
 #include "utils/TraceUtils.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #define ATRACE_LAYER_WORK(label) \
     ATRACE_FORMAT("%s HW Layer DisplayList %s %ux%u", \

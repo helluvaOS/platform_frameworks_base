@@ -18,8 +18,8 @@
 
 #include "PathParser.h"
 
+#include <log/log.h>
 #include <math.h>
-#include <utils/Log.h>
 
 namespace android {
 namespace uirenderer {

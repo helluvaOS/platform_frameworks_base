@@ -38,7 +38,6 @@
 #include <log/log.h>
 #include <utils/KeyedVector.h>
 #include <utils/List.h>
-#include <utils/Log.h>
 #include <utils/String8.h>
 #include <utils/SystemClock.h>
 #include <utils/threads.h>

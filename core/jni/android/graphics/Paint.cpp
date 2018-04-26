@@ -17,7 +17,7 @@
 
 #define LOG_TAG "Paint"
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "jni.h"
 #include "GraphicsJNI.h"

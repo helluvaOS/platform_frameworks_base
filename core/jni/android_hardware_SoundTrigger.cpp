@@ -17,7 +17,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "SoundTrigger-JNI"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "jni.h"
 #include <nativehelper/JNIHelp.h>

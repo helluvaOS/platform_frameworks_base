@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "NativeActivity"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <poll.h>
 #include <dlfcn.h>

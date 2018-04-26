@@ -20,7 +20,7 @@
 #include <pcap.h>
 #include <stdlib.h>
 #include <string>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "apf_interpreter.h"
 

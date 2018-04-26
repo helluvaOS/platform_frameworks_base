@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "Camera2-Legacy-PerfMeasurement-JNI"
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Errors.h>
 #include <utils/Trace.h>
 #include <utils/Vector.h>

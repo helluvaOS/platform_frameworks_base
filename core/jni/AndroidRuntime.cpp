@@ -25,7 +25,7 @@
 #include <binder/IBinder.h>
 #include <binder/IPCThreadState.h>
 #include <binder/IServiceManager.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/misc.h>
 #include <utils/Trace.h>
 #include <binder/Parcel.h>

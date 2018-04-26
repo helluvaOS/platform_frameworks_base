@@ -20,7 +20,7 @@
 #define LOG_TAG "zipro"
 //#define LOG_NDEBUG 0
 #include <androidfw/ZipFileRO.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Compat.h>
 #include <utils/misc.h>
 #include <utils/threads.h>

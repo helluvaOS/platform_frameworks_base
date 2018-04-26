@@ -19,7 +19,7 @@
 #include "RenderBufferCache.h"
 #include "DeviceInfo.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <cstdlib>
 

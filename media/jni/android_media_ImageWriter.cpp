@@ -18,7 +18,7 @@
 #define LOG_TAG "ImageWriter_JNI"
 #include "android_media_Utils.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/String8.h>
 
 #include <gui/IProducerListener.h>

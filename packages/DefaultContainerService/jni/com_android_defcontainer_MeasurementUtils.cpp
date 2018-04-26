@@ -19,7 +19,7 @@
 #include <nativehelper/JNIHelp.h>
 
 #include <diskusage/dirsize.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <sys/types.h>
 #include <sys/stat.h>

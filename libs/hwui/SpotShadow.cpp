@@ -55,7 +55,7 @@
 #include <algorithm>
 #include <math.h>
 #include <stdlib.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 // TODO: After we settle down the new algorithm, we can remove the old one and
 // its utility functions.

@@ -22,7 +22,7 @@
 #include "fpdfview.h"
 
 #define LOG_TAG "PdfUtils"
-#include <utils/Log.h>
+#include <log/log.h>
 
 namespace android {
 

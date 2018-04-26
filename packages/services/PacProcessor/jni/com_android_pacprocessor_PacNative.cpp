@@ -16,7 +16,7 @@
 
 #define LOG_TAG "PacProcessor"
 
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Mutex.h>
 #include "android_runtime/AndroidRuntime.h"
 

@@ -17,7 +17,7 @@
 
 //#define LOG_NDEBUG 0
 #define LOG_TAG "MediaPlayer-JNI"
-#include "utils/Log.h"
+#include "log/log.h"
 
 #include <media/mediaplayer.h>
 #include <media/AudioResamplerPublic.h>

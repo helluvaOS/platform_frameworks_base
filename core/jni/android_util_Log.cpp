@@ -22,7 +22,6 @@
 #include <assert.h>
 #include <cutils/properties.h>
 #include <log/log.h>               // For LOGGER_ENTRY_MAX_PAYLOAD.
-#include <utils/Log.h>
 #include <utils/String8.h>
 
 #include "jni.h"

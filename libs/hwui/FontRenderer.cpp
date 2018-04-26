@@ -35,7 +35,7 @@
 #include <RenderScript.h>
 #include <SkGlyph.h>
 #include <SkUtils.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 namespace android {
 namespace uirenderer {

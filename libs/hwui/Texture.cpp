@@ -20,7 +20,7 @@
 #include "utils/MathUtils.h"
 #include "utils/TraceUtils.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <math/mat4.h>
 

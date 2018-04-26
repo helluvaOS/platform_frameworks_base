@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "NAsset"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <android/asset_manager_jni.h>
 #include <androidfw/Asset.h>

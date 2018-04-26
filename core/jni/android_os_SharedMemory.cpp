@@ -19,7 +19,7 @@
 #include "core_jni_helpers.h"
 
 #include <cutils/ashmem.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include "JNIHelp.h"
 #include <nativehelper/JniConstants.h>
 #include <nativehelper/ScopedLocalRef.h>

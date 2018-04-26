@@ -15,7 +15,7 @@
  */
 
 #include <gui/DisplayEventReceiver.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Looper.h>
 
 namespace android {

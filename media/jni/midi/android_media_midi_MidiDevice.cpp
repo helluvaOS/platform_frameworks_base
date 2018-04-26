@@ -20,7 +20,7 @@
 #include <android_util_Binder.h>
 #include <jni.h>
 #include <midi_internal.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 using namespace android;
 using namespace android::media::midi;

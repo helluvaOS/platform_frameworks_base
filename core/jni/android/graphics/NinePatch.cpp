@@ -21,7 +21,7 @@
 #include <androidfw/ResourceTypes.h>
 #include <hwui/Canvas.h>
 #include <hwui/Paint.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <ResourceCache.h>
 

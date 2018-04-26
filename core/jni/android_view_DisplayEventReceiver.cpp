@@ -24,7 +24,7 @@
 
 #include <android_runtime/AndroidRuntime.h>
 #include <androidfw/DisplayEventDispatcher.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Looper.h>
 #include <utils/threads.h>
 #include <gui/DisplayEventReceiver.h>

@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "sensor"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <android/looper.h>
 #include <android/sensor.h>

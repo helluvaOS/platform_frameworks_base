@@ -17,7 +17,7 @@
 #include <GLES2/gl2.h>
 #include <GLES2/gl2ext.h>
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include "GLUtils.h"
 

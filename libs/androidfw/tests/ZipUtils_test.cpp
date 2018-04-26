@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "ZipUtils_test"
-#include <utils/Log.h>
+#include <log/log.h>
 #include <androidfw/ZipUtils.h>
 
 #include <gtest/gtest.h>

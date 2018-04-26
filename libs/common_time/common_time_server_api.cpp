@@ -20,7 +20,7 @@
  */
 
 #define LOG_TAG "common_time"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <binder/IServiceManager.h>
 #include <binder/IPCThreadState.h>

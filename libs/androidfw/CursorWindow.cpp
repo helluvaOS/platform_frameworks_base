@@ -19,7 +19,7 @@
 
 #include <androidfw/CursorWindow.h>
 #include <binder/Parcel.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <cutils/ashmem.h>
 #include <sys/mman.h>

@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "Watchdog_N"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <sys/stat.h>
 #include <sys/types.h>

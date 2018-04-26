@@ -28,7 +28,7 @@
 #include "utils/LinearAllocator.h"
 
 #include <stdlib.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 
 // The ideal size of a page allocation (these need to be multiples of 8)

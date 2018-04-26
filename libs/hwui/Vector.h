@@ -18,7 +18,7 @@
 #define ANDROID_HWUI_VECTOR_H
 
 #include <math.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 namespace android {
 namespace uirenderer {

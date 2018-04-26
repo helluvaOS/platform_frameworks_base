@@ -22,7 +22,7 @@
 #include "renderstate/RenderState.h"
 #include "utils/GLUtils.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 namespace android {
 namespace uirenderer {

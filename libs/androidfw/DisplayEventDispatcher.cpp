@@ -21,7 +21,7 @@
 
 #include <androidfw/DisplayEventDispatcher.h>
 #include <gui/DisplayEventReceiver.h>
-#include <utils/Log.h>
+#include <log/log.h>
 #include <utils/Looper.h>
 
 #include <utils/Timers.h>

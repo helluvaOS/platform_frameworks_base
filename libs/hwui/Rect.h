@@ -18,7 +18,7 @@
 
 #include "Vertex.h"
 
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <algorithm>
 #include <cmath>

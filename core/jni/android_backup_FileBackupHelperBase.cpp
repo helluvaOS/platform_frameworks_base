@@ -15,7 +15,7 @@
  */
 
 #define LOG_TAG "FileBackupHelper_native"
-#include <utils/Log.h>
+#include <log/log.h>
 
 #include <nativehelper/JNIHelp.h>
 #include "core_jni_helpers.h"

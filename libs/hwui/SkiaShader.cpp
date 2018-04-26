@@ -23,7 +23,7 @@
 #include "hwui/Bitmap.h"
 
 #include <SkMatrix.h>
-#include <utils/Log.h>
+#include <log/log.h>
 
 namespace android {
 namespace uirenderer {
