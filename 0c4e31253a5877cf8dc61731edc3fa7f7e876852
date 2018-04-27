@@ -22,6 +22,30 @@
       "revId": "0c4e31253a5877cf8dc61731edc3fa7f7e876852",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba1e1570_37c79d83",
+        "filename": "tests/net/java/com/android/server/connectivity/DnsManagerTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-04-27T04:52:25Z",
+      "side": 1,
+      "message": "Somehow I managed to cherry-pick an old patch. Done, thanks.",
+      "parentUuid": "00c7e031_ad590c0a",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 39
+      },
+      "revId": "0c4e31253a5877cf8dc61731edc3fa7f7e876852",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
