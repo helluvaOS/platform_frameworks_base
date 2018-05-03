@@ -22,6 +22,30 @@
       "revId": "4ef373734ad3e4c7abb6bce20f12c9e9bb8a6884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c206d637_5e94cd5d",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-03T11:25:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d0199a1_f5a3d88a",
+      "range": {
+        "startLine": 1774,
+        "startChar": 10,
+        "endLine": 1789,
+        "endChar": 9
+      },
+      "revId": "4ef373734ad3e4c7abb6bce20f12c9e9bb8a6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
