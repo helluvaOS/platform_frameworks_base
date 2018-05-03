@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d0199a1_f5a3d88a",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1313092
+      },
+      "writtenOn": "2018-05-03T05:37:25Z",
+      "side": 1,
+      "message": "I believe Todd suggested to move the check for front and return \"Each segment...\" inside the if statement c \u003d\u003d \u0027.\u0027, it makes the code clearer.\n\nHowever, I believe we can refactor these code as the following:\n\nif (front) {\n   return \"Each segment must start with a letter\";\n}\n\nif ((c \u003e\u003d \u00270\u0027 \u0026\u0026 c \u003c\u003d \u00279\u0027) || c \u003d\u003d \u0027_\u0027) {\n   continue;\n}\n\nif (c \u003d\u003d \u0027.\u0027) {\n   hasStep \u003d true;\n   front \u003d true;\n   continue;\n}\n\nreturn \"bad character \u0027\" + c + \"\u0027\";\n\nIt makes more sense since with the text like \"09.foo\", the current behavior will return \"bad character 0\", I believe it could return \"Each segment must start with a letter\" instead.\n\nSorry if it is out of scope.",
+      "range": {
+        "startLine": 1774,
+        "startChar": 10,
+        "endLine": 1789,
+        "endChar": 9
+      },
+      "revId": "4ef373734ad3e4c7abb6bce20f12c9e9bb8a6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
