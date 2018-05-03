@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "510a7b47_37432e22",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1769,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-03T12:19:31Z",
+      "side": 1,
+      "message": "add N \u003d\u003d 0 check to catch empty strings",
+      "range": {
+        "startLine": 1769,
+        "startChar": 8,
+        "endLine": 1769,
+        "endChar": 21
+      },
+      "revId": "fc3bda8e5b483925f3bb647a5a7288f9581c6c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1fc5e6_89eeb971",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1791,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-03T12:19:31Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 1791,
+        "startChar": 17,
+        "endLine": 1791,
+        "endChar": 26
+      },
+      "revId": "fc3bda8e5b483925f3bb647a5a7288f9581c6c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0234a752_417bc503",
+        "filename": "core/tests/coretests/src/android/content/pm/PackageParserTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-03T12:19:31Z",
+      "side": 1,
+      "message": "add tests for \"\", but, with requireFilename \u003d\u003d false \u0026\u0026 requireSeparator \u003d\u003d false",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 463,
+        "endChar": 32
+      },
+      "revId": "fc3bda8e5b483925f3bb647a5a7288f9581c6c57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

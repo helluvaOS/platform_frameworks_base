@@ -46,6 +46,30 @@
       "revId": "4ef373734ad3e4c7abb6bce20f12c9e9bb8a6884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd46c135_b370f9d8",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-03T12:19:31Z",
+      "side": 1,
+      "message": "Yup. That\u0027s what I mean.\n\nBut, your code suggestion is much nicer and easier to follow. Thanks!",
+      "parentUuid": "0d0199a1_f5a3d88a",
+      "range": {
+        "startLine": 1774,
+        "startChar": 10,
+        "endLine": 1789,
+        "endChar": 9
+      },
+      "revId": "4ef373734ad3e4c7abb6bce20f12c9e9bb8a6884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
