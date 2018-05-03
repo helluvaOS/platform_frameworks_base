@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ac977d57_b3bbc241",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-03T04:27:08Z",
+      "side": 1,
+      "message": "the local variable \u0027front\u0027 is assigned with true value initially,\nif N is not greater than zero, it will execute the \u0027if (front)\u0027 block,\nand get \"Each segment must start with a letter\" error",
+      "parentUuid": "1112dcd3_74113ab3",
+      "range": {
+        "startLine": 1765,
+        "startChar": 18,
+        "endLine": 1765,
+        "endChar": 19
+      },
+      "revId": "eb589f9f4e0ffcaf3ee3f0f9fe2638aaba597e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "237d3f1d_dbd05711",
         "filename": "core/java/android/content/pm/PackageParser.java",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "d251c51f_4939d987",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-03T04:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237d3f1d_dbd05711",
+      "range": {
+        "startLine": 1779,
+        "startChar": 24,
+        "endLine": 1779,
+        "endChar": 27
+      },
+      "revId": "eb589f9f4e0ffcaf3ee3f0f9fe2638aaba597e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0e11459_d35f59f3",
         "filename": "core/java/android/content/pm/PackageParser.java",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "eb589f9f4e0ffcaf3ee3f0f9fe2638aaba597e71",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fafd8923_95b0dee2",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1788,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-03T04:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0e11459_d35f59f3",
+      "range": {
+        "startLine": 1786,
+        "startChar": 8,
+        "endLine": 1788,
+        "endChar": 9
+      },
+      "revId": "eb589f9f4e0ffcaf3ee3f0f9fe2638aaba597e71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
