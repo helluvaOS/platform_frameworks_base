@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3118244_2b2db476",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-08T14:35:12Z",
+      "side": 1,
+      "message": "javadoc",
+      "range": {
+        "startLine": 1763,
+        "startChar": 26,
+        "endLine": 1763,
+        "endChar": 38
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e51eb39_3db2649b",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-08T14:35:12Z",
+      "side": 1,
+      "message": "specifically mention what\u0027s additionally check in this method to make it different from validateName() [ie. why would I call validateName versus validatePackageName]",
+      "range": {
+        "startLine": 1790,
+        "startChar": 7,
+        "endLine": 1790,
+        "endChar": 12
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403d083e_0d10a4ce",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-08T14:35:12Z",
+      "side": 1,
+      "message": "* make package private\n\n* add @VisibleForTesting annotation",
+      "range": {
+        "startLine": 1799,
+        "startChar": 4,
+        "endLine": 1799,
+        "endChar": 10
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e536d2_0a4ae47f",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-08T14:35:12Z",
+      "side": 1,
+      "message": "why is this not in validateName()? seems we\u0027d want to check empty there as well...",
+      "range": {
+        "startLine": 1801,
+        "startChar": 8,
+        "endLine": 1804,
+        "endChar": 9
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e4d11f6_38fdb9c4",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-05-08T14:35:12Z",
+      "side": 1,
+      "message": "why is this re-implemented? seems the only difference is the \"if (front)\" test on 1813; which validateName() should also have",
+      "range": {
+        "startLine": 1807,
+        "startChar": 8,
+        "endLine": 1807,
+        "endChar": 20
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
