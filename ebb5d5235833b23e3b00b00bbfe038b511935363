@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "151c096a_d81e572c",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-09T05:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3118244_2b2db476",
+      "range": {
+        "startLine": 1763,
+        "startChar": 26,
+        "endLine": 1763,
+        "endChar": 38
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e51eb39_3db2649b",
         "filename": "core/java/android/content/pm/PackageParser.java",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f52d3512_0be29bb1",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1790,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-09T05:06:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e51eb39_3db2649b",
+      "range": {
+        "startLine": 1790,
+        "startChar": 7,
+        "endLine": 1790,
+        "endChar": 12
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "403d083e_0d10a4ce",
         "filename": "core/java/android/content/pm/PackageParser.java",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2018-05-08T14:35:12Z",
       "side": 1,
       "message": "* make package private\n\n* add @VisibleForTesting annotation",
+      "range": {
+        "startLine": 1799,
+        "startChar": 4,
+        "endLine": 1799,
+        "endChar": 10
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e41b7c5_857c73f3",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1799,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-09T05:06:23Z",
+      "side": 1,
+      "message": "\u003e * make package private\nSeems ART disallow one class accessing another class\u0027s protected method with same package name but loaded with different class loaders\n```c++\n bool Class::IsInSamePackage(ObjPtr\u003cClass\u003e that) {\n  ObjPtr\u003cClass\u003e klass1 \u003d this;\n  ObjPtr\u003cClass\u003e klass2 \u003d that;\n  if (klass1 \u003d\u003d klass2) {\n    return true;\n  }\n  // Class loaders must match.\n  if (klass1-\u003eGetClassLoader() !\u003d klass2-\u003eGetClassLoader()) {\n    return false;\n  }\n```\nif change to protected, the test would fail with \" Method \u0027java.lang.String android.content.pm.PackageParser.validatePackageName(java.lang.String, boolean, boolean)\u0027 is inaccessible to class \u0027android.content.pm.PackageParserTest\u0027 (declaration of \u0027android.content.pm.PackageParserTest\u0027 appears in /data/app/com.android.frameworks.coretests-KawofbfQjuB4BhVi45r8KA\u003d\u003d/base.apk)\"\n\n\n\u003e * add @VisibleForTesting annotation\nDone",
+      "parentUuid": "403d083e_0d10a4ce",
       "range": {
         "startLine": 1799,
         "startChar": 4,
@@ -105,6 +177,30 @@
       "writtenOn": "2018-05-08T14:35:12Z",
       "side": 1,
       "message": "why is this re-implemented? seems the only difference is the \"if (front)\" test on 1813; which validateName() should also have",
+      "range": {
+        "startLine": 1807,
+        "startChar": 8,
+        "endLine": 1807,
+        "endChar": 20
+      },
+      "revId": "ebb5d5235833b23e3b00b00bbfe038b511935363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecdb18e3_aa4671a3",
+        "filename": "core/java/android/content/pm/PackageParser.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2018-05-09T05:06:23Z",
+      "side": 1,
+      "message": "While running installation of top 200 apps on the market, I found some apps use names like \u0027.foo\u0027 or \u0027foo.\u0027 as the process name of a activity or other components.\nI did not found Android official documents which can reject that and I don\u0027t see any harm, so I suppose we still have to accept that\n\nAs a compromise, I have to re-implement the validatePackageName method only for checking app\u0027s package name to reject names like \u0027.com.foo\u0027, \u0027com.foo.\u0027 becase installd denies these two names and will abort itself on Android N which could raise some serious problems, e.g, during boot while package manager was preparing data for system apps and installd killed itself, package manager thought data preparation failed and would try to recover data for system apps by **DELETING** it firstly and then re-create it\n\nWhy not put them together?\nIt would be too hard to read",
+      "parentUuid": "7e4d11f6_38fdb9c4",
       "range": {
         "startLine": 1807,
         "startChar": 8,
