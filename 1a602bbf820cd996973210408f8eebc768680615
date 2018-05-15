@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2996024_327ebf7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000451
+      },
+      "writtenOn": "2018-05-15T03:49:20Z",
+      "side": 1,
+      "message": "I think you want these:\n\n    Merged-In: I3b940f5a3b795f85d244882eaa7eca56bd9e167d\n    Merged-In: I283fd5fb71f8a679911e58c487a4ac12a5190049",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "1a602bbf820cd996973210408f8eebc768680615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
