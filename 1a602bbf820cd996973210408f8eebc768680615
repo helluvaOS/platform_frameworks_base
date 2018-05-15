@@ -22,6 +22,30 @@
       "revId": "1a602bbf820cd996973210408f8eebc768680615",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92f5b055_a402696c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1273909
+      },
+      "writtenOn": "2018-05-15T05:08:14Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right... But then I don\u0027t understand something: why adding \"Merged-In: Ia0923d71cf3ee4128fb1c381557316300adac1a3\" caused treehugger to go green, whereas before it failed while trying to merge this patch back onto git master?\n\nSee: https://android-review.googlesource.com/c/platform/frameworks/base/+/669082#message-d210571d30c07932289e663c226abd2514e788c9",
+      "parentUuid": "b2996024_327ebf7a",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "1a602bbf820cd996973210408f8eebc768680615",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
