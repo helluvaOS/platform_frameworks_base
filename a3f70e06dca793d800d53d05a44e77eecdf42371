@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d585ca63_0b782628",
+        "filename": "media/lib/remotedisplay/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2018-05-21T11:17:41Z",
+      "side": 1,
+      "message": "These should be marked as system api since providing a remote display requires signature|privileged permissions.",
+      "revId": "a3f70e06dca793d800d53d05a44e77eecdf42371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
