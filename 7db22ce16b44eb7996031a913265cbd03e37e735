@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef365378_062884d0",
+        "filename": "config/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2018-05-29T17:50:01Z",
+      "side": 1,
+      "message": "these four make sense because they\u0027re meant to be exact copies of (possibly internal) files, but do we want to prevent folks from changing the light-greylist (such as the above ?)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
