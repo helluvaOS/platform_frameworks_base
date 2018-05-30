@@ -94,6 +94,30 @@
       "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da06f355_51f458bb",
+        "filename": "config/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2018-05-30T12:23:24Z",
+      "side": 1,
+      "message": "Yes, that too. More generally, I\u0027d prefer to have a policy in place first before we start enforcing anything.\n\nMy recommendation is to keep this change confined to files we know shouldn\u0027t be changed (i,e p-light-greylist and force-blacklist).\n\nIn a separate change (if you really want to do it right away), you could lock down changes to other files as well but that should be done internally first and at the very least you should give API council a heads up.",
+      "parentUuid": "4269a028_9107cce4",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
