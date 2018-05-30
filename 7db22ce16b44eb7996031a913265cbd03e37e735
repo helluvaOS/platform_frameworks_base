@@ -46,6 +46,30 @@
       "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd46606_b6fd144c",
+        "filename": "config/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2018-05-30T10:22:52Z",
+      "side": 1,
+      "message": "In that case, please hold off on restricting access until such a process is set up. It\u0027s unrealistic to expect everyone to get a +1 from bdc@ in MV every time they want to make such a change.",
+      "parentUuid": "1ca7ae44_cf91b3ca",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
