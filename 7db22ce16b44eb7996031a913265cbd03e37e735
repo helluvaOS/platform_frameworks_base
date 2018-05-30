@@ -118,6 +118,30 @@
       "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b34ee961_b697e112",
+        "filename": "config/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1038443
+      },
+      "writtenOn": "2018-05-30T16:28:08Z",
+      "side": 1,
+      "message": "It\u0027s currently documented on go/compat-faq under \"Android platform developer questions\". We plan on having that FAQ in go/compat-team. Please comment on go/compat-faq whether the process description is good enough.",
+      "parentUuid": "da06f355_51f458bb",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
