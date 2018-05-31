@@ -142,6 +142,30 @@
       "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f366d9ac_5f491506",
+        "filename": "config/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2018-05-31T08:47:51Z",
+      "side": 1,
+      "message": "Make sure API council is fine with the wording, and then add more MV reviewers.\n\nI am not OK with having bdc@ and compat-team@ as the sole reviewer for these files. I don\u0027t want us to be a bottleneck for platform and framework engineers.",
+      "parentUuid": "b34ee961_b697e112",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "7db22ce16b44eb7996031a913265cbd03e37e735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
