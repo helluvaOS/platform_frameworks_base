@@ -22,6 +22,30 @@
       "revId": "bb14189f329533a34d3c051198ab7da20f752cb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d795c0e3_34bef5ca",
+        "filename": "services/core/java/com/android/server/connectivity/ProxyTracker.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-06-11T07:24:53Z",
+      "side": 1,
+      "message": "For canonicalized a and b. Made that pa and pb.",
+      "parentUuid": "e6191a55_f483c263",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 26
+      },
+      "revId": "bb14189f329533a34d3c051198ab7da20f752cb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
