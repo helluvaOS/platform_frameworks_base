@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08ce8a60_06ff3e57",
+        "filename": "packages/SystemUI/src/com/android/systemui/pip/tv/PipManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2018-06-18T23:50:57Z",
+      "side": 1,
+      "message": "Extract this to a separate possibly static method and add a unit test.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 21
+      },
+      "revId": "d2067824c4627d991287ca211cb1048be8a1d5d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
