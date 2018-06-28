@@ -2298,6 +2298,14 @@ public class CarrierConfigManager {
     public static final String KEY_SUPPORT_EMERGENCY_DIALER_SHORTCUT_BOOL =
             "support_emergency_dialer_shortcut_bool";
 
+    /**
+     * Flag specifying whether to show mute overlay during video call.
+     * When true, the mute overlay is shown on video call screen.
+     * When false, the mute overlay is not shown on video call screen.
+     */
+    public static final String KEY_VIDEO_CALL_MUTE_OVERLAY_VISIBLE_BOOL =
+            "video_call_mute_overlay_visible_bool";
+
     /** The default value for every variable. */
     private final static PersistableBundle sDefaults;
 
@@ -2654,6 +2662,7 @@ public class CarrierConfigManager {
         sDefaults.putBoolean(KEY_CALL_WAITING_OVER_UT_WARNING_BOOL, false);
         sDefaults.putBoolean(KEY_SUPPORT_CLIR_NETWORK_DEFAULT_BOOL, true);
         sDefaults.putBoolean(KEY_SUPPORT_EMERGENCY_DIALER_SHORTCUT_BOOL, true);
+        sDefaults.putBoolean(KEY_VIDEO_CALL_MUTE_OVERLAY_VISIBLE_BOOL, true);
     }
 
     /**
