@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f6ecb3b3_320d93f1",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2018-06-28T22:56:23Z",
+      "side": 1,
+      "message": "Seems not possible. There is already a class TransportType. I don\u0027t think we can create another public @interface TransportType. Not sure why all constants have a class for that, seems to be different than what we do in all other places. This was added in ag/2101575.",
+      "parentUuid": "a859cc1c_947a7212",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "e19390817795a803a284e6d06ff84e298fa59981",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a0090c6_077c555c",
         "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
         "patchSetId": 1
