@@ -100,12 +100,12 @@ public final class BluetoothSocket implements Closeable {
     public static final int TYPE_L2CAP = 3;
 
     /** L2CAP socket on BR/EDR transport
-     * @hide
+     *  @hide
      */
     public static final int TYPE_L2CAP_BREDR = TYPE_L2CAP;
 
     /** L2CAP socket on LE transport
-     * @hide
+     *  @hide
      */
     public static final int TYPE_L2CAP_LE = 4;
 
@@ -661,6 +661,10 @@ public final class BluetoothSocket implements Closeable {
      * @return one of {@link #TYPE_RFCOMM}, {@link #TYPE_SCO} or {@link #TYPE_L2CAP}
      */
     public int getConnectionType() {
+        if (mType == TYPE_L2CAP_LE) {
+            // Treat the LE CoC to be the same type as L2CAP.
+            return TYPE_L2CAP;
+        }
         return mType;
     }
 
