@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd393b76_c95f05a0",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8051,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2018-06-30T00:08:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be exposed in the public API.  L2CAP seems like enough info.",
+      "range": {
+        "startLine": 8049,
+        "startChar": 0,
+        "endLine": 8051,
+        "endChar": 0
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
