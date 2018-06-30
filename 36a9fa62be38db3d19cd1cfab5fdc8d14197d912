@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fa5dc07_829856dc",
+        "filename": "core/java/android/bluetooth/BluetoothSocket.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1220282
+      },
+      "writtenOn": "2018-06-30T00:08:30Z",
+      "side": 0,
+      "message": "Why do we publish this?",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "36a9fa62be38db3d19cd1cfab5fdc8d14197d912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
