@@ -22,6 +22,30 @@
       "revId": "36a9fa62be38db3d19cd1cfab5fdc8d14197d912",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be71c93f_76b05879",
+        "filename": "core/java/android/bluetooth/BluetoothSocket.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-07-03T20:07:42Z",
+      "side": 0,
+      "message": "Before this API change, the TYPE_L2CAP implicitly is for L2CAP over BR/EDR since the LE version of L2CAP does not exist. With this new LE CoC API, we need to differentiate between the L2CAP over BR/EDR and LE. This is why I define a new alias for TYPE_L2CAP to indicate that it is L2CAP over BR/EDR.",
+      "parentUuid": "1fa5dc07_829856dc",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 12
+      },
+      "revId": "36a9fa62be38db3d19cd1cfab5fdc8d14197d912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
