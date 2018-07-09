@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6c81f76a_65533340",
+        "filename": "telecomm/java/android/telecom/InCallService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2018-07-09T23:32:26Z",
+      "side": 1,
+      "message": "I\u0027m guessing this sample code is copy/pasted from your testapp and has been tested?\nIt\u0027d be embarrassing if your sample code doesn\u0027t work...",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "revId": "ca84b774d1d7402f129070cc0275712e89bd152a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fcb8f16_e6cc1976",
+        "filename": "telecomm/java/android/telecom/InCallService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2018-07-09T23:32:26Z",
+      "side": 1,
+      "message": "to the",
+      "range": {
+        "startLine": 137,
+        "startChar": 51,
+        "endLine": 137,
+        "endChar": 54
+      },
+      "revId": "ca84b774d1d7402f129070cc0275712e89bd152a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
