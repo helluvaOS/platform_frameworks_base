@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ab40ce31_f9d5adb1",
+        "filename": "telecomm/java/android/telecom/InCallService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-07-10T17:53:32Z",
+      "side": 1,
+      "message": "I copy/pasted this out of the test-app code (after changing some of the variable names at times)",
+      "parentUuid": "6c81f76a_65533340",
+      "range": {
+        "startLine": 124,
+        "startChar": 3,
+        "endLine": 124,
+        "endChar": 14
+      },
+      "revId": "ca84b774d1d7402f129070cc0275712e89bd152a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fcb8f16_e6cc1976",
         "filename": "telecomm/java/android/telecom/InCallService.java",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ca84b774d1d7402f129070cc0275712e89bd152a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f090d6_ee63c7ce",
+        "filename": "telecomm/java/android/telecom/InCallService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-07-10T17:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fcb8f16_e6cc1976",
+      "range": {
+        "startLine": 137,
+        "startChar": 51,
+        "endLine": 137,
+        "endChar": 54
+      },
+      "revId": "ca84b774d1d7402f129070cc0275712e89bd152a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
