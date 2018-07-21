@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8860c2d6_5fb9c180",
+        "filename": "services/core/java/com/android/server/IpSecService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-07-21T00:32:57Z",
+      "side": 1,
+      "message": "some of the changes, like this one are functional bugfixes. Can you pull those into a separate CL (with the appropriate bug)?",
+      "range": {
+        "startLine": 1665,
+        "startChar": 24,
+        "endLine": 1665,
+        "endChar": 26
+      },
+      "revId": "3fcd938475a26db16deabb40d926343a360c9d6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
