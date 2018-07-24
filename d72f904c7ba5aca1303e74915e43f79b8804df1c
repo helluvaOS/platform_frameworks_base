@@ -69,6 +69,53 @@
       "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3d8fdc1_96bf1b0b",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8051,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2018-07-24T18:14:42Z",
+      "side": 1,
+      "message": "Is there a case where end developers will care about L2CAP over LE vs BR/EDR?\n\nThe differentiation in type seems important for RFCOMM vs L2CAP, but I don\u0027t think they\u0027ll need to worry about the transport type since that\u0027s orthogonal to the socket type. And if they did, it should probably be using BluetoothDevice.TRANSPORT_XYZ to differentiate.\n\nBut stepping back, end developers would know which transport type it is based on how they made the socket originally.",
+      "parentUuid": "5c0430b9_965dc46f",
+      "range": {
+        "startLine": 8049,
+        "startChar": 0,
+        "endLine": 8051,
+        "endChar": 0
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "487ee738_8135ef46",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2018-07-24T18:14:42Z",
+      "side": 1,
+      "message": "A couple thoughts: Does it make sense to expose the transport as an argument, or as separate methods?\n\ne.g. listenUsingLeL2capCoC, listenUsingL2capCoC\n\nWe\u0027re only exposing the LE version for now, and will we ever expose BR/EDR? What\u0027s the future of the listenUsingL2capOn, etc, methods in BluetoothAdapter?\n\nPerhaps CoC is implied in the l2cap part of the name, so it would make sense to go with\n\nlistenUsingL2cap\nlistenUsingLeL2cap\n\n...etc?",
+      "range": {
+        "startLine": 2967,
+        "startChar": 4,
+        "endLine": 2971,
+        "endChar": 9
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
