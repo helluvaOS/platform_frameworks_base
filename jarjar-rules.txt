@@ -1,0 +1,1 @@
+rule android.hidl.** com.android.internal.android.hidl.@1

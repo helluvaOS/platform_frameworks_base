@@ -645,6 +645,12 @@ java_library {
         "--core-library",
         "--multi-dex",
     ],
+
+    target: {
+        android: {
+            jarjar_rules: "jarjar-rules.txt",
+        },
+    },
 }
 
 gensrcs {
