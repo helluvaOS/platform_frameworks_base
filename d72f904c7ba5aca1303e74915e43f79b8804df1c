@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "3df2b74d_7d4dad4c",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8051,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-07-26T23:30:01Z",
+      "side": 1,
+      "message": "I defining this new enum for L2CAP_LE for backwards compatibility of BluetoothSocket::getConnectionType() and also for completeness. Existing users of getConnectionType() will still get the value 3 when the connection is L2CAP over BR/EDR but not when the connection is L2CAP over LE.\nWhen the App is creating a socket for LE CoC, this getConnectionType() is probably not useful for them.",
+      "parentUuid": "a3d8fdc1_96bf1b0b",
+      "range": {
+        "startLine": 8049,
+        "startChar": 0,
+        "endLine": 8051,
+        "endChar": 0
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "487ee738_8135ef46",
         "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
         "patchSetId": 1
@@ -116,6 +140,30 @@
       "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f777d3b_c4787aed",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-07-26T23:30:01Z",
+      "side": 1,
+      "message": "We designed the API to give us the flexibility to support both LE and BR/EDR. Right now, we did not expose the L2CAP CoC over BR/EDR since RFCOMM works. However, if you have a use-case that needs us to expose the BR/EDR, then please talk offline.\nlistenUsingL2capOn is an internal API and should _NEVER_ be used for Applications. The framework can change this method anytime.\nI am OK with changing the name to listenUsingL2cap().",
+      "parentUuid": "487ee738_8135ef46",
+      "range": {
+        "startLine": 2967,
+        "startChar": 4,
+        "endLine": 2971,
+        "endChar": 9
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
