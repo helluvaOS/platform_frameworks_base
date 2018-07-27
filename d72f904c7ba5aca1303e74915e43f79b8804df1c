@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "c2c29bf3_fed14fff",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8051,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2018-07-27T17:17:07Z",
+      "side": 1,
+      "message": "yes, what I\u0027m trying to get at is that is that the type of socket is not really that related to the type of transport - you could theoretically have RFCOMM over BLE too since RFCOMM is on top of L2CAP.\n\nIf we need to know the transport type, it\u0027s probably best to put it in another variable so we could keep just TYPE_L2CAP and TYPE_RFCOMM.\n\nBut taking it one step further: as an end developer, you might not even care about what the transport type is when accessing BluetoothSocket.",
+      "parentUuid": "3df2b74d_7d4dad4c",
+      "range": {
+        "startLine": 8049,
+        "startChar": 0,
+        "endLine": 8051,
+        "endChar": 0
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "487ee738_8135ef46",
         "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
         "patchSetId": 1
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "We designed the API to give us the flexibility to support both LE and BR/EDR. Right now, we did not expose the L2CAP CoC over BR/EDR since RFCOMM works. However, if you have a use-case that needs us to expose the BR/EDR, then please talk offline.\nlistenUsingL2capOn is an internal API and should _NEVER_ be used for Applications. The framework can change this method anytime.\nI am OK with changing the name to listenUsingL2cap().",
       "parentUuid": "487ee738_8135ef46",
+      "range": {
+        "startLine": 2967,
+        "startChar": 4,
+        "endLine": 2971,
+        "endChar": 9
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d2c0551_c6b47d27",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2018-07-27T17:17:07Z",
+      "side": 1,
+      "message": "ok, let\u0027s go with listenUsingL2cap.",
+      "parentUuid": "5f777d3b_c4787aed",
       "range": {
         "startLine": 2967,
         "startChar": 4,
