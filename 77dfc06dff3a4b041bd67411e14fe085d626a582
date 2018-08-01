@@ -22,6 +22,30 @@
       "revId": "77dfc06dff3a4b041bd67411e14fe085d626a582",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b7f6d37_dabcda89",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1254693
+      },
+      "writtenOn": "2018-08-01T20:36:09Z",
+      "side": 1,
+      "message": "Sorry , i missed this. uploaded a new patch .",
+      "parentUuid": "fc028b11_582bb431",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 24
+      },
+      "revId": "77dfc06dff3a4b041bd67411e14fe085d626a582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
