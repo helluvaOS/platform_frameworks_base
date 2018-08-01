@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "fcd3b6c5_0b54cc27",
+        "filename": "api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8051,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-08-01T20:20:35Z",
+      "side": 1,
+      "message": "OK, we will not expose this new type, TYPE_L2CAP_LE. I will hide TYPE_L2CAP_LE and change getConnectionType() so that this method will still return TYPE_L2CAP when the connection is LE CoC.",
+      "parentUuid": "c2c29bf3_fed14fff",
+      "range": {
+        "startLine": 8049,
+        "startChar": 0,
+        "endLine": 8051,
+        "endChar": 0
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "487ee738_8135ef46",
         "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
         "patchSetId": 1
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "ok, let\u0027s go with listenUsingL2cap.",
       "parentUuid": "5f777d3b_c4787aed",
+      "range": {
+        "startLine": 2967,
+        "startChar": 4,
+        "endLine": 2971,
+        "endChar": 9
+      },
+      "revId": "d72f904c7ba5aca1303e74915e43f79b8804df1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e8147cff_58ed4777",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2971,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-08-01T20:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2c0551_c6b47d27",
       "range": {
         "startLine": 2967,
         "startChar": 4,
