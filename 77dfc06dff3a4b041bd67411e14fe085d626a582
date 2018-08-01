@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc028b11_582bb431",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-08-01T14:08:43Z",
+      "side": 1,
+      "message": "you reordered \u0027mBar \u003d null;\u0027 vs \u0027notifyBarAttachChanged()\u0027. I think that breaks the notify, since it looks at mBar.",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 24
+      },
+      "revId": "77dfc06dff3a4b041bd67411e14fe085d626a582",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
