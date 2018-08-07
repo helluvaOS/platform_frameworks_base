@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13a79db3_410ce4cd",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-07T20:17:28Z",
+      "side": 1,
+      "message": "this should have logged an error. Not sure why it didn\u0027t before. Can you add one?",
+      "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb83e66d_2fb89834",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-07T20:17:28Z",
+      "side": 1,
+      "message": "can you also make this part of the class (so that the interaction with mBar is entirely encapsulated in the DeathRecipient class)?",
+      "range": {
+        "startLine": 724,
+        "startChar": 8,
+        "endLine": 728,
+        "endChar": 9
+      },
+      "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
