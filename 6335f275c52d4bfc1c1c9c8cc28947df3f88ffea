@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "053f5066_e05ccd59",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-08-08T07:23:11Z",
+      "side": 1,
+      "message": "Also, this description is not our current understanding of this issue. It\u0027s not a leak. How about something like \"Reuse death recipient object for StatusBarManagerService.\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "13a79db3_410ce4cd",
         "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
         "patchSetId": 7
