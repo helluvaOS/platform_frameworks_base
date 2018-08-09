@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dd4e897c_bc0615d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1254693
+      },
+      "writtenOn": "2018-08-09T18:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053f5066_e05ccd59",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13a79db3_410ce4cd",
         "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "169dfda0_1fb95643",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1254693
+      },
+      "writtenOn": "2018-08-09T18:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a79db3_410ce4cd",
+      "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d38dd190_5aae6a71",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1254693
+      },
+      "writtenOn": "2018-08-09T18:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb83e66d_2fb89834",
+      "range": {
+        "startLine": 724,
+        "startChar": 8,
+        "endLine": 728,
+        "endChar": 9
+      },
+      "revId": "6335f275c52d4bfc1c1c9c8cc28947df3f88ffea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
