@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "edb08abc_16838a3e",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-08-13T08:06:55Z",
+      "side": 1,
+      "message": "\"Unable to register death recipient for status bar.\"",
+      "range": {
+        "startLine": 105,
+        "startChar": 47,
+        "endLine": 105,
+        "endChar": 57
+      },
+      "revId": "eee1ef80361579f6fd8a688a075055c807e30c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119a6f06_812e666c",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2018-08-13T08:06:55Z",
+      "side": 1,
+      "message": "Steven, is this what you had in mind?",
+      "range": {
+        "startLine": 733,
+        "startChar": 8,
+        "endLine": 733,
+        "endChar": 11
+      },
+      "revId": "eee1ef80361579f6fd8a688a075055c807e30c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
