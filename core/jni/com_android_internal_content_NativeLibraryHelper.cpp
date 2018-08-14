@@ -567,7 +567,7 @@ com_android_internal_content_NativeLibraryHelper_openApkFd(JNIEnv *env, jclass,
         return 0;
     }
 
-    ZipFileRO* zipFile = ZipFileRO::openFd(fd, debugFilePath.c_str());
+    ZipFileRO* zipFile = ZipFileRO::openFd(fd, debugFilePath.c_str(), false);
 
     return reinterpret_cast<jlong>(zipFile);
 }
