@@ -93,6 +93,30 @@
       "revId": "eee1ef80361579f6fd8a688a075055c807e30c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef3ae562_1e241896",
+        "filename": "services/core/java/com/android/server/statusbar/StatusBarManagerService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-08-17T23:49:32Z",
+      "side": 1,
+      "message": "more or less. It makes it clear how the linking/unlinking works.",
+      "parentUuid": "e8e70438_c8918215",
+      "range": {
+        "startLine": 733,
+        "startChar": 8,
+        "endLine": 733,
+        "endChar": 11
+      },
+      "revId": "eee1ef80361579f6fd8a688a075055c807e30c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
