@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "af750d2a_42e06f3d",
+        "filename": "core/java/android/annotation/UnsupportedAppUsage.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2018-08-22T08:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92891113_cbde3313",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "9d105674834ca9b9048b79eb1abb8e29d72efe0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "06edad72_3f81fcf3",
         "filename": "core/java/android/annotation/UnsupportedAppUsage.java",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9d105674834ca9b9048b79eb1abb8e29d72efe0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77057c5_a3a3cb61",
+        "filename": "core/java/android/annotation/UnsupportedAppUsage.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2018-08-22T08:55:13Z",
+      "side": 1,
+      "message": "Yep, thanks for spotting.",
+      "parentUuid": "06edad72_3f81fcf3",
+      "range": {
+        "startLine": 59,
+        "startChar": 75,
+        "endLine": 59,
+        "endChar": 85
+      },
+      "revId": "9d105674834ca9b9048b79eb1abb8e29d72efe0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
