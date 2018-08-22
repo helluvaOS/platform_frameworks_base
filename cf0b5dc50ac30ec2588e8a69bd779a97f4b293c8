@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dab809a_629513c5",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9390,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-08-22T10:02:42Z",
+      "side": 1,
+      "message": "\"new\" is relative and has a bad tendency to become obsolete.\n\nDo we want to give a name to this new implementation ? Or maybe just android framework internal implementation ?",
+      "range": {
+        "startLine": 9390,
+        "startChar": 50,
+        "endLine": 9390,
+        "endChar": 53
+      },
+      "revId": "cf0b5dc50ac30ec2588e8a69bd779a97f4b293c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
