@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92891113_cbde3313",
+        "filename": "core/java/android/annotation/UnsupportedAppUsage.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2018-08-22T07:53:53Z",
+      "side": 1,
+      "message": "Suggest: \"Access checks are performed at runtime.\"",
+      "range": {
+        "startLine": 57,
+        "startChar": 19,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "9d105674834ca9b9048b79eb1abb8e29d72efe0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06edad72_3f81fcf3",
+        "filename": "core/java/android/annotation/UnsupportedAppUsage.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2018-08-22T07:53:53Z",
+      "side": 1,
+      "message": "do you want to use the term \"non-SDK interface\" here ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 75,
+        "endLine": 59,
+        "endChar": 85
+      },
+      "revId": "9d105674834ca9b9048b79eb1abb8e29d72efe0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
