@@ -22,6 +22,30 @@
       "revId": "cf0b5dc50ac30ec2588e8a69bd779a97f4b293c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e601a7a_259b468b",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9390,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2018-08-23T07:46:23Z",
+      "side": 1,
+      "message": "Ultimately this setting should go away when dnsmasq is removed - but it\u0027s true that \"ultimately\" could end up being not as short-term as expected.\nIn the end the server will probably end up being called \"the Android (framework) DHCP server\", so I went for DISABLE_FRAMEWORK_DHCP_SERVER. I think other reasonable options would be \"DISABLE_ANDROID_DHCP_SERVER\", or \"DISABLE_INTERNAL_DHCP_SERVER\": let me know if you have a preference for something else.\n\n(I\u0027m also tempted to give a real name to the new implementation, but I\u0027d probably go for Bob, and \"TETHER_DISABLE_BOB\" might be slightly confusing. Maybe \"TETHER_DISABLE_DHCPY_MC_DHCPFACE\" would be better !)",
+      "parentUuid": "3dab809a_629513c5",
+      "range": {
+        "startLine": 9390,
+        "startChar": 50,
+        "endLine": 9390,
+        "endChar": 53
+      },
+      "revId": "cf0b5dc50ac30ec2588e8a69bd779a97f4b293c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
