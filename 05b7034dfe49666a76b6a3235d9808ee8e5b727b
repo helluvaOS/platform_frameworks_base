@@ -22,6 +22,30 @@
       "revId": "05b7034dfe49666a76b6a3235d9808ee8e5b727b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfbcfea3_92d289bd",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 9390,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2018-08-23T09:09:11Z",
+      "side": 1,
+      "message": "Generally boolean settings are false if unset, and I\u0027d like to have the framework DHCP server enabled by default, so I chose \"disable\" for that.\nWould you prefer to have it a \"true if unset\" setting ? Or change the setting name when I make the server enabled by default ?",
+      "parentUuid": "187aabe7_7a314318",
+      "range": {
+        "startLine": 9390,
+        "startChar": 42,
+        "endLine": 9390,
+        "endChar": 50
+      },
+      "revId": "05b7034dfe49666a76b6a3235d9808ee8e5b727b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
