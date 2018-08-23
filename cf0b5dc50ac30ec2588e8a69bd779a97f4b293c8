@@ -46,6 +46,30 @@
       "revId": "cf0b5dc50ac30ec2588e8a69bd779a97f4b293c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90847042_d6e67bf3",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9390,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-08-23T08:34:17Z",
+      "side": 1,
+      "message": "I love Dhcpy Mc Dhcpface, but I concur it\u0027s not really realistic. Bob is a bit too overloaded. You could call it AHCS (Android Host Configuration Server) or so for example, for something neutral.\n\nBut I like your new version.",
+      "parentUuid": "1e601a7a_259b468b",
+      "range": {
+        "startLine": 9390,
+        "startChar": 50,
+        "endLine": 9390,
+        "endChar": 53
+      },
+      "revId": "cf0b5dc50ac30ec2588e8a69bd779a97f4b293c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
