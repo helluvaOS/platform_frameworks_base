@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "187aabe7_7a314318",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 9390,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-08-23T08:55:43Z",
+      "side": 1,
+      "message": "By the way can we say \"enable\" instead ?",
+      "range": {
+        "startLine": 9390,
+        "startChar": 42,
+        "endLine": 9390,
+        "endChar": 50
+      },
+      "revId": "05b7034dfe49666a76b6a3235d9808ee8e5b727b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
