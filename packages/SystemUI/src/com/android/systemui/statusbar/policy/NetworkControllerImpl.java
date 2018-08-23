@@ -199,8 +199,8 @@ public class NetworkControllerImpl extends BroadcastReceiver
                 mCallbackHandler.setMobileDataEnabled(enabled);
             }
         });
-        mWifiSignalController = new WifiSignalController(mContext, mHasMobileDataFeature,
-                mCallbackHandler, this, mWifiManager);
+        mWifiSignalController = mWifiManager != null ? new WifiSignalController(mContext,
+                mHasMobileDataFeature, mCallbackHandler, this, mWifiManager) : null;
 
         mEthernetSignalController = new EthernetSignalController(mContext, mCallbackHandler, this);
 
@@ -299,7 +299,7 @@ public class NetworkControllerImpl extends BroadcastReceiver
     }
 
     public int getConnectedWifiLevel() {
-        return mWifiSignalController.getState().level;
+        return mWifiSignalController != null ? mWifiSignalController.getState().level : 0;
     }
 
     @Override
@@ -401,7 +401,9 @@ public class NetworkControllerImpl extends BroadcastReceiver
         cb.setIsAirplaneMode(new IconState(mAirplaneMode,
                 TelephonyIcons.FLIGHT_MODE_ICON, R.string.accessibility_airplane_mode, mContext));
         cb.setNoSims(mHasNoSubs, mSimDetected);
-        mWifiSignalController.notifyListeners(cb);
+        if (mWifiSignalController != null) {
+            mWifiSignalController.notifyListeners(cb);
+        }
         mEthernetSignalController.notifyListeners(cb);
         for (int i = 0; i < mMobileSignalControllers.size(); i++) {
             MobileSignalController mobileSignalController = mMobileSignalControllers.valueAt(i);
@@ -420,7 +422,9 @@ public class NetworkControllerImpl extends BroadcastReceiver
         new AsyncTask<Void, Void, Void>() {
             @Override
             protected Void doInBackground(Void... args) {
-                mWifiManager.setWifiEnabled(enabled);
+                if (mWifiManager != null) {
+                    mWifiManager.setWifiEnabled(enabled);
+                }
                 return null;
             }
         }.execute();
@@ -491,7 +495,9 @@ public class NetworkControllerImpl extends BroadcastReceiver
                     }
                 } else {
                     // No sub id, must be for the wifi.
-                    mWifiSignalController.handleBroadcast(intent);
+                    if (mWifiSignalController != null) {
+                        mWifiSignalController.handleBroadcast(intent);
+                    }
                 }
                 break;
         }
@@ -679,7 +685,9 @@ public class NetworkControllerImpl extends BroadcastReceiver
             MobileSignalController mobileSignalController = mMobileSignalControllers.valueAt(i);
             mobileSignalController.notifyListeners();
         }
-        mWifiSignalController.notifyListeners();
+        if (mWifiSignalController != null) {
+            mWifiSignalController.notifyListeners();
+        }
         mEthernetSignalController.notifyListeners();
     }
 
@@ -729,7 +737,9 @@ public class NetworkControllerImpl extends BroadcastReceiver
             MobileSignalController mobileSignalController = mMobileSignalControllers.valueAt(i);
             mobileSignalController.updateConnectivity(mConnectedTransports, mValidatedTransports);
         }
-        mWifiSignalController.updateConnectivity(mConnectedTransports, mValidatedTransports);
+        if (mWifiSignalController != null) {
+            mWifiSignalController.updateConnectivity(mConnectedTransports, mValidatedTransports);
+        }
         mEthernetSignalController.updateConnectivity(mConnectedTransports, mValidatedTransports);
     }
 
@@ -762,7 +772,10 @@ public class NetworkControllerImpl extends BroadcastReceiver
             MobileSignalController mobileSignalController = mMobileSignalControllers.valueAt(i);
             mobileSignalController.dump(pw);
         }
-        mWifiSignalController.dump(pw);
+
+        if (mWifiSignalController != null) {
+            mWifiSignalController.dump(pw);
+        }
 
         mEthernetSignalController.dump(pw);
 
@@ -796,7 +809,8 @@ public class NetworkControllerImpl extends BroadcastReceiver
             unregisterListeners();
             mDemoMode = true;
             mDemoInetCondition = mInetCondition;
-            mDemoWifiState = mWifiSignalController.getState();
+            mDemoWifiState = mWifiSignalController != null ? mWifiSignalController.getState() :
+                new WifiSignalController.WifiState();
             mDemoWifiState.ssid = "DemoMode";
         } else if (mDemoMode && command.equals(COMMAND_EXIT)) {
             if (DEBUG) Log.d(TAG, "Exiting demo mode");
@@ -808,7 +822,9 @@ public class NetworkControllerImpl extends BroadcastReceiver
                 MobileSignalController controller = mMobileSignalControllers.valueAt(i);
                 controller.resetLastState();
             }
-            mWifiSignalController.resetLastState();
+            if (mWifiSignalController != null) {
+                mWifiSignalController.resetLastState();
+            }
             mReceiverHandler.post(mRegisterListeners);
             notifyAllListeners();
         } else if (mDemoMode && command.equals(COMMAND_NETWORK)) {
@@ -824,10 +840,13 @@ public class NetworkControllerImpl extends BroadcastReceiver
                 mDemoInetCondition = Boolean.parseBoolean(fully);
                 BitSet connected = new BitSet();
 
-                if (mDemoInetCondition) {
-                    connected.set(mWifiSignalController.mTransportType);
+                if (mWifiSignalController != null) {
+                    if (mDemoInetCondition) {
+                        connected.set(mWifiSignalController.mTransportType);
+                    }
+
+                    mWifiSignalController.updateConnectivity(connected, connected);
                 }
-                mWifiSignalController.updateConnectivity(connected, connected);
                 for (int i = 0; i < mMobileSignalControllers.size(); i++) {
                     MobileSignalController controller = mMobileSignalControllers.valueAt(i);
                     if (mDemoInetCondition) {
@@ -845,31 +864,35 @@ public class NetworkControllerImpl extends BroadcastReceiver
                             : Math.min(Integer.parseInt(level), WifiIcons.WIFI_LEVEL_COUNT - 1);
                     mDemoWifiState.connected = mDemoWifiState.level >= 0;
                 }
-                String activity = args.getString("activity");
-                if (activity != null) {
-                    switch (activity) {
-                        case "inout":
-                            mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_INOUT);
-                            break;
-                        case "in":
-                            mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_IN);
-                            break;
-                        case "out":
-                            mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_OUT);
-                            break;
-                        default:
-                            mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_NONE);
-                            break;
+                if (mWifiSignalController != null) {
+                    String activity = args.getString("activity");
+                    if (activity != null) {
+                        switch (activity) {
+                            case "inout":
+                                mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_INOUT);
+                                break;
+                            case "in":
+                                mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_IN);
+                                break;
+                            case "out":
+                                mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_OUT);
+                                break;
+                            default:
+                                mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_NONE);
+                                break;
+                        }
+                    } else {
+                        mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_NONE);
                     }
-                } else {
-                    mWifiSignalController.setActivity(WifiManager.DATA_ACTIVITY_NONE);
                 }
                 String ssid = args.getString("ssid");
                 if (ssid != null) {
                     mDemoWifiState.ssid = ssid;
                 }
                 mDemoWifiState.enabled = show;
-                mWifiSignalController.notifyListeners();
+                if (mWifiSignalController != null) {
+                    mWifiSignalController.notifyListeners();
+                }
             }
             String sims = args.getString("sims");
             if (sims != null) {
