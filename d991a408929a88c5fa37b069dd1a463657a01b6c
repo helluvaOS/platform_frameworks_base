@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2678a44b_dff0beff",
+        "filename": "core/java/android/annotation/UnsupportedAppUsage.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2018-08-24T03:39:21Z",
+      "side": 1,
+      "message": "Nit: needs manual \u003cp\u003e throughout this blcok to make this readable in HTML",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "d991a408929a88c5fa37b069dd1a463657a01b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
