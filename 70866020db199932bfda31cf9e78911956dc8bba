@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "337ca3e3_36ed37a9",
+        "filename": "packages/SettingsLib/tests/robotests/src/com/android/settingslib/bluetooth/HfpClientProfileTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1322510
+      },
+      "writtenOn": "2018-09-06T07:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa6a642_e705b779",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 42
+      },
+      "revId": "70866020db199932bfda31cf9e78911956dc8bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f1ca581_799a7daf",
         "filename": "packages/SettingsLib/tests/robotests/src/com/android/settingslib/bluetooth/HfpClientProfileTest.java",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "963a5b2c_d8e4c147",
+        "filename": "packages/SettingsLib/tests/robotests/src/com/android/settingslib/bluetooth/HfpClientProfileTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1322510
+      },
+      "writtenOn": "2018-09-06T07:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1ca581_799a7daf",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "70866020db199932bfda31cf9e78911956dc8bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc1f0c4c_5fef2af9",
         "filename": "packages/SettingsLib/tests/robotests/src/com/android/settingslib/bluetooth/HfpClientProfileTest.java",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "70866020db199932bfda31cf9e78911956dc8bba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89a3397e_c6aea168",
+        "filename": "packages/SettingsLib/tests/robotests/src/com/android/settingslib/bluetooth/HfpClientProfileTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1322510
+      },
+      "writtenOn": "2018-09-06T07:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc1f0c4c_5fef2af9",
+      "range": {
+        "startLine": 51,
+        "startChar": 62,
+        "endLine": 51,
+        "endChar": 67
+      },
+      "revId": "70866020db199932bfda31cf9e78911956dc8bba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
