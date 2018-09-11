@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b2759e3_2cd04abc",
+        "filename": "core/java/android/bluetooth/BluetoothSocket.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-09-11T17:43:37Z",
+      "side": 1,
+      "message": "Yes. It is intentional to hide this. The outside world only see the original TYPE_L2CAP.",
+      "parentUuid": "d4027ca7_65a6af88",
+      "range": {
+        "startLine": 103,
+        "startChar": 5,
+        "endLine": 103,
+        "endChar": 13
+      },
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad034aa8_25bafa1e",
         "filename": "core/java/android/bluetooth/BluetoothSocket.java",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef51c4b3_92f7dfe5",
+        "filename": "core/java/android/bluetooth/BluetoothSocket.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-09-11T17:43:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad034aa8_25bafa1e",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
