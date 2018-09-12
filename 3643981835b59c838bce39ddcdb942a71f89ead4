@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "98902e5e_03ea7c2e",
+        "filename": "api/current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 7247,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2018-09-12T23:39:50Z",
+      "side": 1,
+      "message": "Would we ever want to expose a similar API for connection-less channels?",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce7ff3b_3e030a53",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2018-09-12T23:39:50Z",
+      "side": 1,
+      "message": "If this must be TRANSPORT_LE, why does this have a parameter? Will this support other transports in Q?\n\nIf not then I think this method should just define the transport to be TRANSPORT_LE; it\u0027s one less point of confusion to give developers. If you want to introduce new transports in a future release, then you can just introduce an overload that takes a transport then.\n\nDitto for all other methods.",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4027ca7_65a6af88",
         "filename": "core/java/android/bluetooth/BluetoothSocket.java",
         "patchSetId": 2
