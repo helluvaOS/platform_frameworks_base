@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "578657d8_aeef9065",
+        "filename": "api/current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 7247,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-09-13T01:29:59Z",
+      "side": 1,
+      "message": "The CoC term seems redundant when used with L2CAP. BT Developers so far assumed connection-oriented.",
+      "parentUuid": "e1584fe3_eed9f6ed",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ce7ff3b_3e030a53",
         "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
         "patchSetId": 2
@@ -105,6 +123,24 @@
       "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9fc021c5_87194ac2",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-09-13T01:29:59Z",
+      "side": 1,
+      "message": "OK. After discussion with Zach (BT TL), let me make this change to remove the TRANSPORT parameter.",
+      "parentUuid": "48be76d9_94a9adf9",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
