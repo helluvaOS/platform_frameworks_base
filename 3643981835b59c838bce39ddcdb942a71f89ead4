@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c2f6e540_01bb19ab",
+        "filename": "api/current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 7247,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-09-13T00:07:45Z",
+      "side": 1,
+      "message": "Maybe in the future but nothing being discussed now.",
+      "parentUuid": "98902e5e_03ea7c2e",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ce7ff3b_3e030a53",
         "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c85e23d3_1c276036",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1152864
+      },
+      "writtenOn": "2018-09-13T00:07:45Z",
+      "side": 1,
+      "message": "We could support CoC on BT Classic if and when the need shows up. We wanted to keep the same API if we decide to add CoC over classic and not have to have an API change.",
+      "parentUuid": "6ce7ff3b_3e030a53",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
