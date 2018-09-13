@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e1584fe3_eed9f6ed",
+        "filename": "api/current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 7247,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2018-09-13T00:12:21Z",
+      "side": 1,
+      "message": "Should this be listenUsingInsecureL2capCoc then? Or do BT developers assume connection oriented unless otherwise specified?",
+      "parentUuid": "c2f6e540_01bb19ab",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ce7ff3b_3e030a53",
         "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
         "patchSetId": 2
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "We could support CoC on BT Classic if and when the need shows up. We wanted to keep the same API if we decide to add CoC over classic and not have to have an API change.",
       "parentUuid": "6ce7ff3b_3e030a53",
+      "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48be76d9_94a9adf9",
+        "filename": "core/java/android/bluetooth/BluetoothAdapter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2961,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2018-09-13T00:12:21Z",
+      "side": 1,
+      "message": "I\u0027d much rather us add an additional API surface down the road when we need it then take a useless parameter until then. The latter just gives developers another point of confusion and potential to make a mistake.\n\nPlease remove the parameter and document the transport type.",
+      "parentUuid": "c85e23d3_1c276036",
       "revId": "3643981835b59c838bce39ddcdb942a71f89ead4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
