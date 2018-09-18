@@ -16,6 +16,24 @@
       "revId": "26ff9ec7200ecfd6f70e62ed9310bfc7cf90d9da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4815393d_a8d6536f",
+        "filename": "cmds/statsd/src/atoms.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2018-09-18T17:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a13b227f_1be36fa9",
+      "revId": "26ff9ec7200ecfd6f70e62ed9310bfc7cf90d9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
