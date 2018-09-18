@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a13b227f_1be36fa9",
+        "filename": "cmds/statsd/src/atoms.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000701
+      },
+      "writtenOn": "2018-09-18T17:39:02Z",
+      "side": 1,
+      "message": "Maybe also say:\n\nField numbers 200,000 and above are reserved for future use. Do not use at all.",
+      "revId": "26ff9ec7200ecfd6f70e62ed9310bfc7cf90d9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
