@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a68823e0_21abe516",
+        "filename": "libs/androidfw/Util.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-09-24T19:48:42Z",
+      "side": 1,
+      "message": "I guess I would like to see new code added in a separate change [here and API constants]. Not a huge issue.",
+      "range": {
+        "startLine": 71,
+        "startChar": 32,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "8c41a9cfca79e5be0312b2a853217ff81479f136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2600406_5c7c37b1",
+        "filename": "libs/androidfw/include/androidfw/Locale.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-09-24T19:48:42Z",
+      "side": 1,
+      "message": "it\u0027s actually okay to keep the same date since the file is merely being moved\n\n[that includes the rest of the files as well]",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8c41a9cfca79e5be0312b2a853217ff81479f136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03bdd38d_0e952246",
+        "filename": "libs/androidfw/tests/ConfigDescription_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2018-09-24T19:48:42Z",
+      "side": 1,
+      "message": "super nit picky ... i like how you\u0027ve put the androidfw/ includes first ... except for this file :)",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "8c41a9cfca79e5be0312b2a853217ff81479f136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
