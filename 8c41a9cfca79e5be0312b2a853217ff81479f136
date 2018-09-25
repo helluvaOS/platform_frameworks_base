@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "11f90106_ec851635",
+        "filename": "libs/androidfw/Util.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1006469
+      },
+      "writtenOn": "2018-09-25T12:05:56Z",
+      "side": 1,
+      "message": "ConfigDescription depends on SplitAndTransform and SplitAndLowercase. Because they are so small I brought them in together with ConfigDescription.",
+      "parentUuid": "a68823e0_21abe516",
+      "range": {
+        "startLine": 71,
+        "startChar": 32,
+        "endLine": 71,
+        "endChar": 49
+      },
+      "revId": "8c41a9cfca79e5be0312b2a853217ff81479f136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f2600406_5c7c37b1",
         "filename": "libs/androidfw/include/androidfw/Locale.h",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "174ed51c_1295b321",
+        "filename": "libs/androidfw/include/androidfw/Locale.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1006469
+      },
+      "writtenOn": "2018-09-25T12:05:56Z",
+      "side": 1,
+      "message": "I did not know that! Will revert the change across all files.",
+      "parentUuid": "f2600406_5c7c37b1",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "8c41a9cfca79e5be0312b2a853217ff81479f136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03bdd38d_0e952246",
         "filename": "libs/androidfw/tests/ConfigDescription_test.cpp",
         "patchSetId": 4
@@ -68,6 +116,30 @@
       "revId": "8c41a9cfca79e5be0312b2a853217ff81479f136",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c4b9f3_b6f5389f",
+        "filename": "libs/androidfw/tests/ConfigDescription_test.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1006469
+      },
+      "writtenOn": "2018-09-25T12:05:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bdd38d_0e952246",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "8c41a9cfca79e5be0312b2a853217ff81479f136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
