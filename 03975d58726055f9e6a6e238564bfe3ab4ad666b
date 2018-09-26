@@ -1,0 +1,446 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ebf0017_e68857b5",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityHintEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Unless the style guide specifically bans documentation it would be nice to have some here.",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20cbace4_ed17c933",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e913ea83_4bf4db38",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Magic literal",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed00d8c_860030f2",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/AppIntentEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23eba801_00cb3e85",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/AppIntentEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Line length",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3ec3568_41eab756",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/AppIntentEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Alignment?  It looks like there is an extra space here.",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64ddfb98_e31d0e42",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/CheckHelpers.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "License?",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4db2c603_c5a1d841",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/CheckHelpers.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation?  Half of this range is implicit and that should be noted somewhere.",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2e8f526_1f861f0c",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/CheckHelpers.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Same as above.  The behavior of this not fully described by the function name.",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3496e3c9_20bd6546",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/PackageEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58f1a896_58a24c48",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/PackageEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Magic literal",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08179d14_43bc52c2",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/RequestId.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e01c06d7_48c3352b",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/RequestId.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Magic literal",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce52bf4f_198125c5",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/SystemServiceEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef1b9737_ab3fd84a",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/SystemServiceEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Magic literal",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9127c11c_85af710b",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/SystemServiceUserEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d0a53af_abc7ff47",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/SystemServiceUserEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Alignment seems off by one here.  Are Boolean expressions supposed to align, or is this just a case of \"indent a broken line by 8 spaces\"?",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e871f52_2fde8ef5",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/SystemServiceUserEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Magic literal",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2085270_098a688b",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/TaskResult.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b2ebb6_a9b22a40",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/TaskResult.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Magic literal",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28594430_cf302a2e",
+        "filename": "startop/iorap/tests/src/com/google/android/startop/iorap/ParcelablesTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "728ce591_ff7a905a",
+        "filename": "startop/iorap/tests/src/com/google/android/startop/iorap/ParcelablesTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Line length",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f58bfa8_1f1b8b96",
+        "filename": "startop/iorap/tests/src/com/google/android/startop/iorap/ParcelablesTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Line length",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0d4585_6aa5b23f",
+        "filename": "startop/iorap/tests/src/com/google/android/startop/iorap/ParcelablesTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Line length",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11ec33dc_3c012f19",
+        "filename": "startop/iorap/tests/src/com/google/android/startop/iorap/ParcelablesTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Line length",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8072cad5_cc09cbb7",
+        "filename": "startop/iorap/tests/src/com/google/android/startop/iorap/ParcelablesTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-26T21:07:05Z",
+      "side": 1,
+      "message": "Line length",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
