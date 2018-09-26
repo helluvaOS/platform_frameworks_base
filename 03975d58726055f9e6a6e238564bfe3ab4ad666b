@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "53bd9592_0cd6368f",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityHintEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-09-26T21:43:44Z",
+      "side": 1,
+      "message": "What do you want the documentation to say? They all seemed self-evident to me so I didn\u0027t know what to write here?",
+      "parentUuid": "3ebf0017_e68857b5",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20cbace4_ed17c933",
         "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityInfo.java",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2018-09-26T21:07:05Z",
       "side": 1,
       "message": "Magic literal",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "716301ad_c68ff0a5",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-09-26T21:43:44Z",
+      "side": 1,
+      "message": "This is normal binder boilerplate. https://developer.android.com/reference/android/os/Parcelable.html?authuser\u003d0\u0026hl\u003dde#describeContents()\n\nThere is no magic flag corresponding to 0.\n\nWe can introduce our own constant but the documentation literally tells you to just use 0.\n\n\u003e Value is either 0 or CONTENTS_FILE_DESCRIPTOR.\n\n     public int describeContents() {\n         return 0;\n     }",
+      "parentUuid": "e913ea83_4bf4db38",
       "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -288,6 +324,24 @@
       "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180c9a1d_7a69319b",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/SystemServiceUserEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-09-26T21:43:44Z",
+      "side": 1,
+      "message": "It\u0027s the automatic intellij formatting that uses the android style settings. But yes, its the 8 space line-break.",
+      "parentUuid": "3d0a53af_abc7ff47",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
