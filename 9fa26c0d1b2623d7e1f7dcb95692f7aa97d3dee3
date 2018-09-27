@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15498a99_cf4c4dbc",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-09-27T23:24:00Z",
+      "side": 1,
+      "message": "how about:\n\n\"Check if the subscription ID is usable.\n\nA subscription ID is not usable if it is either not valid or it is the {@link DEFAULT_SUB_ID}.\"",
+      "range": {
+        "startLine": 1603,
+        "startChar": 7,
+        "endLine": 1603,
+        "endChar": 90
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f80c57_48833db3",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-09-27T23:24:00Z",
+      "side": 1,
+      "message": "I think this should probably be an implementation detail.",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 74
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
