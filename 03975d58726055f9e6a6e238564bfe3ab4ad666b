@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "c52ce428_10df197a",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityHintEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1021471
+      },
+      "writtenOn": "2018-09-27T00:33:01Z",
+      "side": 1,
+      "message": "go/android-iorap-design#heading\u003dh.kjqtgt74a339 [see diagram]\n\nusers: see IIorap.aidl , its in the same topic on gerrit (see \"Submitted together\" top right)\n\nprotobuf: no, it uses binder\n\nwestworld: no\n----\n\u003e I guess what I\u0027m trying to get at is that things that may be self-evident to you are not necessarily self-evident to others.\n\nYes, obviously it\u0027s self-evident to me since I wrote it :). That\u0027s why I need your feedback to write something here that\u0027s actually useful [to others] and doesn\u0027t just repeat the implementation below.\n\nHopefully your answer will be enough that I can apply it to the rest of the code, since every single class is missing documentation.",
+      "parentUuid": "e1b22e33_8602f297",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20cbace4_ed17c933",
         "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityInfo.java",
         "patchSetId": 1
