@@ -45,6 +45,30 @@
       "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0f1f5e_e192991f",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-09-27T23:44:47Z",
+      "side": 1,
+      "message": "If we just say, neither a INVALID_SUBSCRIPTION_ID nor a DEFAULT_SUB_ID, that seems not rigorous, because it implies the number can be negative. I think we should say \"a non-negative integer except a (@link DEFAULT_SUBSCRIPTION_ID)\".",
+      "parentUuid": "d4f80c57_48833db3",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 74
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
