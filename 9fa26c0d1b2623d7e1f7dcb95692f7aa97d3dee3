@@ -141,6 +141,29 @@
       "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2155a45f_e8927632",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-09-28T16:13:47Z",
+      "side": 1,
+      "message": "This really feels like a duplicate of \"isValidSubscriptionId\".  I think we should just make isValidSubscriptionId also do the check:\nsubId \u003e\u003d MIN_SUBSCRIPTION_ID_VALUE \u0026\u0026 subId \u003c\u003d MAX_SUBSCRIPTION_ID_VALUE;\nI can\u0027t see a reason where a consumer of this API would want to partly check if a sub id is valid or not.\n\nI\u0027d prefer not to add another method to the public API which is effectively doing almost the same thing as isValidSubscriptionId.\n\nThat means the plan would be:\n- Remove this method.\n- Mark isUsableSubIdValue as deprecated and make it call isValidSubscriptionId internally.\n- File a bug against the team (you know who) using isUsableSubIdValue and tell them to use isValidSubscriptionId instead.",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
