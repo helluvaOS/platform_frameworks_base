@@ -109,6 +109,24 @@
     },
     {
       "key": {
+        "uuid": "6e13a3a1_60bddf23",
+        "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityHintEvent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1047255
+      },
+      "writtenOn": "2018-09-28T19:57:08Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I thought I had given specific recommendations.  I\u0027ll try and be more explicit in the future.\n\nIn your response you mentioned several things:\n* This event is used to start/stop tracing and readahead\n* This event will be generated (consumed?) by IIorap.aidl:26\n* This event will be generated when an activity is launched and when an activity is aborted.\n* This is a message that will be sent over BindApplication\n\nThat is all very useful information and seems (to me) like it would make for good comment contents.",
+      "parentUuid": "9cd2d6ec_62273d2e",
+      "revId": "03975d58726055f9e6a6e238564bfe3ab4ad666b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "20cbace4_ed17c933",
         "filename": "startop/iorap/src/com/google/android/startop/iorap/ActivityInfo.java",
         "patchSetId": 1
