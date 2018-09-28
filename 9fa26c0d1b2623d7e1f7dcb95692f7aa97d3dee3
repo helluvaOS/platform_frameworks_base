@@ -164,6 +164,30 @@
       "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff1d7844_507fa0e4",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-09-28T21:29:16Z",
+      "side": 1,
+      "message": "A valid subscription id cannot be used to set default voice sub id. that\u0027s why we need to tell users if this subscription id is usable. How could both be duplicate?",
+      "parentUuid": "2155a45f_e8927632",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
