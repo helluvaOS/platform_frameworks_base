@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5cab9115_0e0d428e",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1603,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-09-28T01:53:04Z",
+      "side": 1,
+      "message": "This also put the implementation details. If we say this, it is better to say \"A usable subscription is valid but not a {@link DEFAULT_SUBSCRIPTION_ID}.\" This is more rigorous.",
+      "parentUuid": "15498a99_cf4c4dbc",
+      "range": {
+        "startLine": 1603,
+        "startChar": 7,
+        "endLine": 1603,
+        "endChar": 90
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4f80c57_48833db3",
         "filename": "telephony/java/android/telephony/SubscriptionManager.java",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "I agree that it\u0027s less rigorous, but I think it involves the caller in things they shouldn\u0027t care about at all to get into the exact implementation of how we use negative sub IDs.\n\nFrom an API standpoint, a function that returns whether a subID is \"usable\" should just define what \"usable\" is for the caller. It shouldn\u0027t explain how we keep track of this internally.",
       "parentUuid": "9c0f1f5e_e192991f",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 74
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fde3cb8a_88f39228",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-09-28T01:53:04Z",
+      "side": 1,
+      "message": "A subID is \"usable\" means the app can use this subID to perform any functions of a subscription ID with the system. There can be many functions of a subscription ID. For example, default voice call sub id.",
+      "parentUuid": "4afe156b_7b0dc685",
       "range": {
         "startLine": 1605,
         "startChar": 7,
