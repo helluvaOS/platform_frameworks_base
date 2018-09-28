@@ -188,6 +188,30 @@
       "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "231ea19a_63a9c0ee",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-09-28T21:38:28Z",
+      "side": 1,
+      "message": "if you want to deprecate one to prevent confusion, I doubt we should let user to use isUsableSubscriptionId for their usage of the isValidSubscriptionId. And revert the CL that makes isValidSubscriptionId public.",
+      "parentUuid": "ff1d7844_507fa0e4",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
