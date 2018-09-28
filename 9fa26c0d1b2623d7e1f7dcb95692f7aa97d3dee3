@@ -69,6 +69,30 @@
       "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afe156b_7b0dc685",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-09-28T00:07:18Z",
+      "side": 1,
+      "message": "I agree that it\u0027s less rigorous, but I think it involves the caller in things they shouldn\u0027t care about at all to get into the exact implementation of how we use negative sub IDs.\n\nFrom an API standpoint, a function that returns whether a subID is \"usable\" should just define what \"usable\" is for the caller. It shouldn\u0027t explain how we keep track of this internally.",
+      "parentUuid": "9c0f1f5e_e192991f",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 74
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
