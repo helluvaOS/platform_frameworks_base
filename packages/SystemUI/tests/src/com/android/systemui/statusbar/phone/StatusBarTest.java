@@ -144,9 +144,13 @@ import com.android.systemui.statusbar.policy.HeadsUpManager;
 import com.android.systemui.statusbar.policy.KeyguardStateController;
 import com.android.systemui.statusbar.policy.UserInfoControllerImpl;
 import com.android.systemui.statusbar.policy.UserSwitcherController;
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
 import com.android.systemui.statusbar.window.StatusBarWindowController;
 import com.android.systemui.tuner.TunerService;
 import com.android.systemui.util.WallpaperController;
+=======
+import com.android.systemui.util.CarrierConfigTracker;
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
 import com.android.systemui.util.concurrency.FakeExecutor;
 import com.android.systemui.util.concurrency.MessageRouterImpl;
 import com.android.systemui.util.time.FakeSystemClock;
@@ -267,6 +271,7 @@ public class StatusBarTest extends SysuiTestCase {
     @Mock private SystemStatusAnimationScheduler mAnimationScheduler;
     @Mock private StatusBarLocationPublisher mLocationPublisher;
     @Mock private StatusBarIconController mIconController;
+    @Mock private CarrierConfigTracker mCarrierConfigTracker;
     @Mock private LockscreenShadeTransitionController mLockscreenTransitionController;
     @Mock private FeatureFlags mFeatureFlags;
     @Mock private WallpaperManager mWallpaperManager;
@@ -447,7 +452,11 @@ public class StatusBarTest extends SysuiTestCase {
                 mAnimationScheduler,
                 mLocationPublisher,
                 mIconController,
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
                 new StatusBarHideIconsForBouncerManager(mCommandQueue, mMainExecutor, mDumpManager),
+=======
+                mCarrierConfigTracker,
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
                 mLockscreenTransitionController,
                 mFeatureFlags,
                 mKeyguardUnlockAnimationController,

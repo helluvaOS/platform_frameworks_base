@@ -133,6 +133,7 @@ import com.android.systemui.telephony.TelephonyListenerManager;
 import com.android.systemui.tracing.ProtoTracer;
 import com.android.systemui.tuner.TunablePadding.TunablePaddingService;
 import com.android.systemui.tuner.TunerService;
+import com.android.systemui.util.CarrierConfigTracker;
 import com.android.systemui.util.DeviceConfigProxy;
 import com.android.systemui.util.leak.GarbageMonitor;
 import com.android.systemui.util.leak.LeakDetector;
@@ -364,12 +365,16 @@ public class Dependency {
     @Inject Lazy<UiEventLogger> mUiEventLogger;
     @Inject Lazy<FeatureFlags> mFeatureFlagsLazy;
     @Inject Lazy<StatusBarContentInsetsProvider> mContentInsetsProviderLazy;
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
     @Inject Lazy<InternetDialogFactory> mInternetDialogFactory;
     @Inject Lazy<NotificationSectionsManager> mNotificationSectionsManagerLazy;
     @Inject Lazy<UnlockedScreenOffAnimationController> mUnlockedScreenOffAnimationControllerLazy;
     @Inject Lazy<AmbientState> mAmbientStateLazy;
     @Inject Lazy<GroupMembershipManager> mGroupMembershipManagerLazy;
     @Inject Lazy<GroupExpansionManager> mGroupExpansionManagerLazy;
+=======
+    @Inject Lazy<CarrierConfigTracker> mCarrierConfigTracker;
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
 
     @Inject
     public Dependency() {
@@ -584,12 +589,16 @@ public class Dependency {
         mProviders.put(UiEventLogger.class, mUiEventLogger::get);
         mProviders.put(FeatureFlags.class, mFeatureFlagsLazy::get);
         mProviders.put(StatusBarContentInsetsProvider.class, mContentInsetsProviderLazy::get);
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
         mProviders.put(NotificationSectionsManager.class, mNotificationSectionsManagerLazy::get);
         mProviders.put(UnlockedScreenOffAnimationController.class,
                 mUnlockedScreenOffAnimationControllerLazy::get);
         mProviders.put(AmbientState.class, mAmbientStateLazy::get);
         mProviders.put(GroupMembershipManager.class, mGroupMembershipManagerLazy::get);
         mProviders.put(GroupExpansionManager.class, mGroupExpansionManagerLazy::get);
+=======
+        mProviders.put(CarrierConfigTracker.class, mCarrierConfigTracker::get);
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
 
         Dependency.setInstance(this);
     }

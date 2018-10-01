@@ -232,12 +232,16 @@ import com.android.systemui.statusbar.policy.ExtensionController;
 import com.android.systemui.statusbar.policy.KeyguardStateController;
 import com.android.systemui.statusbar.policy.UserInfoControllerImpl;
 import com.android.systemui.statusbar.policy.UserSwitcherController;
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
 import com.android.systemui.statusbar.window.StatusBarWindowController;
 import com.android.systemui.tuner.TunerService;
 import com.android.systemui.util.DumpUtilsKt;
 import com.android.systemui.util.WallpaperController;
 import com.android.systemui.util.concurrency.DelayableExecutor;
 import com.android.systemui.util.concurrency.MessageRouter;
+=======
+import com.android.systemui.util.CarrierConfigTracker;
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
 import com.android.systemui.volume.VolumeComponent;
 import com.android.systemui.wmshell.BubblesManager;
 import com.android.wm.shell.bubbles.Bubbles;
@@ -510,7 +514,11 @@ public class StatusBar extends SystemUI implements
     private final StatusBarSignalPolicy mStatusBarSignalPolicy;
     private final StatusBarLocationPublisher mStatusBarLocationPublisher;
     private final StatusBarIconController mStatusBarIconController;
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
     private final StatusBarHideIconsForBouncerManager mStatusBarHideIconsForBouncerManager;
+=======
+    private final CarrierConfigTracker mCarrierConfigTracker;
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
 
     // expanded notifications
     // the sliding/resizing panel within the notification window
@@ -777,7 +785,11 @@ public class StatusBar extends SystemUI implements
             SystemStatusAnimationScheduler animationScheduler,
             StatusBarLocationPublisher locationPublisher,
             StatusBarIconController statusBarIconController,
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
             StatusBarHideIconsForBouncerManager statusBarHideIconsForBouncerManager,
+=======
+            CarrierConfigTracker carrierConfigTracker,
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
             LockscreenShadeTransitionController lockscreenShadeTransitionController,
             FeatureFlags featureFlags,
             KeyguardUnlockAnimationController keyguardUnlockAnimationController,
@@ -876,7 +888,11 @@ public class StatusBar extends SystemUI implements
         mStatusBarSignalPolicy = statusBarSignalPolicy;
         mStatusBarLocationPublisher = locationPublisher;
         mStatusBarIconController = statusBarIconController;
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
         mStatusBarHideIconsForBouncerManager = statusBarHideIconsForBouncerManager;
+=======
+        mCarrierConfigTracker = carrierConfigTracker;
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
         mFeatureFlags = featureFlags;
         mKeyguardUnlockAnimationController = keyguardUnlockAnimationController;
         mMainHandler = mainHandler;
@@ -1168,7 +1184,23 @@ public class StatusBar extends SystemUI implements
                 }).getFragmentManager()
                 .beginTransaction()
                 .replace(R.id.status_bar_container,
+<<<<<<< HEAD   (841350 Merge changes from topic "remove-fde")
                         mStatusBarComponent.createCollapsedStatusBarFragment(),
+=======
+                        new CollapsedStatusBarFragment(
+                                mOngoingCallController,
+                                mAnimationScheduler,
+                                mStatusBarLocationPublisher,
+                                mNotificationIconAreaController,
+                                mFeatureFlags,
+                                mStatusBarIconController,
+                                mKeyguardStateController,
+                                mNetworkController,
+                                mStatusBarStateController,
+                                this,
+                                mCommandQueue,
+                                mCarrierConfigTracker),
+>>>>>>> CHANGE (839f0f Add carrier config support to operator name in statusbar)
                         CollapsedStatusBarFragment.TAG)
                 .commit();
 
