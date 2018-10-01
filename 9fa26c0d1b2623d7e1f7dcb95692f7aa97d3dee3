@@ -212,6 +212,30 @@
       "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc5e40e_5738ad07",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-10-01T22:08:27Z",
+      "side": 1,
+      "message": "Looking at the code, the two methods do the following:\n\nisUsableSubIdValue: subId \u003e\u003d MIN_SUBSCRIPTION_ID_VALUE \u0026\u0026 subId \u003c\u003d MAX_SUBSCRIPTION_ID_VALUE\nwhere min \u003d\u003d 0 and max \u003d\u003d Integer.MAX_VALUE(default) - 1\nisValidSubscriptionId: subscriptionId \u003e INVALID_SUBSCRIPTION_ID\nwhere INVALID_SUBSCRIPTION_ID \u003d -1\n\nSo:\n1. a usable subId is in the range [0, DEFAULT_SUBSCRIPTION_ID - 1]\n2. a valid subId is in the range [0, DEFAULT_SUBSCRIPTION_ID]\n\nI\u0027m honestly not familiar enough with invalid sub Ids versus default subIds to know if there needs to be such a distinct differentiation between the two.\n\nIf there IS a need, I\u0027d recommend:\nisValidNonDefaultSubscriptionId - determine if a sub id is valid and not the default sub id.\nisValidSubscriptionId - determine if a sub id is valid and potentially the default sub id.",
+      "parentUuid": "231ea19a_63a9c0ee",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
