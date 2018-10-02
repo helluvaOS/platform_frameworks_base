@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "98ef92de_097e75eb",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-02T00:42:06Z",
+      "side": 1,
+      "message": "I think if we have to say this, we should rather say that it\u0027s valid and not a special value like DEFAULT. We can possibly have more \u0027special\u0027 values in the future.",
+      "parentUuid": "fde3cb8a_88f39228",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 74
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2155a45f_e8927632",
         "filename": "telephony/java/android/telephony/SubscriptionManager.java",
         "patchSetId": 3
@@ -251,6 +275,30 @@
       "side": 1,
       "message": "The distinction of isUsableSubscriptionId and isValidSubscriptionId is:\nDEFAULT_SUBSCRIPTION_ID is currently valid because it is in [0, DEFAULT_SUBSCRIPTION_ID].\nBut DEFAULT_SUBSCRIPTION_ID cannot be used to set default voice sub id. This means a valid subscription ID is potentially not usable. That\u0027s why we need isUsableValidSubscriptionID. \n\nIn my understanding, what the user really wants to know is the usefulness of the id rather than the validness and telephony-default of the id -- I don\u0027t see any reasons why users would really want to know if the id is default or not, or valid in telephony or not. So I prefer isUsableSubscriptionID than isValidNonDefaultSubscriptionId, and also we could probably keep isValidSubscriptionID hidden just for Telephony and encourage users to use isUsableSubscriptionId.",
       "parentUuid": "9fc5e40e_5738ad07",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6821f5_4905c03d",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-02T00:42:06Z",
+      "side": 1,
+      "message": "Depends on who the user is and what the API is. For example a third party app cannot set the default voice/data sub, those APIs are only internal. Whereas someone trying to call a TelephonhyManager API, or trying to get an instance of TelephonyManager, can indeed use DEFAULT. So it really depends. In my opinion the difference is subtle but important, and depending on the usage both seem relevant.\n\nTyler, what do you think about having a more clear documentation and keeping both? Also isValidNonDefault is too much implementation specific and that can possibly change in the future (we can have more values other than DEFAULT that are considered special and not \u0027usable\u0027 as such). The API should have room for that IMO.",
+      "parentUuid": "caaaf405_4e51b10b",
       "range": {
         "startLine": 1610,
         "startChar": 4,
