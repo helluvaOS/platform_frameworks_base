@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "afb7c519_28b8c3ab",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-10-05T20:49:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "98ef92de_097e75eb",
+      "range": {
+        "startLine": 1605,
+        "startChar": 7,
+        "endLine": 1605,
+        "endChar": 74
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2155a45f_e8927632",
         "filename": "telephony/java/android/telephony/SubscriptionManager.java",
         "patchSetId": 3
@@ -323,6 +347,30 @@
       "side": 1,
       "message": "I\u0027m fine with keeping both provided we make the documentation a lot more clear.  We need to ensure that the docs are understandable to someone even without a lot of background as to when you\u0027d use one but not the other.",
       "parentUuid": "fc6821f5_4905c03d",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4f236b_2261ac8c",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2018-10-05T20:49:05Z",
+      "side": 1,
+      "message": "Would the latest documentation be clearer to tell what\u0027s more for \u0027valid\u0027?",
+      "parentUuid": "70d4ec4d_ca804ee3",
       "range": {
         "startLine": 1610,
         "startChar": 4,
