@@ -308,6 +308,30 @@
       "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70d4ec4d_ca804ee3",
+        "filename": "telephony/java/android/telephony/SubscriptionManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-10-05T14:52:28Z",
+      "side": 1,
+      "message": "I\u0027m fine with keeping both provided we make the documentation a lot more clear.  We need to ensure that the docs are understandable to someone even without a lot of background as to when you\u0027d use one but not the other.",
+      "parentUuid": "fc6821f5_4905c03d",
+      "range": {
+        "startLine": 1610,
+        "startChar": 4,
+        "endLine": 1610,
+        "endChar": 70
+      },
+      "revId": "9fa26c0d1b2623d7e1f7dcb95692f7aa97d3dee3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
