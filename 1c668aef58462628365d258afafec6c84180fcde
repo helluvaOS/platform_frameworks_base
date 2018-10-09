@@ -49,6 +49,29 @@
     },
     {
       "key": {
+        "uuid": "f47791d4_231a799d",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4629,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-09T05:39:53Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 4629,
+        "startChar": 41,
+        "endLine": 4629,
+        "endChar": 47
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f5d55d5_4f53de47",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
@@ -89,6 +112,29 @@
         "startChar": 31,
         "endLine": 4633,
         "endChar": 39
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb396b86_c6e1fd46",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4648,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-09T05:39:53Z",
+      "side": 1,
+      "message": "I believe this should be queried on the other side of the binder.",
+      "range": {
+        "startLine": 4648,
+        "startChar": 40,
+        "endLine": 4648,
+        "endChar": 86
       },
       "revId": "1c668aef58462628365d258afafec6c84180fcde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
