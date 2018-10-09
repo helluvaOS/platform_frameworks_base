@@ -189,6 +189,29 @@
     },
     {
       "key": {
+        "uuid": "b98ff78d_425917a2",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-09T05:47:31Z",
+      "side": 1,
+      "message": "So to get result from all modems, a caller has to register listeners for all active subIds and combine results from them?",
+      "range": {
+        "startLine": 4661,
+        "startChar": 7,
+        "endLine": 4661,
+        "endChar": 35
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9378915f_a5ba949d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
