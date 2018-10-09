@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26fe41c6_1f4e2689",
+        "filename": "tools/aapt2/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2018-10-09T21:20:06Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this only run the tests again if something depended on this file?",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "3bbade37e753c031ea6706a672d9c5ff041c1e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
