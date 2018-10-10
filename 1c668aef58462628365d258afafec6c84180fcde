@@ -142,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "8d54ecc8_4217e2c6",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4648,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-10T02:59:15Z",
+      "side": 1,
+      "message": "Interestingly, the code sample I followed does this in the manager, but since you pointed it out, I did some digging and it looks like it\u0027s possible to get this elsewhere. I\u0027ve filed b/117520186 against the existing implementation (where I followed the bad pattern). I\u0027ll fix that and then revisit this CL on top.",
+      "parentUuid": "cb396b86_c6e1fd46",
+      "range": {
+        "startLine": 4648,
+        "startChar": 40,
+        "endLine": 4648,
+        "endChar": 86
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0bce016_0271c49d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
@@ -200,6 +224,30 @@
       "writtenOn": "2018-10-09T05:47:31Z",
       "side": 1,
       "message": "So to get result from all modems, a caller has to register listeners for all active subIds and combine results from them?",
+      "range": {
+        "startLine": 4661,
+        "startChar": 7,
+        "endLine": 4661,
+        "endChar": 35
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc5afacd_84fa98fd",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-10T02:59:15Z",
+      "side": 1,
+      "message": "Yes, that\u0027s an intentional change. Ideally we\u0027ll start having this per-logical-modem, but there are active bugs for callers who want the per-subId information. Really it should be phoneId (as should the listener), but since we don\u0027t have support for that... today we just map the subId to a phoneId and call that way. One day someone else will fix the overall pattern, but I don\u0027t think I want to open that can of worms, and it\u0027s easier to compose 2 lists than decompose them; however, since the TM is per subId at the moment, having a few individual methods reach across the boundary and operate on all subIds/phones seems like it\u0027s not the best thing longer-term.",
+      "parentUuid": "b98ff78d_425917a2",
       "range": {
         "startLine": 4661,
         "startChar": 7,
