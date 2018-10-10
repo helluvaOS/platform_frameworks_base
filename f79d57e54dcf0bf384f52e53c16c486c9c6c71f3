@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdf38af5_729b749e",
+        "filename": "services/core/java/com/android/server/pm/dex/TEST_MAPPING",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2018-10-10T03:06:51Z",
+      "side": 1,
+      "message": "This will overpower include-filter. When this option is merged with another test using include-filter, both test-package and include-filter options will be kept. However, test-package option excludes other test filtering, so the merge will produce a smaller set of tests, rather than a \"union\". On the other hand, include-filter does not exclude other matches, it\u0027s an \"OR\" relationship, so multiple include-filter can work together to create a union of tests.",
+      "revId": "f79d57e54dcf0bf384f52e53c16c486c9c6c71f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
