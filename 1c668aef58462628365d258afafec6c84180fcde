@@ -260,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ce2fc8ae_b6087a92",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-10T07:03:40Z",
+      "side": 1,
+      "message": "My comment was less about it being subId based, and more about having to get the result from multiple listeners. Shouldn\u0027t there be a way to get all cell info through a single listener?",
+      "parentUuid": "cc5afacd_84fa98fd",
+      "range": {
+        "startLine": 4661,
+        "startChar": 7,
+        "endLine": 4661,
+        "endChar": 35
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9378915f_a5ba949d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
