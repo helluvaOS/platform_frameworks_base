@@ -356,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "c6ecd566_22ba25e1",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-10T18:09:43Z",
+      "side": 1,
+      "message": "\u003e Shouldn\u0027t there be a way to get all cell info through a single listener?\n\nI don\u0027t think there should. Instead we should make it easy for callers to aggregate the results themselves (since it\u0027s far easier to aggregate them than separate them). I\u0027ll add a section in the design doc explaining the options and tradeoffs here.",
+      "parentUuid": "ce2fc8ae_b6087a92",
+      "range": {
+        "startLine": 4661,
+        "startChar": 7,
+        "endLine": 4661,
+        "endChar": 35
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9378915f_a5ba949d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
