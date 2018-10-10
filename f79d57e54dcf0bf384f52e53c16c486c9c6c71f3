@@ -16,6 +16,24 @@
       "revId": "f79d57e54dcf0bf384f52e53c16c486c9c6c71f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ebf372c_702eefaf",
+        "filename": "services/core/java/com/android/server/pm/dex/TEST_MAPPING",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1083173
+      },
+      "writtenOn": "2018-10-10T18:37:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdf38af5_729b749e",
+      "revId": "f79d57e54dcf0bf384f52e53c16c486c9c6c71f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
