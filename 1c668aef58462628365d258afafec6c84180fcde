@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b65b1424_3fc90f67",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4607,
+      "author": {
+        "id": 1060277
+      },
+      "writtenOn": "2018-10-10T16:23:21Z",
+      "side": 1,
+      "message": "Fair enough.  The CellInfo object contains an observation timestamp, so the client can use that value to determine the age of the scan data.",
+      "parentUuid": "69eb6ac9_d975435f",
+      "range": {
+        "startLine": 4607,
+        "startChar": 81,
+        "endLine": 4607,
+        "endChar": 87
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f47791d4_231a799d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
@@ -116,6 +140,30 @@
       "revId": "1c668aef58462628365d258afafec6c84180fcde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "876cee32_0c96d83e",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4633,
+      "author": {
+        "id": 1060277
+      },
+      "writtenOn": "2018-10-10T16:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7f412e8_6af75058",
+      "range": {
+        "startLine": 4633,
+        "startChar": 31,
+        "endLine": 4633,
+        "endChar": 39
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +258,30 @@
       "revId": "1c668aef58462628365d258afafec6c84180fcde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c5d491_f7fc2e6f",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4659,
+      "author": {
+        "id": 1060277
+      },
+      "writtenOn": "2018-10-10T16:23:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c869c2e_8261cde6",
+      "range": {
+        "startLine": 4659,
+        "startChar": 24,
+        "endLine": 4659,
+        "endChar": 31
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -328,6 +400,30 @@
       "revId": "1c668aef58462628365d258afafec6c84180fcde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b831ce_fd4a20d1",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4669,
+      "author": {
+        "id": 1060277
+      },
+      "writtenOn": "2018-10-10T16:23:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96c96b9d_5eabeedd",
+      "range": {
+        "startLine": 4669,
+        "startChar": 17,
+        "endLine": 4669,
+        "endChar": 32
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
