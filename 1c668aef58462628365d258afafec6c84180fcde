@@ -428,6 +428,30 @@
     },
     {
       "key": {
+        "uuid": "3fd8d803_22d21f93",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-11T19:11:46Z",
+      "side": 1,
+      "message": "Given the usecase for this is to determine location, I think the caller is only concerned about *all* cells, no matter which phone/sub/modem they come from. I agree that it makes sense for a TM api to be per sub, but we don\u0027t have a place for APIs that are sub/phone agnostic, or that are for all subs/phones. We may have a separate place for such APIs later, but that does not mean we should not have those APIs at all. I feel we should stick to the *all* behavior we had earlier; from API usage perspective that makes more sense to me.",
+      "parentUuid": "e5c78dfd_d1994821",
+      "range": {
+        "startLine": 4661,
+        "startChar": 7,
+        "endLine": 4661,
+        "endChar": 35
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9378915f_a5ba949d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
