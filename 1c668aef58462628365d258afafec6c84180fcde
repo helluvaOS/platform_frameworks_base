@@ -380,6 +380,30 @@
     },
     {
       "key": {
+        "uuid": "1f864263_7e6db4e3",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-11T18:01:31Z",
+      "side": 1,
+      "message": "Per-subscription like Nathan\u0027s implementation makes the most sense to me because it follows the existing TelephonyManager paradigm. (Although it is a little bit odd since the request for cell info is sent to all radios.)",
+      "parentUuid": "c6ecd566_22ba25e1",
+      "range": {
+        "startLine": 4661,
+        "startChar": 7,
+        "endLine": 4661,
+        "endChar": 35
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9378915f_a5ba949d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
