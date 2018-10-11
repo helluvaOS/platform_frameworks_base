@@ -404,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "e5c78dfd_d1994821",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-11T18:35:03Z",
+      "side": 1,
+      "message": "The existing API is \"getAllCellInfo\"... the new API is going to not be for \"All\" cell info... so it\u0027s not a behavior change for an existing API, but the next-gen version of that API would make this \"paradigm shift\" to align with the rest of TM (hence good we\u0027re talking about it).\n\nAs of right now, the code in PhoneInterfaceManager is still sending to all radios. That will change if I move to a callback (rather than just relying on the listener). The problem with doing that with a callback is that there\u0027s no good way to have the caller know how many responses to expect nor a good way to differentiate between subs. With the listener, the requests and responses were loosely-coupled, so it was a different story.",
+      "parentUuid": "1f864263_7e6db4e3",
+      "range": {
+        "startLine": 4661,
+        "startChar": 7,
+        "endLine": 4661,
+        "endChar": 35
+      },
+      "revId": "1c668aef58462628365d258afafec6c84180fcde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9378915f_a5ba949d",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 7
