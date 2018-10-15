@@ -34,6 +34,24 @@
       "revId": "a3f70e06dca793d800d53d05a44e77eecdf42371",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a08f9a01_148a6455",
+        "filename": "media/lib/remotedisplay/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2018-10-15T01:32:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d84957b9_a3b826a4",
+      "revId": "a3f70e06dca793d800d53d05a44e77eecdf42371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
