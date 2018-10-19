@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a672157_e95f3d3a",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/UpstreamNetworkMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-10-19T10:00:18Z",
+      "side": 1,
+      "message": "Please comment that any non-LISTEN_ALL callback will necessarily concern a network that will also match the LISTEN_ALL callback by construction of the LISTEN_ALL callback. Therefore any non-LISTEN_ALL callback will tell us something we either already know or will find out about presently, and handleLinkProp is idempotent, therefore it\u0027s not useful to do this work for non-LISTEN_ALL callbacks.",
+      "range": {
+        "startLine": 402,
+        "startChar": 33,
+        "endLine": 402,
+        "endChar": 52
+      },
+      "revId": "faf416d917bff4dfbad7693d6d08cfda4bf1cce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
