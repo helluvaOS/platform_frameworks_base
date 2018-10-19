@@ -22,6 +22,30 @@
       "revId": "faf416d917bff4dfbad7693d6d08cfda4bf1cce8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0326c6_3f2df229",
+        "filename": "services/core/java/com/android/server/connectivity/tethering/UpstreamNetworkMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2018-10-19T11:15:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a672157_e95f3d3a",
+      "range": {
+        "startLine": 402,
+        "startChar": 33,
+        "endLine": 402,
+        "endChar": 52
+      },
+      "revId": "faf416d917bff4dfbad7693d6d08cfda4bf1cce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
