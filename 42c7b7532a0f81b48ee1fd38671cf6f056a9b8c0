@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "493f02d5_9f6d1ebf",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 17494,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2018-10-24T01:21:50Z",
+      "side": 1,
+      "message": "right. I think it makes sense to use the result to stop the reporting as soon as one of them fails because transient failures are not something we normally would expect here. So it one fails it\u0027s likely that the others will fail as well, so there is no point in trying to reconnect and re-transmit the request. Will fix.",
+      "parentUuid": "46e2d1b8_979f5f68",
+      "range": {
+        "startLine": 17494,
+        "startChar": 12,
+        "endLine": 17494,
+        "endChar": 19
+      },
+      "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c103e8ab_e59542a5",
         "filename": "services/core/java/com/android/server/am/ProcessList.java",
         "patchSetId": 8
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "486beba7_7dc7b2e3",
+        "filename": "services/core/java/com/android/server/am/ProcessList.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2018-10-24T01:21:50Z",
+      "side": 1,
+      "message": "SG. Will add here and in other funcs that touch sLmkdSocket",
+      "parentUuid": "c103e8ab_e59542a5",
+      "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eda7335b_0cb345b1",
         "filename": "services/core/java/com/android/server/am/ProcessList.java",
         "patchSetId": 8
@@ -53,6 +95,24 @@
       "writtenOn": "2018-10-24T00:46:13Z",
       "side": 1,
       "message": "- IoUtils.closeQuietly()?\n- I know you kinda copied existing code, but seeing close() in a place other than finally seems weird. WDYT?",
+      "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcc62a3_fef8fc21",
+        "filename": "services/core/java/com/android/server/am/ProcessList.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2018-10-24T01:21:50Z",
+      "side": 1,
+      "message": "Looks safe enough change to me if the implementation is indeed this one: https://android.googlesource.com/platform/libcore/+/jb-mr2-release/luni/src/main/java/libcore/io/IoUtils.java#73",
+      "parentUuid": "eda7335b_0cb345b1",
       "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
