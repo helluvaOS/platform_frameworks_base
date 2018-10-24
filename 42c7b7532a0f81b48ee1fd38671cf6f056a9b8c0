@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "46e2d1b8_979f5f68",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 17494,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2018-10-24T00:46:13Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 17494,
+        "startChar": 12,
+        "endLine": 17494,
+        "endChar": 19
+      },
+      "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c103e8ab_e59542a5",
+        "filename": "services/core/java/com/android/server/am/ProcessList.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2018-10-24T00:46:13Z",
+      "side": 1,
+      "message": "Should it have @GuardedBy(\"sLmkdSocketLock\") since it\u0027s touching sLmkdSocket?",
+      "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eda7335b_0cb345b1",
+        "filename": "services/core/java/com/android/server/am/ProcessList.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2018-10-24T00:46:13Z",
+      "side": 1,
+      "message": "- IoUtils.closeQuietly()?\n- I know you kinda copied existing code, but seeing close() in a place other than finally seems weird. WDYT?",
+      "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
