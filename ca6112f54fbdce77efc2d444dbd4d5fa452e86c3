@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a69cb47d_d2e38f75",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4652,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-25T23:52:10Z",
+      "side": 1,
+      "message": "This will update the CellInfo (maintain old behavior) for callers targeting SDK Level \u003c Q.",
+      "parentUuid": "119eddf4_9430f8c2",
+      "range": {
+        "startLine": 4651,
+        "startChar": 10,
+        "endLine": 4652,
+        "endChar": 61
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ce7ec70_5ca11749",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 15
@@ -36,6 +60,30 @@
       "writtenOn": "2018-10-25T23:34:54Z",
       "side": 1,
       "message": "for",
+      "range": {
+        "startLine": 4655,
+        "startChar": 41,
+        "endLine": 4655,
+        "endChar": 47
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbad4bab_dd021574",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-25T23:52:10Z",
+      "side": 1,
+      "message": "Will fix with the next upload. Good catch.",
+      "parentUuid": "9ce7ec70_5ca11749",
       "range": {
         "startLine": 4655,
         "startChar": 41,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1a61697c_b4f1c5e5",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4658,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-25T23:52:10Z",
+      "side": 1,
+      "message": "I have a sweet new CL going in soon that should give us a constant we can link to.\n\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/800040",
+      "parentUuid": "27f071c9_31287565",
+      "range": {
+        "startLine": 4658,
+        "startChar": 34,
+        "endLine": 4658,
+        "endChar": 51
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c2993c6_fa633438",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 15
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "752a3a43_40a47899",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4696,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-25T23:52:10Z",
+      "side": 1,
+      "message": "I don\u0027t *think* we tend to use suffix words like that, but it\u0027s worth asking tgunn@.",
+      "parentUuid": "6c2993c6_fa633438",
+      "range": {
+        "startLine": 4696,
+        "startChar": 29,
+        "endLine": 4696,
+        "endChar": 39
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0792a218_83ed4087",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 15
@@ -105,6 +201,30 @@
       "writtenOn": "2018-10-25T06:04:42Z",
       "side": 1,
       "message": "Is this the right place for this or should it be in its own .java file? What is the convention for other such cases. Do we have other examples of this in TelephonyManager, or some other telephony interface?",
+      "range": {
+        "startLine": 4681,
+        "startChar": 4,
+        "endLine": 4697,
+        "endChar": 6
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa4c9624_666a97bf",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-10-25T23:52:10Z",
+      "side": 1,
+      "message": "This is pretty standard. We\u0027re just behind the times with things like PhoneStateListener and haven\u0027t started using this pattern in Telephony. There are 3 examples in ConnectivityManager (search \"Callback {\"). That said, if we want it in a separate class I am fine with that too.",
+      "parentUuid": "0792a218_83ed4087",
       "range": {
         "startLine": 4681,
         "startChar": 4,
