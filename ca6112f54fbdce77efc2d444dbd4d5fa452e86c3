@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "119eddf4_9430f8c2",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4652,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-25T23:34:54Z",
+      "side": 1,
+      "message": "In Q+ this won\u0027t update the CellInfo right? So how could calling this change the cached CellInfo?",
+      "range": {
+        "startLine": 4651,
+        "startChar": 10,
+        "endLine": 4652,
+        "endChar": 61
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce7ec70_5ca11749",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4655,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-25T23:34:54Z",
+      "side": 1,
+      "message": "for",
+      "range": {
+        "startLine": 4655,
+        "startChar": 41,
+        "endLine": 4655,
+        "endChar": 47
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27f071c9_31287565",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4658,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-25T23:34:54Z",
+      "side": 1,
+      "message": "maybe @link java.lang.Integer#MAX_VALUE? Not sure if we typically link to stuff like that",
+      "range": {
+        "startLine": 4658,
+        "startChar": 34,
+        "endLine": 4658,
+        "endChar": 51
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c2993c6_fa633438",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4696,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-25T23:34:54Z",
+      "side": 1,
+      "message": "maybe onCellInfoUpdated?",
+      "range": {
+        "startLine": 4696,
+        "startChar": 29,
+        "endLine": 4696,
+        "endChar": 39
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0792a218_83ed4087",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 15
