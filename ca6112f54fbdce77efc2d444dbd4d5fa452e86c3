@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0792a218_83ed4087",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2018-10-25T06:04:42Z",
+      "side": 1,
+      "message": "Is this the right place for this or should it be in its own .java file? What is the convention for other such cases. Do we have other examples of this in TelephonyManager, or some other telephony interface?",
+      "range": {
+        "startLine": 4681,
+        "startChar": 4,
+        "endLine": 4697,
+        "endChar": 6
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
