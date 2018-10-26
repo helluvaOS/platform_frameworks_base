@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c9dfd038_1a8ed612",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4652,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-26T03:19:12Z",
+      "side": 1,
+      "message": "Can we write this as:\n\n\"If the API is called by an app targeting a version below Q, the change to the cached CellInfo will be reported via ...\"\n\nor something like that? The current wording seems to imply that the Q+ version could trigger a cell info change.",
+      "parentUuid": "a69cb47d_d2e38f75",
+      "range": {
+        "startLine": 4651,
+        "startChar": 10,
+        "endLine": 4652,
+        "endChar": 61
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ce7ec70_5ca11749",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 15
@@ -140,6 +164,30 @@
       "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "390219a6_a7ff151b",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4658,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-26T03:19:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a61697c_b4f1c5e5",
+      "range": {
+        "startLine": 4658,
+        "startChar": 34,
+        "endLine": 4658,
+        "endChar": 51
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
