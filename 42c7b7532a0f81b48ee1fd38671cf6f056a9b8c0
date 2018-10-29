@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5eece71e_612b77ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2018-10-29T16:13:23Z",
+      "side": 1,
+      "message": "I agree with that statement, unfortunately I can\u0027t predict all oomadj levels used in the system. The ones displayed here are defined inside ProcessList, however we do use more than just the ones defined there. For example I see system using levels 902 and 904 which are not defined anywhere. That\u0027s why I chose to show the kills at the known levels and below (see the latest incarnation of this CL in internal master at: https://googleplex-android-review.git.corp.google.com/c/platform/frameworks/base/+/5363936). I\u0027ll rework this one after internal master is approved.",
+      "parentUuid": "3aa91933_6ac3ae2f",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "42c7b7532a0f81b48ee1fd38671cf6f056a9b8c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46e2d1b8_979f5f68",
         "filename": "services/core/java/com/android/server/am/ActivityManagerService.java",
         "patchSetId": 8
