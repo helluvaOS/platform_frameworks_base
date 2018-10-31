@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd4a3454_961e12e6",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2850,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-31T23:11:17Z",
+      "side": 1,
+      "message": "I may be misinterpreting the API council ask, but I think they wanted WAIT_TIME_RETRY, and then specify that the value is in milliseconds in the description",
+      "range": {
+        "startLine": 2844,
+        "startChar": 0,
+        "endLine": 2850,
+        "endChar": 0
+      },
+      "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aec1991_a049434c",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2858,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-31T23:11:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 2858,
+        "startChar": 35,
+        "endLine": 2858,
+        "endChar": 76
+      },
+      "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d97c5f88_68861b38",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2867,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-31T23:11:17Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 2867,
+        "startChar": 35,
+        "endLine": 2867,
+        "endChar": 47
+      },
+      "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edab729_5cdb4346",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-10-31T23:11:17Z",
+      "side": 1,
+      "message": ":( i liked NO_SET_SET",
+      "range": {
+        "startLine": 2993,
+        "startChar": 32,
+        "endLine": 2993,
+        "endChar": 41
+      },
+      "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
