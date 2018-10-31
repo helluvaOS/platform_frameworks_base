@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc8193fa_77102bab",
+        "filename": "core/java/android/provider/DocumentsProvider.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2018-10-31T17:20:10Z",
+      "side": 1,
+      "message": "While we\u0027re adding this overload, could you also add in a CancellationSignal as the last argument to this method?  (It\u0027s something else we forgot when building the first version of this API.)",
+      "range": {
+        "startLine": 486,
+        "startChar": 48,
+        "endLine": 486,
+        "endChar": 64
+      },
+      "revId": "2fbfbde4430a09797d25ad8cb0cb5db9fab76c4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
