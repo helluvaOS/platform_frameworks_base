@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad0ef395_7423faa3",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-10-31T05:33:57Z",
+      "side": 0,
+      "message": "I do wonder why we wrote this code, given that netd ignores these extra arguments. Care to look at the git history to see what we were thinking?",
+      "range": {
+        "startLine": 1367,
+        "startChar": 0,
+        "endLine": 1376,
+        "endChar": 13
+      },
+      "revId": "d1d3b374b7892b9a526dc40d4fa6d7de18ed67f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
