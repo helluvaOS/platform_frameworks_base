@@ -22,6 +22,30 @@
       "revId": "d1d3b374b7892b9a526dc40d4fa6d7de18ed67f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "479c6f5c_ea362ec7",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1376,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2018-11-01T02:01:50Z",
+      "side": 0,
+      "message": "Fix WiFi-Direct and Tethering.\n    \n    A LocalNetwork object now always exists in the NetworkController, with a fixed\n    NetId that\u0027s guaranteed not to collide with NetIds created by the framework.\n    \n    When routes are added on an interface tracked by the LocalNetwork, they are\n    added to a fixed \"local_network\" table.\n    \n    When NAT is enabled, we add a special \"iif -\u003e oif\" tethering rule.\n    \n    Bug: 15413694\n    Bug: 15413741",
+      "parentUuid": "ad0ef395_7423faa3",
+      "range": {
+        "startLine": 1367,
+        "startChar": 0,
+        "endLine": 1376,
+        "endChar": 13
+      },
+      "revId": "d1d3b374b7892b9a526dc40d4fa6d7de18ed67f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
