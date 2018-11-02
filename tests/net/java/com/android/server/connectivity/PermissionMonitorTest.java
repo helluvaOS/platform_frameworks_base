@@ -30,6 +30,7 @@ import static android.os.Process.SYSTEM_UID;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.anyInt;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.when;
@@ -39,8 +40,12 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.util.Log;
 import android.support.test.filters.SmallTest;
 import android.support.test.runner.AndroidJUnit4;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -170,7 +175,15 @@ public class PermissionMonitorTest {
     }
 
     @Test
+
     public void testHasUseBackgroundNetworksPermissionVendorApp() throws Exception {
+        final Field f = mPermissionMonitor.getClass().getDeclaredField("$__methodArray");
+        f.setAccessible(true);
+        final Method[] m = (Method[]) f.get(null);
+        for (int i = 0; i < m.length; ++i) {
+            Log.e("METHOD " + i, "" + m[i]);
+        }
+
         assertTrue(hasBgPermission(PARTITION_VENDOR, VERSION_P, MOCK_UID));
         assertTrue(hasBgPermission(PARTITION_VENDOR, VERSION_P, MOCK_UID, CHANGE_NETWORK_STATE));
         assertTrue(hasBgPermission(PARTITION_VENDOR, VERSION_P, MOCK_UID, NETWORK_STACK));
