@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b46bd11b_6ed42a0a",
+        "filename": "core/java/android/net/MacAddress.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-11-05T06:38:14Z",
+      "side": 1,
+      "message": "s/an/a",
+      "range": {
+        "startLine": 401,
+        "startChar": 14,
+        "endLine": 401,
+        "endChar": 16
+      },
+      "revId": "cd83ffe19d1e6e8b6952ffb47c1e92766242558c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bb305ba_6a257b8e",
+        "filename": "core/java/android/net/MacAddress.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-11-05T06:38:14Z",
+      "side": 1,
+      "message": "It looks like this could be useful beyond the framework, do you think this should be made public ?",
+      "range": {
+        "startLine": 406,
+        "startChar": 8,
+        "endLine": 406,
+        "endChar": 12
+      },
+      "revId": "cd83ffe19d1e6e8b6952ffb47c1e92766242558c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ce8ad52_700bcd4b",
         "filename": "core/java/android/net/MacAddress.java",
         "patchSetId": 1
@@ -18,6 +64,29 @@
         "startChar": 45,
         "endLine": 414,
         "endChar": 56
+      },
+      "revId": "cd83ffe19d1e6e8b6952ffb47c1e92766242558c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d7eade1_378840e3",
+        "filename": "tests/net/java/android/net/MacAddressTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-11-05T06:38:14Z",
+      "side": 1,
+      "message": "I think you need something a bit stronger than this. Your code is documented to follow specific RFCs, so I think the test should test for the specific values, unless we think it\u0027s completely unobjectionable for vendors to use whichever scheme they want as long as the resulting address is link-local (in which case, the current test is good).",
+      "range": {
+        "startLine": 263,
+        "startChar": 24,
+        "endLine": 263,
+        "endChar": 42
       },
       "revId": "cd83ffe19d1e6e8b6952ffb47c1e92766242558c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
