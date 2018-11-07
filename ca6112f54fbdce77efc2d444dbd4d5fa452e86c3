@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e613204c_2f66fe67",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 4652,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-11-07T17:42:42Z",
+      "side": 1,
+      "message": "There are 2 distinctions here:\n1) Starting in Android version Q, this will trigger updates via onCellInfoChanged(); however,\n2) Apps targeting Q+ will only received cached information (and thus will never trigger those updates).\n\nI have rearranged the paragraphs and tweaked some of the wording to make this a little clearer.",
+      "parentUuid": "c9dfd038_1a8ed612",
+      "range": {
+        "startLine": 4651,
+        "startChar": 10,
+        "endLine": 4652,
+        "endChar": 61
+      },
+      "revId": "ca6112f54fbdce77efc2d444dbd4d5fa452e86c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9ce7ec70_5ca11749",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 15
