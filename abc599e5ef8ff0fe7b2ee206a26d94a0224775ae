@@ -22,6 +22,30 @@
       "revId": "abc599e5ef8ff0fe7b2ee206a26d94a0224775ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97237702_0474ef2b",
+        "filename": "startop/view_compiler/dex_testcase_generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2018-11-08T01:01:32Z",
+      "side": 1,
+      "message": "Yeah. Originally it was 42, but it turns out that\u0027s not a 4-bit constant.",
+      "parentUuid": "80d1145b_ca1b7488",
+      "range": {
+        "startLine": 77,
+        "startChar": 71,
+        "endLine": 77,
+        "endChar": 73
+      },
+      "revId": "abc599e5ef8ff0fe7b2ee206a26d94a0224775ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
