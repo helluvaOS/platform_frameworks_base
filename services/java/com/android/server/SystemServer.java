@@ -761,6 +761,7 @@ public final class SystemServer {
         IStorageManager storageManager = null;
         NetworkManagementService networkManagement = null;
         IpSecService ipSecService = null;
+        TestNetworkService testNetwork = null;
         NetworkStatsService networkStats = null;
         NetworkPolicyManagerService networkPolicy = null;
         ConnectivityService connectivity = null;
@@ -1143,6 +1144,11 @@ public final class SystemServer {
             } catch (Throwable e) {
                 reportWtf("starting IpSec Service", e);
             }
+            traceEnd();
+
+            traceBeginAndSlog("StartTestNetworkService");
+            testNetwork = new TestNetworkService(context, networkManagement);
+            ServiceManager.addService(Context.TEST_NETWORK_SERVICE, ipSecService);
             traceEnd();
 
             traceBeginAndSlog("StartTextServicesManager");

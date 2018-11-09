@@ -66,8 +66,13 @@ class TestNetworkService extends ITestNetworkManager.Stub {
     @NonNull private final INetworkManagementService mNMS;
     @NonNull private final INetd mNetd;
 
-    @NonNull private final HandlerThread mHandlerThread;
-    @NonNull private final Handler mHandler;
+    @NonNull private HandlerThread mHandlerThread;
+    @NonNull private Handler mHandler;
+
+    @GuardedBy("mIsHandlerReadyLock")
+    private boolean mIsHandlerReady = false;
+
+    private Object mIsHandlerReadyLock = new Object();
 
     // Native method stubs
     private static native int jniCreateTun(@NonNull String iface);
@@ -75,13 +80,26 @@ class TestNetworkService extends ITestNetworkManager.Stub {
     @VisibleForTesting
     protected TestNetworkService(
             @NonNull Context context, @NonNull INetworkManagementService netManager) {
-        mHandlerThread = new HandlerThread("TestNetworkServiceThread");
-        mHandlerThread.start();
-        mHandler = new Handler(mHandlerThread.getLooper());
 
         mContext = checkNotNull(context, "missing Context");
         mNMS = checkNotNull(netManager, "missing INetworkManagementService");
         mNetd = checkNotNull(NetdService.getInstance(), "could not get netd instance");
+    }
+
+    /**
+     * Performs handler setup. Must be called from every possible binder entrypoint to ensure setup.
+     */
+    private void maybeStartHandler() {
+        if (!mIsHandlerReady) {
+            synchronized (mIsHandlerReadyLock) {
+                if (!mIsHandlerReady) {
+                    mHandlerThread = new HandlerThread("TestNetworkServiceThread");
+                    mHandlerThread.start();
+                    mHandler = new Handler(mHandlerThread.getLooper());
+                    mIsHandlerReady = true;
+                }
+            }
+        }
     }
 
     /**
@@ -93,6 +111,7 @@ class TestNetworkService extends ITestNetworkManager.Stub {
     @Override
     public TestNetworkInterface createTunInterface(@NonNull LinkAddress[] linkAddrs) {
         enforceTestNetworkPermissions(mContext);
+        maybeStartHandler();
 
         checkNotNull(linkAddrs, "missing linkAddrs");
 
@@ -263,6 +282,7 @@ class TestNetworkService extends ITestNetworkManager.Stub {
     @Override
     public void setupTestNetwork(@NonNull String iface, @NonNull IBinder binder) {
         enforceTestNetworkPermissions(mContext);
+        maybeStartHandler();
 
         checkNotNull(iface, "missing Iface");
         checkNotNull(binder, "missing IBinder");
@@ -309,6 +329,7 @@ class TestNetworkService extends ITestNetworkManager.Stub {
     @Override
     public void teardownTestNetwork(int netId) {
         enforceTestNetworkPermissions(mContext);
+        maybeStartHandler();
 
         TestNetworkAgent agent;
         synchronized (mTestNetworkTracker) {
