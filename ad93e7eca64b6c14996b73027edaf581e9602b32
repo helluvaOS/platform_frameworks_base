@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2db241cf_94f0c2d1",
+        "filename": "core/java/android/os/VibrationEffect.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "Looks like a misprint in polynomial hash function. Probably the original meaning was \"result \u003d 37 * result + ...\"",
+      "revId": "ad93e7eca64b6c14996b73027edaf581e9602b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

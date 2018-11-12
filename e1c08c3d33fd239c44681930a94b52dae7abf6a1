@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90094be1_8bceaae2",
+        "filename": "api/current.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 33649,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "Why is it 16?",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a477089_99c0d6cb",
+        "filename": "core/java/android/os/VibrationEffect.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "Should be \"!\u003d 0\" instead of \"\u003e 0\"",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0923959_83e966e5",
+        "filename": "core/java/android/os/VibrationEffect.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "Probably it\u0027s a polynomial hash implemented with a misprint. Should be \"result \u003d result * 37 + mRepeat\"",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4d701e4_46b7acbe",
+        "filename": "core/java/android/os/VibrationElement.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "2018",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f87cabcf_511ada73",
+        "filename": "core/java/android/os/VibrationElement.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "Two spaces after \".\"",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a2921b5_9b70e733",
+        "filename": "core/java/android/os/VibrationElement.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "Consider moving expression to a separate line or a separate named function to improve readability",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c84709b5_c5eed014",
+        "filename": "core/java/android/os/VibrationElement.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "If you mean polynomial hash function, it should be 37 * 37 instead of just 37",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c3bbec5_e583c6c1",
+        "filename": "core/java/android/os/VibrationElement.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "I would prefer toString to also write duration",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "122571a3_d1a757f5",
+        "filename": "services/core/jni/com_android_server_input_InputManagerService.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 1578,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-12T14:34:55Z",
+      "side": 1,
+      "message": "What is 0xC000? Consider creating a named const",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
