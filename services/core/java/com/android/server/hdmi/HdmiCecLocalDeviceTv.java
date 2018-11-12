@@ -47,11 +47,13 @@ import android.util.ArraySet;
 import android.util.Slog;
 import android.util.SparseArray;
 import android.util.SparseBooleanArray;
+
 import com.android.internal.annotations.GuardedBy;
 import com.android.internal.util.IndentingPrintWriter;
 import com.android.server.hdmi.DeviceDiscoveryAction.DeviceDiscoveryCallback;
 import com.android.server.hdmi.HdmiAnnotations.ServiceThreadOnly;
 import com.android.server.hdmi.HdmiControlService.SendMessageCallback;
+
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -593,6 +595,18 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
         int newStatus = command.getParams()[0] & 0xFF;
         updateDevicePowerStatus(command.getSource(), newStatus);
         return true;
+    }
+
+    @ServiceThreadOnly
+    protected boolean handleUserControlPressed(HdmiCecMessage message) {
+        assertRunOnServiceThread();
+        if (mService.isPowerStandbyOrTransient() && isPowerOnOrToggleCommand(message)) {
+            if (!mAutoWakeup) {
+                Slog.i(TAG, "Ignored while TV auto power on is disabled: " + message);
+                return true;
+            }
+        }
+        return super.handleUserControlPressed(message);
     }
 
     @Override
