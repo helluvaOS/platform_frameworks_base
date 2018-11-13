@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "77172465_87483cd8",
+        "filename": "core/java/android/os/VibrationEffect.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2018-11-13T13:32:24Z",
+      "side": 1,
+      "message": "Looks like I misread your code. Everything was fine (changed revision is also fine). Sorry.",
+      "parentUuid": "1a477089_99c0d6cb",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0923959_83e966e5",
         "filename": "core/java/android/os/VibrationEffect.java",
         "patchSetId": 7
