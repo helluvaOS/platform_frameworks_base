@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "be3b779c_71d7b2a7",
+        "filename": "core/java/android/os/VibrationElement.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1156119
+      },
+      "writtenOn": "2018-11-13T22:01:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d701e4_46b7acbe",
+      "revId": "e1c08c3d33fd239c44681930a94b52dae7abf6a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f87cabcf_511ada73",
         "filename": "core/java/android/os/VibrationElement.java",
         "patchSetId": 7
