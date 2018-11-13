@@ -22,6 +22,30 @@
       "revId": "e302fb0990aa342dce26f04865335f4773fdf903",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dff958e8_b93c4397",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 4689,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2018-11-13T23:48:07Z",
+      "side": 1,
+      "message": "I just re-ran \u0027make offline-sdk-docs\u0027 and it didn\u0027t seem to have any problem.",
+      "parentUuid": "b1e5cfe4_3d048fb7",
+      "range": {
+        "startLine": 4689,
+        "startChar": 12,
+        "endLine": 4689,
+        "endChar": 99
+      },
+      "revId": "e302fb0990aa342dce26f04865335f4773fdf903",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
