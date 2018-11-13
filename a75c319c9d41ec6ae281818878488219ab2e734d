@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45d129b7_57ec4546",
+        "filename": "services/core/java/com/android/server/am/UserController.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2018-11-13T21:50:49Z",
+      "side": 1,
+      "message": "Please add a comment here to say that this was added due to a possible race condition during user deletion.",
+      "revId": "a75c319c9d41ec6ae281818878488219ab2e734d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
