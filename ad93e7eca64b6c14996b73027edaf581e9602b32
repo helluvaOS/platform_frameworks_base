@@ -16,6 +16,24 @@
       "revId": "ad93e7eca64b6c14996b73027edaf581e9602b32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9f12f9_199bd1e0",
+        "filename": "core/java/android/os/VibrationEffect.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1156119
+      },
+      "writtenOn": "2018-11-13T19:47:39Z",
+      "side": 1,
+      "message": "implemented a polynomial hash.",
+      "parentUuid": "2db241cf_94f0c2d1",
+      "revId": "ad93e7eca64b6c14996b73027edaf581e9602b32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
