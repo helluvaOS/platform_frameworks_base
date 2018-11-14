@@ -17586,6 +17586,8 @@ public class PackageManagerService extends IPackageManager.Stub
                         return;
                     }
                 }
+                // Remove old package parser cache since we are upgrading the app
+                PackageParser.removeCacheIfExists(mCacheDir, new File(pkg.codePath));
                 replacePackageLIF(pkg, parseFlags, scanFlags, args.user,
                         installerPackageName, res, args.installReason);
             } else {

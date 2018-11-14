@@ -1059,12 +1059,19 @@ public class PackageParser {
     /**
      * Returns the cache key for a specificied {@code packageFile} and {@code flags}.
      */
-    private String getCacheKey(File packageFile, int flags) {
+    private static String getCacheKey(File packageFile, int flags) {
         StringBuilder sb = new StringBuilder(packageFile.getName());
         sb.append('-');
         sb.append(flags);
 
         return sb.toString();
+    }
+
+    /* see @getCacheKey */
+    public static void removeCacheIfExists(File cacheDir, File packageFile) {
+        if (cacheDir == null || packageFile == null) return;
+        final String prefix = packageFile.getName() + "-";
+        cacheDir.listFiles(pkgCache -> pkgCache.getName().startsWith(prefix) && pkgCache.delete());
     }
 
     @VisibleForTesting
