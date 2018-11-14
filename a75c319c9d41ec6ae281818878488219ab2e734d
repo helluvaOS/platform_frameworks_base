@@ -16,6 +16,24 @@
       "revId": "a75c319c9d41ec6ae281818878488219ab2e734d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e2a1b54_114a58cd",
+        "filename": "services/core/java/com/android/server/am/UserController.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1167564
+      },
+      "writtenOn": "2018-11-14T07:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d129b7_57ec4546",
+      "revId": "a75c319c9d41ec6ae281818878488219ab2e734d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
