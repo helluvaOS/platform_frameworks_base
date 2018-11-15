@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bb8271e_6ec0ad61",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 4815,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-11-15T18:51:18Z",
+      "side": 1,
+      "message": "nit: should these be in the same order as the args?",
+      "range": {
+        "startLine": 4814,
+        "startChar": 8,
+        "endLine": 4815,
+        "endChar": 69
+      },
+      "revId": "0d63706ed5a4f86eb51ab65f815d73357ada1be8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad36b4b_5056f9f0",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 4846,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-11-15T18:51:18Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 4844,
+        "startChar": 8,
+        "endLine": 4846,
+        "endChar": 84
+      },
+      "revId": "0d63706ed5a4f86eb51ab65f815d73357ada1be8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
