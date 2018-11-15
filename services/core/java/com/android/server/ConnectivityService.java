@@ -4728,23 +4728,23 @@ public class ConnectivityService extends IConnectivityManager.Stub
         updateUids(nai, null, nai.networkCapabilities);
     }
 
-    private void updateLinkProperties(NetworkAgentInfo networkAgent, LinkProperties oldLp) {
-        LinkProperties newLp = new LinkProperties(networkAgent.linkProperties);
-        int netId = networkAgent.network.netId;
+    private void updateLinkProperties(NetworkAgentInfo nai, LinkProperties oldLp) {
+        LinkProperties newLp = new LinkProperties(nai.linkProperties);
+        int netId = nai.network.netId;
 
         // The NetworkAgentInfo does not know whether clatd is running on its network or not. Before
         // we do anything else, make sure its LinkProperties are accurate.
-        if (networkAgent.clatd != null) {
-            networkAgent.clatd.fixupLinkProperties(oldLp, newLp);
+        if (nai.clatd != null) {
+            nai.clatd.fixupLinkProperties(oldLp, newLp);
         }
 
-        updateInterfaces(newLp, oldLp, netId, networkAgent.networkCapabilities);
+        updateInterfaces(newLp, oldLp, netId, nai.networkCapabilities);
         updateMtu(newLp, oldLp);
         // TODO - figure out what to do for clat
 //        for (LinkProperties lp : newLp.getStackedLinks()) {
 //            updateMtu(lp, null);
 //        }
-        updateTcpBufferSizes(networkAgent);
+        updateTcpBufferSizes(nai);
 
         updateRoutes(newLp, oldLp, netId);
         updateDnses(newLp, oldLp, netId);
@@ -4755,22 +4755,22 @@ public class ConnectivityService extends IConnectivityManager.Stub
         mDnsManager.updatePrivateDnsStatus(netId, newLp);
 
         // Start or stop clat accordingly to network state.
-        networkAgent.updateClat(mNMS);
-        if (isDefaultNetwork(networkAgent)) {
+        nai.updateClat(mNMS);
+        if (isDefaultNetwork(nai)) {
             handleApplyDefaultProxy(newLp.getHttpProxy());
         } else {
             updateProxy(newLp, oldLp);
         }
+        synchronized (nai) {
+            nai.linkProperties = newLp;
+        }
         // TODO - move this check to cover the whole function
         if (!Objects.equals(newLp, oldLp)) {
-            synchronized (networkAgent) {
-                networkAgent.linkProperties = newLp;
-            }
             notifyIfacesChangedForNetworkStats();
-            notifyNetworkCallbacks(networkAgent, ConnectivityManager.CALLBACK_IP_CHANGED);
+            notifyNetworkCallbacks(nai, ConnectivityManager.CALLBACK_IP_CHANGED);
         }
 
-        mKeepaliveTracker.handleCheckKeepalivesStillValid(networkAgent);
+        mKeepaliveTracker.handleCheckKeepalivesStillValid(nai);
     }
 
     private void wakeupModifyInterface(String iface, NetworkCapabilities caps, boolean add) {
