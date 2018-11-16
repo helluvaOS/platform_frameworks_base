@@ -622,7 +622,6 @@ public class GnssLocationProvider implements LocationProviderInterface, InjectNt
                     SystemProperties.set(LPP_PROFILE, "");
                 }
                 reloadGpsProperties(context, mProperties);
-                mNIHandler.setSuplEsEnabled(mSuplEsEnabled);
             }
         } else {
             if (DEBUG) Log.d(TAG, "SIM MCC/MNC is still not available");
@@ -715,10 +714,11 @@ public class GnssLocationProvider implements LocationProviderInterface, InjectNt
         }
 
         // SUPL_ES configuration.
-        String suplESProperty = mProperties.getProperty("SUPL_ES");
+        String suplESProperty = properties.getProperty("SUPL_ES");
         if (suplESProperty != null) {
             try {
                 mSuplEsEnabled = (Integer.parseInt(suplESProperty) == 1);
+                mNIHandler.setSuplEsEnabled(mSuplEsEnabled);
             } catch (NumberFormatException e) {
                 Log.e(TAG, "unable to parse SUPL_ES: " + suplESProperty);
             }
