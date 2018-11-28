@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "159f524f_6f2bd5fe",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2915,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-11-28T18:56:34Z",
+      "side": 1,
+      "message": "How about \"The wait time for retrying the APN, in milliseconds.\"",
+      "range": {
+        "startLine": 2915,
+        "startChar": 11,
+        "endLine": 2915,
+        "endChar": 62
+      },
+      "revId": "707a6c89e54f92f30af2b5454f1e69b728291537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e440440_a4f8cea4",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-11-28T18:56:34Z",
+      "side": 1,
+      "message": "What is this for exactly? I see some usages in the code but they all describe this as the same thing and I don\u0027t understand what it means.",
+      "range": {
+        "startLine": 2923,
+        "startChar": 11,
+        "endLine": 2924,
+        "endChar": 48
+      },
+      "revId": "707a6c89e54f92f30af2b5454f1e69b728291537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d7a80e6_374b55ec",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2933,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-11-28T18:56:34Z",
+      "side": 1,
+      "message": "The MTU (maximum transmit unit) size of the mobile interface to which the APN is connected, in bytes",
+      "range": {
+        "startLine": 2932,
+        "startChar": 11,
+        "endLine": 2933,
+        "endChar": 25
+      },
+      "revId": "707a6c89e54f92f30af2b5454f1e69b728291537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
