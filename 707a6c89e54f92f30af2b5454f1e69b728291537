@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b032e74b_30553436",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-11-28T22:33:00Z",
+      "side": 1,
+      "message": "I see! How about \"The max number of seconds this APN will support its maximum number of connections as defined in {@link MAX_CONNECTIONS}.\"",
+      "parentUuid": "bc93d382_b7ac9571",
+      "range": {
+        "startLine": 2923,
+        "startChar": 11,
+        "endLine": 2924,
+        "endChar": 48
+      },
+      "revId": "707a6c89e54f92f30af2b5454f1e69b728291537",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d7a80e6_374b55ec",
         "filename": "telephony/java/android/provider/Telephony.java",
         "patchSetId": 4
