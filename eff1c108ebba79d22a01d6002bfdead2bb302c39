@@ -187,6 +187,30 @@
       "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60c18b99_3eb3d183",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-11-28T18:51:17Z",
+      "side": 1,
+      "message": "Hmm well it\u0027s not invalid, it\u0027s just that the APN isn\u0027t part of an APN set. NO_ID_SET is okay, or maybe NO_APN_SET_ID_SET",
+      "parentUuid": "295dd2b6_f8c39425",
+      "range": {
+        "startLine": 2993,
+        "startChar": 32,
+        "endLine": 2993,
+        "endChar": 41
+      },
+      "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
