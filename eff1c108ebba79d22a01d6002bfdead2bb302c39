@@ -211,6 +211,30 @@
       "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fd6ad0f_d18f5d99",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2018-11-28T19:50:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60c18b99_3eb3d183",
+      "range": {
+        "startLine": 2993,
+        "startChar": 32,
+        "endLine": 2993,
+        "endChar": 41
+      },
+      "revId": "eff1c108ebba79d22a01d6002bfdead2bb302c39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
