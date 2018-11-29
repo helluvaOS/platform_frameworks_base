@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54262290_ff607064",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkMonitor.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-11-29T09:03:45Z",
+      "side": 1,
+      "message": "Suggest some comments on why we have this and how it behaves.",
+      "range": {
+        "startLine": 933,
+        "startChar": 18,
+        "endLine": 933,
+        "endChar": 44
+      },
+      "revId": "a504b31c86030a369983322321f3ebf2f9c71e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
