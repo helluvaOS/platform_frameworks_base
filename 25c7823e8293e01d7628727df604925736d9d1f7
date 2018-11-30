@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb4c2757_51d1610c",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2942,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-11-30T20:18:18Z",
+      "side": 1,
+      "message": "Unfortunately @link-ing to an IntDef doesn\u0027t work.\nYou\u0027ll have to do this yourself by making an entry like this in the java docs:\n\u003cul\u003e\n  \u003cli\u003e{@link #UNEDITED}\u003c/li\u003e\n...\n\u003c/ul\u003e",
+      "range": {
+        "startLine": 2942,
+        "startChar": 36,
+        "endLine": 2942,
+        "endChar": 54
+      },
+      "revId": "25c7823e8293e01d7628727df604925736d9d1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d994072_c86c845b",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 3064,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2018-11-30T20:18:18Z",
+      "side": 1,
+      "message": "I think it can just be NO_APN_SET_ID.\nIts kinda implicit when used as a value for APN_SET_ID that NO_APN_SET_ID indicates that no id is set.",
+      "range": {
+        "startLine": 3064,
+        "startChar": 32,
+        "endLine": 3064,
+        "endChar": 49
+      },
+      "revId": "25c7823e8293e01d7628727df604925736d9d1f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
