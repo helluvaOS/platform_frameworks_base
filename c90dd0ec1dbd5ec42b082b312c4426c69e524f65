@@ -22,6 +22,92 @@
       "revId": "c90dd0ec1dbd5ec42b082b312c4426c69e524f65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dc29e2e_265e3291",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkMonitor.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-03T05:24:11Z",
+      "side": 1,
+      "message": "Nit: I think \"every new message\" is confusing because \"new message\" could mean a message that arrives to the state machine or a new message type that gets added to the code. You might want to say \"every new message type we add to the code\" instead of \"every new message\".\n\nOr, just simplify to:\n\nThis ensures that the state machine is only in ProbingState while a probe is in progress, not while waiting to perform the next probe. That allows ProbingState to defer most messages until the probe is complete, which keeps the code simple and matches the pre-Q behaviour where probes were a blocking operation performed on the state machine thread.",
+      "range": {
+        "startLine": 934,
+        "startChar": 36,
+        "endLine": 937,
+        "endChar": 71
+      },
+      "revId": "c90dd0ec1dbd5ec42b082b312c4426c69e524f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430a4f78_eea0bee3",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkMonitor.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-03T05:24:11Z",
+      "side": 1,
+      "message": "Nit: you could also call this WaitingForNextProbeState if you like. Up to you.",
+      "revId": "c90dd0ec1dbd5ec42b082b312c4426c69e524f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8952458_651d9e05",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkMonitor.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-03T05:24:11Z",
+      "side": 1,
+      "message": "I think this code would be easier to understand if it was in ProbingState#enter instead of here.",
+      "range": {
+        "startLine": 943,
+        "startChar": 0,
+        "endLine": 946,
+        "endChar": 13
+      },
+      "revId": "c90dd0ec1dbd5ec42b082b312c4426c69e524f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e922b5_88b4e89d",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkMonitor.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-03T05:24:11Z",
+      "side": 1,
+      "message": "Nit: this switch statement doesn\u0027t seem very useful.",
+      "range": {
+        "startLine": 955,
+        "startChar": 0,
+        "endLine": 958,
+        "endChar": 13
+      },
+      "revId": "c90dd0ec1dbd5ec42b082b312c4426c69e524f65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
