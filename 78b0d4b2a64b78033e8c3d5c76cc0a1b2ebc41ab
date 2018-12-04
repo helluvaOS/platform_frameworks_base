@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7cb2954_ad1b5c4e",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkMonitor.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2018-12-04T00:36:51Z",
+      "side": 1,
+      "message": "Nit: for clarity, suggest factoring this out to a function such as \"scheduleNextProbe()\". Doesn\u0027t need to be in this CL.",
+      "range": {
+        "startLine": 947,
+        "startChar": 0,
+        "endLine": 953,
+        "endChar": 9
+      },
+      "revId": "78b0d4b2a64b78033e8c3d5c76cc0a1b2ebc41ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
