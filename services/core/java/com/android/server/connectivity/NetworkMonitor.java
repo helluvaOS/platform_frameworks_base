@@ -27,11 +27,13 @@ import static android.net.metrics.ValidationProbeEvent.PROBE_FALLBACK;
 import static android.net.metrics.ValidationProbeEvent.PROBE_PRIVDNS;
 
 import android.annotation.Nullable;
+import android.annotation.StringRes;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
 import android.net.CaptivePortal;
 import android.net.ConnectivityManager;
 import android.net.ICaptivePortal;
@@ -69,6 +71,7 @@ import android.util.LocalLog;
 import android.util.LocalLog.ReadOnlyLocalLog;
 import android.util.Log;
 
+import com.android.internal.R;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.util.ArrayUtils;
 import com.android.internal.util.Protocol;
@@ -86,8 +89,10 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
@@ -1000,8 +1005,9 @@ public class NetworkMonitor extends StateMachine {
     }
 
     private String getCaptivePortalServerHttpsUrl() {
-        return mDependencies.getSetting(mContext,
-                Settings.Global.CAPTIVE_PORTAL_HTTPS_URL, DEFAULT_HTTPS_URL);
+        return mDependencies.getSettingFromResource(mContext,
+                R.string.config_captive_portal_https_url, Settings.Global.CAPTIVE_PORTAL_HTTPS_URL,
+                        DEFAULT_HTTPS_URL);
     }
 
     private int getConsecutiveDnsTimeoutThreshold() {
@@ -1033,17 +1039,20 @@ public class NetworkMonitor extends StateMachine {
     }
 
     public static String getCaptivePortalServerHttpUrl(Dependencies deps, Context context) {
-        return deps.getSetting(context, Settings.Global.CAPTIVE_PORTAL_HTTP_URL, DEFAULT_HTTP_URL);
+        return deps.getSettingFromResource(context, R.string.config_captive_portal_http_url,
+                Settings.Global.CAPTIVE_PORTAL_HTTP_URL, DEFAULT_HTTP_URL);
     }
 
     private URL[] makeCaptivePortalFallbackUrls() {
         try {
             String separator = ",";
-            String firstUrl = mDependencies.getSetting(mContext,
-                    Settings.Global.CAPTIVE_PORTAL_FALLBACK_URL, DEFAULT_FALLBACK_URL);
-            String joinedUrls = firstUrl + separator + mDependencies.getSetting(mContext,
-                    Settings.Global.CAPTIVE_PORTAL_OTHER_FALLBACK_URLS,
-                    DEFAULT_OTHER_FALLBACK_URLS);
+            String firstUrl = mDependencies.getSettingFromResource(mContext,
+                    R.string.config_captive_portal_fallback_url,
+                            Settings.Global.CAPTIVE_PORTAL_FALLBACK_URL, DEFAULT_FALLBACK_URL);
+            String joinedUrls = firstUrl + separator + mDependencies.getSettingFromResource(
+                    mContext, R.string.config_captive_portal_other_fallback_urls,
+                            Settings.Global.CAPTIVE_PORTAL_OTHER_FALLBACK_URLS,
+                            DEFAULT_OTHER_FALLBACK_URLS);
             List<URL> urls = new ArrayList<>();
             for (String s : joinedUrls.split(separator)) {
                 URL u = makeURL(s);
@@ -1065,8 +1074,9 @@ public class NetworkMonitor extends StateMachine {
 
     private CaptivePortalProbeSpec[] makeCaptivePortalFallbackProbeSpecs() {
         try {
-            final String settingsValue = mDependencies.getSetting(
-                    mContext, Settings.Global.CAPTIVE_PORTAL_FALLBACK_PROBE_SPECS, null);
+            final String settingsValue = mDependencies.getSettingFromResource(
+                    mContext, R.string.config_captive_portal_fallback_probe_specs,
+                            Settings.Global.CAPTIVE_PORTAL_FALLBACK_PROBE_SPECS, null);
             // Probe specs only used if configured in settings
             if (TextUtils.isEmpty(settingsValue)) {
                 return null;
@@ -1482,6 +1492,42 @@ public class NetworkMonitor extends StateMachine {
                 ConnectivityConstants.PERMISSION_ACCESS_NETWORK_CONDITIONS);
     }
 
+    @Nullable
+    private static String getMccFromCellInfo(Context context) {
+        final TelephonyManager telephonyManager = context.getSystemService(TelephonyManager.class);
+        if (telephonyManager == null) return null;
+        List<CellInfo> cellInfos = telephonyManager.getAllCellInfo();
+        if (cellInfos == null) return null;
+        String selectedMcc = null;
+        Map<String, Integer> countryCodeMap = new HashMap<>();
+        int maxCount = 0;
+        for (CellInfo cellInfo : cellInfos) {
+            String mcc = null;
+            if (cellInfo instanceof CellInfoGsm) {
+                mcc = ((CellInfoGsm) cellInfo).getCellIdentity().getMccString();
+            } else if (cellInfo instanceof CellInfoLte) {
+                mcc = ((CellInfoLte) cellInfo).getCellIdentity().getMccString();
+            } else if (cellInfo instanceof CellInfoWcdma) {
+                mcc = ((CellInfoWcdma) cellInfo).getCellIdentity().getMccString();
+            }
+            if (mcc != null) {
+                int count = 1;
+                if (countryCodeMap.containsKey(mcc)) {
+                    count = countryCodeMap.get(mcc) + 1;
+                }
+                countryCodeMap.put(mcc, count);
+                // This is unlikely, but if MCC from cell info looks different, we choose the
+                // MCC that occurs most. For instance if the device is located close to the border
+                // to France and Spain this might be the case.
+                if (count > maxCount) {
+                    maxCount = count;
+                    selectedMcc = mcc;
+                }
+            }
+        }
+        return selectedMcc;
+    }
+
     private void logNetworkEvent(int evtype) {
         int[] transports = mNetworkAgentInfo.networkCapabilities.getTransportTypes();
         mMetricsLog.log(mNetId, transports, new NetworkEvent(evtype));
@@ -1538,6 +1584,38 @@ public class NetworkMonitor extends StateMachine {
         public String getSetting(Context context, String symbol, String defaultValue) {
             final String value = Settings.Global.getString(context.getContentResolver(), symbol);
             return value != null ? value : defaultValue;
+        }
+
+        /**
+         * Reads a setting from configuration object where we replace the sim card's MCC with the
+         * visited MCC.
+         *
+         * @param context      The context
+         * @param resource     The resource id
+         * @param symbol       The symbol in the settings provider
+         * @param defaultValue The default as defined in code
+         * @return The best available value
+         */
+        public String getSettingFromResource(final Context context, final @StringRes int resource,
+                final String symbol, final String defaultValue) {
+            Configuration overrideConfiguration = new Configuration();
+            String value = context.getResources().getString(resource);
+            final String mccAsString = getMccFromCellInfo(context);
+            if (mccAsString != null) {
+                try {
+                    int mcc = Integer.parseInt(mccAsString);
+                    overrideConfiguration.mcc = mcc;
+                    final Context overrideContext = context.createConfigurationContext(
+                            overrideConfiguration);
+                    // Read the value from the override context
+                    value = overrideContext.getResources().getString(resource);
+                } catch (NumberFormatException nfe) {
+                    Log.e(TAG, "Error parsing MCC", nfe);
+                }
+            }
+            // Get the value in preferred order, resource > symbol > defaultValue
+            value = TextUtils.isEmpty(value) ? getSetting(context, symbol, defaultValue) :  value;
+            return value;
         }
 
         public static final Dependencies DEFAULT = new Dependencies();
