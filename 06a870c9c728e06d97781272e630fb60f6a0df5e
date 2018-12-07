@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87631b67_97896c22",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-12-07T20:18:12Z",
+      "side": 1,
+      "message": "nit: can it just be CARRIER_CONFIG for consistency",
+      "range": {
+        "startLine": 2332,
+        "startChar": 35,
+        "endLine": 2332,
+        "endChar": 56
+      },
+      "revId": "06a870c9c728e06d97781272e630fb60f6a0df5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
