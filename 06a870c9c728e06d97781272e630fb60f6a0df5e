@@ -22,6 +22,29 @@
       "revId": "06a870c9c728e06d97781272e630fb60f6a0df5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0952d28c_1af092be",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-12-07T20:19:22Z",
+      "side": 1,
+      "message": "also nit, could you use the same order for the static initialization as the declaration? (init this at the bottom of the block under the initialization of KEY_SUPPORT_EMERGENCY_DIALER_SHORTCUT_BOOL",
+      "range": {
+        "startLine": 2340,
+        "startChar": 0,
+        "endLine": 2340,
+        "endChar": 74
+      },
+      "revId": "06a870c9c728e06d97781272e630fb60f6a0df5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
