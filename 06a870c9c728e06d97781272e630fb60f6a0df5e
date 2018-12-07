@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c0d07a4c_5be7994c",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2332,
+      "author": {
+        "id": 1407086
+      },
+      "writtenOn": "2018-12-07T21:16:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87631b67_97896c22",
+      "range": {
+        "startLine": 2332,
+        "startChar": 35,
+        "endLine": 2332,
+        "endChar": 56
+      },
+      "revId": "06a870c9c728e06d97781272e630fb60f6a0df5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0952d28c_1af092be",
         "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2018-12-07T20:19:22Z",
       "side": 1,
       "message": "also nit, could you use the same order for the static initialization as the declaration? (init this at the bottom of the block under the initialization of KEY_SUPPORT_EMERGENCY_DIALER_SHORTCUT_BOOL",
+      "range": {
+        "startLine": 2340,
+        "startChar": 0,
+        "endLine": 2340,
+        "endChar": 74
+      },
+      "revId": "06a870c9c728e06d97781272e630fb60f6a0df5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cb3450d_92dcf540",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1407086
+      },
+      "writtenOn": "2018-12-07T21:16:26Z",
+      "side": 1,
+      "message": "The reason why I kept this at the very top is that other entries below seem to be grouped by argument. For example, MMS block starts at line 2530, Carrier Signalling Receivers at line 2570 and so on.\n\nI decided to keep the version string at the top, as it\u0027s something that affect all the parameters below.\n\nAs discussed offline, I will move the definition of this String to the beginning of the file, to match the order.",
+      "parentUuid": "0952d28c_1af092be",
       "range": {
         "startLine": 2340,
         "startChar": 0,
