@@ -106,7 +106,13 @@ CopyResult SkiaOpenGLReadback::copyImageInto(EGLImageKHR eglImage, const Matrix4
                 textureMatrix = textureMatrixInv;
             }
 
-            textureMatrixInv.mapRect(&skiaSrcRect);
+            if (srcRect.isEmpty()) {
+                textureMatrixInv.mapRect(&skiaSrcRect);
+            } else {
+                SkVector offset = textureMatrixInv.mapVector(0, 0);
+                skiaSrcRect.offset(offset);
+                skiaSrcRect.intersect(SkRect::MakeIWH(displayedWidth, displayedHeight));
+            }
             textureMatrixInv.mapRect(&skiaDestRect);
 
             // we render in an offscreen buffer to scale and to avoid an issue b/62262733
