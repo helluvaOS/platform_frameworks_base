@@ -822,6 +822,7 @@ aidl_interface {
     srcs: [
         "core/java/android/net/INetworkStackConnector.aidl",
         "core/java/android/net/INetworkStackRequest.aidl",
+        "core/java/android/net/dhcp/DhcpServingParamsParcel.aidl",
     ],
     api_dir: "net-binderapi",
     versions: ["1"],
