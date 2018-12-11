@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e502ddc3_dc2d5ab3",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1248840
+      },
+      "writtenOn": "2018-12-11T00:43:13Z",
+      "side": 1,
+      "message": "Will TelephonyManager#getCardIdForDefaultEuicc() returns 1 for Pixel 2, and returns 0 for Pixel 3? If so, then the current LPA is fine. Otherwise, we need to create a new LPA prebuild and bind that to these CLs.",
+      "range": {
+        "startLine": 45,
+        "startChar": 47,
+        "endLine": 45,
+        "endChar": 90
+      },
+      "revId": "5cbb28a66d3510c2fcd59d0cb7173984fe76b31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509ed6d9_a7fbfee6",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1248840
+      },
+      "writtenOn": "2018-12-11T00:43:13Z",
+      "side": 1,
+      "message": "The user can still call createForCardId(TelephonyManager#getCardIdForDefaultEuicc()), which is the same instance with the above description.\nMaybe update the doc to:\nIf you want the EuiccManager for the default eUICC, call Context#getSystemService ...\n\nOn a device with multiple eUICCs, call createForCardId() ...",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "5cbb28a66d3510c2fcd59d0cb7173984fe76b31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f80f5517_9e26a056",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1248840
+      },
+      "writtenOn": "2018-12-11T00:43:13Z",
+      "side": 1,
+      "message": "I\u0027ll handle this one later. Just FYI.",
+      "range": {
+        "startLine": 416,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 85
+      },
+      "revId": "5cbb28a66d3510c2fcd59d0cb7173984fe76b31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
