@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4176c39_135f15e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-12-11T12:42:41Z",
+      "side": 1,
+      "message": "I can expect there will be lots of commits stacked together.\nDo you want to add any numeric prefix?",
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "409261cb_9d227f48",
+        "filename": "services/ipmemorystore/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2018-12-11T12:42:41Z",
+      "side": 1,
+      "message": "Ip memory store looks like specificly related to network.\nShould we put this inside services/net/ipmemorystore?",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
