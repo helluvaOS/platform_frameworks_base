@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8db02620_5d985002",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-12-11T21:41:19Z",
+      "side": 1,
+      "message": "Spoke offline, we\u0027re using the cardId which will be translate to an EID so it should be okay either way.",
+      "parentUuid": "e502ddc3_dc2d5ab3",
+      "range": {
+        "startLine": 45,
+        "startChar": 47,
+        "endLine": 45,
+        "endChar": 90
+      },
+      "revId": "5cbb28a66d3510c2fcd59d0cb7173984fe76b31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "509ed6d9_a7fbfee6",
         "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "70f9f248_3191d9f7",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-12-11T21:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509ed6d9_a7fbfee6",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "5cbb28a66d3510c2fcd59d0cb7173984fe76b31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f80f5517_9e26a056",
         "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2018-12-11T00:43:13Z",
       "side": 1,
       "message": "I\u0027ll handle this one later. Just FYI.",
+      "range": {
+        "startLine": 416,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 85
+      },
+      "revId": "5cbb28a66d3510c2fcd59d0cb7173984fe76b31f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce7894a6_ae4a64fd",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-12-11T21:41:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f80f5517_9e26a056",
       "range": {
         "startLine": 416,
         "startChar": 4,
