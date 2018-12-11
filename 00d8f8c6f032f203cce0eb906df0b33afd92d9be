@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76e39684_58183c5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-11T13:35:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4176c39_135f15e3",
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "409261cb_9d227f48",
         "filename": "services/ipmemorystore/Android.bp",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d7a9cd7_6dac2764",
+        "filename": "services/ipmemorystore/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-11T13:35:49Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s going to be feasible because there is already a services.net library living there, and that is not going to be moved to Mainline in Q. The memory store might come to depend on \"services.net\" too (though I hope I can avoid that).\n\nAt the very least, it would require either moving the existing services.net library under services/net/\u003csomething else\u003e, or to have the Android.bp file list separately the files under there.\n\nI think for now, this is simpler, and going forward we can always change how things are built as long as we don\u0027t change the public interfaces. I would be definitely on your side if we had three or four packages to put inside services.net, but for now it\u0027s only the base one and this new package.\n\n\nPlease let me know if you feel strongly about this.",
+      "parentUuid": "409261cb_9d227f48",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 33
+      },
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
