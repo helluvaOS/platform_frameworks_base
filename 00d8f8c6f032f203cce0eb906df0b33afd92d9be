@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a78db34a_dce0036a",
+        "filename": "core/java/android/net/IpMemoryStore.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-12T02:37:38Z",
+      "side": 1,
+      "message": "My understanding of this is that even in Mainline, the API can\u0027t change within Android versions. The SDK still publishes the API and apps need to use the SDK to talk to the platform, and the SDK still only updates with the platform with Mainline implementing the backends.\nTherefore, to know what is supported even in a Mainline world apps should just refer to Build.SDK_VERSION.\n\nMoreover in this case, the memory store is not public API : it\u0027s only used internally by the system as of Q, so the problem doesn\u0027t even exist to start with.\n\nOverall, while versioning APIs is generally a good idea, I don\u0027t think we should have individual APIs in Android publish their version individually as that would cause more and more fragmentation for developers to care about. It would have advantages, but the complexity would increase fast as multiple API surfaces would start doing this.\n\n+lorenzo +reminv +junyulai any other thoughts on this ?",
+      "parentUuid": "143f920c_e086ffc7",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "409261cb_9d227f48",
         "filename": "services/ipmemorystore/Android.bp",
         "patchSetId": 3
