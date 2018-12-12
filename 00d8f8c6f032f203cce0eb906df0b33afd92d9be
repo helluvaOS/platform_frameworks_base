@@ -37,6 +37,29 @@
     },
     {
       "key": {
+        "uuid": "143f920c_e086ffc7",
+        "filename": "core/java/android/net/IpMemoryStore.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2018-12-12T00:45:15Z",
+      "side": 1,
+      "message": "Not related to this commit.\n\nDepends on the design is in the future. It just have me think that if we will need a version number to support backward compatible design and irrelevant to android version in the future. Some fields are only supported in certain versions if it could be updatable.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "409261cb_9d227f48",
         "filename": "services/ipmemorystore/Android.bp",
         "patchSetId": 3
