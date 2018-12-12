@@ -108,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "d4b26d27_6435e4e8",
+        "filename": "core/java/android/net/IpMemoryStore.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-12T03:20:43Z",
+      "side": 1,
+      "message": "I see. Thanks for the precision.\n\nIn this context I think the current plan to remove this method (the next patch actually does this) is the right one.",
+      "parentUuid": "b6c435d5_e4b1c5d5",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "409261cb_9d227f48",
         "filename": "services/ipmemorystore/Android.bp",
         "patchSetId": 3
