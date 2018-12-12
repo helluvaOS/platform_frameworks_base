@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "b6c435d5_e4b1c5d5",
+        "filename": "core/java/android/net/IpMemoryStore.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2018-12-12T02:57:31Z",
+      "side": 1,
+      "message": "Versioned aidl should provide a IIpMemoryStore#getInterfaceVersion method, so if you implement a version() method you can probably use that. But whether it\u0027s necessary is another question: this class will be in the system server (while IIpMemoryStore implementation will be in a module), so we might be able to assume that IIpMemoryStore\u0027s implementation is at least as recent as IpMemoryStore. In this context I\u0027m not sure there is a use-case for a getVersion() method.\nIf we do have scenarios where the system server needs to handle modules older than itself, mService#getInterfaceVersion should be available in the module in any case (as long as the versioned aidl interface was implemented properly), so we can add IpMemoryStore#getVersion() at that point.",
+      "parentUuid": "a78db34a_dce0036a",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 25
+      },
+      "revId": "00d8f8c6f032f203cce0eb906df0b33afd92d9be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "409261cb_9d227f48",
         "filename": "services/ipmemorystore/Android.bp",
         "patchSetId": 3
