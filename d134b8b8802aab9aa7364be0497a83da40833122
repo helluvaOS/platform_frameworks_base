@@ -22,6 +22,30 @@
       "revId": "d134b8b8802aab9aa7364be0497a83da40833122",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c809cb0_bd2c8abc",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121198
+      },
+      "writtenOn": "2018-12-12T19:04:54Z",
+      "side": 1,
+      "message": "Why not just the original message then?\n\n\"You do not instantiate this class directly; instead, you retrieve an instance through {@link Context#getSystemService(String)} and {@link Context#EUICC_SERVICE}. This instance will be created using the default eUICC (see {@link TelephonyManager#getCardIdForDefaultEuicc()}\"",
+      "parentUuid": "ed63a8c6_7bdcdff7",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "d134b8b8802aab9aa7364be0497a83da40833122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
