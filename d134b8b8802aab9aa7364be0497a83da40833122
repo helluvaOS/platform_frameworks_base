@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed63a8c6_7bdcdff7",
+        "filename": "telephony/java/android/telephony/euicc/EuiccManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1248840
+      },
+      "writtenOn": "2018-12-12T05:19:52Z",
+      "side": 1,
+      "message": "You can merge these two paragraph I think:\nTo get the EuiccManager for the default eUICC, retrieve an instance through {@link Context#getSystemService(String)} and {@link Context#EUICC_SERVICE}.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "d134b8b8802aab9aa7364be0497a83da40833122",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
