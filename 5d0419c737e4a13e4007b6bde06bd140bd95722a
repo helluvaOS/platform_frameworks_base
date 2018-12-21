@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18f30330_ef4ef44a",
+        "filename": "packages/SettingsLib/res/values/arrays.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2018-12-21T00:33:44Z",
+      "side": 1,
+      "message": "Prefer to have disabled as the first item. Fixed in latest patch set.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 29
+      },
+      "revId": "5d0419c737e4a13e4007b6bde06bd140bd95722a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1c52ee22_f80d68e2",
+        "filename": "packages/SettingsLib/res/values/arrays.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2018-12-21T00:33:44Z",
+      "side": 1,
+      "message": "Prefer to have disabled as the first item. Fixed in latest patch set.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 29
+      },
+      "revId": "5d0419c737e4a13e4007b6bde06bd140bd95722a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
