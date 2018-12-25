@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "522fec69_efc0e0a3",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-25T14:53:40Z",
+      "side": 1,
+      "message": "Done, taking into account the status in https://android-review.googlesource.com/c/platform/frameworks/base/+/844240/18/Android.bp",
+      "parentUuid": "c6d4ed32_15d43a27",
+      "range": {
+        "startLine": 197,
+        "startChar": 8,
+        "endLine": 197,
+        "endChar": 52
+      },
+      "revId": "64c34378cb42c6aa9b049d035678b2cbc1b798a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5beab1c7_09f8fdb5",
         "filename": "services/ipmemorystore/Android.bp",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e55bfcac_b5238ab3",
+        "filename": "services/ipmemorystore/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-25T14:53:40Z",
+      "side": 1,
+      "message": "Probably a mistake. Removed.",
+      "parentUuid": "5beab1c7_09f8fdb5",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 23
+      },
+      "revId": "64c34378cb42c6aa9b049d035678b2cbc1b798a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "312e7baa_a2530956",
         "filename": "services/ipmemorystore/Android.bp",
         "patchSetId": 6
@@ -62,6 +110,24 @@
       "revId": "64c34378cb42c6aa9b049d035678b2cbc1b798a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ad00f0_998dc3bd",
+        "filename": "services/ipmemorystore/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2018-12-25T14:53:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312e7baa_a2530956",
+      "revId": "64c34378cb42c6aa9b049d035678b2cbc1b798a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
