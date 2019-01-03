@@ -7,3 +7,9 @@ filegroup {
     name: "IDropBoxManagerService.aidl",
     srcs: ["com/android/internal/os/IDropBoxManagerService.aidl"],
 }
+
+xsd_config {
+    name: "permission",
+    srcs: ["permission.xsd"],
+    package_name: "com.android.server.pm.permission",
+}

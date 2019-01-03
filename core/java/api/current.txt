@@ -1,0 +1,233 @@
+package com.android.server.pm.permission {
+
+  public class Allowassociation {
+    ctor public Allowassociation();
+    method public java.lang.String getAllowed();
+    method public java.lang.String getTarget();
+    method public void setAllowed(java.lang.String);
+    method public void setTarget(java.lang.String);
+  }
+
+  public class Allowimplicitbroadcast {
+    ctor public Allowimplicitbroadcast();
+    method public java.lang.String getAction();
+    method public void setAction(java.lang.String);
+  }
+
+  public class Allowindatausagesave {
+    ctor public Allowindatausagesave();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Allowinpowersave {
+    ctor public Allowinpowersave();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Allowinpowersaveexceptidle {
+    ctor public Allowinpowersaveexceptidle();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Allowunthrottledlocation {
+    ctor public Allowunthrottledlocation();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Applink {
+    ctor public Applink();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Assignpermission {
+    ctor public Assignpermission();
+    method public java.lang.String getName();
+    method public int getUid();
+    method public void setName(java.lang.String);
+    method public void setUid(int);
+  }
+
+  public class Backuptransportwhitelistedservice {
+    ctor public Backuptransportwhitelistedservice();
+    method public java.lang.String getService();
+    method public void setService(java.lang.String);
+  }
+
+  public class Defaultenabledvrapp {
+    ctor public Defaultenabledvrapp();
+    method public java.lang.String get_class();
+    method public java.lang.String get_package();
+    method public void set_class(java.lang.String);
+    method public void set_package(java.lang.String);
+  }
+
+  public class Disableduntilusedpreinstalledcarrierapp {
+    ctor public Disableduntilusedpreinstalledcarrierapp();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Disableduntilusedpreinstalledcarrierassociatedapp {
+    ctor public Disableduntilusedpreinstalledcarrierassociatedapp();
+    method public java.lang.String getCarrierAppPackage();
+    method public java.lang.String get_package();
+    method public void setCarrierAppPackage(java.lang.String);
+    method public void set_package(java.lang.String);
+  }
+
+  public class Feature {
+    ctor public Feature();
+    method public java.lang.String getName();
+    method public java.lang.String getNotLowRam();
+    method public void setName(java.lang.String);
+    method public void setNotLowRam(java.lang.String);
+  }
+
+  public class Group {
+    ctor public Group();
+    method public int getGid();
+    method public void setGid(int);
+  }
+
+  public class Hiddenapiwhitelistedapp {
+    ctor public Hiddenapiwhitelistedapp();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Library {
+    ctor public Library();
+    method public java.lang.String getDependency();
+    method public java.lang.String getFile();
+    method public java.lang.String getName();
+    method public void setDependency(java.lang.String);
+    method public void setFile(java.lang.String);
+    method public void setName(java.lang.String);
+  }
+
+  public class Oempermissions {
+    ctor public Oempermissions();
+    method public java.util.List<com.android.server.pm.permission.Oempermissions.Denypermission> getDenypermission();
+    method public java.util.List<com.android.server.pm.permission.Oempermissions.Permission> getPermission();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public static class Oempermissions.Denypermission {
+    ctor public Oempermissions.Denypermission();
+    method public java.lang.String getName();
+    method public void setName(java.lang.String);
+  }
+
+  public static class Oempermissions.Permission {
+    ctor public Oempermissions.Permission();
+    method public java.lang.String getName();
+    method public void setName(java.lang.String);
+  }
+
+  public class Permission {
+    ctor public Permission();
+    method public java.lang.String getName();
+    method public void setName(java.lang.String);
+  }
+
+  public class Permissions {
+    ctor public Permissions();
+    method public java.util.List<com.android.server.pm.permission.Allowassociation> getAllowassociation();
+    method public java.util.List<com.android.server.pm.permission.Allowimplicitbroadcast> getAllowimplicitbroadcast();
+    method public java.util.List<com.android.server.pm.permission.Allowindatausagesave> getAllowindatausagesave();
+    method public java.util.List<com.android.server.pm.permission.Allowinpowersave> getAllowinpowersave();
+    method public java.util.List<com.android.server.pm.permission.Allowinpowersaveexceptidle> getAllowinpowersaveexceptidle();
+    method public java.util.List<com.android.server.pm.permission.Allowunthrottledlocation> getAllowunthrottledlocation();
+    method public java.util.List<com.android.server.pm.permission.Applink> getApplink();
+    method public java.util.List<com.android.server.pm.permission.Assignpermission> getAssignpermission();
+    method public java.util.List<com.android.server.pm.permission.Backuptransportwhitelistedservice> getBackuptransportwhitelistedservice();
+    method public java.util.List<com.android.server.pm.permission.Defaultenabledvrapp> getDefaultenabledvrapp();
+    method public java.util.List<com.android.server.pm.permission.Disableduntilusedpreinstalledcarrierapp> getDisableduntilusedpreinstalledcarrierapp();
+    method public java.util.List<com.android.server.pm.permission.Disableduntilusedpreinstalledcarrierassociatedapp> getDisableduntilusedpreinstalledcarrierassociatedapp();
+    method public java.util.List<com.android.server.pm.permission.Feature> getFeature();
+    method public java.util.List<com.android.server.pm.permission.Group> getGroup();
+    method public java.util.List<com.android.server.pm.permission.Hiddenapiwhitelistedapp> getHiddenapiwhitelistedapp();
+    method public java.util.List<com.android.server.pm.permission.Library> getLibrary();
+    method public java.util.List<com.android.server.pm.permission.Oempermissions> getOempermissions();
+    method public java.util.List<com.android.server.pm.permission.Permission> getPermission();
+    method public java.util.List<com.android.server.pm.permission.Privapppermissions> getPrivapppermissions();
+    method public java.util.List<com.android.server.pm.permission.Splitpermission> getSplitpermission();
+    method public java.util.List<com.android.server.pm.permission.Systemuserblacklistedapp> getSystemuserblacklistedapp();
+    method public java.util.List<com.android.server.pm.permission.Systemuserwhitelistedapp> getSystemuserwhitelistedapp();
+    method public java.lang.String getTargetlevel();
+    method public java.lang.String getType();
+    method public java.util.List<com.android.server.pm.permission.Unavailablefeature> getUnavailablefeature();
+    method public java.lang.String getVersion();
+    method public void setTargetlevel(java.lang.String);
+    method public void setType(java.lang.String);
+    method public void setVersion(java.lang.String);
+  }
+
+  public class Privapppermissions {
+    ctor public Privapppermissions();
+    method public java.util.List<com.android.server.pm.permission.Privapppermissions.Denypermission> getDenypermission();
+    method public java.util.List<com.android.server.pm.permission.Privapppermissions.Permission> getPermission();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public static class Privapppermissions.Denypermission {
+    ctor public Privapppermissions.Denypermission();
+    method public java.lang.String getName();
+    method public void setName(java.lang.String);
+  }
+
+  public static class Privapppermissions.Permission {
+    ctor public Privapppermissions.Permission();
+    method public java.lang.String getName();
+    method public void setName(java.lang.String);
+  }
+
+  public class Splitpermission {
+    ctor public Splitpermission();
+    method public java.util.List<com.android.server.pm.permission.Splitpermission.Library> getLibrary();
+    method public java.lang.String getName();
+    method public int getTargetSdk();
+    method public void setName(java.lang.String);
+    method public void setTargetSdk(int);
+  }
+
+  public static class Splitpermission.Library {
+    ctor public Splitpermission.Library();
+    method public java.lang.String getName();
+    method public void setName(java.lang.String);
+  }
+
+  public class Systemuserblacklistedapp {
+    ctor public Systemuserblacklistedapp();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Systemuserwhitelistedapp {
+    ctor public Systemuserwhitelistedapp();
+    method public java.lang.String get_package();
+    method public void set_package(java.lang.String);
+  }
+
+  public class Unavailablefeature {
+    ctor public Unavailablefeature();
+    method public java.lang.String getName();
+    method public void setName(java.lang.String);
+  }
+
+  public class XmlParser {
+    ctor public XmlParser();
+    method public static com.android.server.pm.permission.Permissions read(java.io.InputStream) throws javax.xml.datatype.DatatypeConfigurationException, java.io.IOException, org.xmlpull.v1.XmlPullParserException;
+    method public static java.lang.String readText(org.xmlpull.v1.XmlPullParser) throws java.io.IOException, org.xmlpull.v1.XmlPullParserException;
+    method public static void skip(org.xmlpull.v1.XmlPullParser) throws java.io.IOException, org.xmlpull.v1.XmlPullParserException;
+  }
+
+}
+
