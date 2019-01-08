@@ -20,9 +20,8 @@ import static android.Manifest.permission.CHANGE_NETWORK_STATE;
 import static android.Manifest.permission.CONNECTIVITY_INTERNAL;
 import static android.Manifest.permission.CONNECTIVITY_USE_RESTRICTED_NETWORKS;
 import static android.Manifest.permission.NETWORK_STACK;
-import static android.content.pm.ApplicationInfo.FLAG_SYSTEM;
-import static android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP;
 import static android.content.pm.PackageManager.GET_PERMISSIONS;
+import static android.content.pm.PackageManager.MATCH_ANY_USER;
 import static android.os.Process.INVALID_UID;
 import static android.os.Process.SYSTEM_UID;
 
@@ -33,7 +32,9 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.pm.UserInfo;
-import android.net.Uri;
+import android.net.INetd;
+import android.net.UidRange;
+import android.net.util.NetdService;
 import android.os.Build;
 import android.os.INetworkManagementService;
 import android.os.RemoteException;
@@ -44,11 +45,12 @@ import android.util.Log;
 import com.android.internal.annotations.VisibleForTesting;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map.Entry;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 
 /**
@@ -75,6 +77,13 @@ public class PermissionMonitor {
     // Keys are App IDs. Values are true for SYSTEM permission and false for NETWORK permission.
     private final Map<Integer, Boolean> mApps = new HashMap<>();
 
+    // Keys are active non-bypassable and fully-routed VPN's netId, Values are uid ranges for
+    // apps under the VPN
+    private final Map<Integer, Set<UidRange>> mVpnUidRanges = new HashMap<>();
+
+    // A set of appIds for apps across all users on the device.
+    private final Set<Integer> mAllApps = new HashSet<>();
+
     public PermissionMonitor(Context context, INetworkManagementService netd) {
         mContext = context;
         mPackageManager = context.getPackageManager();
@@ -87,29 +96,33 @@ public class PermissionMonitor {
     public synchronized void startMonitoring() {
         log("Monitoring");
 
-        List<PackageInfo> apps = mPackageManager.getInstalledPackages(GET_PERMISSIONS);
+        List<PackageInfo> apps = mPackageManager.getInstalledPackages(
+                GET_PERMISSIONS | MATCH_ANY_USER);
         if (apps == null) {
             loge("No apps");
             return;
         }
 
         for (PackageInfo app : apps) {
+            log("app: " + app + " uid = " + app.applicationInfo.uid);
             int uid = app.applicationInfo != null ? app.applicationInfo.uid : INVALID_UID;
             if (uid < 0) {
                 continue;
             }
+            if (UserHandle.getUserId(uid) == UserHandle.USER_SYSTEM) {
+                boolean isNetwork = hasNetworkPermission(app);
+                boolean hasRestrictedPermission = hasRestrictedNetworkPermission(app);
 
-            boolean isNetwork = hasNetworkPermission(app);
-            boolean hasRestrictedPermission = hasRestrictedNetworkPermission(app);
-
-            if (isNetwork || hasRestrictedPermission) {
-                Boolean permission = mApps.get(uid);
-                // If multiple packages share a UID (cf: android:sharedUserId) and ask for different
-                // permissions, don't downgrade (i.e., if it's already SYSTEM, leave it as is).
-                if (permission == null || permission == NETWORK) {
-                    mApps.put(uid, hasRestrictedPermission);
+                if (isNetwork || hasRestrictedPermission) {
+                    Boolean permission = mApps.get(uid);
+                    // If multiple packages share a UID (cf: android:sharedUserId) and ask for different
+                    // permissions, don't downgrade (i.e., if it's already SYSTEM, leave it as is).
+                    if (permission == null || permission == NETWORK) {
+                        mApps.put(uid, hasRestrictedPermission);
+                    }
                 }
             }
+            mAllApps.add(UserHandle.getAppId(uid));
         }
 
         List<UserInfo> users = mUserManager.getUsers(true);  // exclude dying users
@@ -120,8 +133,10 @@ public class PermissionMonitor {
         }
 
         log("Users: " + mUsers.size() + ", Apps: " + mApps.size());
+        dump();
         update(mUsers, mApps, true);
     }
+
 
     @VisibleForTesting
     static boolean isVendorApp(@NonNull ApplicationInfo appInfo) {
@@ -236,6 +251,8 @@ public class PermissionMonitor {
             loge("Invalid user in onUserAdded: " + user);
             return;
         }
+        log("onUserAdded: " + user);
+        dump();
         mUsers.add(user);
 
         Set<Integer> users = new HashSet<>();
@@ -255,6 +272,9 @@ public class PermissionMonitor {
             loge("Invalid user in onUserRemoved: " + user);
             return;
         }
+        log("onUserRemoved: " + user);
+        dump();
+
         mUsers.remove(user);
 
         Set<Integer> users = new HashSet<>();
@@ -290,6 +310,8 @@ public class PermissionMonitor {
      * @hide
      */
     public synchronized void onPackageAdded(String packageName, int uid) {
+        log("onPackageAdded: " + packageName + " uid: " + uid);
+        dump();
         // If multiple packages share a UID (cf: android:sharedUserId) and ask for different
         // permissions, don't downgrade (i.e., if it's already SYSTEM, leave it as is).
         final Boolean permission = highestPermissionForUid(mApps.get(uid), packageName);
@@ -300,6 +322,16 @@ public class PermissionMonitor {
             apps.put(uid, permission);
             update(mUsers, apps, true);
         }
+
+        // If the newly-installed package falls within some VPN's uid range, update Netd with it.
+        // This needs to happen after the mApps update above, since intersectUids()  depends on information
+        //  in mApps.
+        final Set<Integer> appIds = new HashSet<>(Collections.singletonList(UserHandle.getAppId(uid)));
+        for (Map.Entry<Integer, Set<UidRange>> vpn : mVpnUidRanges.entrySet()) {
+            Set<Integer> changedUids = intersectUids(vpn.getValue(), appIds);
+            updateVpnUids(vpn.getKey(), changedUids, true);
+        }
+        mAllApps.add(UserHandle.getAppId(uid));
     }
 
     /**
@@ -310,8 +342,19 @@ public class PermissionMonitor {
      * @hide
      */
     public synchronized void onPackageRemoved(int uid) {
-        Map<Integer, Boolean> apps = new HashMap<>();
+        log("onPackageRemoved: uid = " + uid);
+        dump();
+        // If the newly-removed package falls within some VPN's uid range, update Netd with it.
+        // This needs to happen after the mApps update above, since intersectUids()  depends on information
+        // in mApps.
+        final Set<Integer> appIds = new HashSet<>(Collections.singletonList(UserHandle.getAppId(uid)));
+        for (Map.Entry<Integer, Set<UidRange>> vpn : mVpnUidRanges.entrySet()) {
+            Set<Integer> changedUids = intersectUids(vpn.getValue(), appIds);
+            updateVpnUids(vpn.getKey(), changedUids, false);
+        }
+        mAllApps.remove(UserHandle.getAppId(uid));
 
+        Map<Integer, Boolean> apps = new HashMap<>();
         Boolean permission = null;
         String[] packages = mPackageManager.getPackagesForUid(uid);
         if (packages != null && packages.length > 0) {
@@ -337,6 +380,116 @@ public class PermissionMonitor {
             apps.put(uid, NETWORK);  // doesn't matter which permission we pick here
             update(mUsers, apps, false);
         }
+    }
+
+    /**
+     * Called when a new interface or UID range is added to an active VPN network
+     *
+     */
+    public synchronized void onVpnUidRangesAdded(int netId, Set<UidRange> ranges) {
+        log("onVpnUidRangesAdded: netId = " + netId);
+        StringBuilder sb = new StringBuilder();
+        sb.append("vpn range: ");
+        for (UidRange range : ranges) {
+            sb.append(range.toString() + " ");
+        }
+        log(sb.toString());
+
+        // Calculate all app uids under the new VPN range and update Netd about it.
+        updateVpnUids(netId, intersectUids(ranges, mAllApps), true);
+        if (mVpnUidRanges.containsKey(netId)) {
+            mVpnUidRanges.get(netId).addAll(ranges);
+        } else {
+            mVpnUidRanges.put(netId, new HashSet<UidRange>(ranges));
+        }
+    }
+
+    /**
+     * Called when a interface or UID range is removed from an active VPN network
+     */
+    public synchronized void onVpnUidRangesRemoved(int netId, Set<UidRange> ranges) {
+        // Calculate all app uids under the new VPN range and update Netd about it.
+        updateVpnUids(netId, intersectUids(ranges, mAllApps), false);
+        Set<UidRange> existingRanges = mVpnUidRanges.getOrDefault(netId, null);
+        if (existingRanges != null) {
+            existingRanges.removeAll(ranges);
+            if (existingRanges.size() == 0) {
+                mVpnUidRanges.remove(netId);
+            }
+        } else {
+            loge("Remove unknown vpn range on net " + netId);
+        }
+    }
+
+    /**
+     * Compute the intersection of a set of UidRanges and appIds. Returns a set of uids
+     * that satisfies:
+     *   1. falls into one of the UidRange,
+     *   2. matches one of the appIds,
+     *   3. does not hold SYSTEM permission
+     * This will be the list of uids that are under active VPN and cannot bypass it.
+     */
+    private Set<Integer> intersectUids(Set<UidRange> ranges, Set<Integer> appIds) {
+        Set<Integer> result = new HashSet<>();
+        for (UidRange range : ranges) {
+            final int userId = range.getStartUser();
+            for (int appId : appIds) {
+                final int uid = UserHandle.getUid(userId, appId);
+                if (range.contains(uid) && mApps.getOrDefault(appId, NETWORK) != SYSTEM) {
+                    result.add(uid);
+                }
+            }
+        }
+        return result;
+    }
+
+    private void updateVpnUids(int netId, Set<Integer> ranges, boolean add) {
+        if (ranges.size() == 0) {
+            return;
+        }
+        try {
+            StringBuilder sb = new StringBuilder();
+            INetd netd = NetdService.getInstance();
+            int[] uids = new int[ranges.size()];
+            int i = 0;
+            for (int uid : ranges) {
+                // SANITY CHECK ONLY: STOPSHIP
+                if (netd.networkCanProtect(uid)) {
+                    loge("Privilleged uid " + uid + " should not be included in the filter list");
+                }
+                sb.append(uid);
+                sb.append(", ");
+                uids[i++] = uid;
+            }
+
+            if (add) {
+                log("Add VPN Uid range: " + netId + " " + sb.toString());
+                netd.firewallAddUidInterfaceRules(netId, uids);
+            } else {
+                log("Remove VPN Uid range: " + netId + " " + sb.toString());
+                netd.firewallRemoveUidInterfaceRules(netId, uids);
+            }
+        } catch (RemoteException e) {
+            loge("Exception when updating permissions: ", e);
+        }
+    }
+
+    private void dump() {
+        for (Map.Entry<Integer, Set<UidRange>> vpn : mVpnUidRanges.entrySet()) {
+            StringBuilder sb = new StringBuilder();
+            sb.append("VPN: " + vpn.getKey() + " - uids:");
+            for (UidRange range : vpn.getValue()) {
+                sb.append(range.toString() + " ");
+            }
+            log(sb.toString());
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("AllApps: ");
+        for (Integer range : mAllApps) {
+            sb.append(range.toString() + " ");
+        }
+        log(sb.toString());
     }
 
     private static void log(String s) {

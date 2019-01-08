@@ -5414,6 +5414,12 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
     }
 
+    private boolean shouldApplyInterfaceFiltering(NetworkAgentInfo nai) {
+        return nai.isVPN() && !nai.networkMisc.allowBypass
+                && (nai.linkProperties.hasIPv4DefaultRoute()
+                        || nai.linkProperties.hasIPv6DefaultRoute());
+    }
+
     private void updateUids(NetworkAgentInfo nai, NetworkCapabilities prevNc,
             NetworkCapabilities newNc) {
         Set<UidRange> prevRanges = null == prevNc ? null : prevNc.getUids();
@@ -5426,15 +5432,22 @@ public class ConnectivityService extends IConnectivityManager.Stub
         newRanges.removeAll(prevRangesCopy);
 
         try {
+            final boolean shouldFilter = shouldApplyInterfaceFiltering(nai);
             if (!newRanges.isEmpty()) {
                 final UidRange[] addedRangesArray = new UidRange[newRanges.size()];
                 newRanges.toArray(addedRangesArray);
                 mNMS.addVpnUidRanges(nai.network.netId, addedRangesArray);
+                if (shouldFilter) {
+                    mPermissionMonitor.onVpnUidRangesAdded(nai.network.netId, newRanges);
+                }
             }
             if (!prevRanges.isEmpty()) {
                 final UidRange[] removedRangesArray = new UidRange[prevRanges.size()];
                 prevRanges.toArray(removedRangesArray);
                 mNMS.removeVpnUidRanges(nai.network.netId, removedRangesArray);
+                if (shouldFilter) {
+                    mPermissionMonitor.onVpnUidRangesRemoved(nai.network.netId, prevRanges);
+                }
             }
         } catch (Exception e) {
             // Never crash!
