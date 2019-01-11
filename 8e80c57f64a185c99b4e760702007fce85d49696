@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f0faf25_2f6cd673",
+        "filename": "packages/SettingsLib/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1110928
+      },
+      "writtenOn": "2019-01-11T18:32:17Z",
+      "side": 1,
+      "message": "what does java_defaults do?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "8e80c57f64a185c99b4e760702007fce85d49696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
