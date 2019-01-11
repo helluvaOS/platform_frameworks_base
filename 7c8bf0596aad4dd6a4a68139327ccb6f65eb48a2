@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f62f543e_109f9f7d",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-01-11T05:54:21Z",
+      "side": 1,
+      "message": "Note to reviewers : the reason to add this is to let me add the import, so that this change does not conflict upon cherry-picked into internal master.",
+      "range": {
+        "startLine": 1995,
+        "startChar": 43,
+        "endLine": 1995,
+        "endChar": 50
+      },
+      "revId": "7c8bf0596aad4dd6a4a68139327ccb6f65eb48a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
