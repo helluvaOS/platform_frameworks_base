@@ -22,6 +22,30 @@
       "revId": "8e80c57f64a185c99b4e760702007fce85d49696",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de1c6eb9_e0c1a45f",
+        "filename": "packages/SettingsLib/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1074628
+      },
+      "writtenOn": "2019-01-11T22:22:16Z",
+      "side": 1,
+      "message": "It can be included in other (java-based) modules by adding it to the list of defaults used:\n\n  defaults: [\"SettingsLibDefaults\"],\n\nwhich is then the equivalent of:\n\n  include ..../SettingsLib/common.mk",
+      "parentUuid": "6f0faf25_2f6cd673",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 13
+      },
+      "revId": "8e80c57f64a185c99b4e760702007fce85d49696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
