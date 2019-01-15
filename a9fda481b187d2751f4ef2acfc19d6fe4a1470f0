@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb98c3c_ad55526d",
+        "filename": "services/core/java/com/android/server/input/InputManagerService.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1283092
+      },
+      "writtenOn": "2019-01-15T14:41:15Z",
+      "side": 1,
+      "message": "Isn\u0027t this an excessive import?",
+      "revId": "a9fda481b187d2751f4ef2acfc19d6fe4a1470f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
