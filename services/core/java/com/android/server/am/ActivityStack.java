@@ -620,7 +620,8 @@ class ActivityStack<T extends StackWindowController> extends ConfigurationContai
                 }
             }
 
-            if (!Objects.equals(getOverrideBounds(), mTmpRect2)) {
+            if (!Objects.equals(getOverrideBounds(), mTmpRect2)
+                    || (mUpdateBoundsDeferred && !Objects.equals(mDeferredBounds, mTmpRect2))) {
                 resize(mTmpRect2, null /* tempTaskBounds */, null /* tempTaskInsetBounds */);
             }
         } finally {
