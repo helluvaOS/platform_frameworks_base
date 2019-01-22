@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1da1498_366131f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-22T07:44:49Z",
+      "side": 1,
+      "message": "Not really; that\u0027s what android.permission.DUMP is for.",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "0690977125ba906d24df22a3ecee116c8b4bbb3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09193137_276ac205",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-22T07:44:49Z",
+      "side": 1,
+      "message": "I don\u0027t think so actually. Maybe make it public for now, and then possibly degrade to system if that doesn\u0027t work?",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "0690977125ba906d24df22a3ecee116c8b4bbb3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad31cbaf_16871094",
+        "filename": "api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3834,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-01-22T07:44:49Z",
+      "side": 1,
+      "message": "Make public?",
+      "revId": "0690977125ba906d24df22a3ecee116c8b4bbb3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
