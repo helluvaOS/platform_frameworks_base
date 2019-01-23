@@ -22,6 +22,30 @@
       "revId": "6828b0f191e49859345d81694282e1dcda599462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee2d906_33b05483",
+        "filename": "packages/SettingsLib/common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1233205
+      },
+      "writtenOn": "2019-01-23T08:26:40Z",
+      "side": 1,
+      "message": "Yes, it adds the path of SettingsLib/res to LOCAL_RESOURCE_DIR.",
+      "parentUuid": "9e3ac438_90372815",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6828b0f191e49859345d81694282e1dcda599462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
