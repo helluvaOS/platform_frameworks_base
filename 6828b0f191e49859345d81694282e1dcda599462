@@ -46,6 +46,30 @@
       "revId": "6828b0f191e49859345d81694282e1dcda599462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1f39663_269b6981",
+        "filename": "packages/SettingsLib/common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2019-01-24T18:33:37Z",
+      "side": 1,
+      "message": "So the resources will be linked into the Settings module under the com.android.settings package, not under com.android.settingslib. Your overlay will have to target Settings not SettingsLib. This would not allow you to generically overlay SettingsLib that is statically linked into any other APK.",
+      "parentUuid": "0ee2d906_33b05483",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6828b0f191e49859345d81694282e1dcda599462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
