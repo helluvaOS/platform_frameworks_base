@@ -281,7 +281,9 @@ public final class TvTrackInfo implements Parcelable {
                                 ? mVideoWidth == obj.mVideoWidth
                                 && mVideoHeight == obj.mVideoHeight
                                 && mVideoFrameRate == obj.mVideoFrameRate
-                                && mVideoPixelAspectRatio == obj.mVideoPixelAspectRatio : true));
+                                && mVideoPixelAspectRatio == obj.mVideoPixelAspectRatio
+                                && mVideoActiveFormatDescription
+                                == obj.mVideoActiveFormatDescription : true));
     }
 
     @Override
