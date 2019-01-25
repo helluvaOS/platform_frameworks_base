@@ -70,6 +70,30 @@
       "revId": "6828b0f191e49859345d81694282e1dcda599462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574de88f_c8c446a5",
+        "filename": "packages/SettingsLib/common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1233205
+      },
+      "writtenOn": "2019-01-25T02:20:22Z",
+      "side": 1,
+      "message": "From implementation point of view, it\u0027s easy to overlay the resource of SettingsLib directly rather than applying the same overlay to each client apps of SettingsLib. Does it the design policy not to allow overlaying the resource of static library directly?",
+      "parentUuid": "f1f39663_269b6981",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6828b0f191e49859345d81694282e1dcda599462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
