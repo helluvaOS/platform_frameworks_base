@@ -94,6 +94,30 @@
       "revId": "6828b0f191e49859345d81694282e1dcda599462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f7341b_2721477e",
+        "filename": "packages/SettingsLib/common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2019-01-25T17:41:02Z",
+      "side": 1,
+      "message": "It does not unfortunately. Maybe in the future, but as of now this is not possible.",
+      "parentUuid": "574de88f_c8c446a5",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6828b0f191e49859345d81694282e1dcda599462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
