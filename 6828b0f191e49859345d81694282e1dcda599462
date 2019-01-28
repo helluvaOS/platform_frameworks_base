@@ -118,6 +118,30 @@
       "revId": "6828b0f191e49859345d81694282e1dcda599462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916122f5_6d2e2db2",
+        "filename": "packages/SettingsLib/common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1233205
+      },
+      "writtenOn": "2019-01-28T10:29:52Z",
+      "side": 1,
+      "message": "\u003e It does not unfortunately. Maybe in the future, but as of now this is not possible.\n\nThis CL (along with I98712af7c568a70ee5c4bcc7bb1c19de4f30ff05) is aiming to enable the static overlay of resources in SettingsLib. Do you mean this proposal cannot be accepted for now? Thanks.",
+      "parentUuid": "05f7341b_2721477e",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6828b0f191e49859345d81694282e1dcda599462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
