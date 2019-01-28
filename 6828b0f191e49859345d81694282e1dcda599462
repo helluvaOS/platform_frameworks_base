@@ -142,6 +142,30 @@
       "revId": "6828b0f191e49859345d81694282e1dcda599462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9afc25e_1b05938a",
+        "filename": "packages/SettingsLib/common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2019-01-28T21:39:46Z",
+      "side": 1,
+      "message": "If SettingsLib is a static shared library, then you could target the could target the com.android.settingslib package.\n\nIf SettingsLib is a static library that is merged into the target you are building, then RROs do not support targeting com.android.settingslib to overlay these resources currently. We can accept a proposal for this behavior because this is something that others have asked about.",
+      "parentUuid": "916122f5_6d2e2db2",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6828b0f191e49859345d81694282e1dcda599462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
