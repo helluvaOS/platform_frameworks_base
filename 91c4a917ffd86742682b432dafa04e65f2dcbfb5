@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c04d708c_8c37abdd",
+        "filename": "startop/view_compiler/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2019-01-28T12:43:57Z",
+      "side": 1,
+      "message": "Suggest adding\n\n  defaults: [\"libdexfile_static_defaults\"],\n\nto pull in the static deps properly. Then I don\u0027t think you need libcutils or libartbase here.",
+      "revId": "91c4a917ffd86742682b432dafa04e65f2dcbfb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
