@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47c8892b_fd9ffbeb",
+        "filename": "core/java/android/view/LayoutInflater.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1086749
+      },
+      "writtenOn": "2019-01-29T00:06:15Z",
+      "side": 1,
+      "message": "This method does not seems to clean up mPrecomputedClassLoader if false is passed here. Do we expect that this will be toggled or this it is temporary until we fully enable this feature by default?",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 397,
+        "endChar": 71
+      },
+      "revId": "e6098805727b7eda14db50fdb03f42c55fa84339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
