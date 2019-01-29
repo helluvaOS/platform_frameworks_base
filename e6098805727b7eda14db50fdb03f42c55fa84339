@@ -22,6 +22,30 @@
       "revId": "e6098805727b7eda14db50fdb03f42c55fa84339",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "668c5702_6a15e7db",
+        "filename": "core/java/android/view/LayoutInflater.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1335232
+      },
+      "writtenOn": "2019-01-29T17:20:22Z",
+      "side": 1,
+      "message": "In general, precompiled views should not be being enabled and disabled on the fly. But, we should be good citizens and clean up after ourselves if we do disable the feature on the fly. I added a clause down below to null this out if mUseCompiledView is false at the end of the function.",
+      "parentUuid": "47c8892b_fd9ffbeb",
+      "range": {
+        "startLine": 397,
+        "startChar": 4,
+        "endLine": 397,
+        "endChar": 71
+      },
+      "revId": "e6098805727b7eda14db50fdb03f42c55fa84339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
