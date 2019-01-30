@@ -16,6 +16,8 @@
 
 package android.net.http;
 
+import android.annotation.SystemApi;
+import android.annotation.TestApi;
 import android.annotation.UnsupportedAppUsage;
 import android.content.Context;
 import android.os.Bundle;
@@ -458,7 +460,8 @@ public class SslCertificate {
      *
      * @hide Used by Browser and Settings
      */
-    @UnsupportedAppUsage
+    @SystemApi
+    @TestApi
     public View inflateCertificateView(Context context) {
         LayoutInflater factory = LayoutInflater.from(context);
 

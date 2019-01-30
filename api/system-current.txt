@@ -3313,6 +3313,14 @@ package android.net.captiveportal {
 
 }
 
+package android.net.http {
+
+  public class SslCertificate {
+    method public android.view.View inflateCertificateView(android.content.Context);
+  }
+
+}
+
 package android.net.metrics {
 
   public final class ApfProgramEvent implements android.net.metrics.IpConnectivityLog.Event {
