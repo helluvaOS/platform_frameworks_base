@@ -190,6 +190,30 @@
       "revId": "6828b0f191e49859345d81694282e1dcda599462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "500ed998_330e6133",
+        "filename": "packages/SettingsLib/common.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2019-02-01T21:30:17Z",
+      "side": 1,
+      "message": "\u003e This CL just enables static overlay (not \"RRO\") targeting com.android.settingslib when SettingsLib is used as static library.\nOh if this is a static overlay by which the resource values are overriden at build time, then this not realted to static Runtime Resource Overlays.\n\n\u003e Do you mean that you can accept the proposal to enable overlay targeting com.android.settingslib by \"RRO\"?\nYes, that is what I meant but that doesn\u0027t sound like what you want.",
+      "parentUuid": "6a863970_4cebf42a",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 12
+      },
+      "revId": "6828b0f191e49859345d81694282e1dcda599462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
