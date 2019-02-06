@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "650f9218_31a0531c",
+        "filename": "telephony/java/android/telephony/ims/RcsOutgoingMessageCreationParams.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-02-06T23:01:34Z",
+      "side": 1,
+      "message": "This is just to make RcsMessageCreationParams Parcelable?",
+      "revId": "c5d4fc23916006b579dc683f71e84b7f9ea2ca3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
