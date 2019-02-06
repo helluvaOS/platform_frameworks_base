@@ -16,6 +16,24 @@
       "revId": "c5d4fc23916006b579dc683f71e84b7f9ea2ca3f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f8aa68_011e7191",
+        "filename": "telephony/java/android/telephony/ims/RcsOutgoingMessageCreationParams.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1318036
+      },
+      "writtenOn": "2019-02-06T23:35:42Z",
+      "side": 1,
+      "message": "Previously IncomingMessageParams extended MessageParams and both were parcelable. Apparently Android doesn\u0027t like that and wants Parcelables to be final. This class is here just because of that. Now we have Incoming and Outgoing extend a base non-parcelable class, and only these two are parcelable.\n\nAlternative would be to remove the inheritence and copy paste the code over and have 2 classes instead of 3. However I\u0027d rather not have copy pasted code. Thanks!",
+      "parentUuid": "650f9218_31a0531c",
+      "revId": "c5d4fc23916006b579dc683f71e84b7f9ea2ca3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
