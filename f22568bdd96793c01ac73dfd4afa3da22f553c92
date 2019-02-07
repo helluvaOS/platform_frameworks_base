@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20be875d_6c98427d",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10192,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-02-07T20:00:13Z",
+      "side": 1,
+      "message": "lower case",
+      "range": {
+        "startLine": 10192,
+        "startChar": 32,
+        "endLine": 10192,
+        "endChar": 39
+      },
+      "revId": "f22568bdd96793c01ac73dfd4afa3da22f553c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbb1bc42_c848129f",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10201,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-02-07T20:00:13Z",
+      "side": 1,
+      "message": "Should we add MSIM support by passing slot index down? That will be consistent with most of the other TM APIs.",
+      "range": {
+        "startLine": 10201,
+        "startChar": 16,
+        "endLine": 10201,
+        "endChar": 60
+      },
+      "revId": "f22568bdd96793c01ac73dfd4afa3da22f553c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd7261d_6b1a8ac8",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10202,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-02-07T20:00:13Z",
+      "side": 1,
+      "message": "version or versions? Sounds like version is better.",
+      "range": {
+        "startLine": 10202,
+        "startChar": 20,
+        "endLine": 10202,
+        "endChar": 27
+      },
+      "revId": "f22568bdd96793c01ac73dfd4afa3da22f553c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
