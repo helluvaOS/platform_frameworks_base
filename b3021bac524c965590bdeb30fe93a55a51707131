@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a3e7ab6_8717539b",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10191,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-02-07T07:28:44Z",
+      "side": 1,
+      "message": "it\u0027s very painful to upgrade from 1.0 to 2.0. I think it\u0027s very possible we\u0027ll have 1.10, 1.11, etc...how about pair?",
+      "range": {
+        "startLine": 10191,
+        "startChar": 35,
+        "endLine": 10191,
+        "endChar": 69
+      },
+      "revId": "b3021bac524c965590bdeb30fe93a55a51707131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
