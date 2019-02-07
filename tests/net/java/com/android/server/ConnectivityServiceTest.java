@@ -183,6 +183,8 @@ import org.mockito.stubbing.Answer;
 
 import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -502,11 +504,7 @@ public class ConnectivityServiceTest {
 
                 @Override
                 public void startSocketKeepalive(Message msg) {
-                    int slot = msg.arg1;
-                    if (mExpectedKeepaliveSlot != null) {
-                        assertEquals((int) mExpectedKeepaliveSlot, slot);
-                    }
-                    onSocketKeepaliveEvent(slot, mStartKeepaliveError);
+                    sendKeepaliveSuccessCallback(msg, mStartKeepaliveError);
                 }
 
                 @Override
@@ -523,6 +521,14 @@ public class ConnectivityServiceTest {
                 @Override
                 protected void preventAutomaticReconnect() {
                     mPreventReconnectReceived.open();
+                }
+
+                private void sendKeepaliveSuccessCallback(Message msg, int reason) {
+                    int slot = msg.arg1;
+                    if (mExpectedKeepaliveSlot != null) {
+                        assertEquals((int) mExpectedKeepaliveSlot, slot);
+                    }
+                    onSocketKeepaliveEvent(slot, reason);
                 }
             };
 
@@ -3937,6 +3943,65 @@ public class ConnectivityServiceTest {
         testSocket2.close();
 
         mWiFiNetworkAgent.disconnect();
+    }
+
+    @Test
+    public void testTcpSocketKeepalives() throws Exception {
+        final ExecutorService executor = Executors.newSingleThreadExecutor();
+        final int srcPort = 12345;
+        final int srcPortV6 = 23456;
+        final InetAddress myIPv4 = InetAddress.getByName("127.0.0.1");
+        final InetAddress notMyIPv4 = InetAddress.getByName("192.0.2.35");
+        final InetAddress myIPv6 = InetAddress.getByName("::1");
+
+        final int validKaInterval = 15;
+        final int invalidKaInterval = 9;
+
+        LinkProperties lp = new LinkProperties();
+        lp.setInterfaceName("wlan12");
+        lp.addLinkAddress(new LinkAddress(myIPv6, 64));
+        lp.addLinkAddress(new LinkAddress(myIPv4, 25));
+        lp.addRoute(new RouteInfo(InetAddress.getByName("fe80::1234")));
+        lp.addRoute(new RouteInfo(InetAddress.getByName("127.0.0.254")));
+
+        Network notMyNet = new Network(61234);
+        Network myNet = connectKeepaliveNetwork(lp);
+
+        final Socket testSocket = new Socket();
+        final Socket testSocketV6 = new Socket();
+
+        TestSocketKeepaliveCallback callback = new TestSocketKeepaliveCallback();
+        SocketKeepalive ka;
+
+        // Attempt to start Tcp keepalives with invalid parameters and check for errors.
+        // Invalid network.
+        ka = mCm.createSocketKeepalive(notMyNet, testSocket, executor, callback);
+        ka.start(validKaInterval);
+        callback.expectError(SocketKeepalive.ERROR_INVALID_NETWORK);
+
+        // Invalid Socket (socket is not bound).
+        ka = mCm.createSocketKeepalive(myNet, testSocket, executor, callback);
+        ka.start(validKaInterval);
+        callback.expectError(SocketKeepalive.ERROR_INVALID_SOCKET);
+
+        // Invalid Socket (socket is bound with IPv4 address).
+        testSocket.bind(new InetSocketAddress(myIPv4, srcPort));
+        ka = mCm.createSocketKeepalive(myNet, testSocket, executor, callback);
+        ka.start(validKaInterval);
+        callback.expectError(SocketKeepalive.ERROR_INVALID_SOCKET);
+
+        // Invalid Socket (socket is bound with IPv6 address).
+        testSocketV6.bind(new InetSocketAddress(myIPv6, srcPortV6));
+        ka = mCm.createSocketKeepalive(myNet, testSocketV6, executor, callback);
+        ka.start(validKaInterval);
+        callback.expectError(SocketKeepalive.ERROR_INVALID_SOCKET);
+
+        // move more connetcted socket tests to CTS due to the ConnectivityService permission.
+
+        testSocket.close();
+        testSocketV6.close();
+
+        executor.shutdown();
     }
 
     @Test
