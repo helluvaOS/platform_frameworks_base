@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6cb8faa8_ab9b4d18",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10192,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-02-07T20:09:54Z",
+      "side": 1,
+      "message": "If I lowercase \"Version\" then I should lower case \"Major\" (since it\u0027s either a title or not a title). Will lowercase both.",
+      "parentUuid": "20be875d_6c98427d",
+      "range": {
+        "startLine": 10192,
+        "startChar": 32,
+        "endLine": 10192,
+        "endChar": 39
+      },
+      "revId": "f22568bdd96793c01ac73dfd4afa3da22f553c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbb1bc42_c848129f",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-07T20:00:13Z",
       "side": 1,
       "message": "Should we add MSIM support by passing slot index down? That will be consistent with most of the other TM APIs.",
+      "range": {
+        "startLine": 10201,
+        "startChar": 16,
+        "endLine": 10201,
+        "endChar": 60
+      },
+      "revId": "f22568bdd96793c01ac73dfd4afa3da22f553c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f680eb04_4fd4223f",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10201,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-02-07T20:09:54Z",
+      "side": 1,
+      "message": "We don\u0027t support multiple HAL versions on a device since we rely on the IRadio matching the RadioConfig (of which there is only one). So we should explicitly *not* do that. If anything, we probably ought to put in some checks that fail loudly if the versions are mismatched.",
+      "parentUuid": "dbb1bc42_c848129f",
       "range": {
         "startLine": 10201,
         "startChar": 16,
@@ -68,6 +116,30 @@
       "revId": "f22568bdd96793c01ac73dfd4afa3da22f553c92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb102d84_6ba1e161",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 10202,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-02-07T20:09:54Z",
+      "side": 1,
+      "message": "I have no idea how this isn\u0027t generating a compiler error and I\u0027 m scared.",
+      "parentUuid": "5cd7261d_6b1a8ac8",
+      "range": {
+        "startLine": 10202,
+        "startChar": 20,
+        "endLine": 10202,
+        "endChar": 27
+      },
+      "revId": "f22568bdd96793c01ac73dfd4afa3da22f553c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
