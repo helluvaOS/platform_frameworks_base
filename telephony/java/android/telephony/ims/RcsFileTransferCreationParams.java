@@ -16,8 +16,8 @@
 package android.telephony.ims;
 
 import android.annotation.CheckResult;
-import android.net.Uri;
 import android.os.Parcel;
+import android.os.ParcelFileDescriptor;
 import android.os.Parcelable;
 
 /**
@@ -27,14 +27,14 @@ import android.os.Parcelable;
  */
 public final class RcsFileTransferCreationParams implements Parcelable {
     private String mRcsFileTransferSessionId;
-    private Uri mContentUri;
+    private ParcelFileDescriptor mFileDescriptor;
     private String mContentMimeType;
     private long mFileSize;
     private long mTransferOffset;
     private int mWidth;
     private int mHeight;
     private long mMediaDuration;
-    private Uri mPreviewUri;
+    private ParcelFileDescriptor mPreviewFileDescriptor;
     private String mPreviewMimeType;
     private @RcsFileTransferPart.RcsFileTransferStatus int mFileTransferStatus;
 
@@ -47,10 +47,11 @@ public final class RcsFileTransferCreationParams implements Parcelable {
     }
 
     /**
-     * @return Returns the URI for the content of the {@link RcsFileTransferPart} to be created
+     * @return Returns the {@link ParcelFileDescriptor} for the content of the
+     * {@link RcsFileTransferPart} to be created
      */
-    public Uri getContentUri() {
-        return mContentUri;
+    public ParcelFileDescriptor getFileDescriptor() {
+        return mFileDescriptor;
     }
 
     /**
@@ -101,11 +102,11 @@ public final class RcsFileTransferCreationParams implements Parcelable {
     }
 
     /**
-     * @return Returns the URI of the preview of the content of the {@link RcsFileTransferPart} to
-     * be created. This should only be used for multi-media files.
+     * @return Returns the {@link ParcelFileDescriptor} of the preview of the content of the
+     * {@link RcsFileTransferPart} to be created. This should only be used for multi-media files.
      */
-    public Uri getPreviewUri() {
-        return mPreviewUri;
+    public ParcelFileDescriptor getPreviewFileDescriptor() {
+        return mPreviewFileDescriptor;
     }
 
     /**
@@ -128,14 +129,14 @@ public final class RcsFileTransferCreationParams implements Parcelable {
      */
     RcsFileTransferCreationParams(Builder builder) {
         mRcsFileTransferSessionId = builder.mRcsFileTransferSessionId;
-        mContentUri = builder.mContentUri;
+        mFileDescriptor = builder.mFileDescriptor;
         mContentMimeType = builder.mContentMimeType;
         mFileSize = builder.mFileSize;
         mTransferOffset = builder.mTransferOffset;
         mWidth = builder.mWidth;
         mHeight = builder.mHeight;
         mMediaDuration = builder.mLength;
-        mPreviewUri = builder.mPreviewUri;
+        mPreviewFileDescriptor = builder.mPreviewFileDescriptor;
         mPreviewMimeType = builder.mPreviewMimeType;
         mFileTransferStatus = builder.mFileTransferStatus;
     }
@@ -145,14 +146,14 @@ public final class RcsFileTransferCreationParams implements Parcelable {
      */
     public class Builder {
         private String mRcsFileTransferSessionId;
-        private Uri mContentUri;
+        private ParcelFileDescriptor mFileDescriptor;
         private String mContentMimeType;
         private long mFileSize;
         private long mTransferOffset;
         private int mWidth;
         private int mHeight;
         private long mLength;
-        private Uri mPreviewUri;
+        private ParcelFileDescriptor mPreviewFileDescriptor;
         private String mPreviewMimeType;
         private @RcsFileTransferPart.RcsFileTransferStatus int mFileTransferStatus;
 
@@ -172,12 +173,13 @@ public final class RcsFileTransferCreationParams implements Parcelable {
         /**
          * Sets the URI for the content of the {@link RcsFileTransferPart} to be created
          *
-         * @param contentUri The URI for the file
+         * @param parcelFileDescriptor The {@link ParcelFileDescriptor} that refers to the file
+         *                             transfer.
          * @return The same instance of {@link Builder} to chain methods
          */
         @CheckResult
-        public Builder setContentUri(Uri contentUri) {
-            mContentUri = contentUri;
+        public Builder setFileDescriptor(ParcelFileDescriptor parcelFileDescriptor) {
+            mFileDescriptor = parcelFileDescriptor;
             return this;
         }
 
@@ -262,12 +264,13 @@ public final class RcsFileTransferCreationParams implements Parcelable {
          * Sets the URI of the preview of the content of the {@link RcsFileTransferPart} to be
          * created. This should only be used for multi-media files.
          *
-         * @param previewUri The URI of the preview of the file transfer
+         * @param previewParcelFileDescriptor The {@link ParcelFileDescriptor} that refers to the
+         *                                    preview of the file transfer.
          * @return The same instance of {@link Builder} to chain methods
          */
         @CheckResult
-        public Builder setPreviewUri(Uri previewUri) {
-            mPreviewUri = previewUri;
+        public Builder setPreviewFileDescriptor(ParcelFileDescriptor previewParcelFileDescriptor) {
+            mPreviewFileDescriptor = previewParcelFileDescriptor;
             return this;
         }
 
@@ -311,14 +314,14 @@ public final class RcsFileTransferCreationParams implements Parcelable {
 
     private RcsFileTransferCreationParams(Parcel in) {
         mRcsFileTransferSessionId = in.readString();
-        mContentUri = in.readParcelable(Uri.class.getClassLoader());
+        mFileDescriptor = in.readFileDescriptor();
         mContentMimeType = in.readString();
         mFileSize = in.readLong();
         mTransferOffset = in.readLong();
         mWidth = in.readInt();
         mHeight = in.readInt();
         mMediaDuration = in.readLong();
-        mPreviewUri = in.readParcelable(Uri.class.getClassLoader());
+        mPreviewFileDescriptor = in.readFileDescriptor();
         mPreviewMimeType = in.readString();
         mFileTransferStatus = in.readInt();
     }
@@ -344,14 +347,14 @@ public final class RcsFileTransferCreationParams implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(mRcsFileTransferSessionId);
-        dest.writeParcelable(mContentUri, flags);
+        dest.writeParcelable(mFileDescriptor, flags);
         dest.writeString(mContentMimeType);
         dest.writeLong(mFileSize);
         dest.writeLong(mTransferOffset);
         dest.writeInt(mWidth);
         dest.writeInt(mHeight);
         dest.writeLong(mMediaDuration);
-        dest.writeParcelable(mPreviewUri, flags);
+        dest.writeParcelable(mPreviewFileDescriptor, flags);
         dest.writeString(mPreviewMimeType);
         dest.writeInt(mFileTransferStatus);
     }
