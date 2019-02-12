@@ -22,6 +22,30 @@
       "revId": "8a99661282dbda439b7e927e68778bfd996f058b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c15dd6a8_651f8d36",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2019-02-12T13:05:29Z",
+      "side": 0,
+      "message": "Extracted into its own commit.",
+      "parentUuid": "a3b9f304_ee064a87",
+      "range": {
+        "startLine": 1113,
+        "startChar": 0,
+        "endLine": 1157,
+        "endChar": 69
+      },
+      "revId": "8a99661282dbda439b7e927e68778bfd996f058b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
