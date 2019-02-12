@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0749471_be789b02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-12T10:37:59Z",
+      "side": 1,
+      "message": "I think it deserve a standalone number.\nwould you please re-number it to KA13 to match the doc?\nhttps://docs.google.com/document/d/17pTIsVpIp9M9dKmHnS0_O3g8-YspvIQy_NClC22L2Rc/edit?pli\u003d1#heading\u003dh.iuz53no0qfzq",
+      "revId": "e1c7e59441aedca3d8814c4b5fa11c8222b6e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84247e0c_6306dbae",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-12T10:37:59Z",
+      "side": 1,
+      "message": "per offline sync, please move it to CTS since we cannot test connected socket in unit test.",
+      "revId": "e1c7e59441aedca3d8814c4b5fa11c8222b6e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
