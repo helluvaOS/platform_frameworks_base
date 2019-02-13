@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "36e0f92c_613683af",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-13T01:55:15Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b0749471_be789b02",
+      "revId": "e1c7e59441aedca3d8814c4b5fa11c8222b6e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84247e0c_6306dbae",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e1c7e59441aedca3d8814c4b5fa11c8222b6e9b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "253e2e2a_80f938a3",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-13T01:55:15Z",
+      "side": 1,
+      "message": "OK. Removed.",
+      "parentUuid": "84247e0c_6306dbae",
+      "revId": "e1c7e59441aedca3d8814c4b5fa11c8222b6e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
