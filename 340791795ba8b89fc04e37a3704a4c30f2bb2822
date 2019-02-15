@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86f83f3d_1aa9aa34",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-15T12:53:54Z",
+      "side": 1,
+      "message": "The refactoring looks redundant to me.\nAre you fixing something I missed?",
+      "range": {
+        "startLine": 507,
+        "startChar": 20,
+        "endLine": 507,
+        "endChar": 48
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b88dfc7_fd73c721",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-15T12:53:54Z",
+      "side": 1,
+      "message": "It looks like this is unused.",
+      "range": {
+        "startLine": 3958,
+        "startChar": 26,
+        "endLine": 3958,
+        "endChar": 35
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04764839_75fef00d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3964,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-15T12:53:54Z",
+      "side": 1,
+      "message": "final?\nalso for variables below",
+      "range": {
+        "startLine": 3964,
+        "startChar": 8,
+        "endLine": 3964,
+        "endChar": 22
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae2d418_d10876e1",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-15T12:53:54Z",
+      "side": 1,
+      "message": "Is it more consistent if we use testSocketV4?",
+      "range": {
+        "startLine": 3974,
+        "startChar": 21,
+        "endLine": 3974,
+        "endChar": 31
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "398d3c87_3485b27f",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3992,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-15T12:53:54Z",
+      "side": 1,
+      "message": "I\u0027ll suggest to move the bind function calls above,\nso any test case that use this variable knows it is bound and can use it directly.",
+      "range": {
+        "startLine": 3992,
+        "startChar": 8,
+        "endLine": 3992,
+        "endChar": 18
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6999dce8_919fbc93",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-15T12:53:54Z",
+      "side": 1,
+      "message": "It looks like a undeleted TODO, right?",
+      "range": {
+        "startLine": 4003,
+        "startChar": 11,
+        "endLine": 4003,
+        "endChar": 94
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
