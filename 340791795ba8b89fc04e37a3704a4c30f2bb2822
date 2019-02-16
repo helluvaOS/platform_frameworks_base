@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ff5d4a42_15e37492",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-16T08:54:19Z",
+      "side": 1,
+      "message": "Oops, removed. Thanks.",
+      "parentUuid": "2b88dfc7_fd73c721",
+      "range": {
+        "startLine": 3958,
+        "startChar": 26,
+        "endLine": 3958,
+        "endChar": 35
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "04764839_75fef00d",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -68,6 +92,30 @@
       "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2eff7b5_4fa94ac5",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3964,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-16T08:54:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "04764839_75fef00d",
+      "range": {
+        "startLine": 3964,
+        "startChar": 8,
+        "endLine": 3964,
+        "endChar": 22
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "2a1072a6_22ed4d4d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-16T08:54:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3ae2d418_d10876e1",
+      "range": {
+        "startLine": 3974,
+        "startChar": 21,
+        "endLine": 3974,
+        "endChar": 31
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "398d3c87_3485b27f",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "de069b37_c5c41293",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 3992,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-16T08:54:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "398d3c87_3485b27f",
+      "range": {
+        "startLine": 3992,
+        "startChar": 8,
+        "endLine": 3992,
+        "endChar": 18
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6999dce8_919fbc93",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -137,6 +233,30 @@
       "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc82dda_b1a2fdad",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-16T08:54:19Z",
+      "side": 1,
+      "message": "Actually I intend to add comments here to let other developers know there is a bunch of tests related to connected socket in CTS. :) but looks a little redundant. Removed.",
+      "parentUuid": "6999dce8_919fbc93",
+      "range": {
+        "startLine": 4003,
+        "startChar": 11,
+        "endLine": 4003,
+        "endChar": 94
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
