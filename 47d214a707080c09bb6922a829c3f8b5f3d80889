@@ -22,6 +22,30 @@
       "revId": "47d214a707080c09bb6922a829c3f8b5f3d80889",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659a192c_60276f33",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4001,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-18T13:05:32Z",
+      "side": 1,
+      "message": "Oops, I moved the bind function to the top...:) Updated. Thanks!",
+      "parentUuid": "8c12eb16_00f941ab",
+      "range": {
+        "startLine": 3998,
+        "startChar": 0,
+        "endLine": 4001,
+        "endChar": 67
+      },
+      "revId": "47d214a707080c09bb6922a829c3f8b5f3d80889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

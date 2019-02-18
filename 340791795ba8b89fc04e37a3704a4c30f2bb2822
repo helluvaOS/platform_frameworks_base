@@ -305,6 +305,30 @@
       "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b99b7cc_d7780fec",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-18T13:05:32Z",
+      "side": 1,
+      "message": "ok, updated.",
+      "parentUuid": "9303bdec_aa38f8e5",
+      "range": {
+        "startLine": 4003,
+        "startChar": 11,
+        "endLine": 4003,
+        "endChar": 94
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
