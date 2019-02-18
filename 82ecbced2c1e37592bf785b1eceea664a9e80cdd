@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "210925ac_9f86f9d4",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4018,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-18T13:37:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 4018,
+        "startChar": 40,
+        "endLine": 4018,
+        "endChar": 45
+      },
+      "revId": "82ecbced2c1e37592bf785b1eceea664a9e80cdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
