@@ -281,6 +281,30 @@
       "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9303bdec_aa38f8e5",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4003,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-02-18T02:18:08Z",
+      "side": 1,
+      "message": "Ok I see your point.\nThen if we add a comment say that people should not add tests for started keepalive here due to xyz problem in detail, is it better?",
+      "parentUuid": "acc82dda_b1a2fdad",
+      "range": {
+        "startLine": 4003,
+        "startChar": 11,
+        "endLine": 4003,
+        "endChar": 94
+      },
+      "revId": "340791795ba8b89fc04e37a3704a4c30f2bb2822",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
