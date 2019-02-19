@@ -22,6 +22,30 @@
       "revId": "0ebabebd82348348ca49baa698ac794dbf1f2b5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc46defe_aa8d815c",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-02-19T11:50:20Z",
+      "side": 1,
+      "message": "Removed. Done",
+      "parentUuid": "7864d639_7d93d254",
+      "range": {
+        "startLine": 4015,
+        "startChar": 0,
+        "endLine": 4019,
+        "endChar": 66
+      },
+      "revId": "0ebabebd82348348ca49baa698ac794dbf1f2b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
