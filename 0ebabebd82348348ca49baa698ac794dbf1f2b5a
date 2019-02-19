@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7864d639_7d93d254",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-02-19T04:09:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure this should be written here, since it\u0027s a test organization comment (also tests are not necessarily run with atest).\nNo need to respin the CL just for that although I think TH is failing now",
+      "range": {
+        "startLine": 4015,
+        "startChar": 0,
+        "endLine": 4019,
+        "endChar": 66
+      },
+      "revId": "0ebabebd82348348ca49baa698ac794dbf1f2b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
