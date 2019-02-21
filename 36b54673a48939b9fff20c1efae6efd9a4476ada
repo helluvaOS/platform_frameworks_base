@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f878c56c_ccd4345c",
+        "filename": "core/java/android/net/NetworkStack.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-02-21T07:52:51Z",
+      "side": 1,
+      "message": "Class\u003c?\u003e and say in comment that you can\u0027t actually use this class because it is not accessible here at compile time in all configurations.\n\nAlso a comment on this method to explain what it does would help.",
+      "range": {
+        "startLine": 170,
+        "startChar": 66,
+        "endLine": 170,
+        "endChar": 67
+      },
+      "revId": "36b54673a48939b9fff20c1efae6efd9a4476ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee85ef1c_13abd1c4",
+        "filename": "packages/NetworkStack/src/com/android/server/NetworkStackService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-02-21T07:52:51Z",
+      "side": 1,
+      "message": "inSameProcess maybe ?",
+      "range": {
+        "startLine": 73,
+        "startChar": 79,
+        "endLine": 73,
+        "endChar": 88
+      },
+      "revId": "36b54673a48939b9fff20c1efae6efd9a4476ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "889133c4_b0aa85ff",
+        "filename": "packages/NetworkStack/src/com/android/server/NetworkStackService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-02-21T07:52:51Z",
+      "side": 1,
+      "message": "Move this to below onBind just to keep the makeConnector family of functions grouped.",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 70
+      },
+      "revId": "36b54673a48939b9fff20c1efae6efd9a4476ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "894b8688_73eb0b8e",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-02-21T07:52:51Z",
+      "side": 1,
+      "message": "While I think this is fine as is, you could also remove this and use Consumer\u003cT\u003e in l.427.\nThe only difference between this and Consumer\u003cT\u003e is that this checks for the bounds of the type, and they are already checked at the call site.",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 0
+      },
+      "revId": "36b54673a48939b9fff20c1efae6efd9a4476ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b5937568_dfc305b7",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-02-21T07:52:51Z",
+      "side": 1,
+      "message": "Ideally, I think the cleaner design would be to factor out the current code and register it as a regular observer. But considering the code it contains, it\u0027s probably not worth bothering.",
+      "range": {
+        "startLine": 757,
+        "startChar": 0,
+        "endLine": 765,
+        "endChar": 9
+      },
+      "revId": "36b54673a48939b9fff20c1efae6efd9a4476ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
