@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8e4edea6_a9d62846",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6122,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2019-02-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eab0c78_a2a73bc8",
+      "revId": "13fd5e052a9fe3390e0060e0e9f1811d5481b14a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c2d26d3_d2dcd700",
         "filename": "api/system-current.txt",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "13fd5e052a9fe3390e0060e0e9f1811d5481b14a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9879326b_32bf2f35",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6142,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2019-02-28T22:16:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c2d26d3_d2dcd700",
+      "range": {
+        "startLine": 6142,
+        "startChar": 10,
+        "endLine": 6142,
+        "endChar": 11
+      },
+      "revId": "13fd5e052a9fe3390e0060e0e9f1811d5481b14a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
