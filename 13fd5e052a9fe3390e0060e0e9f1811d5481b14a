@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eab0c78_a2a73bc8",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6122,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-02-28T21:21:57Z",
+      "side": 1,
+      "message": "You can ignore this one per Jeff\u0027s comments on the bug.",
+      "revId": "13fd5e052a9fe3390e0060e0e9f1811d5481b14a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2d26d3_d2dcd700",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6142,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-02-28T21:21:57Z",
+      "side": 1,
+      "message": "You can ignore this one per Jeff\u0027s comments on the bug.",
+      "range": {
+        "startLine": 6142,
+        "startChar": 10,
+        "endLine": 6142,
+        "endChar": 11
+      },
+      "revId": "13fd5e052a9fe3390e0060e0e9f1811d5481b14a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
