@@ -5,4 +5,10 @@
 #
 base=/system
 export CLASSPATH=$base/framework/hid.jar
+
+# Preload dependencies that aren't listed in
+# system/core/rootdir/etc/public.libraries.android.txt, since they cannot be
+# loaded through the Java classloader.
+export LD_PRELOAD=libnativehelper.so
+
 exec app_process $base/bin com.android.commands.hid.Hid "$@"
