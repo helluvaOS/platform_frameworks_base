@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a339683_d70fd1ca",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-04T04:38:29Z",
+      "side": 1,
+      "message": "Suggest doing the same thing as for NattKeepalive : make a helper function that takes the executor, and test with both a newSingleThreadExecutor and with an inline executor.",
+      "range": {
+        "startLine": 3968,
+        "startChar": 8,
+        "endLine": 3968,
+        "endChar": 77
+      },
+      "revId": "48f60ef746ef902be712797bdc11d9dac3f28282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9630ab90_550ce43d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 4027,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-04T04:38:29Z",
+      "side": 1,
+      "message": "This test is great for testing error conditions ; do we test somewhere the case where it works (to the extent that it\u0027s possible, like we do for NattKeepalive) ?",
+      "range": {
+        "startLine": 4027,
+        "startChar": 4,
+        "endLine": 4027,
+        "endChar": 5
+      },
+      "revId": "48f60ef746ef902be712797bdc11d9dac3f28282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
