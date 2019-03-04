@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "02ad557d_7e4d54da",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-04T21:45:43Z",
+      "side": 1,
+      "message": "As discussed offline this should work.",
+      "parentUuid": "20fb962a_e3c59de9",
+      "range": {
+        "startLine": 316,
+        "startChar": 1,
+        "endLine": 316,
+        "endChar": 16
+      },
+      "revId": "601f5d79641d31e427ce9692355ecf676acf5857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c5e8491_78ef9a58",
         "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "601f5d79641d31e427ce9692355ecf676acf5857",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e16f09_60fcb930",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-04T21:45:43Z",
+      "side": 1,
+      "message": "As discussed offline this should work.",
+      "parentUuid": "8c5e8491_78ef9a58",
+      "range": {
+        "startLine": 590,
+        "startChar": 7,
+        "endLine": 590,
+        "endChar": 20
+      },
+      "revId": "601f5d79641d31e427ce9692355ecf676acf5857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c91388a8_f1d56776",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-04T21:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206e7adb_e056733a",
+      "range": {
+        "startLine": 603,
+        "startChar": 8,
+        "endLine": 603,
+        "endChar": 10
+      },
+      "revId": "601f5d79641d31e427ce9692355ecf676acf5857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639c5dcb_c8871589",
         "filename": "telephony/java/android/telephony/data/DataService.java",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "601f5d79641d31e427ce9692355ecf676acf5857",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c7f773_33a582c4",
+        "filename": "telephony/java/android/telephony/data/DataService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-04T21:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "639c5dcb_c8871589",
+      "range": {
+        "startLine": 460,
+        "startChar": 72,
+        "endLine": 460,
+        "endChar": 78
+      },
+      "revId": "601f5d79641d31e427ce9692355ecf676acf5857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
