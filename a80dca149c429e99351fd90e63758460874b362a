@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1532a59d_06d4d1ac",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-03-05T17:15:33Z",
+      "side": 1,
+      "message": "These methods should have an @NonNull annotation for the return.\npublic @NonNull Builder setDomain(@Domain int domain) {",
+      "range": {
+        "startLine": 608,
+        "startChar": 8,
+        "endLine": 608,
+        "endChar": 54
+      },
+      "revId": "a80dca149c429e99351fd90e63758460874b362a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11326ea2_dfc87af9",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-03-05T17:15:33Z",
+      "side": 1,
+      "message": "Should probably be a @NonNull Map or List or Integer.",
+      "range": {
+        "startLine": 707,
+        "startChar": 43,
+        "endLine": 707,
+        "endChar": 82
+      },
+      "revId": "a80dca149c429e99351fd90e63758460874b362a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47232e43_dfa982b1",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-03-05T17:15:33Z",
+      "side": 1,
+      "message": "Should the parameter be @NonNull?",
+      "revId": "a80dca149c429e99351fd90e63758460874b362a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
