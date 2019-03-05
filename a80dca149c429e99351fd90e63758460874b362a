@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "10d8de05_5aed9507",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-05T18:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1532a59d_06d4d1ac",
+      "range": {
+        "startLine": 608,
+        "startChar": 8,
+        "endLine": 608,
+        "endChar": 54
+      },
+      "revId": "a80dca149c429e99351fd90e63758460874b362a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11326ea2_dfc87af9",
         "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "96fa0135_4aa4e045",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-05T18:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11326ea2_dfc87af9",
+      "range": {
+        "startLine": 707,
+        "startChar": 43,
+        "endLine": 707,
+        "endChar": 82
+      },
+      "revId": "a80dca149c429e99351fd90e63758460874b362a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "47232e43_dfa982b1",
         "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
         "patchSetId": 3
@@ -62,6 +110,24 @@
       "revId": "a80dca149c429e99351fd90e63758460874b362a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8177780f_b4ffe167",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-05T18:38:46Z",
+      "side": 1,
+      "message": "I think it\u0027s @Nullable",
+      "parentUuid": "47232e43_dfa982b1",
+      "revId": "a80dca149c429e99351fd90e63758460874b362a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
