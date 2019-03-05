@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2dbb5aa_7e0b16bd",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 3968,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-03-05T02:48:08Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7a339683_d70fd1ca",
+      "range": {
+        "startLine": 3968,
+        "startChar": 8,
+        "endLine": 3968,
+        "endChar": 77
+      },
+      "revId": "48f60ef746ef902be712797bdc11d9dac3f28282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9630ab90_550ce43d",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "48f60ef746ef902be712797bdc11d9dac3f28282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03847d9f_4ac1671c",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 4027,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-03-05T02:48:08Z",
+      "side": 1,
+      "message": "yes, since mocked ConnectivityService lacks CAP_NET_ADMIN permission, fail to call TcpKeepaliveController#switchToRepairMode. So will move more connected socket tests to CTS.",
+      "parentUuid": "9630ab90_550ce43d",
+      "range": {
+        "startLine": 4027,
+        "startChar": 4,
+        "endLine": 4027,
+        "endChar": 5
+      },
+      "revId": "48f60ef746ef902be712797bdc11d9dac3f28282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
