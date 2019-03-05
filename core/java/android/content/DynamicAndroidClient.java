@@ -320,7 +320,7 @@ public class DynamicAndroidClient {
      * @param systemUrl A network URL or a file URL to system image.
      * @param systemSize size of system image.
      */
-    public void start(String systemUrl, long systemSize) {
+    public void start(@NonNull String systemUrl, long systemSize) {
         start(systemUrl, systemSize, DEFAULT_USERDATA_SIZE);
     }
 
@@ -331,7 +331,7 @@ public class DynamicAndroidClient {
      * @param systemSize size of system image.
      * @param userdataSize bytes reserved for userdata.
      */
-    public void start(String systemUrl, long systemSize, long userdataSize) {
+    public void start(@NonNull String systemUrl, long systemSize, long userdataSize) {
         Intent intent = new Intent();
 
         intent.setClassName("com.android.dynandroid",
