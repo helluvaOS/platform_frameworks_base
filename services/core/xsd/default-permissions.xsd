@@ -20,18 +20,26 @@
            xmlns:xs="http://www.w3.org/2001/XMLSchema">
     <xs:element name="exceptions">
         <xs:complexType>
-            <xs:sequence>
-                <xs:element name="exception" type="exception" maxOccurs="unbounded"/>
-            </xs:sequence>
+            <xs:choice>
+                <xs:element name="exception" type="exception_sha" maxOccurs="unbounded"/>
+                <xs:element name="exception" type="exception_brand" maxOccurs="unbounded"/>
+            </xs:choice>
         </xs:complexType>
     </xs:element>
-    <xs:complexType name="exception">
+    <xs:complexType name="exception_sha">
+        <xs:sequence>
+            <xs:element name="permission" type="permission"/>
+        </xs:sequence>
+        <xs:attribute name="package" type="xs:string"/>
+        <xs:attribute name="sha256-cert-digest" type="xs:string" use="required"/>
+    </xs:complexType>
+    <xs:complexType name="exception_brand">
         <xs:sequence>
             <xs:element name="permission" type="permission"/>
         </xs:sequence>
         <xs:attribute name="package" type="xs:string"/>
         <xs:attribute name="sha256-cert-digest" type="xs:string"/>
-        <xs:attribute name="brand" type="xs:string"/>
+        <xs:attribute name="brand" type="xs:string" use="required"/>
     </xs:complexType>
     <xs:complexType name="permission">
         <xs:attribute name="name" type="xs:string"/>

@@ -1,8 +1,8 @@
 // Signature format: 2.0
 package com.android.server.pm.permission {
 
-  public class Exception {
-    ctor public Exception();
+  public class ExceptionBrand {
+    ctor public ExceptionBrand();
     method public String getBrand();
     method public com.android.server.pm.permission.Permission getPermission();
     method public String getSha256CertDigest();
@@ -13,9 +13,20 @@ package com.android.server.pm.permission {
     method public void set_package(String);
   }
 
+  public class ExceptionSha {
+    ctor public ExceptionSha();
+    method public com.android.server.pm.permission.Permission getPermission();
+    method public String getSha256CertDigest();
+    method public String get_package();
+    method public void setPermission(com.android.server.pm.permission.Permission);
+    method public void setSha256CertDigest(String);
+    method public void set_package(String);
+  }
+
   public class Exceptions {
     ctor public Exceptions();
-    method public java.util.List<com.android.server.pm.permission.Exception> getException();
+    method public java.util.List<com.android.server.pm.permission.ExceptionSha> getException_optional();
+    method public java.util.List<com.android.server.pm.permission.ExceptionBrand> getException_optional();
   }
 
   public class Permission {
