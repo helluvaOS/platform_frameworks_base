@@ -22,6 +22,30 @@
       "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3859db1_b1a327c2",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-03-09T05:32:24Z",
+      "side": 1,
+      "message": "maybe we could keep this as it is now. If we merge these two test cases into the testSocketKeepalives_* suite, looks like we also need to define two ExeutorService or Executor variables as argument for doTest*SocketKeepalivesWithExecutor() respectively. It might looks a little mess, and cannot tell which kind of SocketKeepalives test fails from the atest FrameworksNetTests log. Thought?",
+      "parentUuid": "1fc64711_2d2a7935",
+      "range": {
+        "startLine": 3975,
+        "startChar": 16,
+        "endLine": 3975,
+        "endChar": 60
+      },
+      "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
