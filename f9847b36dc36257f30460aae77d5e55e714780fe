@@ -46,6 +46,30 @@
       "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1d64c9_4d7c94f3",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-03-11T02:40:25Z",
+      "side": 1,
+      "message": "How about keeping type of SocketKeepalive separately but merge tests for executors, \nboth of them invoke a executors generate function who takes a runnable that actually run the test.\nE.g\nTestTcpSocketKeepalives() {\n  functionA((executor) -\u003e doTestTcpSocketKeepaliveWithExecutor(executor));\n} \nfunctionA(Runnable run) {\n   run.exec(inlineExecutor);\n   run.exec(singleThreadExecutor);\n}\n\nHowever, I don\u0027t think Runnable can do this.\nBut maybe Consumer could do this:\nhttps://cs.corp.google.com/aosp-master/frameworks/base/core/java/android/net/DnsResolver.java?type\u003dcs\u0026q\u003dConsumer+file:Dns.*\u0026sq\u003dpackage:aosp-master\u0026g\u003d0\u0026l\u003d189",
+      "parentUuid": "f3859db1_b1a327c2",
+      "range": {
+        "startLine": 3975,
+        "startChar": 16,
+        "endLine": 3975,
+        "endChar": 60
+      },
+      "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
