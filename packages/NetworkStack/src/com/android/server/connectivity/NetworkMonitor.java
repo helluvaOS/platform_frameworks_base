@@ -1287,9 +1287,7 @@ public class NetworkMonitor extends StateMachine {
 
         long endTime = SystemClock.elapsedRealtime();
 
-        sendNetworkConditionsBroadcast(true /* response received */,
-                result.isPortal() /* isCaptivePortal */,
-                startTime, endTime);
+        sendNetworkConditionsBroadcast(result.isPortal() /* isCaptivePortal */, startTime, endTime);
 
         log("isCaptivePortal: isSuccessful()=" + result.isSuccessful()
                 + " isPortal()=" + result.isPortal()
@@ -1525,8 +1523,6 @@ public class NetworkMonitor extends StateMachine {
     }
 
     /**
-     * @param responseReceived whether the probes for network validation received a valid response.
-     *         If false, isCaptivePortal and responseTimestampMs are ignored
      * @param isCaptivePortal whether the probed network was found to have a captive portal.
      * @param requestTimestampMs the time the probes were sent.
      * @param responseTimestampMs the time the last probe terminated (response/timeout).
@@ -1534,7 +1530,7 @@ public class NetworkMonitor extends StateMachine {
      * along with the captive portal result.  Currently the TYPE_MOBILE broadcasts appear unused so
      * perhaps this could just be added to the WiFi transport only.
      */
-    private void sendNetworkConditionsBroadcast(boolean responseReceived, boolean isCaptivePortal,
+    private void sendNetworkConditionsBroadcast(boolean isCaptivePortal,
             long requestTimestampMs, long responseTimestampMs) {
         Intent latencyBroadcast =
                 new Intent(NetworkMonitorUtils.ACTION_NETWORK_CONDITIONS_MEASURED);
@@ -1582,17 +1578,12 @@ public class NetworkMonitor extends StateMachine {
         } else {
             return;
         }
-        latencyBroadcast.putExtra(NetworkMonitorUtils.EXTRA_RESPONSE_RECEIVED,
-                responseReceived);
+        latencyBroadcast.putExtra(NetworkMonitorUtils.EXTRA_RESPONSE_RECEIVED, true);
         latencyBroadcast.putExtra(NetworkMonitorUtils.EXTRA_REQUEST_TIMESTAMP_MS,
                 requestTimestampMs);
-
-        if (responseReceived) {
-            latencyBroadcast.putExtra(NetworkMonitorUtils.EXTRA_IS_CAPTIVE_PORTAL,
-                    isCaptivePortal);
-            latencyBroadcast.putExtra(NetworkMonitorUtils.EXTRA_RESPONSE_TIMESTAMP_MS,
+        latencyBroadcast.putExtra(NetworkMonitorUtils.EXTRA_IS_CAPTIVE_PORTAL, isCaptivePortal);
+        latencyBroadcast.putExtra(NetworkMonitorUtils.EXTRA_RESPONSE_TIMESTAMP_MS,
                     responseTimestampMs);
-        }
         mContext.sendBroadcastAsUser(latencyBroadcast, UserHandle.CURRENT,
                 NetworkMonitorUtils.PERMISSION_ACCESS_NETWORK_CONDITIONS);
     }
