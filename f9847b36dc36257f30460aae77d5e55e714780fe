@@ -94,6 +94,30 @@
       "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7140e9c4_98ee5b05",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-03-12T01:56:07Z",
+      "side": 1,
+      "message": "Well, it\u0027s close.\nBut is it better if we refactor the preparation of executors into one function?\nit looks like the functor can be a pamameter to the function.\nIf you think it is not worth of doing that.\nthen patch 9 is also ok if you prefer that.",
+      "parentUuid": "b1fd47ad_364ef3d1",
+      "range": {
+        "startLine": 3975,
+        "startChar": 16,
+        "endLine": 3975,
+        "endChar": 60
+      },
+      "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
