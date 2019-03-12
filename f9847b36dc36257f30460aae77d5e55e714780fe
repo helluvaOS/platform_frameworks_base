@@ -70,6 +70,30 @@
       "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1fd47ad_364ef3d1",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-03-12T01:33:15Z",
+      "side": 1,
+      "message": "yes, updated with consumer. Done.",
+      "parentUuid": "ca1d64c9_4d7c94f3",
+      "range": {
+        "startLine": 3975,
+        "startChar": 16,
+        "endLine": 3975,
+        "endChar": 60
+      },
+      "revId": "f9847b36dc36257f30460aae77d5e55e714780fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
