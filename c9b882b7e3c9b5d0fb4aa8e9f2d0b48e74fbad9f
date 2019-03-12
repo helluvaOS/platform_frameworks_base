@@ -22,6 +22,30 @@
       "revId": "c9b882b7e3c9b5d0fb4aa8e9f2d0b48e74fbad9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7444600c_da991514",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-03-12T08:44:56Z",
+      "side": 1,
+      "message": "Updated the hepler function name.",
+      "parentUuid": "58397505_7c79319a",
+      "range": {
+        "startLine": 3823,
+        "startChar": 17,
+        "endLine": 3823,
+        "endChar": 39
+      },
+      "revId": "c9b882b7e3c9b5d0fb4aa8e9f2d0b48e74fbad9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
