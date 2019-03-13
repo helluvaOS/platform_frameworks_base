@@ -339,6 +339,12 @@ EGLSurface EglManager::createSurface(EGLNativeWindowType window, bool wideColorG
 }
 
 void EglManager::destroySurface(EGLSurface surface) {
+
+    if (!hasEglContext()) {
+        ALOGE("can't destroy surface, invalid egl display, EGL_BAD_DISPAY");
+        return;
+    }
+
     if (isCurrent(surface)) {
         makeCurrent(EGL_NO_SURFACE);
     }
