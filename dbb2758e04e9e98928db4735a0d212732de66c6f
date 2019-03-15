@@ -22,6 +22,29 @@
       "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a664f4c_d735ad7a",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2019-03-15T09:50:46Z",
+      "side": 1,
+      "message": "MATCH_ANY_USER actually has no meaning here as getInstalledPackages() doesn\u0027t ues it in its implemetation which always return the packages installed in user 0 space.",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
