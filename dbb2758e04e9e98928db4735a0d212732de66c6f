@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da6be314_9068c397",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1404388
+      },
+      "writtenOn": "2019-03-18T11:07:24Z",
+      "side": 1,
+      "message": "\u003e // Check all the packages for this UID. The UID has the permission if any of the packages in it\n\u003e // has the permission.",
+      "parentUuid": "4ea38c22_2a4ccc5a",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 50
+      },
+      "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a664f4c_d735ad7a",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 2
@@ -117,6 +141,30 @@
       "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "387ce357_ec5a5861",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1404388
+      },
+      "writtenOn": "2019-03-18T11:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c876314c_7a216789",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
