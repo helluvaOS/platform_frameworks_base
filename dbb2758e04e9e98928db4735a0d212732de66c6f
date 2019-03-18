@@ -93,6 +93,30 @@
       "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac986549_1feb559e",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2019-03-18T10:56:08Z",
+      "side": 1,
+      "message": "BTW, PackageListObserver seems doesn\u0027t cover the case where a new user space is created or removed, right?",
+      "parentUuid": "c876314c_7a216789",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
