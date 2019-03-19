@@ -213,6 +213,30 @@
       "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fbac4847_9bd637fc",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2019-03-19T01:51:58Z",
+      "side": 1,
+      "message": "Hi, Chenbo\n\nThe uid-permission set in netd contains all uids of apps holding UPDATE_DEVICE_STATAS from all user space, since here you said the behavior change of getInstalledPackages() with MATCH_ANY_USER flag in Android Q, then if I execute `adb shell dumpsys netd trafficcontroller` , the output should be like following, right?\n```\nTrafficController\n\n  mPrivilegedUser:\n  1001 ALLOW_UPDATE_DEVICE_STATS\n  1002 ALLOW_UPDATE_DEVICE_STATS\n  9800 ALLOW_UPDATE_DEVICE_STATS\n  9802 ALLOW_UPDATE_DEVICE_STATS\n  10007 ALLOW_UPDATE_DEVICE_STATS\n  1001001 ALLOW_UPDATE_DEVICE_STATS\n  1001002 ALLOW_UPDATE_DEVICE_STATS\n  1009800 ALLOW_UPDATE_DEVICE_STATS\n  1010007 ALLOW_UPDATE_DEVICE_STATS\n  ....\n```\nAnd, if I get it right, it would be necessary to notify netd abount user account  change and give it a chance to update its uid-permisssion set accordingly,  since there would be new uids holding UPDATE_DEVICE_STATES permission after creating new user, likewise when remove a user.\n\nPlease let me know if I miss-understood your recent changes, THANKS!",
+      "parentUuid": "387ce357_ec5a5861",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
