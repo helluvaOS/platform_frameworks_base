@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ac34585_7054160c",
+        "filename": "core/proto/android/server/connectivity/network_stack.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258293
+      },
+      "writtenOn": "2019-03-19T18:35:08Z",
+      "side": 1,
+      "message": "This proto should live in frameworks/base/core/proto/android/stats/",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "339f74272b300cd3e8bdaa5d85ca32c66d9c8587",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
