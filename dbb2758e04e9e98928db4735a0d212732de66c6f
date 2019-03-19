@@ -237,6 +237,30 @@
       "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb16178c_10ee4c6d",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1121354
+      },
+      "writtenOn": "2019-03-19T21:28:30Z",
+      "side": 1,
+      "message": "The out put from netd will only have one entry for each services or apps and the uid will be the appId. Which is the same for all users no matter what userId prefix is. It would be something like:\nTrafficController\n\n  mPrivilegedUser:\n  1001 ALLOW_UPDATE_DEVICE_STATS\n  1002 ALLOW_UPDATE_DEVICE_STATS\n  9800 ALLOW_UPDATE_DEVICE_STATS\n  9802 ALLOW_UPDATE_DEVICE_STATS\n  10007 ALLOW_UPDATE_DEVICE_STATS\n\nAnd netd should check the permission against appId instead of the current uid of the app so adding or remove new user doesn\u0027t change anything here.",
+      "parentUuid": "fbac4847_9bd637fc",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
