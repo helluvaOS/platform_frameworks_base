@@ -37,6 +37,12 @@ import java.net.URL;
 import java.net.UnknownServiceException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** @hide */
@@ -51,6 +57,8 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
     private final static int HTTP_TEMP_REDIRECT = 307;
     private final static int MAX_REDIRECTS = 20;
 
+    private ExecutorService mExecutor = null;
+
     class ConnectionState {
         public HttpURLConnection mConnection = null;
         public InputStream mInputStream = null;
@@ -60,6 +68,7 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
         public long mTotalSize = -1;
         public boolean mAllowCrossDomainRedirect = true;
         public boolean mAllowCrossProtocolRedirect = true;
+        public CompletableFuture<Integer> mReadAtResult = null;
     }
     private final AtomicReference<ConnectionState> mConnectionStateHolder =
             new AtomicReference<ConnectionState>();
@@ -81,26 +90,37 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
             Log.d(TAG, "connect: uri=" + uri + ", headers=" + headers);
         }
 
-        ConnectionState connectionState = mConnectionStateHolder.get();
-        synchronized (this) {
-            if (connectionState == null) {
-                connectionState = new ConnectionState();
-                mConnectionStateHolder.set(connectionState);
-            }
-        }
-
         try {
             disconnect();
-            connectionState.mAllowCrossDomainRedirect = true;
-            connectionState.mURL = new URL(uri);
-            connectionState.mHeaders = convertHeaderStringToMap(headers, connectionState);
-        } catch (MalformedURLException e) {
+            mExecutor = Executors.newFixedThreadPool(1);
+            final ConnectionState connectionState = new ConnectionState();
+            Future<IBinder> ret = mExecutor.submit(new Callable<IBinder>() {
+                @Override
+                public IBinder call() {
+                    try {
+                        connectionState.mAllowCrossDomainRedirect = true;
+                        connectionState.mURL = new URL(uri);
+                        connectionState.mHeaders =
+                                convertHeaderStringToMap(headers, connectionState);
+                        mConnectionStateHolder.set(connectionState);
+                        return native_getIMemory();
+                    } catch (MalformedURLException e) {
+                        return null;
+                    }
+                }
+            });
+            return ret.get();
+        } catch (InterruptedException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "connect " + e);
+            }
             return null;
-        } finally {
-            mConnectionStateHolder.set(connectionState);
+        } catch (ExecutionException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "connect " + e);
+            }
+            return null;
         }
-
-        return native_getIMemory();
     }
 
     private boolean parseBoolean(String val) {
@@ -149,12 +169,28 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
     @Override
     @UnsupportedAppUsage
     public void disconnect() {
-        ConnectionState connectionState = mConnectionStateHolder.getAndSet(null);
-        if (connectionState != null) {
-            teardownConnection(connectionState);
-            connectionState.mHeaders = null;
-            connectionState.mURL = null;
+        final ConnectionState connectionState = mConnectionStateHolder.getAndSet(null);
+        if (connectionState == null) {
+            return;
         }
+        synchronized (this) {
+            if (connectionState.mReadAtResult != null && !connectionState.mReadAtResult.isDone()) {
+                connectionState.mReadAtResult.complete(-1);
+            }
+        }
+
+        if (mExecutor == null) {
+            mExecutor = Executors.newFixedThreadPool(1);
+        }
+        mExecutor.execute(new Runnable() {
+            @Override
+            public void run() {
+                teardownConnection(connectionState);
+                connectionState.mHeaders = null;
+                connectionState.mURL = null;
+            }
+        });
+        mExecutor.shutdown();
     }
 
     private void teardownConnection(ConnectionState connectionState) {
@@ -169,7 +205,6 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
 
             connectionState.mConnection.disconnect();
             connectionState.mConnection = null;
-
             connectionState.mCurrentOffset = -1;
         }
     }
@@ -340,10 +375,40 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
     @UnsupportedAppUsage
     public int readAt(long offset, int size) {
         ConnectionState connectionState = mConnectionStateHolder.get();
-        if (connectionState != null) {
-            return native_readAt(offset, size, connectionState);
+        if (connectionState == null) {
+            return -1;
         }
-        return -1;
+        try {
+            synchronized (this) {
+                // if disconnect() is called after readAt() gets connectionState from holder
+                // and if disconnect() takes synchronized(this) lock first, then mReadAtResult is
+                // null and the future.complete(-1) logic in disconnect() will not be executed.
+                // in this case if native_readAt() hangs, code hangs.
+                // the below if logic is preventing that from happening.
+                if (mConnectionStateHolder.get() == null) {
+                    return -1;
+                }
+                connectionState.mReadAtResult = new CompletableFuture<Integer>();
+                mExecutor.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        int ret = native_readAt(offset, size, connectionState);
+                        connectionState.mReadAtResult.complete(ret);
+                    }
+                });
+            }
+            return connectionState.mReadAtResult.get();
+        } catch (InterruptedException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "readAt " + offset + " / " + size + " => -1 => " + e);
+            }
+            return -1;
+        } catch (ExecutionException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "readAt " + offset + " / " + size + " => -1 => " + e);
+            }
+            return -1;
+        }
     }
 
     private int readAt(long offset, byte[] data, int size, ConnectionState connectionState) {
@@ -353,10 +418,8 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
         StrictMode.setThreadPolicy(policy);
 
         try {
-            synchronized(this) {
-                if (offset != connectionState.mCurrentOffset) {
-                    seekTo(offset, connectionState);
-                }
+            if (offset != connectionState.mCurrentOffset) {
+                seekTo(offset, connectionState);
             }
 
             int n = connectionState.mInputStream.read(data, 0, size);
@@ -398,48 +461,100 @@ public class MediaHTTPConnection extends IMediaHTTPConnection.Stub {
     }
 
     @Override
-    public synchronized long getSize() {
-        ConnectionState connectionState = mConnectionStateHolder.get();
-        if (connectionState != null) {
-            if (connectionState.mConnection == null) {
-                try {
-                    seekTo(0, connectionState);
-                } catch (IOException e) {
-                    return -1;
+    public long getSize() {
+        try {
+            Future<Long> ret = mExecutor.submit(new Callable<Long>() {
+                @Override
+                public Long call() {
+                    ConnectionState connectionState = mConnectionStateHolder.get();
+                    if (connectionState == null) {
+                        return new Long(-1);
+                    }
+                    if (connectionState.mConnection == null) {
+                        try {
+                            seekTo(0, connectionState);
+                        } catch (IOException e) {
+                            return new Long(-1);
+                        }
+                    }
+                    return new Long(connectionState.mTotalSize);
                 }
+            });
+            return ret.get().longValue();
+        } catch (InterruptedException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "getSize " + e);
             }
-            return connectionState.mTotalSize;
+            return -1;
+        } catch (ExecutionException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "getSize " + e);
+            }
+            return -1;
         }
-
-        return -1;
     }
 
     @Override
     @UnsupportedAppUsage
-    public synchronized String getMIMEType() {
-        ConnectionState connectionState = mConnectionStateHolder.get();
-        if (connectionState != null) {
-            if (connectionState.mConnection == null) {
-                try {
-                    seekTo(0, connectionState);
-                } catch (IOException e) {
-                    return "application/octet-stream";
+    public String getMIMEType() {
+        try {
+            Future<String> ret = mExecutor.submit(new Callable<String>() {
+                @Override
+                public String call() {
+                    ConnectionState connectionState = mConnectionStateHolder.get();
+                    if (connectionState == null) {
+                        return null;
+                    }
+                    if (connectionState.mConnection == null) {
+                        try {
+                            seekTo(0, connectionState);
+                        } catch (IOException e) {
+                            return "application/octet-stream";
+                        }
+                    }
+                    return connectionState.mConnection.getContentType();
                 }
+            });
+            return ret.get();
+        } catch (InterruptedException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "getMIMEType " + e);
             }
-            return connectionState.mConnection.getContentType();
+            return null;
+        } catch (ExecutionException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "getMIMEType " + e);
+            }
+            return null;
         }
-
-        return null;
     }
 
     @Override
     @UnsupportedAppUsage
     public String getUri() {
-        ConnectionState connectionState = mConnectionStateHolder.get();
-        if (connectionState != null) {
-            return connectionState.mURL.toString();
+        try {
+            Future<String> ret = mExecutor.submit(new Callable<String>() {
+                @Override
+                public String call() {
+                    ConnectionState connectionState = mConnectionStateHolder.get();
+                    if (connectionState == null) {
+                        return null;
+                    }
+                    return connectionState.mURL.toString();
+                }
+            });
+            return ret.get();
+        } catch (InterruptedException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "getUri " + e);
+            }
+            return null;
+        } catch (ExecutionException e) {
+            if (VERBOSE) {
+                Log.d(TAG, "getUri " + e);
+            }
+            return null;
         }
-        return null;
     }
 
     @Override
