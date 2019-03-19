@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2aade1a_42a5b71a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1273909
+      },
+      "writtenOn": "2019-03-19T03:13:35Z",
+      "side": 1,
+      "message": "I\u0027d spell it as INTERNET, so it\u0027s clear that we\u0027re referring to an android permission.",
+      "revId": "a433167b461ff9f87c18b45f0b15019475de1461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ff5837a_3e9389bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1273909
+      },
+      "writtenOn": "2019-03-19T03:13:35Z",
+      "side": 1,
+      "message": "Here too.",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "a433167b461ff9f87c18b45f0b15019475de1461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
