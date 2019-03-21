@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aae312f8_c65e1dee",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "Consider instantiating this in the constructor so we don\u0027t need to obtain the instance each time (inside the critical section, no less)",
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3830860_0814ca91",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "IIUC this is making an IPC to the phone process while the mRecords lock is held. That seems like a potential performance issue and possible cause of deadlock. Does the lock need to be held while you are fetching the active subscriptions, or can you fetch the list first and then only hold the lock while actually notifying?",
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f314eb4c_2cfc69de",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1767,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "It seems to me like we should be notifying a single time if any of the subscriptions are permitted for the caller, not once for each valid sub ID which is redundant.",
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15621846_796ae61d",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "I believe this also potentially makes IPCs to check carrier privileges, in which case we should strive to do this without the lock held, I believe.",
+      "range": {
+        "startLine": 1768,
+        "startChar": 45,
+        "endLine": 1768,
+        "endChar": 71
+      },
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb3494f_a01ecd59",
+        "filename": "telephony/java/com/android/internal/telephony/TelephonyPermissions.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "Should add coverage of the new methods to https://cs.corp.google.com/android/frameworks/opt/telephony/tests/telephonytests/src/com/android/internal/telephony/TelephonyPermissionsTest.java",
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "695c7e02_9319534d",
+        "filename": "telephony/java/com/android/internal/telephony/TelephonyPermissions.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "It might be good to document a bit more here on what you lose by calling this instead of the variant which throws. In particular, this means that callers cannot tell the difference between M+ apps which declare the runtime permission but do not have it, and pre-M apps which declare the static permission but had access revoked via AppOps. Apps in the former category expect SecurityExceptions; apps in the latter don\u0027t. So this method is suitable for use only if the behavior in both scenarios is meant to be identical.",
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc69ac5_d684d762",
+        "filename": "telephony/java/com/android/internal/telephony/TelephonyPermissions.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "nit: capital T for consistency",
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "745f8fcd_5ee2f722",
+        "filename": "telephony/java/com/android/internal/telephony/TelephonyPermissions.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T01:09:46Z",
+      "side": 1,
+      "message": "Why not just:\n\ntry {\n  checkReadPhoneState(...)\n} catch (SecurityException e) {\n  return false;\n}\n\nThat may not be as ideal if you were generating a stack trace unnecessarily as that can be expensive, but the implementation we have here is already generating that stack trace; the only difference is that we catch and discard it here.\n\nAlternatively, if you wanted to make this a bit more efficient, you could replace the \"enforce\" calls with \"check\" calls and handle them accordingly. But I\u0027m not sure it\u0027s worth all this duplicated logic.",
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
