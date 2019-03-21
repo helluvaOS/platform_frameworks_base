@@ -172,6 +172,30 @@
     },
     {
       "key": {
+        "uuid": "bec7219e_5f855e1d",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1006780
+      },
+      "writtenOn": "2019-03-21T19:29:36Z",
+      "side": 1,
+      "message": "I think the safe way to handle this is something like:\n\n1) Make a copy of the list with the lock held\n2) For each record in the list copy:\n   a) Check carrier privileges for that element\n   b) Grab the lock\n   c) Dispatch if that record is still present in the master list\n   d) Release the lock\n\nWhat\u0027s not covered here is if an element is added to the list after we make the copy. But in that case, there should be an immediate callback of the current state as part of the listen call, so no states should be dropped, off the top of my head. (But it\u0027d be good to write this out in a bit more detail).",
+      "parentUuid": "85d492cb_69767fe0",
+      "range": {
+        "startLine": 1768,
+        "startChar": 45,
+        "endLine": 1768,
+        "endChar": 71
+      },
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecb3494f_a01ecd59",
         "filename": "telephony/java/com/android/internal/telephony/TelephonyPermissions.java",
         "patchSetId": 3
