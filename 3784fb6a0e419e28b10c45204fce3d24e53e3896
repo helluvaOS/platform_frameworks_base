@@ -76,6 +76,30 @@
     },
     {
       "key": {
+        "uuid": "6e56e927_f680abdc",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2019-03-21T06:11:04Z",
+      "side": 1,
+      "message": "If my understanding is correct, 1) mRecords need to be read to check carrier privilege so the reading needs to be done under the lock to prevent race. 2) checking carrier privilege requires IPC call. 3) it is not allowed to do IPC call under the lock.\n\n1) -\u003e 2) -\u003e 3) -\u003e 1) seems a dead-lock to me.",
+      "parentUuid": "15621846_796ae61d",
+      "range": {
+        "startLine": 1768,
+        "startChar": 45,
+        "endLine": 1768,
+        "endChar": 71
+      },
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecb3494f_a01ecd59",
         "filename": "telephony/java/com/android/internal/telephony/TelephonyPermissions.java",
         "patchSetId": 3
