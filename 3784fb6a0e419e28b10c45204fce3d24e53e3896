@@ -124,6 +124,30 @@
     },
     {
       "key": {
+        "uuid": "56d1da9b_0101ce32",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2019-03-21T18:57:52Z",
+      "side": 1,
+      "message": "To balance risks of race condition and calling IPC under lock, do you think if it is fine to remove the synchronized block here for mRecords, and create a copy to loop and call IPC when the notification is filed. I think this is fine for race condition -- listeners are decided when notification is filed, and it is intended not to notify new listeners if the mRecords are changed after copy is created. I am not sure of other purposes of doing \u0027synchronized\u0027 here in the design.",
+      "parentUuid": "35078a14_e54e2586",
+      "range": {
+        "startLine": 1768,
+        "startChar": 45,
+        "endLine": 1768,
+        "endChar": 71
+      },
+      "revId": "3784fb6a0e419e28b10c45204fce3d24e53e3896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecb3494f_a01ecd59",
         "filename": "telephony/java/com/android/internal/telephony/TelephonyPermissions.java",
         "patchSetId": 3
