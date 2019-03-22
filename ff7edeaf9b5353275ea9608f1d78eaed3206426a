@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc4be3d7_2fc3eff9",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2019-03-22T10:23:08Z",
+      "side": 1,
+      "message": "```java\nprivate int checkUidPermission(String permName, PackageParser.Package pkg, int uid,\n            int callingUid) {\n       if (pkg !\u003d null) {\n         .....\n        } else {\n            ArraySet\u003cString\u003e perms \u003d mSystemPermissions.get(uid);\n            if (perms !\u003d null) {\n                if (perms.contains(permName)) {\n                    return PackageManager.PERMISSION_GRANTED;\n                }\n                if (Manifest.permission.ACCESS_COARSE_LOCATION.equals(permName) \u0026\u0026 perms\n                        .contains(Manifest.permission.ACCESS_FINE_LOCATION)) {\n                    return PackageManager.PERMISSION_GRANTED;\n                }\n            }\n        }\n        return PackageManager.PERMISSION_DENIED;\n    }\n```\nplease note there are still some special uids you forget to cover, check the code above, e.g.\n\n/system/etc/permissions/platform.xml\n```xml\n    \u003cassign-permission name\u003d\"android.permission.UPDATE_DEVICE_STATS\" uid\u003d\"media\" /\u003e\n    \u003cassign-permission name\u003d\"android.permission.UPDATE_DEVICE_STATS\" uid\u003d\"audioserver\" /\u003e\n    \u003cassign-permission name\u003d\"android.permission.UPDATE_DEVICE_STATS\" uid\u003d\"cameraserver\" /\u003e\n....\n```",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 175,
+        "endChar": 36
+      },
+      "revId": "ff7edeaf9b5353275ea9608f1d78eaed3206426a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
