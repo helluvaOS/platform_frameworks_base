@@ -261,6 +261,30 @@
       "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff712e6a_b8e15a34",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2019-03-22T03:53:15Z",
+      "side": 1,
+      "message": "Did relalized you also submited https://android-review.googlesource.com/c/platform/system/netd/+/929845\nIt make sense to me now. \nThanks!",
+      "parentUuid": "cb16178c_10ee4c6d",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 32
+      },
+      "revId": "dbb2758e04e9e98928db4735a0d212732de66c6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
