@@ -45,8 +45,6 @@ public class CaptivePortal implements Parcelable {
     private final IBinder mBinder;
 
     /** @hide */
-    @SystemApi
-    @TestApi
     public CaptivePortal(IBinder binder) {
         mBinder = binder;
     }
