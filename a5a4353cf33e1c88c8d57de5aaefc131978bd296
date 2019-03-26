@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00eb3ab0_4dc8ea10",
+        "filename": "packages/NetworkStack/proguard.flags",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-26T11:42:31Z",
+      "side": 1,
+      "message": "I like having the option to have an annotation to keep something, but I don\u0027t think it\u0027s necessary in this change nor do I think we\u0027ll need this very often so mabye it\u0027s not too needed ? My personal feeling is that, since this is already an existing annotation, we don\u0027t lose anything by keeping this rule. But I don\u0027t think that\u0027s how we should handle b/124619824.\n\n\nRight now it\u0027s pretty clear what you need to keep : looking at MessageUtils\u0027 code, you need to keep all static final fields that are ints right ? How about :\n\n-keepclassmembers class * {\n  static final int \u003cfields\u003e;\n}\n\n? (note that here \"\u003cfields\u003e\" is not a placeholder, it\u0027s the literal string you need to write as it matches fields)\n\n\nReally, I\u0027m not 100% positive this is actually legal on the \"int \u003cfields\u003e\" combination. If it\u0027s not, try the following :\n\n  static final int *; // Make sure this doesn\u0027t actually include methods returning int\n\nIf that\u0027s also not okay, try :\n\n  static final \u003cfields\u003e;\n\n...which I\u0027m sure will work, but is a bit too broad, but still probably okay)\n\nIs there any restriction to what classes this should apply to ? If we do have such a restriction you can also write it in here. If not, then \"class *\" is fine.\n\n\nSyntax for the spec : https://www.guardsquare.com/en/products/proguard/manual/usage#classspecification",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 1
+      },
+      "revId": "a5a4353cf33e1c88c8d57de5aaefc131978bd296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
