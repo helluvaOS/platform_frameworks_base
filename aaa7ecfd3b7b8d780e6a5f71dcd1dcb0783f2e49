@@ -22,6 +22,30 @@
       "revId": "aaa7ecfd3b7b8d780e6a5f71dcd1dcb0783f2e49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e3d1d65_d451f53d",
+        "filename": "packages/NetworkStack/proguard.flags",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-03-27T08:48:07Z",
+      "side": 1,
+      "message": "FWIW I\u0027d be happy with all members of type static final int to be non-proguarded regardless of class. For example, we use this naming convention in NetworkMonitor and other state machines. But I don\u0027t want to add more colours to the bikeshed, so I\u0027ll let you and Jean decide on what works best.",
+      "parentUuid": "9f5ba8ea_0291c324",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "aaa7ecfd3b7b8d780e6a5f71dcd1dcb0783f2e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
