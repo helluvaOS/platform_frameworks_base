@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31916e49_40052531",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2019-03-27T02:07:15Z",
+      "side": 1,
+      "message": "specifier !\u003d null. Actually if you have instanceof check, you don\u0027t need to null check.",
+      "range": {
+        "startLine": 204,
+        "startChar": 24,
+        "endLine": 204,
+        "endChar": 41
+      },
+      "revId": "f07579d70a9cdb4100d0067d9457d23836dbf6da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
