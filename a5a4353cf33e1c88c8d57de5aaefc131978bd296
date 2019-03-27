@@ -22,6 +22,30 @@
       "revId": "a5a4353cf33e1c88c8d57de5aaefc131978bd296",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab94f12_1bb8bc35",
+        "filename": "packages/NetworkStack/proguard.flags",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-03-27T05:16:57Z",
+      "side": 1,
+      "message": "Thanks, I had a preference for annotating each member but since both you and Lorenzo prefer to have it summarized in the proguard flags file, changed to do that.\n\"static final int \u003cfields\u003e\" did not work, but \"static final int CMD_*\" does, so I went for that solution to avoid being too broad.\n\nNote that I filed a bug for the androidx annotation not being recognized by default, this is being fixed in aosp/933423, so hopefully we won\u0027t need to have this rule here if we want to use @Keep later.",
+      "parentUuid": "00eb3ab0_4dc8ea10",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 1
+      },
+      "revId": "a5a4353cf33e1c88c8d57de5aaefc131978bd296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
