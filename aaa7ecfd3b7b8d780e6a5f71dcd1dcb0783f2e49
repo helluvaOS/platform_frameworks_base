@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f5ba8ea_0291c324",
+        "filename": "packages/NetworkStack/proguard.flags",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-27T08:37:29Z",
+      "side": 1,
+      "message": "I would favor doing something a bit more inclusive. If we have any similar class in the future it will have the same issue. At least I think it would be preferable to say\n\n  class **.*Client\n\nAs for the constants, if we think anything concerned by MessageUtils should be named CMD_* or EVENT_*  then this is probably the best solution. If we think future families of constants will also be relevant to that logic maybe int * makes sense.\n\nAnyway, happy with this too",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "aaa7ecfd3b7b8d780e6a5f71dcd1dcb0783f2e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

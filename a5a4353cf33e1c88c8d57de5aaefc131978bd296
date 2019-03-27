@@ -46,6 +46,30 @@
       "revId": "a5a4353cf33e1c88c8d57de5aaefc131978bd296",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08d2da57_60ef0b13",
+        "filename": "packages/NetworkStack/proguard.flags",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-03-27T08:37:29Z",
+      "side": 1,
+      "message": "Thanks, it\u0027s great that this is going to become the default.\n\nWhat I don\u0027t like about systematic @Keep is that proguard keep rules are really out of band and you typically don\u0027t want to have to think about them. I prefer to have stuff Just-Work™ when possible. In this case we know all constants will always need to be kept, so having a rule that implements that relieves future implementors from having to think about each case.",
+      "parentUuid": "dab94f12_1bb8bc35",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 1
+      },
+      "revId": "a5a4353cf33e1c88c8d57de5aaefc131978bd296",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
