@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0caefaa9_32d7f89d",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-03-28T02:37:26Z",
+      "side": 1,
+      "message": ", e);\nwould have been nice, but let\u0027s not block this change on that",
+      "range": {
+        "startLine": 210,
+        "startChar": 84,
+        "endLine": 210,
+        "endChar": 86
+      },
+      "revId": "d4c179c5f7592c45b6343fd10e4b46e86d2e72e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ea15c8e_7b106285",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2019-03-28T02:37:26Z",
+      "side": 1,
+      "message": "Not for Q I guess, but a:\nmTelephonyManager.createForCapabilities(NetworkCapabilities nc)\nAPI would be useful. It would also solve the problem with NetworkSpecifier not being available as @SystemApi.",
+      "range": {
+        "startLine": 214,
+        "startChar": 30,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "d4c179c5f7592c45b6343fd10e4b46e86d2e72e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
