@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cd0e77d_4720e72e",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10685,
+      "author": {
+        "id": 1170206
+      },
+      "writtenOn": "2019-04-01T18:21:12Z",
+      "side": 1,
+      "message": "i think their major concern is this API should be public, same as the other two...",
+      "range": {
+        "startLine": 10685,
+        "startChar": 0,
+        "endLine": 10685,
+        "endChar": 80
+      },
+      "revId": "a449f188a16eb07afc6e0faa100d0fa75927c0fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
