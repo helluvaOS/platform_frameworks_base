@@ -22,6 +22,30 @@
       "revId": "a449f188a16eb07afc6e0faa100d0fa75927c0fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea03b7c0_7f30e3b1",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10685,
+      "author": {
+        "id": 1121193
+      },
+      "writtenOn": "2019-04-01T18:22:17Z",
+      "side": 1,
+      "message": "I mentioned in the bugreport, its too late to expose the API..can we just fix the permission for Q, expose API sounds like a R work",
+      "parentUuid": "3cd0e77d_4720e72e",
+      "range": {
+        "startLine": 10685,
+        "startChar": 0,
+        "endLine": 10685,
+        "endChar": 80
+      },
+      "revId": "a449f188a16eb07afc6e0faa100d0fa75927c0fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
