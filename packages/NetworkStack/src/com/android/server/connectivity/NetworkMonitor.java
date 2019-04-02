@@ -297,6 +297,9 @@ public class NetworkMonitor extends StateMachine {
     private boolean mUserDoesNotWant = false;
     // Avoids surfacing "Sign in to network" notification.
     private boolean mDontDisplaySigninNotification = false;
+    // Set to true when SIGN_IN notification popped up to user, and reset it when entering
+    // ValidatedState
+    private boolean mNotifiedSignIn;
 
     private volatile boolean mSystemReady = false;
 
@@ -675,6 +678,7 @@ public class NetworkMonitor extends StateMachine {
                     networkEventType(validationStage(), EvaluationResult.VALIDATED));
             notifyNetworkTested(INetworkMonitor.NETWORK_TEST_RESULT_VALID, null);
             mValidations++;
+            mNotifiedSignIn = false;
         }
 
         @Override
@@ -904,7 +908,7 @@ public class NetworkMonitor extends StateMachine {
             maybeLogEvaluationResult(
                     networkEventType(validationStage(), EvaluationResult.CAPTIVE_PORTAL));
             // Don't annoy user with sign-in notifications.
-            if (mDontDisplaySigninNotification) return;
+            if (mDontDisplaySigninNotification || mNotifiedSignIn) return;
             // Create a CustomIntentReceiver that sends us a
             // CMD_LAUNCH_CAPTIVE_PORTAL_APP message when the user
             // touches the notification.
@@ -916,6 +920,7 @@ public class NetworkMonitor extends StateMachine {
             }
             // Display the sign in notification.
             showProvisioningNotification(mLaunchCaptivePortalAppBroadcastReceiver.mAction);
+            mNotifiedSignIn = true;
             // Retest for captive portal occasionally.
             sendMessageDelayed(CMD_CAPTIVE_PORTAL_RECHECK, 0 /* no UID */,
                     CAPTIVE_PORTAL_REEVALUATE_DELAY_MS);
