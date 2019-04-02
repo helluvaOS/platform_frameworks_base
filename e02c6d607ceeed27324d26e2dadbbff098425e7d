@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d004ba86_165e7b1d",
+        "filename": "services/usage/java/com/android/server/usage/IntervalStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1245797
+      },
+      "writtenOn": "2019-04-02T20:13:46Z",
+      "side": 1,
+      "message": "This seems debatable. I would argue an app already launched before the day has started should not count towards the launch count. You risk double counting launches if collecting usage stats across multiple days",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 44
+      },
+      "revId": "e02c6d607ceeed27324d26e2dadbbff098425e7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
