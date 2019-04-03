@@ -70,6 +70,24 @@
       "revId": "919d4afd086e2673527a3dc303d35ddd455209eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93051f24_1345e542",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121354
+      },
+      "writtenOn": "2019-04-03T03:26:59Z",
+      "side": 1,
+      "message": "Yes, Lorenzo and I have discussed about this and we decided that use PERMISSION_UNINSTALLED so it is consistent with other permission related constant variables. Also, I will try to merge the permission call trafficClearNetPermForUids with networkSetPermissionForUser next so we only have one set of binder calls for permission management in future. It will hopefully address all the concerns above.",
+      "parentUuid": "cfcc5f24_3e53d501",
+      "revId": "919d4afd086e2673527a3dc303d35ddd455209eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
