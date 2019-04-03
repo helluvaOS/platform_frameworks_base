@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b5d1666_ef28b0f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-03T02:39:30Z",
+      "side": 1,
+      "message": "Sorry for lack of context.\nFrom the description, I\u0027m wondering why this change is needed.\nIIUC:\n1. uninstalled uids don\u0027t have internet access, but they are uninstalled so they don\u0027t really care.\n2. after reboot, the problem you mentioned will be automatically recovered since the uninstalled uids don\u0027t exist, so they don\u0027t have entries in the blacklist, too.\n\nI\u0027m sure this commit is fine, but may need you help to explain what I\u0027m missing.",
+      "revId": "919d4afd086e2673527a3dc303d35ddd455209eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
