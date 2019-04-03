@@ -16,6 +16,24 @@
       "revId": "919d4afd086e2673527a3dc303d35ddd455209eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7cd6dc_beef8351",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1121354
+      },
+      "writtenOn": "2019-04-03T02:52:00Z",
+      "side": 1,
+      "message": "The eBPF map in kernel need to store the uids that does not have permission information. In the previous code, when the app get uninstalled, the uid will be automatically added to the blacklist eBPF map, which does not affect anything except adding a redundant entry in the map. So it would be good to clean the uids that no longer exists from netd and the eBPF map. I will update the commit to mention this part.",
+      "parentUuid": "0b5d1666_ef28b0f0",
+      "revId": "919d4afd086e2673527a3dc303d35ddd455209eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
