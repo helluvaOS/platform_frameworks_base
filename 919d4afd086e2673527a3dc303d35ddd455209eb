@@ -34,6 +34,24 @@
       "revId": "919d4afd086e2673527a3dc303d35ddd455209eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cfcc5f24_3e53d501",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-04-03T03:09:37Z",
+      "side": 1,
+      "message": "If so, then it looks strange to me that the operation of set(PERMISSION_UNINSTALLED) is actually clear permission but not really set permission.\n\nIs it better if we change the naming to \n1. mNetd.trafficSetNetPermForUids(INetd.CLEAR_PERMISSION, uids);\nor\n2. create a new function e.g. mNetd.trafficClearNetPermForUids(uids);\n\nBut I don\u0027t have strong opinion about it since lorenzo already +2\u0027d.",
+      "parentUuid": "1c7cd6dc_beef8351",
+      "revId": "919d4afd086e2673527a3dc303d35ddd455209eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
