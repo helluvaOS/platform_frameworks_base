@@ -1069,10 +1069,12 @@ public class ConnectivityService extends IConnectivityManager.Stub
         final NetworkCapabilities netCap = new NetworkCapabilities();
         netCap.addCapability(NET_CAPABILITY_INTERNET);
         netCap.addCapability(NET_CAPABILITY_NOT_RESTRICTED);
+        String name = "Default Internet request";
         if (transportType > -1) {
             netCap.addTransportType(transportType);
+            name += " for transport " + NetworkCapabilities.transportNameOf(transportType);
         }
-        return new NetworkRequest(netCap, TYPE_NONE, nextNetworkRequestId(), type);
+        return new NetworkRequest(name, netCap, TYPE_NONE, nextNetworkRequestId(), type);
     }
 
     // Used only for testing.
@@ -5054,8 +5056,9 @@ public class ConnectivityService extends IConnectivityManager.Stub
     }
 
     @Override
-    public NetworkRequest requestNetwork(NetworkCapabilities networkCapabilities,
-            Messenger messenger, int timeoutMs, IBinder binder, int legacyType) {
+    public NetworkRequest requestNetwork(@Nullable String requestName,
+            NetworkCapabilities networkCapabilities, Messenger messenger, int timeoutMs,
+            IBinder binder, int legacyType) {
         final NetworkRequest.Type type = (networkCapabilities == null)
                 ? NetworkRequest.Type.TRACK_DEFAULT
                 : NetworkRequest.Type.REQUEST;
@@ -5088,8 +5091,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
         ensureValidNetworkSpecifier(networkCapabilities);
 
-        NetworkRequest networkRequest = new NetworkRequest(networkCapabilities, legacyType,
-                nextNetworkRequestId(), type);
+        NetworkRequest networkRequest = new NetworkRequest(requestName, networkCapabilities,
+                legacyType, nextNetworkRequestId(), type);
         NetworkRequestInfo nri = new NetworkRequestInfo(messenger, networkRequest, binder);
         if (DBG) log("requestNetwork for " + nri);
 
@@ -5212,8 +5215,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
     }
 
     @Override
-    public NetworkRequest listenForNetwork(NetworkCapabilities networkCapabilities,
-            Messenger messenger, IBinder binder) {
+    public NetworkRequest listenForNetwork(String requestName,
+            NetworkCapabilities networkCapabilities, Messenger messenger, IBinder binder) {
         if (!hasWifiNetworkListenPermission(networkCapabilities)) {
             enforceAccessPermission();
         }
@@ -5230,8 +5233,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
         restrictBackgroundRequestForCaller(nc);
         ensureValidNetworkSpecifier(nc);
 
-        NetworkRequest networkRequest = new NetworkRequest(nc, TYPE_NONE, nextNetworkRequestId(),
-                NetworkRequest.Type.LISTEN);
+        NetworkRequest networkRequest = new NetworkRequest(requestName, nc, TYPE_NONE,
+                nextNetworkRequestId(), NetworkRequest.Type.LISTEN);
         NetworkRequestInfo nri = new NetworkRequestInfo(messenger, networkRequest, binder);
         if (VDBG) log("listenForNetwork for " + nri);
 

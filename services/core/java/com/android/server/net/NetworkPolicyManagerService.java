@@ -848,8 +848,11 @@ public class NetworkPolicyManagerService extends INetworkPolicyManager.Stub {
             mContext.registerReceiver(mCarrierConfigReceiver, carrierConfigFilter, null, mHandler);
 
             // listen for meteredness changes
+            final NetworkRequest meterednessListener = new NetworkRequest.Builder()
+                    .setName("NPMS' meteredness listener")
+                    .build();
             mContext.getSystemService(ConnectivityManager.class).registerNetworkCallback(
-                    new NetworkRequest.Builder().build(), mNetworkCallback);
+                    meterednessListener, mNetworkCallback);
 
             mUsageStats.addAppIdleStateChangeListener(new AppIdleStateChangeListener());
 

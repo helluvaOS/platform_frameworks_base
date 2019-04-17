@@ -76,7 +76,10 @@ public final class ConnectivityController extends StateController implements
 
         // We're interested in all network changes; internally we match these
         // network changes against the active network for each UID with jobs.
-        final NetworkRequest request = new NetworkRequest.Builder().clearCapabilities().build();
+        final NetworkRequest request = new NetworkRequest.Builder()
+                .clearCapabilities()
+                .setName("JobScheduler's ConnectivityController all-network observator")
+                .build();
         mConnManager.registerNetworkCallback(request, mNetworkCallback);
 
         mNetPolicyManager.registerListener(mNetPolicyListener);

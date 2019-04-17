@@ -959,6 +959,7 @@ public class GnssLocationProvider implements LocationProviderInterface, InjectNt
         mAGpsDataConnectionState = AGPS_DATA_CONNECTION_OPENING;
 
         NetworkRequest.Builder requestBuilder = new NetworkRequest.Builder();
+        requestBuilder.setName("SUPL listener for " + GnssLocationProvider.class.getSimpleName());
         requestBuilder.addTransportType(NetworkCapabilities.TRANSPORT_CELLULAR);
         requestBuilder.addCapability(NetworkCapabilities.NET_CAPABILITY_SUPL);
         NetworkRequest request = requestBuilder.build();

@@ -137,7 +137,9 @@ public class UpstreamNetworkMonitor {
         // use registerDefaultNetworkCallback because it will not track the system default
         // network if there is a VPN that applies to our UID.
         if (mDefaultNetworkCallback == null) {
-            final NetworkRequest trackDefaultRequest = new NetworkRequest(defaultNetworkRequest);
+            final NetworkRequest trackDefaultRequest = new NetworkRequest(
+                    "Tethering copy of (" + defaultNetworkRequest.name + ")",
+                    defaultNetworkRequest);
             mDefaultNetworkCallback = new UpstreamNetworkCallback(CALLBACK_DEFAULT_INTERNET);
             cm().requestNetwork(trackDefaultRequest, mDefaultNetworkCallback, mHandler);
         }
@@ -150,7 +152,9 @@ public class UpstreamNetworkMonitor {
         stop();
 
         final NetworkRequest listenAllRequest = new NetworkRequest.Builder()
-                .clearCapabilities().build();
+                .clearCapabilities()
+                .setName("Tethering all-networks observing request")
+                .build();
         mListenAllCallback = new UpstreamNetworkCallback(CALLBACK_LISTEN_ALL);
         cm().registerNetworkCallback(listenAllRequest, mListenAllCallback, mHandler);
     }
@@ -194,6 +198,7 @@ public class UpstreamNetworkMonitor {
         final int legacyType = mDunRequired ? TYPE_MOBILE_DUN : TYPE_MOBILE_HIPRI;
 
         final NetworkRequest mobileUpstreamRequest = new NetworkRequest.Builder()
+                .setName("Tethering mobile upstream request")
                 .setCapabilities(ConnectivityManager.networkCapabilitiesForType(legacyType))
                 .build();
 

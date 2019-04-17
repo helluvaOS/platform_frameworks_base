@@ -1708,7 +1708,9 @@ public class AppStandbyController {
         }
     }
 
-    private final NetworkRequest mNetworkRequest = new NetworkRequest.Builder().build();
+    private final NetworkRequest mNetworkRequest = new NetworkRequest.Builder()
+            .setName(AppStandbyController.class.getSimpleName() + " observer")
+            .build();
 
     private final ConnectivityManager.NetworkCallback mNetworkCallback
             = new ConnectivityManager.NetworkCallback() {

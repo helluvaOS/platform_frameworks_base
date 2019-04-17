@@ -118,12 +118,18 @@ public class NetworkRequest implements Parcelable {
     /**
      * @hide
      */
-    public NetworkRequest(NetworkCapabilities nc, int legacyType, int rId, Type type) {
+    public final String name;
+
+    /**
+     * @hide
+     */
+    public NetworkRequest(String name, NetworkCapabilities nc, int legacyType, int rId, Type type) {
         if (nc == null) {
             throw new NullPointerException();
         }
-        requestId = rId;
-        networkCapabilities = nc;
+        this.name = name;
+        this.requestId = rId;
+        this.networkCapabilities = nc;
         this.legacyType = legacyType;
         this.type = type;
     }
@@ -131,11 +137,26 @@ public class NetworkRequest implements Parcelable {
     /**
      * @hide
      */
-    public NetworkRequest(NetworkRequest that) {
+    public NetworkRequest(NetworkCapabilities nc, int legacyType, int rId, Type type) {
+        this(null, nc, legacyType, rId, type);
+    }
+
+    /**
+     * @hide
+     */
+    public NetworkRequest(String name, NetworkRequest that) {
         networkCapabilities = new NetworkCapabilities(that.networkCapabilities);
-        requestId = that.requestId;
+        this.name = name;
+        this.requestId = that.requestId;
         this.legacyType = that.legacyType;
         this.type = that.type;
+    }
+
+    /**
+     * @hide
+     */
+    public NetworkRequest(NetworkRequest that) {
+        this((that.name != null) ? "Copy of (" + that.name + ")" : null, that);
     }
 
     /**
@@ -144,6 +165,7 @@ public class NetworkRequest implements Parcelable {
      */
     public static class Builder {
         private final NetworkCapabilities mNetworkCapabilities;
+        private String mName;
 
         /**
          * Default constructor for Builder.
@@ -166,7 +188,7 @@ public class NetworkRequest implements Parcelable {
             // maybeMarkCapabilitiesRestricted() doesn't add back.
             final NetworkCapabilities nc = new NetworkCapabilities(mNetworkCapabilities);
             nc.maybeMarkCapabilitiesRestricted();
-            return new NetworkRequest(nc, ConnectivityManager.TYPE_NONE,
+            return new NetworkRequest(mName, nc, ConnectivityManager.TYPE_NONE,
                     ConnectivityManager.REQUEST_ID_UNSET, Type.NONE);
         }
 
@@ -219,6 +241,15 @@ public class NetworkRequest implements Parcelable {
          */
         public Builder setUids(Set<UidRange> uids) {
             mNetworkCapabilities.setUids(uids);
+            return this;
+        }
+
+        /**
+         * Set the optional name (for debugging) of this request.
+         * @hide
+         */
+        public Builder setName(final String name) {
+            mName = name;
             return this;
         }
 
@@ -367,6 +398,7 @@ public class NetworkRequest implements Parcelable {
         dest.writeInt(legacyType);
         dest.writeInt(requestId);
         dest.writeString(type.name());
+        dest.writeString(name);
     }
     public static final Creator<NetworkRequest> CREATOR =
         new Creator<NetworkRequest>() {
@@ -375,8 +407,8 @@ public class NetworkRequest implements Parcelable {
                 int legacyType = in.readInt();
                 int requestId = in.readInt();
                 Type type = Type.valueOf(in.readString());  // IllegalArgumentException if invalid.
-                NetworkRequest result = new NetworkRequest(nc, legacyType, requestId, type);
-                return result;
+                String name = in.readString();
+                return new NetworkRequest(name, nc, legacyType, requestId, type);
             }
             public NetworkRequest[] newArray(int size) {
                 return new NetworkRequest[size];
@@ -462,9 +494,10 @@ public class NetworkRequest implements Parcelable {
     }
 
     public String toString() {
-        return "NetworkRequest [ " + type + " id=" + requestId +
-                (legacyType != ConnectivityManager.TYPE_NONE ? ", legacyType=" + legacyType : "") +
-                ", " + networkCapabilities.toString() + " ]";
+        final String displayName = (null == name) ? "" : "(" + name + ")";
+        return "NetworkRequest" + displayName + " [ " + type + " id=" + requestId
+                + (legacyType != ConnectivityManager.TYPE_NONE ? ", legacyType=" + legacyType : "")
+                + ", " + networkCapabilities.toString() + " ]";
     }
 
     private int typeToProtoEnum(Type t) {

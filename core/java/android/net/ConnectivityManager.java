@@ -1671,7 +1671,7 @@ public class ConnectivityManager {
         l.networkCapabilities = netCap;
         l.delay = delay;
         l.expireSequenceNumber = 0;
-        l.networkRequest = sendRequestForNetwork(
+        l.networkRequest = sendRequestForNetwork(null /* requestName */,
                 netCap, l.networkCallback, 0, REQUEST, type, getDefaultHandler());
         if (l.networkRequest == null) return null;
         sLegacyRequests.put(netCap, l);
@@ -3526,8 +3526,9 @@ public class ConnectivityManager {
     private static final int LISTEN  = 1;
     private static final int REQUEST = 2;
 
-    private NetworkRequest sendRequestForNetwork(NetworkCapabilities need, NetworkCallback callback,
-            int timeoutMs, int action, int legacyType, CallbackHandler handler) {
+    private NetworkRequest sendRequestForNetwork(String requestName, NetworkCapabilities need,
+            NetworkCallback callback, int timeoutMs, int action, int legacyType,
+            CallbackHandler handler) {
         printStackTrace();
         checkCallbackNotNull(callback);
         Preconditions.checkArgument(action == REQUEST || need != null, "null NetworkCapabilities");
@@ -3543,10 +3544,10 @@ public class ConnectivityManager {
                 Messenger messenger = new Messenger(handler);
                 Binder binder = new Binder();
                 if (action == LISTEN) {
-                    request = mService.listenForNetwork(need, messenger, binder);
+                    request = mService.listenForNetwork(requestName, need, messenger, binder);
                 } else {
                     request = mService.requestNetwork(
-                            need, messenger, timeoutMs, binder, legacyType);
+                            requestName, need, messenger, timeoutMs, binder, legacyType);
                 }
                 if (request != null) {
                     sCallbacks.put(request, callback);
@@ -3577,7 +3578,8 @@ public class ConnectivityManager {
             @NonNull Handler handler) {
         CallbackHandler cbHandler = new CallbackHandler(handler);
         NetworkCapabilities nc = request.networkCapabilities;
-        sendRequestForNetwork(nc, networkCallback, timeoutMs, REQUEST, legacyType, cbHandler);
+        sendRequestForNetwork(request.name, nc, networkCallback, timeoutMs, REQUEST, legacyType,
+                cbHandler);
     }
 
     /**
@@ -3869,7 +3871,7 @@ public class ConnectivityManager {
             @NonNull NetworkCallback networkCallback, @NonNull Handler handler) {
         CallbackHandler cbHandler = new CallbackHandler(handler);
         NetworkCapabilities nc = request.networkCapabilities;
-        sendRequestForNetwork(nc, networkCallback, 0, LISTEN, TYPE_NONE, cbHandler);
+        sendRequestForNetwork(request.name, nc, networkCallback, 0, LISTEN, TYPE_NONE, cbHandler);
     }
 
     /**
@@ -3949,8 +3951,8 @@ public class ConnectivityManager {
         // satisfied by the same network, if any, that satisfies the default
         // request, i.e., the system default network.
         CallbackHandler cbHandler = new CallbackHandler(handler);
-        sendRequestForNetwork(null /* NetworkCapabilities need */, networkCallback, 0,
-                REQUEST, TYPE_NONE, cbHandler);
+        sendRequestForNetwork(null /* requestName */, null /* NetworkCapabilities need */,
+                networkCallback, 0, REQUEST, TYPE_NONE, cbHandler);
     }
 
     /**

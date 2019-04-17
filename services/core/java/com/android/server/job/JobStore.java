@@ -895,7 +895,9 @@ public final class JobStore {
                     null, "net-unwanted-capabilities");
             final String netTransportTypes = parser.getAttributeValue(null, "net-transport-types");
             if (netCapabilities != null && netTransportTypes != null) {
-                final NetworkRequest request = new NetworkRequest.Builder().build();
+                final NetworkRequest request = new NetworkRequest.Builder()
+                        .setName("JobStore restored request")
+                        .build();
                 final long unwantedCapabilities = netUnwantedCapabilities != null
                         ? Long.parseLong(netUnwantedCapabilities)
                         : BitUtils.packBits(request.networkCapabilities.getUnwantedCapabilities());
