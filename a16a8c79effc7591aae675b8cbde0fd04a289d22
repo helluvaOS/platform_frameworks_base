@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0c3544c_af96b29b",
+        "filename": "core/java/android/os/UpdateEngine.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1056365
+      },
+      "writtenOn": "2019-04-25T16:39:17Z",
+      "side": 1,
+      "message": "nit: please update the \"URL\"s",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 201,
+        "endChar": 12
+      },
+      "revId": "a16a8c79effc7591aae675b8cbde0fd04a289d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
