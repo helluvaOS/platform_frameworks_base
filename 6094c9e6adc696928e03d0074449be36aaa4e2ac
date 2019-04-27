@@ -16,6 +16,24 @@
       "revId": "6094c9e6adc696928e03d0074449be36aaa4e2ac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f331533e_b6fbedfc",
+        "filename": "packages/NetworkStack/src/android/net/dhcp/DhcpPacket.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-04-27T07:42:08Z",
+      "side": 1,
+      "message": "This works because of auto-boxing and auto-unboxing. get() returns a byte. Byte.valueOf() returns a Byte, and then that is auto-unboxed into a byte again. There\u0027s no need to do that though. Simplified.",
+      "parentUuid": "f02b565a_0b87ed73",
+      "revId": "6094c9e6adc696928e03d0074449be36aaa4e2ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
