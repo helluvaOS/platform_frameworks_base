@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f02b565a_0b87ed73",
+        "filename": "packages/NetworkStack/src/android/net/dhcp/DhcpPacket.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1406251
+      },
+      "writtenOn": "2019-04-27T03:39:32Z",
+      "side": 1,
+      "message": "Notice that Byte.valueOf() will return Byte object. Do we need to update variable \"optionOverload\" type to Byte in L869? Or could we apply below directly?\n\noptionOverload \u003d packet.get()",
+      "revId": "6094c9e6adc696928e03d0074449be36aaa4e2ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
