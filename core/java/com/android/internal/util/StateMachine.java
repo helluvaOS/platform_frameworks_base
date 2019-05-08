@@ -754,6 +754,12 @@ public class StateMachine {
         private State mDestState;
 
         /**
+         * The entry data that will be passed to the destination state as well as other states in
+         * the entering chain.
+         */
+        private Object mEntryData;
+
+        /**
          * Indicates if a transition is in progress
          *
          * This will be true for all calls of State.exit and all calls of State.enter except for the
@@ -812,7 +818,7 @@ public class StateMachine {
                         && (mMsg.obj == mSmHandlerObj)) {
                     /** Initial one time path. */
                     mIsConstructionCompleted = true;
-                    invokeEnterMethods(0);
+                    invokeEnterMethods(0, mEntryData);
                 } else {
                     throw new RuntimeException("StateMachine.handleMessage: "
                             + "The start method not called, received msg: " + msg);
@@ -860,6 +866,7 @@ public class StateMachine {
             }
 
             State destState = mDestState;
+            Object entryData = mEntryData;
             if (destState != null) {
                 /**
                  * Process the transitions including transitions in the enter/exit methods
@@ -877,7 +884,7 @@ public class StateMachine {
                     mTransitionInProgress = true;
                     invokeExitMethods(commonStateInfo);
                     int stateStackEnteringIndex = moveTempStateStackToStateStack();
-                    invokeEnterMethods(stateStackEnteringIndex);
+                    invokeEnterMethods(stateStackEnteringIndex, entryData);
 
                     /**
                      * Since we have transitioned to a new state we need to have
@@ -890,12 +897,14 @@ public class StateMachine {
                     if (destState != mDestState) {
                         // A new mDestState so continue looping
                         destState = mDestState;
+                        entryData = mEntryData;
                     } else {
                         // No change in mDestState so we're done
                         break;
                     }
                 }
                 mDestState = null;
+                mEntryData = null;
             }
 
             /**
@@ -945,8 +954,11 @@ public class StateMachine {
 
         /**
          * Complete the construction of the state machine.
+         *
+         * This method also validates the entry data type against the initial state
+         * and stores it in the state machine handler.
          */
-        private final void completeConstruction() {
+        private final void completeConstruction(Object entryData) {
             if (mDbg) mSm.log("completeConstruction: E");
 
             /**
@@ -968,6 +980,10 @@ public class StateMachine {
             mStateStack = new StateInfo[maxDepth];
             mTempStateStack = new StateInfo[maxDepth];
             setupInitialStateStack();
+
+            /** Validate and store the entry data. */
+            mStateStack[0].state.castEntryData(entryData);
+            mEntryData = entryData;
 
             /** Sending SM_INIT_CMD message to invoke enter methods asynchronously */
             sendMessageAtFrontOfQueue(obtainMessage(SM_INIT_CMD, mSmHandlerObj));
@@ -1028,14 +1044,14 @@ public class StateMachine {
         /**
          * Invoke the enter method starting at the entering index to top of state stack
          */
-        private final void invokeEnterMethods(int stateStackEnteringIndex) {
+        private final void invokeEnterMethods(int stateStackEnteringIndex, Object entryData) {
             for (int i = stateStackEnteringIndex; i <= mStateStackTopIndex; i++) {
                 if (stateStackEnteringIndex == mStateStackTopIndex) {
                     // Last enter state for transition
                     mTransitionInProgress = false;
                 }
                 if (mDbg) mSm.log("invokeEnterMethods: " + mStateStack[i].state.getName());
-                mStateStack[i].state.enter();
+                mStateStack[i].state.enter(mStateStack[i].state.castEntryData(entryData));
                 mStateStack[i].active = true;
             }
             mTransitionInProgress = false; // ensure flag set to false if no methods called
@@ -1242,6 +1258,13 @@ public class StateMachine {
             if (mDbg) mSm.log("transitionTo: destState=" + mDestState.getName());
         }
 
+        /** @see StateMachine#transitionTo(IState, Object) */
+        private final void transitionTo(IState destState, Object entryData) {
+            destState.castEntryData(entryData);
+            mEntryData = entryData;
+            transitionTo(destState);
+        }
+
         /** @see StateMachine#deferMessage(Message) */
         private final void deferMessage(Message msg) {
             if (mDbg) mSm.log("deferMessage: msg=" + msg.what);
@@ -1419,6 +1442,28 @@ public class StateMachine {
     @UnsupportedAppUsage
     public final void transitionTo(IState destState) {
         mSmHandler.transitionTo(destState);
+    }
+
+    /**
+     * transition to destination state with entry data that will be passed to
+     * the destination state as well as all other states in the entering chain.
+     * This method will validate the entry data type against the destination
+     * state and throw {@link ClassCastException} if validation failed. Upon
+     * returning from processMessage the current state's exit will be executed
+     * and upon the next message arriving destState.enter will be invoked.
+     *
+     * this function can also be called inside the enter function of the
+     * previous transition target, but the behavior is undefined when it is
+     * called mid-way through a previous transition (for example, calling this
+     * in the enter() routine of a intermediate node when the current transition
+     * target is one of the nodes descendants).
+     *
+     * @param destState will be the state that receives the next message.
+     * @param entryData the data that will be passed to the destination state.
+     */
+    @UnsupportedAppUsage
+    public final void transitionTo(IState destState, Object entryData) {
+        mSmHandler.transitionTo(destState, entryData);
     }
 
     /**
@@ -2069,12 +2114,22 @@ public class StateMachine {
      */
     @UnsupportedAppUsage
     public void start() {
+        start(null);
+    }
+
+    /**
+     * Start the state machine.
+     *
+     * @param entryData the entry data that will be passed to the initial state.
+     */
+    @UnsupportedAppUsage
+    public void start(Object entryData) {
         // mSmHandler can be null if the state machine has quit.
         SmHandler smh = mSmHandler;
         if (smh == null) return;
 
         /** Send the complete construction message */
-        smh.completeConstruction();
+        smh.completeConstruction(entryData);
     }
 
     /**
