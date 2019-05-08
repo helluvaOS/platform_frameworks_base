@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34594aa2_4d78e903",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/SignatureBuilder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "nit: IllegalStateException?",
+      "range": {
+        "startLine": 214,
+        "startChar": 26,
+        "endLine": 214,
+        "endChar": 42
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ea9899c_4e00da37",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/SignatureBuilder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "Do you also want to check that there is *exactly* one annotation?",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 13
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5667750d_d810745e",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "Seems like you can\u0027t make up your mind on formatting: why do you break the line here and not on line 55?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac72da0d_098c06d1",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "from",
+      "range": {
+        "startLine": 183,
+        "startChar": 81,
+        "endLine": 183,
+        "endChar": 83
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6557d28a_db503a01",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "no comma",
+      "range": {
+        "startLine": 183,
+        "startChar": 57,
+        "endLine": 183,
+        "endChar": 58
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e422f51a_b6d9f1ca",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "Capital B",
+      "range": {
+        "startLine": 183,
+        "startChar": 15,
+        "endLine": 183,
+        "endChar": 16
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba9d282_1c47a3e2",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "fullstop",
+      "range": {
+        "startLine": 184,
+        "startChar": 20,
+        "endLine": 184,
+        "endChar": 21
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a4ebea_429e026e",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "Would it make sense to pass the annotation type as an argument of this method? It would save having their list in the builder too. Although you would have to invoke expectedSignature via reflection.",
+      "range": {
+        "startLine": 186,
+        "startChar": 32,
+        "endLine": 186,
+        "endChar": 46
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6accf9b7_42b8aefc",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T14:28:49Z",
+      "side": 1,
+      "message": "Why this? Just a performance optimization? If it makes no semantic difference, I wouldn\u0027t bother. If it does, I would add a comment.",
+      "range": {
+        "startLine": 192,
+        "startChar": 8,
+        "endLine": 192,
+        "endChar": 37
+      },
+      "revId": "86f22997084907d941dd96232083277c3a5af1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
