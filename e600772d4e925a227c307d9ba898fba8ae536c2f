@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b4b1da4_508b4320",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/SignatureBuilder.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T16:57:28Z",
+      "side": 1,
+      "message": "Capital I, this is a sentence.",
+      "range": {
+        "startLine": 226,
+        "startChar": 19,
+        "endLine": 226,
+        "endChar": 20
+      },
+      "revId": "e600772d4e925a227c307d9ba898fba8ae536c2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bd29e0_a8d63f3e",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/SignatureBuilder.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T16:57:28Z",
+      "side": 1,
+      "message": "nit: add \u0027e\u0027 as cause",
+      "range": {
+        "startLine": 242,
+        "startChar": 83,
+        "endLine": 242,
+        "endChar": 85
+      },
+      "revId": "e600772d4e925a227c307d9ba898fba8ae536c2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e36688bf_7670380c",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/SignatureBuilder.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T16:57:28Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 245,
+        "startChar": 82,
+        "endLine": 245,
+        "endChar": 84
+      },
+      "revId": "e600772d4e925a227c307d9ba898fba8ae536c2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d06df534_3c1c8ea6",
+        "filename": "tools/processors/unsupportedappusage/src/android/processor/unsupportedappusage/UnsupportedAppUsageProcessor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2019-05-08T16:57:28Z",
+      "side": 1,
+      "message": "Sry, my bad. Didn\u0027t notice that the code used to return early too. Alright, how about we just wrap the writeToFile() in this if statement rather than return twice? The comment is not needed.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 75
+      },
+      "revId": "e600772d4e925a227c307d9ba898fba8ae536c2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
