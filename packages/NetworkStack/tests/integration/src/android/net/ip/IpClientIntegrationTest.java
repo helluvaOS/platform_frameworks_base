@@ -21,6 +21,7 @@ import static android.net.dhcp.DhcpPacket.ENCAP_L2;
 import static junit.framework.Assert.fail;
 
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.times;
@@ -37,8 +38,9 @@ import android.net.IIpMemoryStore;
 import android.net.INetd;
 import android.net.TestNetworkInterface;
 import android.net.TestNetworkManager;
-import android.net.dhcp.DhcpPacket;
 import android.net.dhcp.DhcpDiscoverPacket;
+import android.net.dhcp.DhcpPacket;
+import android.net.dhcp.DhcpPacket.ParseException;
 import android.net.shared.ProvisioningConfiguration;
 import android.net.util.InterfaceParams;
 import android.net.util.PacketReader;
@@ -64,14 +66,12 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
 import java.io.FileDescriptor;
+import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedDeque;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
-import android.util.Log;
-
-import static org.junit.Assert.assertTrue;
 
 /**
  * Tests for IpClient.
@@ -102,6 +102,52 @@ public class IpClientIntegrationTest {
     private IpClient mIpc;
 
     private static final int DATA_BUFFER_LEN = 4096;
+
+    // Ethernet header
+    private static final int ETH_HEADER_LEN = 14;
+    private static final int ETH_DEST_ADDR_OFFSET = 0;
+
+    // IP hader
+    private static final int IPV4_HEADER_LEN = 20;
+    private static final int IPV4_DEST_ADDR_OFFSET = ETH_HEADER_LEN + 16;
+
+    // UDP header
+    private static final int UDP_HEADER_LEN = 8;
+    private static final int UDP_HEADER_OFFSET = ETH_HEADER_LEN + IPV4_HEADER_LEN;
+    private static final int UDP_SRC_PORT_OFFSET = UDP_HEADER_OFFSET + 0;
+
+    // DHCP header
+    private static final int DHCP_HEADER_OFFSET = ETH_HEADER_LEN + IPV4_HEADER_LEN
+            + UDP_HEADER_LEN;
+    private static final int DHCP_MESSAGE_OP_CODE_OFFSET = DHCP_HEADER_OFFSET + 0;
+    private static final int DHCP_TRANSACTION_ID_OFFSET = DHCP_HEADER_OFFSET + 4;
+    private static final int DHCP_OPTION_MAGIC_COOKIE_OFFSET = DHCP_HEADER_OFFSET + 236;
+    private static final int DHCP_OPTION_MESSAGE_TYPE_OFFSET = DHCP_OPTION_MAGIC_COOKIE_OFFSET + 4;
+    private static final int DHCP_OPTION_MESSAGE_TYPE_LEN_OFFSET =
+            DHCP_OPTION_MESSAGE_TYPE_OFFSET + 1;
+    private static final int DHCP_OPTION_MESSAGE_TYPE_VALUE_OFFSET =
+            DHCP_OPTION_MESSAGE_TYPE_OFFSET + 2;
+
+    // DHCP protocol constant
+    private static final byte DHCP_MESSAGE_BOOTREQUEST = 1;
+    private static final byte DHCP_MESSAGE_BOOTREPLY = 2;
+
+    private static final byte DHCP_MESSAGE_TYPE = 53;
+    private static final byte DHCP_MESSAGE_TYPE_DISCOVER = 1;
+    private static final byte DHCP_MESSAGE_TYPE_REQUEST = 3;
+
+    private static final int DHCP_MAGIC_COOKIE = 0x63825363;
+
+    private static final short DHCP_CLIENT_PORT = 68;
+    private static final short DHCP_SERVER_PORT = 67;
+
+    private static final byte[] ETHER_BROADCAST = new byte[] {
+        (byte) 0xff, (byte) 0xff, (byte) 0xff,
+        (byte) 0xff, (byte) 0xff, (byte) 0xff,
+    };
+
+    private static final byte[] IPV4_BROADCAST_ADDRESS = {
+        (byte) 0xff, (byte) 0xff, (byte) 0xff, (byte) 0xff};
 
     private static class TapPacketReader extends PacketReader {
         private final ParcelFileDescriptor mTapFd;
@@ -209,15 +255,57 @@ public class IpClientIntegrationTest {
         }
     }
 
-    private final static char[] hexArray = "0123456789ABCDEF".toCharArray();
-    private static String bytesToHex(byte[] bytes) {
-    char[] hexChars = new char[bytes.length * 2];
-        for (int j = 0; j < bytes.length; j++) {
-            int v = bytes[j] & 0xFF;
-            hexChars[j * 2] = hexArray[v >>> 4];
-            hexChars[j * 2 + 1] = hexArray[v & 0x0F];
-        }
-        return new String(hexChars);
+    private boolean isL2BroadcastPacket(final byte[] packet) {
+        return ((packet[ETH_DEST_ADDR_OFFSET] == ETHER_BROADCAST[0])
+                && (packet[ETH_DEST_ADDR_OFFSET + 1] == ETHER_BROADCAST[1])
+                && (packet[ETH_DEST_ADDR_OFFSET + 2] == ETHER_BROADCAST[2])
+                && (packet[ETH_DEST_ADDR_OFFSET + 3] == ETHER_BROADCAST[3])
+                && (packet[ETH_DEST_ADDR_OFFSET + 4] == ETHER_BROADCAST[4])
+                && (packet[ETH_DEST_ADDR_OFFSET + 5] == ETHER_BROADCAST[5]));
+    }
+
+    private boolean isL3BroadcastPacket(final byte[] packet) {
+        return ((packet[IPV4_DEST_ADDR_OFFSET] == IPV4_BROADCAST_ADDRESS[0])
+                && (packet[IPV4_DEST_ADDR_OFFSET + 1] == IPV4_BROADCAST_ADDRESS[1])
+                && (packet[IPV4_DEST_ADDR_OFFSET + 2] == IPV4_BROADCAST_ADDRESS[2])
+                && (packet[IPV4_DEST_ADDR_OFFSET + 3] == IPV4_BROADCAST_ADDRESS[3]));
+    }
+
+    private boolean isDhcpPacket(final byte[] packet) {
+        final ByteBuffer buffer = ByteBuffer.wrap(packet);
+
+        // check the packet length
+        if (packet.length < DHCP_HEADER_OFFSET) return false;
+
+        // check the source port and dest port in UDP header
+        buffer.position(UDP_SRC_PORT_OFFSET);
+        final short udpSrcPort = buffer.getShort();
+        final short udpDstPort = buffer.getShort();
+        if (udpSrcPort != DHCP_CLIENT_PORT || udpDstPort != DHCP_SERVER_PORT) return false;
+
+        // check DHCP message type
+        buffer.position(DHCP_MESSAGE_OP_CODE_OFFSET);
+        byte dhcpOpCode = buffer.get();
+        if (dhcpOpCode != DHCP_MESSAGE_BOOTREQUEST) return false;
+
+        // check DHCP magic cookie
+        buffer.position(DHCP_OPTION_MAGIC_COOKIE_OFFSET);
+        final int dhcpMagicCookie = buffer.getInt();
+        if (dhcpMagicCookie != DHCP_MAGIC_COOKIE) return false;
+
+        return true;
+    }
+
+    private void verifyDhcpDiscoverPacketReceived(final byte[] packet)
+            throws ParseException {
+        assertTrue(isL2BroadcastPacket(packet));
+        assertTrue(isL3BroadcastPacket(packet));
+        assertTrue((packet[DHCP_OPTION_MESSAGE_TYPE_OFFSET] == DHCP_MESSAGE_TYPE)
+                && (packet[DHCP_OPTION_MESSAGE_TYPE_OFFSET + 1] == 1)
+                && (packet[DHCP_OPTION_MESSAGE_TYPE_OFFSET + 2] == DHCP_MESSAGE_TYPE_DISCOVER));
+        final DhcpPacket dhcpPacket = DhcpPacket.decodeFullPacket(
+                packet, packet.length, ENCAP_L2);
+        assertTrue(dhcpPacket instanceof DhcpDiscoverPacket);
     }
 
     @Test
@@ -232,14 +320,11 @@ public class IpClientIntegrationTest {
         byte[] packet;
         while ((packet = mPacketReader.popPacket(PACKET_TIMEOUT_MS)) != null) {
             try {
-                Log.e(TAG, "received packet: " + packet.length + " " + bytesToHex(packet));
-                final DhcpPacket dhcpPacket = DhcpPacket.decodeFullPacket(
-                        packet, packet.length, ENCAP_L2);
-                assertTrue(dhcpPacket instanceof DhcpDiscoverPacket);
+                if (!isDhcpPacket(packet)) continue;
+                verifyDhcpDiscoverPacketReceived(packet);
                 return;
             } catch (DhcpPacket.ParseException e) {
-                // Fall through
-                Log.e(TAG, "parse exception");
+                fail("parse exception: " + e);
             }
         }
 
