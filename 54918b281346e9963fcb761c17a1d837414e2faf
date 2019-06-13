@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1f212b7_e6c5d16b",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 6805,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-13T04:13:08Z",
+      "side": 1,
+      "message": "...traffic does not get unattributed for existing underlying ifaces.",
+      "range": {
+        "startLine": 6804,
+        "startChar": 78,
+        "endLine": 6805,
+        "endChar": 25
+      },
+      "revId": "54918b281346e9963fcb761c17a1d837414e2faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "706067f9_4ccd82df",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-13T04:13:08Z",
+      "side": 1,
+      "message": "Consider adding a comment as to why we chose to do 464xlat before tun migration - so it is easy to recall when we look at this again.",
+      "range": {
+        "startLine": 395,
+        "startChar": 8,
+        "endLine": 400,
+        "endChar": 9
+      },
+      "revId": "54918b281346e9963fcb761c17a1d837414e2faf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
