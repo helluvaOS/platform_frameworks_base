@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7c8cbdf_077cb1b4",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4906,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-13T07:05:39Z",
+      "side": 0,
+      "message": "We need to verify somehow that we\u0027re also telling NSF about the new VPN array. We can\u0027t just use a mock because NSF is all statics and we can\u0027t mock statics (or can we?). Easiest thing is probably to add a method to NetworkManagementService to update the VPN array.\n\nNetworkManagementService seems like the best place for this because it is now the only class that instantiates a NetworkStatsFactory object.",
+      "range": {
+        "startLine": 4901,
+        "startChar": 0,
+        "endLine": 4906,
+        "endChar": 43
+      },
+      "revId": "e8e7beda9114bb3ad68098169ff2d6d3303a9104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
