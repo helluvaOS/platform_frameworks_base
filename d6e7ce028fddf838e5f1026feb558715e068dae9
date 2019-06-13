@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46dadacb_5c67cc1f",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 6791,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-06-13T18:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6fcf4c7_235b6cd7",
+      "range": {
+        "startLine": 6791,
+        "startChar": 14,
+        "endLine": 6791,
+        "endChar": 33
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a731de3_7377a58e",
         "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129b3ed0_99073e16",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-06-13T18:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a731de3_7377a58e",
+      "range": {
+        "startLine": 92,
+        "startChar": 35,
+        "endLine": 92,
+        "endChar": 39
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "9c85dd87_8d4e89aa",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-06-13T18:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12984474_1233d954",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 72
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b88b0a34_b57bb55c",
         "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
         "patchSetId": 3
@@ -115,6 +187,30 @@
       "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64157ac7_f7586b86",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-06-13T18:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b88b0a34_b57bb55c",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 21
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -165,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "5fb2e261_b6cdfecb",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-06-13T18:28:33Z",
+      "side": 1,
+      "message": "Agreed. Removed in a new CL. appears that it is never called with non-null values.",
+      "parentUuid": "072d844f_e46395bd",
+      "range": {
+        "startLine": 1272,
+        "startChar": 47,
+        "endLine": 1272,
+        "endChar": 66
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b11f41e9_b25a0ba4",
         "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
         "patchSetId": 3
@@ -199,6 +319,30 @@
       "writtenOn": "2019-06-13T17:58:34Z",
       "side": 1,
       "message": "Isn\u0027t this still relevant - See other comment.",
+      "parentUuid": "b11f41e9_b25a0ba4",
+      "range": {
+        "startLine": 1656,
+        "startChar": 8,
+        "endLine": 1656,
+        "endChar": 96
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "42215ccd_bc698ef7",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-06-13T18:28:33Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "b11f41e9_b25a0ba4",
       "range": {
         "startLine": 1656,
@@ -279,6 +423,30 @@
       "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dbc455b_c4b4d676",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2019-06-13T18:28:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9498ce64_66c31bb0",
+      "range": {
+        "startLine": 724,
+        "startChar": 40,
+        "endLine": 725,
+        "endChar": 73
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
