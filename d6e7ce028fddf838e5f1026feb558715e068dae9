@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "29777b17_644e115b",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-13T17:58:34Z",
+      "side": 1,
+      "message": "This is here because some of 464xlat adjustment still happens in NSS for tether and vt traffic. See http://cs/aosp-master/frameworks/base/services/core/java/com/android/server/net/NetworkStatsService.java?l\u003d1664\n\nSo this comment is in contrast to above comment in NSS.",
+      "parentUuid": "12984474_1233d954",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 72
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b88b0a34_b57bb55c",
         "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
         "patchSetId": 3
@@ -117,6 +141,30 @@
     },
     {
       "key": {
+        "uuid": "49f013c6_24a977d0",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1272,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-13T17:58:34Z",
+      "side": 1,
+      "message": "Yeah, it isn\u0027t used anymore. Do you think we can do that in a separate CL - I say this because that will require changing it in bunch of places including tests, not only for NetworkStatsRecorder, but also for NetworkStatsObserver (which also used to take vpnArray; see line 1282 below).",
+      "parentUuid": "072d844f_e46395bd",
+      "range": {
+        "startLine": 1272,
+        "startChar": 47,
+        "endLine": 1272,
+        "endChar": 66
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b11f41e9_b25a0ba4",
         "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
         "patchSetId": 3
@@ -140,6 +188,30 @@
     },
     {
       "key": {
+        "uuid": "e7115d23_a27cffcb",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1656,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-13T17:58:34Z",
+      "side": 1,
+      "message": "Isn\u0027t this still relevant - See other comment.",
+      "parentUuid": "b11f41e9_b25a0ba4",
+      "range": {
+        "startLine": 1656,
+        "startChar": 8,
+        "endLine": 1656,
+        "endChar": 96
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf11b250_da28ba22",
         "filename": "tests/net/java/com/android/server/net/NetworkStatsServiceTest.java",
         "patchSetId": 3
@@ -160,6 +232,30 @@
       "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73498a3e_fc7c6522",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-13T17:58:34Z",
+      "side": 1,
+      "message": "\u003e Why was this not necessary before? Has the behaviour of NSS actually changed such that it now does a poll on systemReady() which it didn\u0027t previously do?\n\nThis has always been the case; the behavior did not change: http://cs/aosp-pie/frameworks/base/services/core/java/com/android/server/net/NetworkStatsService.java?l\u003d393\n\nThis was added by me (here: http://r.android.com/c/platform/frameworks/base/+/885338/27/tests/net/java/com/android/server/net/NetworkStatsServiceTest.java#223) to ensure tests (that were in this class) were not failing, since we were querying for mTunAdjustedStats in this tests, and it used to ensure that it was initialized to a non-null value. \n\nAll of this is no longer necessary, though there is no harm in keeping this verify statement.",
+      "parentUuid": "cf11b250_da28ba22",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 78
+      },
+      "revId": "d6e7ce028fddf838e5f1026feb558715e068dae9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
