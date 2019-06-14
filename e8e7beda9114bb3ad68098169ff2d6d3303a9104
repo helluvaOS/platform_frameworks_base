@@ -46,6 +46,30 @@
       "revId": "e8e7beda9114bb3ad68098169ff2d6d3303a9104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d3ac28_0be45274",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4906,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-14T04:21:59Z",
+      "side": 0,
+      "message": "Any of these are fine by me, though to mock the static we\u0027d have to switch to ExtendedMockito, right? Not sure how much work that would be. Think you could upload any of them before we merge this CL?",
+      "parentUuid": "2d89ed20_8168096f",
+      "range": {
+        "startLine": 4901,
+        "startChar": 0,
+        "endLine": 4906,
+        "endChar": 43
+      },
+      "revId": "e8e7beda9114bb3ad68098169ff2d6d3303a9104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
