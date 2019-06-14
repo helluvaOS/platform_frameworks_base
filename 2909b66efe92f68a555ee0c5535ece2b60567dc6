@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bd75858_d7ffacd2",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-14T06:14:48Z",
+      "side": 1,
+      "message": "Likely not related to this change, but do we have a test somewhere that when a VPN declares a null underlying network, the underlying interfaces passed to NSF are the ones of the default network? That seems like an important case to cover. If we don\u0027t have a test for it we should probably add one.",
+      "range": {
+        "startLine": 318,
+        "startChar": 16,
+        "endLine": 318,
+        "endChar": 47
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05eee518_653e8574",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-14T06:14:48Z",
+      "side": 1,
+      "message": "What happens to this traffic? Does it remain billed to UID_RED on the tun interface, or does it all get billed to the VPN? In other words, if you add this, does the test pass?\n\n    assertValues(tunStats, TUN_IFACE, UID_RED, 0L, 0L, 0L, 0L);",
+      "range": {
+        "startLine": 331,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b08acb_87d8472d",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-14T06:14:48Z",
+      "side": 1,
+      "message": "Why did this change? How are the stats different from what they were before?",
+      "range": {
+        "startLine": 393,
+        "startChar": 21,
+        "endLine": 393,
+        "endChar": 22
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1598af6_7fb78188",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-14T06:14:48Z",
+      "side": 1,
+      "message": "It\u0027s surprising that this didn\u0027t change even though the one above changed from 3 to 4.",
+      "range": {
+        "startLine": 404,
+        "startChar": 21,
+        "endLine": 404,
+        "endChar": 23
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
