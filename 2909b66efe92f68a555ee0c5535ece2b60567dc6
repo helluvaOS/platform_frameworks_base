@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d7c5bb61_bc705f96",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-14T06:47:19Z",
+      "side": 1,
+      "message": "Ack. Care to remove the duplicate entry in a preparatory change before this one? We can run treehugger on it and confirm that the tests pass.",
+      "parentUuid": "e6a8da8d_a8027532",
+      "range": {
+        "startLine": 393,
+        "startChar": 21,
+        "endLine": 393,
+        "endChar": 22
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1598af6_7fb78188",
         "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
         "patchSetId": 4
