@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "4e69cdb8_edeb2d29",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-14T08:51:53Z",
+      "side": 1,
+      "message": "Last comment from Lorenzo:\n\ncan you fix the xt_qtaguid_with_clat_simple file in a CL before this series?\nremoving the duplicate entry?\nbasically:\n-5 wlan0 0x0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n-6 wlan0 0x0 1029 0 0 0 4920 41 0 0 0 0 0 0 4920 41 0 0 0 0\n+5 wlan0 0x0 1029 0 0 0 4920 41 0 0 0 0 0 0 4920 41 0 0 0 0\nwe can treehug it and if the tests pass then we know the change is correct",
+      "parentUuid": "d7c5bb61_bc705f96",
+      "range": {
+        "startLine": 393,
+        "startChar": 21,
+        "endLine": 393,
+        "endChar": 22
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1598af6_7fb78188",
         "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
         "patchSetId": 4
