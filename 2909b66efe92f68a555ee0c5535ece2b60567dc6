@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d278fc22_59fb4fac",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-14T06:25:31Z",
+      "side": 1,
+      "message": "Discussed offline. Tun stats remain unchanged. Its the underlying ifaces stats that gets changed.",
+      "parentUuid": "05eee518_653e8574",
+      "range": {
+        "startLine": 331,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 68
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b08acb_87d8472d",
         "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
         "patchSetId": 4
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e6a8da8d_a8027532",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-14T06:25:31Z",
+      "side": 1,
+      "message": "This changed because of delta that happens because of tun migration. This is correct, coz there was a duplicate record, which is fixed by this change.",
+      "parentUuid": "16b08acb_87d8472d",
+      "range": {
+        "startLine": 393,
+        "startChar": 21,
+        "endLine": 393,
+        "endChar": 22
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1598af6_7fb78188",
         "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
         "patchSetId": 4
@@ -91,6 +139,30 @@
       "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f3870c_2b730883",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-14T06:25:31Z",
+      "side": 1,
+      "message": "Above was changed due to a duplicate entry which got removed because of delta part of tun migration.",
+      "parentUuid": "f1598af6_7fb78188",
+      "range": {
+        "startLine": 404,
+        "startChar": 21,
+        "endLine": 404,
+        "endChar": 23
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
