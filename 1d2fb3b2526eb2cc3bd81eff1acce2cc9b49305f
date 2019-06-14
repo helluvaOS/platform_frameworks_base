@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54564927_e860527e",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-06-14T14:13:11Z",
+      "side": 1,
+      "message": "Now that this has an identical signature maybe you want to inline it. But not for this change.",
+      "range": {
+        "startLine": 316,
+        "startChar": 15,
+        "endLine": 316,
+        "endChar": 45
+      },
+      "revId": "1d2fb3b2526eb2cc3bd81eff1acce2cc9b49305f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6af0a58f_f36d47ff",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-06-14T14:13:11Z",
+      "side": 1,
+      "message": "This if() is not useful ; the only caller is inside a synchronized block that already tests for this, and this boolean is only ever set in the constructor.\n\nIn fact, this boolean not being final is actually a risk, as it\u0027s technically admissible by the Java spec that if different from the thread running the constructor, a thread calling readNetworkStatsDetailInternal sees false in this boolean for an unbounded period of time. This risk disappears if you make it final, because final fields and only final fields are required to be observed at their value at the end of the constructor by any thread seeing the pointer.\n\nI doubt the risk is material though. But it\u0027s also a clarification of the code, so I\u0027d vote to make the boolean final and remove this if().",
+      "range": {
+        "startLine": 324,
+        "startChar": 8,
+        "endLine": 324,
+        "endChar": 27
+      },
+      "revId": "1d2fb3b2526eb2cc3bd81eff1acce2cc9b49305f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ba3f55_f4af40ab",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsFactory.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-06-14T14:13:11Z",
+      "side": 1,
+      "message": "In fact ISTM like there is no need to keep this under the lock, as at this point adjustedStats is a cloned copy that\u0027s local to this thread, and it\u0027s cloned under lock from a member whose clone() clones the entries. Filter might be slightly expensive, too, as it\u0027s looping through a potentially large number of entries and doing linear search into an array, on top of other things.\n\nNot going to insist on this at this point though, because it\u0027s safer in a sense to keep the lock. After all, while filter doesn\u0027t look like it touches the entries, and they should be local to this thread, the entries themselves are still mutable.\n\nMaybe a followup would be fine.",
+      "range": {
+        "startLine": 382,
+        "startChar": 12,
+        "endLine": 383,
+        "endChar": 33
+      },
+      "revId": "1d2fb3b2526eb2cc3bd81eff1acce2cc9b49305f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
