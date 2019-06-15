@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b92a19f3_b6cd7ace",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-15T00:28:06Z",
+      "side": 1,
+      "message": "I have a test ready for this - will upload the patch soon in a separate CL.",
+      "parentUuid": "8bd75858_d7ffacd2",
+      "range": {
+        "startLine": 318,
+        "startChar": 16,
+        "endLine": 318,
+        "endChar": 47
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "05eee518_653e8574",
         "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
         "patchSetId": 4
@@ -164,6 +188,30 @@
       "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d442724_76cae9bc",
+        "filename": "tests/net/java/com/android/server/net/NetworkStatsFactoryTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2019-06-15T00:28:06Z",
+      "side": 1,
+      "message": "Done in a separate CL.",
+      "parentUuid": "4e69cdb8_edeb2d29",
+      "range": {
+        "startLine": 393,
+        "startChar": 21,
+        "endLine": 393,
+        "endChar": 22
+      },
+      "revId": "2909b66efe92f68a555ee0c5535ece2b60567dc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
