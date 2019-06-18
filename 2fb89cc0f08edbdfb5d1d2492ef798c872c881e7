@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e771aef9_287e96d9",
+        "filename": "core/java/android/provider/CalendarContract.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2019-06-18T13:03:40Z",
+      "side": 1,
+      "message": "Need to fix this -\u003e \"UTC\".",
+      "range": {
+        "startLine": 1572,
+        "startChar": 67,
+        "endLine": 1572,
+        "endChar": 79
+      },
+      "revId": "2fb89cc0f08edbdfb5d1d2492ef798c872c881e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
