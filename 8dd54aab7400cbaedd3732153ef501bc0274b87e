@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "631c7cde_3a401224",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1345588
+      },
+      "writtenOn": "2019-06-19T22:23:49Z",
+      "side": 1,
+      "message": "Agree that we need a setting to handle the system audio mode on/off from the TV\u0027s UI selection. But this might not need to be bound with ARC. ARC is independent from System Audio Mode. System Audio Mode can work without ARC. The setting can be TV_SYSTEM_AUDIO_MODE: “TV speaker” is mapped to TV_SYSTEM_AUDIO_MODE_ON \u003d false\nwhile “External Audio System” is mapped to TV_SYSTEM_AUDIO_MODE_ON \u003d true.",
+      "range": {
+        "startLine": 15,
+        "startChar": 21,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "8dd54aab7400cbaedd3732153ef501bc0274b87e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
