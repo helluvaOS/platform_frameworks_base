@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4742fc0_6e7ea162",
+        "filename": "core/jni/com_android_internal_os_Zygote.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-06-21T08:17:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is possible today. I think Zygote only handles Java apps and there is no way in a Java app manifest to specify a linux group ID. So there is no way for a Java app to have CAP_NET_RAW except by the explicit grants above (e.g., at line 1115).\n\nFor NET_ADMIN it is possible because we have the permission android.permission.NET_ADMIN permission. But there is no equivalent for NET_RAW.",
+      "range": {
+        "startLine": 1133,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 3
+      },
+      "revId": "13a8e91b718f053d2510158b2d77f73e7717dc5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
