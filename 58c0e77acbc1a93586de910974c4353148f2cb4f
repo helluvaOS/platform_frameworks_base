@@ -22,6 +22,29 @@
       "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91942c95_7146f3a4",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-06-25T12:27:19Z",
+      "side": 1,
+      "message": "So the problem with this is that this is almost certainly not ordered with the callbacks. So if you get a sub ID changed callback and immediately a carrier config change, you may get the old value here.\n\nTo fix that, we could have an mSubId member that is initialized to getActiveDataSubscriptionId and then updated through the listener, and only use that and never the synchronous method. That actually leaves us with a very small interval where a race condition is still possible (between init and callback actual registration), unless the callback is guaranteed to fire once immediately (like the NetworkCallbacks are). Is it guaranteed to do that ?\n\nIn any case, this change is not making things worse, so even as is I think we should take it. But if you want to improve reliability you could do that. It would make for a bigger change though and rely more on telephony callbacks correctness, so maybe we\u0027d do that in a followup on AOSP only instead.",
+      "range": {
+        "startLine": 310,
+        "startChar": 32,
+        "endLine": 310,
+        "endChar": 59
+      },
+      "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
