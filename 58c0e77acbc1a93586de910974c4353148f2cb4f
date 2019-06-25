@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "60486f39_68fdcde5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2019-06-25T15:55:28Z",
+      "side": 1,
+      "message": "I have updated the detail test step and provide the link how I simulated the CBRS in bug. Since some test information is related to carrier, I prefer just say I have manually test for this tethering with CBRS bug. And leaving detail in the bug.",
+      "parentUuid": "bee6a994_14a67429",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91942c95_7146f3a4",
         "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81fc671d_2326a149",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2019-06-25T15:55:28Z",
+      "side": 1,
+      "message": "I think this is ordered with the callbacks because all of them are running on the same mLooper thread.",
+      "parentUuid": "91942c95_7146f3a4",
+      "range": {
+        "startLine": 310,
+        "startChar": 32,
+        "endLine": 310,
+        "endChar": 59
+      },
+      "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
