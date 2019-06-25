@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bee6a994_14a67429",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-06-25T08:06:08Z",
+      "side": 1,
+      "message": "Maybe update this since you could test with a simulated CBRS? It\u0027s more acturate with what you tested?",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
