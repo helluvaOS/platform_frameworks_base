@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d9b2f3a_f4b26807",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1512800
+      },
+      "writtenOn": "2019-06-27T22:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c602ce14_a0b508ea",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15362b16_bf90c084",
         "filename": "tools/dump-coverage/Android.bp",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e00a5cf3_9613bb8a",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1512800
+      },
+      "writtenOn": "2019-06-27T22:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15362b16_bf90c084",
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5008bf94_8a61cb7c",
         "filename": "tools/dump-coverage/Android.bp",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc94aa7b_baeee612",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1512800
+      },
+      "writtenOn": "2019-06-27T22:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5008bf94_8a61cb7c",
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6459ef32_597f60e6",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1512800
+      },
+      "writtenOn": "2019-06-27T22:14:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fc0312a_d3af9221",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
