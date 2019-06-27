@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a2f221_8ad0fec1",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-27T21:48:34Z",
+      "side": 1,
+      "message": "Don\u0027t use art_cc_library outside of art/, b/136159343 is about to disallow it",
+      "revId": "1345e59523bdc3bcac74a0418e8c24f8fbcee050",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
