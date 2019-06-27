@@ -16,6 +16,24 @@
       "revId": "1345e59523bdc3bcac74a0418e8c24f8fbcee050",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aa99c49_fe291f93",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1512800
+      },
+      "writtenOn": "2019-06-27T22:00:29Z",
+      "side": 1,
+      "message": "I believe just swapping out art_cc_library with cc_library has no effect on this particular example? I also removed the debug target since it\u0027s never used.",
+      "parentUuid": "01a2f221_8ad0fec1",
+      "revId": "1345e59523bdc3bcac74a0418e8c24f8fbcee050",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
