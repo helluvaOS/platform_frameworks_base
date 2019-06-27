@@ -117,6 +117,30 @@
       "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68f47107_353907ac",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2019-06-27T13:06:52Z",
+      "side": 1,
+      "message": "Ohh, I see. Thanks figure this out. I will improve this in a follow up change.",
+      "parentUuid": "482c9143_1406625d",
+      "range": {
+        "startLine": 310,
+        "startChar": 32,
+        "endLine": 310,
+        "endChar": 59
+      },
+      "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
