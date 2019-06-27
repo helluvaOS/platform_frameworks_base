@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c602ce14_a0b508ea",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-27T22:00:35Z",
+      "side": 1,
+      "message": "This isn\u0027t true any more",
+      "range": {
+        "startLine": 17,
+        "startChar": 34,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15362b16_bf90c084",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-27T22:00:35Z",
+      "side": 1,
+      "message": "The defaults module isn\u0027t adding anything useful, just make it a cc_library?",
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5008bf94_8a61cb7c",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-27T22:00:35Z",
+      "side": 1,
+      "message": "This is the default for cc_library",
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fc0312a_d3af9221",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-06-27T22:00:35Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need any of this, libraries don\u0027t need suffixes to distinguish the 32 bit and 64 bit versions because they are installed in separate directories (/system/lib vs. /system/lib64).  Binaries need this because they all go in /system/bin.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "3833cb5a4aaab7d78bd3175b3977510922842fe4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
