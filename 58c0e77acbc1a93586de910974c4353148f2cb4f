@@ -93,6 +93,30 @@
       "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "482c9143_1406625d",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-06-27T12:56:21Z",
+      "side": 1,
+      "message": "In your code, but the important thing is in Telephony. In telephony the synchronous call runs on a random Binder thread : https://cs.corp.google.com/android/frameworks/opt/telephony/src/java/com/android/internal/telephony/SubscriptionController.java?q\u003dgetactivedatasubscription\u0026sq\u003dpackage:android\u0026g\u003d0\u0026l\u003d3787\n\nBut their callbacks are running on the executor you provide. Therefore, it\u0027s not possible for it to be ordered.",
+      "parentUuid": "81fc671d_2326a149",
+      "range": {
+        "startLine": 310,
+        "startChar": 32,
+        "endLine": 310,
+        "endChar": 59
+      },
+      "revId": "58c0e77acbc1a93586de910974c4353148f2cb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
