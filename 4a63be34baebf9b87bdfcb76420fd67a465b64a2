@@ -22,6 +22,30 @@
       "revId": "4a63be34baebf9b87bdfcb76420fd67a465b64a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9cbe352_3dc253c9",
+        "filename": "tools/dump-coverage/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1512800
+      },
+      "writtenOn": "2019-06-28T18:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c67ffd_089c338b",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "4a63be34baebf9b87bdfcb76420fd67a465b64a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
