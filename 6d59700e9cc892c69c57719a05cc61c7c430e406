@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dba18a3_f818368f",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2019-07-01T16:25:32Z",
+      "side": 1,
+      "message": "Can\u0027t we change NetworkNotificationManager#tagFor to public then use it here instead?",
+      "range": {
+        "startLine": 2427,
+        "startChar": 19,
+        "endLine": 2427,
+        "endChar": 41
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32fd7700_a4c887bb",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2019-07-01T16:25:32Z",
+      "side": 1,
+      "message": "nit: Could we have a method to combine these two methods? I see these are used for 4 times and expecting every LOST callback should call clearNotification().",
+      "range": {
+        "startLine": 2536,
+        "startChar": 8,
+        "endLine": 2537,
+        "endChar": 55
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
