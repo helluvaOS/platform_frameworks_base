@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "b87144da_6b20b9c7",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "Hopefully this is useless : mNotificationManager is a mock that is created in l.1289, and mNetworkNotificationManager should have been created by ConnectivityService in l.1311. In fact I\u0027d argue that clearing these here might prevent us from noticing unexpected interactions happening in setUp().",
+      "range": {
+        "startLine": 1336,
+        "startChar": 8,
+        "endLine": 1337,
+        "endChar": 36
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2981180_2404c6d2",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "I find it unexpected that expecting a notification now checks for it to have happened, buh checking for a delayed notification will actually schedule it. In fact, if this method was unexpectedly not called, then calling this will make the test pass when it should not.\n\nI suggest the simplest way to fix that is to check whether there are EVENT_PROMPT_INVALIDATED messages, and if there are, remove them and do this. That being said it\u0027s a fairly brittle way of doing it. You could also have WrappedCS override scheduleUnvalidatedPrompt to ignore the delay or appropriately instrument it to be able to test for it.",
+      "range": {
+        "startLine": 2410,
+        "startChar": 21,
+        "endLine": 2410,
+        "endChar": 46
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4dba18a3_f818368f",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -25,6 +71,75 @@
     },
     {
       "key": {
+        "uuid": "07a62b9f_a1737818",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "I don\u0027t really think these methods bring anything over calling expectNotification() with true or false /* delayed */. Not feeling strongly.",
+      "range": {
+        "startLine": 2440,
+        "startChar": 16,
+        "endLine": 2440,
+        "endChar": 41
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cb49f81_018e7b75",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "Maybe a comment similar to above :\nImplementation detail : NMM calls clearNotificaton(int) from clearNotification(int, int) iff an existing notification matches the type.\n\nYou may also want to check for once() here, and if you feel courageous pass the expected type of the existing notification to check the timing of clearNotification(int)",
+      "range": {
+        "startLine": 2482,
+        "startChar": 48,
+        "endLine": 2482,
+        "endChar": 65
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb63d81f_b56d4136",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "To be fair this only tests for the absence of NO_INTERNET or PARTIAL_CONNECTIVITY notification, because that\u0027s what scheduleUnvalidatedPrompt trigger. Sure they are the important ones, but maybe the name of the method could reflect that to avoid confusion in the future.\n\nWording suggestion (not great, but...) : expectNoValidationNotifications",
+      "range": {
+        "startLine": 2489,
+        "startChar": 17,
+        "endLine": 2489,
+        "endChar": 38
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32fd7700_a4c887bb",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -41,6 +156,92 @@
         "startChar": 8,
         "endLine": 2537,
         "endChar": 55
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d5f0dc_43230547",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "Should we expectClearNotification here ?",
+      "range": {
+        "startLine": 2591,
+        "startChar": 17,
+        "endLine": 2591,
+        "endChar": 31
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ca25dd_d6c31fd3",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "Do we expect cleared here too ?",
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd25ee92_6ad0ae74",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "Suggest adding a word here about how this is expected because the user accepted partial connectivity without checking the \"always\" box.",
+      "range": {
+        "startLine": 2884,
+        "startChar": 22,
+        "endLine": 2884,
+        "endChar": 23
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a339a61_2027b218",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-07-04T04:25:35Z",
+      "side": 1,
+      "message": "...and that this case here expects no notification because the user said always.",
+      "range": {
+        "startLine": 2901,
+        "startChar": 8,
+        "endLine": 2901,
+        "endChar": 29
       },
       "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
