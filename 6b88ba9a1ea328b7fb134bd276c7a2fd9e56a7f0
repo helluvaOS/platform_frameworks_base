@@ -22,6 +22,30 @@
       "revId": "6b88ba9a1ea328b7fb134bd276c7a2fd9e56a7f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2609e2_b4e53d4c",
+        "filename": "core/java/android/os/UpdateEngine.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1238642
+      },
+      "writtenOn": "2019-07-09T02:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7070a56_b450afa7",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "6b88ba9a1ea328b7fb134bd276c7a2fd9e56a7f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
