@@ -317,17 +317,13 @@ public class StatusBarWindowController implements Callback, Dumpable, Configurat
         applyInputFeatures(state);
         applyFitsSystemWindows(state);
         applyModalFlag(state);
+		applySecureFlag(state);
         applyBrightness(state);
         applyHasTopUi(state);
-<<<<<<< HEAD:packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarWindowController.java
         applyNotTouchable(state);
         applyStatusBarColorSpaceAgnosticFlag(state);
         if (mLp != null && mLp.copyFrom(mLpChanged) != 0) {
-=======
-        applySleepToken(state);
-        applySecureFlag(state);
-        if (mLp.copyFrom(mLpChanged) != 0) {
->>>>>>> Add secure for KeyguardBouncer:packages/SystemUI/src/com/android/systemui/statusbar/phone/StatusBarWindowManager.java
+        
             mWindowManager.updateViewLayout(mStatusBarView, mLp);
         }
         if (mHasTopUi != mHasTopUiChanged) {
