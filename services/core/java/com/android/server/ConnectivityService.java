@@ -925,6 +925,15 @@ public class ConnectivityService extends IConnectivityManager.Stub
                 @NonNull Context c, @NonNull IDnsResolver d, @NonNull MockableSystemProperties s) {
             return new DnsManager(c, d, s);
         }
+
+        /**
+         * @see NetworkNotificationManager
+         */
+        public NetworkNotificationManager createNetworkNotificationManager(@NonNull Context context,
+                @NonNull TelephonyManager tm) {
+            return new NetworkNotificationManager(context, tm,
+                    context.getSystemService(NotificationManager.class));
+        }
     }
 
     public ConnectivityService(Context context, INetworkManagementService netManager,
@@ -1113,8 +1122,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         dataConnectionStats.startMonitoring();
 
         mKeepaliveTracker = new KeepaliveTracker(mContext, mHandler);
-        mNotifier = new NetworkNotificationManager(mContext, mTelephonyManager,
-                mContext.getSystemService(NotificationManager.class));
+        mNotifier = mDeps.createNetworkNotificationManager(mContext, mTelephonyManager);
 
         final int dailyLimit = Settings.Global.getInt(mContext.getContentResolver(),
                 Settings.Global.NETWORK_SWITCH_NOTIFICATION_DAILY_LIMIT,

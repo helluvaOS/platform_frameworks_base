@@ -33,6 +33,8 @@ class NetworkStackInstrumentationConnector : INetworkStackInstrumentation.Stub()
             HashMap<String, ConcurrentLinkedQueue<DnsResponse>>())
     private val httpRequestUrls = Collections.synchronizedList(ArrayList<String>())
     private val dnsRequestUrls = Collections.synchronizedList(ArrayList<String>())
+    @Volatile
+    private var captivePortalAppStarted = false
 
     /**
      * Called when an HTTP request is being processed by NetworkMonitor. Returns the response that
@@ -92,5 +94,25 @@ class NetworkStackInstrumentationConnector : INetworkStackInstrumentation.Stub()
      */
     override fun getRequestUrls(): List<String> {
         return ArrayList(httpRequestUrls)
+    }
+
+    /**
+     * Set that ConnectivityManager#startCaptivePortalApp(Network, Bundle) has been called.
+     */
+    fun setCaptivePortalAppStarted() {
+        captivePortalAppStarted = true
+    }
+
+    /**
+     * Get that ConnectivityManager#startCaptivePortalApp(Network, Bundle) has been called from
+     * NetworkMonitor or not.
+     */
+    override fun getCaptivePortalAppStarted(): Boolean {
+        if (captivePortalAppStarted) {
+            captivePortalAppStarted = false
+            return true
+        } else {
+            return false
+        }
     }
 }

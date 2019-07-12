@@ -24,4 +24,5 @@ interface INetworkStackInstrumentation {
     void addHttpResponse(in HttpResponse response);
     void addDnsResponse(in DnsResponse response);
     List<String> getRequestUrls();
+    boolean getCaptivePortalAppStarted();
 }

@@ -20,6 +20,7 @@
           xmlns:tools="http://schemas.android.com/tools"
           package="com.android.server.net.integrationtests">
 
+    <uses-permission android:name="android.permission.GET_INTENT_SENDER_INTENT" />
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS_FULL" />
     <uses-permission android:name="android.permission.MANAGE_USERS" />
     <uses-permission android:name="android.permission.UPDATE_DEVICE_STATS" />

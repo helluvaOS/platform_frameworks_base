@@ -19,6 +19,7 @@ package com.android.server.net.integrationtests
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
 import android.net.DnsResolver
 import android.net.DnsResolver.TYPE_A
 import android.net.DnsResolver.TYPE_AAAA
@@ -34,6 +35,8 @@ import com.android.networkstack.metrics.DataStallStatsUtils
 import com.android.server.NetworkStackService
 import com.android.server.NetworkStackService.NetworkMonitorBinder
 import com.android.server.connectivity.NetworkMonitor
+import org.mockito.Mockito.any
+import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.doReturn
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.spy
@@ -46,6 +49,7 @@ import kotlin.test.fail
 
 private const val TEST_NETID = 42
 private const val TEST_INITIAL_REEVALUATE_DELAY_MS = 10_000
+private const val ACTION_TEST_LAUNCH_CAPTIVE_PORTAL_APP = "android.net.test.launchCaptivePortalApp"
 
 class TestNetworkStackService : Service() {
     companion object {
@@ -54,6 +58,7 @@ class TestNetworkStackService : Service() {
     }
 
     private val instrumentationConnector = NetworkStackInstrumentationConnector()
+    private val connectivityManager = mock(ConnectivityManager::class.java)
 
     override fun onBind(intent: Intent): IBinder = if (INSTRUMENTATION_ACTION == intent.action) {
         instrumentationConnector.asBinder()
@@ -63,6 +68,11 @@ class TestNetworkStackService : Service() {
 
     private fun makeTestContext() = spy(applicationContext).also {
         doReturn(mock(IBinder::class.java)).`when`(it).getSystemService(Context.NETD_SERVICE)
+        doReturn(connectivityManager).`when`(it).getSystemService(Context.CONNECTIVITY_SERVICE)
+        doAnswer{
+                instrumentationConnector.setCaptivePortalAppStarted()
+                null
+        }.`when`(connectivityManager).startCaptivePortalApp(any(), any())
     }
 
     private class ConnectorDeps : NetworkStackService.NetworkStackConnector.Dependencies() {
@@ -76,9 +86,10 @@ class TestNetworkStackService : Service() {
         override fun getDnsResolver() = dnsr
         override fun getInitialReevaluateDelay() = TEST_INITIAL_REEVALUATE_DELAY_MS
         override fun getIgnoreReevaluateAttempts() = 0 //Always do the reevaluation
+        override fun getLaunchCaptivePortalAppActionIntent() = ACTION_TEST_LAUNCH_CAPTIVE_PORTAL_APP
     }
 
-    private inner class TestNetworkStackConnector(context: Context) :
+    private inner class TestNetworkStackConnector(val context: Context) :
             NetworkStackService.NetworkStackConnector(context, ConnectorDeps()) {
 
         private val network = TestNetwork(TEST_NETID)
@@ -122,7 +133,7 @@ class TestNetworkStackService : Service() {
             fakeDns.setAnswer(TEST_PRIVATE_DNS_HOST_NAME, arrayOf("8.8.8.8"), TYPE_A)
             fakeDns.setAnswer(TEST_PRIVATE_DNS_HOST_NAME, arrayOf("2001:db8::1"), TYPE_AAAA)
 
-            val nm = TestNetworkMonitor(this@TestNetworkStackService, cb,
+            val nm = TestNetworkMonitor(context, cb,
                     this.network,
                     mock(IpConnectivityLog::class.java), mock(SharedLog::class.java),
                     NetworkMonitorDeps(privateDnsBypassNetwork, mockDnsResolver),

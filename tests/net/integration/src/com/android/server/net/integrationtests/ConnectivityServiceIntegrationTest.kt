@@ -16,12 +16,14 @@
 
 package com.android.server.net.integrationtests
 
+import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Context.BIND_AUTO_CREATE
 import android.content.Context.BIND_IMPORTANT
 import android.content.Intent
 import android.content.ServiceConnection
+import android.net.CaptivePortal
 import android.net.ConnectivityManager
 import android.net.IDnsResolver
 import android.net.InetAddresses
@@ -29,6 +31,7 @@ import android.net.INetd
 import android.net.INetworkPolicyManager
 import android.net.INetworkStatsService
 import android.net.LinkProperties
+import android.net.NetworkCapabilities.NET_CAPABILITY_CAPTIVE_PORTAL
 import android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET
 import android.net.NetworkCapabilities.NET_CAPABILITY_PARTIAL_CONNECTIVITY
 import android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED
@@ -39,11 +42,13 @@ import android.net.NetworkStackClient
 import android.net.TestNetworkStackClient
 import android.net.metrics.IpConnectivityLog
 import android.net.shared.PrivateDnsConfig
+import android.os.Bundle
 import android.networkstack.util.TYPE_ADDRCONFIG
 import android.os.ConditionVariable
 import android.os.IBinder
 import android.os.INetworkManagementService
 import android.os.Looper
+import android.os.UserHandle
 import android.testing.TestableContext
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -56,6 +61,8 @@ import com.android.server.connectivity.DnsManager
 import com.android.server.connectivity.DefaultNetworkMetrics
 import com.android.server.connectivity.IpConnectivityMetrics
 import com.android.server.connectivity.MockableSystemProperties
+import com.android.server.connectivity.NetworkNotificationManager
+import com.android.server.connectivity.NetworkNotificationManager.NotificationType
 import com.android.server.connectivity.ProxyTracker
 import com.android.server.connectivity.Tethering
 import com.android.server.net.NetworkPolicyManagerInternal
@@ -66,6 +73,7 @@ import org.junit.Before
 import org.junit.BeforeClass
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers
 import org.mockito.ArgumentMatchers.anyBoolean
 import org.mockito.ArgumentMatchers.argThat
@@ -85,6 +93,7 @@ import kotlin.test.assertTrue
 import kotlin.test.fail
 
 const val TEST_TIMEOUT_MS = 5_000L
+const val TEST_WAIT_MS = 10L
 const val TEST_PRIVATE_DNS_HOST_NAME = "test.dns.android"
 
 @RunWith(AndroidJUnit4::class)
@@ -109,6 +118,8 @@ class ConnectivityServiceIntegrationTest {
     private lateinit var defaultMetrics: DefaultNetworkMetrics
     @Mock
     private lateinit var dnsManager: DnsManager
+    @Mock
+    private lateinit var notifier: NetworkNotificationManager
     @Spy
     private var context = TestableContext(sRealContext)
 
@@ -193,6 +204,7 @@ class ConnectivityServiceIntegrationTest {
         doReturn(mock(MockableSystemProperties::class.java)).`when`(deps).systemProperties
         doReturn(TestNetIdManager()).`when`(deps).makeNetIdManager()
         doReturn(dnsManager).`when`(deps).makeDnsManager(any(), any(), any())
+        doReturn(notifier).`when`(deps).createNetworkNotificationManager(any(), any())
         doReturn(noPrivateDnsConfig).`when`(dnsManager).getPrivateDnsConfig()
         return deps
     }
@@ -254,6 +266,19 @@ class ConnectivityServiceIntegrationTest {
                 responseCode = 204, contentLength = 42, redirectUrl = null))
     }
 
+    private fun addCaptivePortalMockResponses() {
+        addValidatedMockDnsResponses()
+
+        nsInstrumentation.addHttpResponse(HttpResponse(
+                "http://test.android.com",
+                responseCode = 302, contentLength = 42,
+                redirectUrl = "https://captiveportal.android.com"))
+        nsInstrumentation.addHttpResponse(HttpResponse(
+                "https://secure.test.android.com",
+                responseCode = 302, contentLength = 42,
+                redirectUrl = "https://captiveportal.android.com"))
+    }
+
     private fun getTestableNetworkCallback(): TestableNetworkCallback {
         val request = NetworkRequest.Builder()
                 .clearCapabilities()
@@ -293,6 +318,25 @@ class ConnectivityServiceIntegrationTest {
                     && !it.hasCapability(NET_CAPABILITY_VALIDATED)
         }
         assertEquals(3, nsInstrumentation.getRequestUrls().size)
+
+        return na
+    }
+
+    private fun getCaptivePortalNetworkAgent(callback: TestableNetworkCallback):
+            WrappedNetworkAgent {
+        val na = WrappedNetworkAgent(TRANSPORT_WIFI, LinkProperties(), context)
+        networkStackClient.verifyNetworkMonitorCreated(na.network, TEST_TIMEOUT_MS)
+
+        addCaptivePortalMockResponses()
+        na.addCapability(NET_CAPABILITY_INTERNET)
+        na.connect()
+
+        callback.expectAvailableCallbacksUnvalidated(na)
+        callback.expectCapabilitiesThat(na.network) {
+            it.hasCapability(NET_CAPABILITY_CAPTIVE_PORTAL)
+                    && !it.hasCapability(NET_CAPABILITY_VALIDATED)
+        }
+        assertEquals(2, nsInstrumentation.getRequestUrls().size)
 
         return na
     }
@@ -382,6 +426,128 @@ class ConnectivityServiceIntegrationTest {
             cm.setAcceptPartialConnectivity(this.network, false /* accept */, false /* always */)
             callback.expectCallback(CallbackRecord.LOST, this)
             assertEquals(3, nsInstrumentation.getRequestUrls().size)
+        }
+    }
+
+    @Test
+    fun captivePortalTest_Dismissed() {
+        val callback = getTestableNetworkCallback()
+
+        getCaptivePortalNetworkAgent(callback).run {
+            val captiveportal = getCaptivePortal(this)
+            captiveportal.reportCaptivePortalDismissed()
+
+            addValidatedMockResponses()
+
+            callback.expectCapabilitiesWithout(NET_CAPABILITY_CAPTIVE_PORTAL, this)
+            callback.expectCapabilitiesWith(NET_CAPABILITY_VALIDATED, this)
+            assertEquals(3, nsInstrumentation.getRequestUrls().size)
+
+            this.disconnect()
+            callback.expectCallback(CallbackRecord.LOST, this)
+            verify(notifier, timeout(TEST_TIMEOUT_MS)).clearNotification(eq(this.network.netId))
+        }
+    }
+
+    @Test
+    fun captivePortalTest_UseNetwork() {
+        val callback = getTestableNetworkCallback()
+
+        getCaptivePortalNetworkAgent(callback).run {
+            val captiveportal = getCaptivePortal(this)
+            captiveportal.useNetwork()
+
+            callback.expectCapabilitiesWithout(NET_CAPABILITY_CAPTIVE_PORTAL, this)
+            callback.expectCapabilitiesWith(NET_CAPABILITY_VALIDATED, this)
+            assertEquals(2, nsInstrumentation.getRequestUrls().size)
+
+            this.disconnect()
+            callback.expectCallback(CallbackRecord.LOST, this)
+            verify(notifier, timeout(TEST_TIMEOUT_MS)).clearNotification(eq(this.network.netId))
+        }
+    }
+
+    @Test
+    fun captivePortalTest_IgnoreNetwork() {
+        val callback = getTestableNetworkCallback()
+
+        getCaptivePortalNetworkAgent(callback).run {
+            val captiveportal = getCaptivePortal(this)
+            captiveportal.ignoreNetwork()
+
+            callback.assertNoCallback()
+            assertEquals(2, nsInstrumentation.getRequestUrls().size)
+
+            this.disconnect()
+            callback.expectCallback(CallbackRecord.LOST, this)
+            verify(notifier, timeout(TEST_TIMEOUT_MS)).clearNotification(eq(this.network.netId))
+        }
+    }
+
+    private fun getCaptivePortal(na: WrappedNetworkAgent): CaptivePortal {
+        val pendingIntentCaptor = ArgumentCaptor.forClass(PendingIntent::class.java)
+
+        verify(notifier, timeout(TEST_TIMEOUT_MS)).showNotification(eq(na.network.netId),
+                eq(NotificationType.SIGN_IN),
+                argThat { nai-> nai.network.equals(na.network) },
+                eq(null), pendingIntentCaptor.capture(), eq(false))
+
+        pendingIntentCaptor.getValue().getIntent().let { intent ->  context.sendBroadcast(intent) }
+
+        assertTrue(isCaptivePortalAppStarted(), "startCaptivePortalApp method was not called")
+
+        val appExtras = Bundle().also {
+            it.putParcelable(ConnectivityManager.EXTRA_NETWORK, na.network)
+        }
+        cm.startCaptivePortalApp(na.network, appExtras)
+
+        val intentCaptor = ArgumentCaptor.forClass(Intent::class.java)
+        verify(context, timeout(TEST_TIMEOUT_MS)).startActivityAsUser(
+                intentCaptor.capture(), eq(UserHandle.CURRENT))
+
+        val captiveportal = intentCaptor.getValue().getExtra(
+                ConnectivityManager.EXTRA_CAPTIVE_PORTAL) as CaptivePortal
+
+        return captiveportal
+    }
+
+    private fun isCaptivePortalAppStarted(): Boolean {
+        val start = System.currentTimeMillis()
+        while (start + TEST_TIMEOUT_MS > System.currentTimeMillis()) {
+            if (nsInstrumentation.getCaptivePortalAppStarted()) return true
+            try {
+                Thread.sleep(TEST_WAIT_MS)
+            } catch (e: InterruptedException) {
+                fail("Test interrupted: ${e.toString()}")
+            }
+        }
+        return false
+    }
+
+    @Test
+    fun hideProvisioningNotificationTest() {
+        val callback = getTestableNetworkCallback()
+
+        getCaptivePortalNetworkAgent(callback).run {
+
+            verify(notifier, timeout(TEST_TIMEOUT_MS)).showNotification(eq(this.network.netId),
+                    eq(NotificationType.SIGN_IN),
+                    argThat { nai -> nai.network.equals(this.network) },
+                    eq(null), any(), eq(false))
+
+            addValidatedMockResponses()
+            cm.reportNetworkConnectivity(this.network, true)
+
+            verify(notifier, timeout(TEST_TIMEOUT_MS)).clearNotification(eq(this.network.netId),
+                    eq(NotificationType.SIGN_IN))
+            verify(notifier, timeout(TEST_TIMEOUT_MS)).clearNotification(eq(this.network.netId),
+                    eq(NotificationType.NETWORK_SWITCH))
+            callback.expectCapabilitiesWithout(NET_CAPABILITY_CAPTIVE_PORTAL, this)
+            callback.expectCapabilitiesWith(NET_CAPABILITY_VALIDATED, this)
+
+            this.disconnect()
+            callback.expectCallback(CallbackRecord.LOST, this)
+            verify(notifier, timeout(TEST_TIMEOUT_MS)).clearNotification(eq(this.network.netId))
         }
     }
 }
