@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6955b920_eca1b2a6",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-08-01T03:05:49Z",
+      "side": 1,
+      "message": "I don\u0027t think this is actually true. For example : https://cs.corp.google.com/android/frameworks/opt/net/wifi/service/java/com/android/server/wifi/WifiServiceImpl.java?q\u003dCMD_SET_AP\u0026sq\u003dpackage:android\u0026g\u003d0\u0026l\u003d1061\n\nWhen activating tethering while already in local only hotspot mode, this call in l.1061 ends up sending DISABLING but #stopTethering() hasn\u0027t been called as far as I can tell.\nLikewise, the last requestor for a local only hotspot will tear down the hotspot but never call #stopTethering.\n\nNow, AIUI local-only hotspot does not care about entitlement anyway so these are not real issues (we should not be starting provisioning on local-only hotspots), but the comment is wrong.\n\nHowever, there is also at least the network factory reset case :\nhttps://cs.corp.google.com/android/frameworks/opt/net/wifi/service/java/com/android/server/wifi/WifiServiceImpl.java?q\u003dCMD_SET_AP\u0026sq\u003dpackage:android\u0026g\u003d0\u0026l\u003d2913\n\nThis also goes to DISABLING without calling #stopTethering() AFAICT, and upon network reset we should certainly stop provisioning.\n\n\nWhat about this ? https://cs.corp.google.com/android/frameworks/opt/net/wifi/service/java/com/android/server/wifi/SoftApManager.java?q\u003dWIFI_AP_STATE_CHANGED_ACTION\u0026sq\u003dpackage:android\u0026dr\u003dC\u0026l\u003d640\nWhen the Wifi interface is destroyed, it sends tethering a DISABLING command. ISTM that removal of the wifi interface (disconnection) will come here without a call to #stopTethering().",
+      "range": {
+        "startLine": 778,
+        "startChar": 54,
+        "endLine": 779,
+        "endChar": 63
+      },
+      "revId": "34cf6cdabb008596c2988ef526e9906fdd66c80f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd06fd75_ae153427",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-08-01T03:05:49Z",
+      "side": 1,
+      "message": "Sorry but generally speaking I think this comment is making things more obscure, not less. I don\u0027t think future implementors will look to add this here, and comments for historical purposes are generally unhelpful because there isn\u0027t a time where it\u0027s relevant – implementors looking for old state will look at the code history, not comments ; when they are trying to modify the code they don\u0027t care what the legacy was.\n\nI propose patchset 1 (no comments at all) was actually the best. You should probably move this comment to the patch\u0027s cover comment so that future implementors find it when they try to figure out why this was removed.",
+      "range": {
+        "startLine": 784,
+        "startChar": 87,
+        "endLine": 784,
+        "endChar": 88
+      },
+      "revId": "34cf6cdabb008596c2988ef526e9906fdd66c80f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
