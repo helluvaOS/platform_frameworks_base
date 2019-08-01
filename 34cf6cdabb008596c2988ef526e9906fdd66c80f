@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c5be0a46_f920e059",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2019-08-01T07:37:09Z",
+      "side": 1,
+      "message": "Thank you point out these cases. I will come out a follow up change to the fix behavior for good. Just leaving this comment as Unresolved.",
+      "parentUuid": "6955b920_eca1b2a6",
+      "range": {
+        "startLine": 778,
+        "startChar": 54,
+        "endLine": 779,
+        "endChar": 63
+      },
+      "revId": "34cf6cdabb008596c2988ef526e9906fdd66c80f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd06fd75_ae153427",
         "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "34cf6cdabb008596c2988ef526e9906fdd66c80f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2edf81e8_8902dbc0",
+        "filename": "services/core/java/com/android/server/connectivity/Tethering.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2019-08-01T07:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd06fd75_ae153427",
+      "range": {
+        "startLine": 784,
+        "startChar": 87,
+        "endLine": 784,
+        "endChar": 88
+      },
+      "revId": "34cf6cdabb008596c2988ef526e9906fdd66c80f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
