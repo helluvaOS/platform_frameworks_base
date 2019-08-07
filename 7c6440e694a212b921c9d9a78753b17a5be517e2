@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef4493e8_ebbde9b7",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 9064,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2019-08-07T01:32:26Z",
+      "side": 1,
+      "message": "This does not belong in the CL",
+      "range": {
+        "startLine": 9057,
+        "startChar": 0,
+        "endLine": 9064,
+        "endChar": 42
+      },
+      "revId": "7c6440e694a212b921c9d9a78753b17a5be517e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "980804aa_71ac3293",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 9068,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2019-08-07T01:32:26Z",
+      "side": 1,
+      "message": "It should not control both.\n\nAlso note what the default should be.",
+      "range": {
+        "startLine": 9067,
+        "startChar": 64,
+        "endLine": 9068,
+        "endChar": 44
+      },
+      "revId": "7c6440e694a212b921c9d9a78753b17a5be517e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
