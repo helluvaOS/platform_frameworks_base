@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02918f09_a3193099",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1483,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-08-07T22:46:23Z",
+      "side": 1,
+      "message": "I expect this is going to result in the docs build not having ds-docs.zip any more.  I think you want:\n\nout: [\"ds-docs.zip\"],\ndist: {\n    targets: [\"docs\"],\n}",
+      "revId": "1fcff32fe0a489ad19bee5c21b58bb048a27ece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06cada43_1acb93b1",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-08-07T22:46:23Z",
+      "side": 1,
+      "message": "You can use zip2zip and merge_zips to combine them without have to rezip them.",
+      "revId": "1fcff32fe0a489ad19bee5c21b58bb048a27ece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
