@@ -33,6 +33,24 @@
       "revId": "1fcff32fe0a489ad19bee5c21b58bb048a27ece1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d451e9_f7e61316",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1513383
+      },
+      "writtenOn": "2019-08-08T18:22:17Z",
+      "side": 1,
+      "message": "Is there a zip2zip option to copy the second zip to a subdirectory of the first one(and create the subdirectory in the first zip)?",
+      "parentUuid": "06cada43_1acb93b1",
+      "revId": "1fcff32fe0a489ad19bee5c21b58bb048a27ece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
