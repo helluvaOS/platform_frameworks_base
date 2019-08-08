@@ -39,9 +39,9 @@ interface ITelephonyRegistry {
     void removeOnSubscriptionsChangedListener(String pkg,
             IOnSubscriptionsChangedListener callback);
     @UnsupportedAppUsage
-    void listen(String pkg, IPhoneStateListener callback, int events, boolean notifyNow);
-    void listenForSubscriber(in int subId, String pkg, IPhoneStateListener callback, int events,
-            boolean notifyNow);
+    oneway void listen(String pkg, IPhoneStateListener callback, int events, boolean notifyNow);
+    oneway void listenForSubscriber(in int subId, String pkg, IPhoneStateListener callback,
+            int events, boolean notifyNow);
     @UnsupportedAppUsage
     void notifyCallState(int state, String incomingNumber);
     void notifyCallStateForPhoneId(in int phoneId, in int subId, int state, String incomingNumber);
