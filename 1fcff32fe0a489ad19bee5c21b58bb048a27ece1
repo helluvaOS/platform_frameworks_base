@@ -51,6 +51,24 @@
       "revId": "1fcff32fe0a489ad19bee5c21b58bb048a27ece1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae1ff4de_f2ba148d",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-08-08T21:02:11Z",
+      "side": 1,
+      "message": "You also must not use out/ here, it could be anything set by $OUT_DIR, and referencing it here means there is no dependency on the file.  Use:\n\nzip2zip -i $(location :ds-docs-kt) -o $(genDir)/ds-docs-kt-moved.zip **/*:en/reference/kotlin \u0026\u0026\nmerge_zips $(out) $(location :ds-docs-java) $(genDir)/ds-docs-kt-moved.zip",
+      "parentUuid": "01d451e9_f7e61316",
+      "revId": "1fcff32fe0a489ad19bee5c21b58bb048a27ece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
