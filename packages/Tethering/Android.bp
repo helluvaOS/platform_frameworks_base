@@ -20,6 +20,7 @@ java_defaults {
     srcs: [
         "src/**/*.java",
         ":framework-tethering-shared-srcs",
+        ":networkstack-shared-srcs",
         ":services-tethering-shared-srcs",
     ],
     static_libs: [
