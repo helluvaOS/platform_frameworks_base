@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55420f07_477eaf94",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-08-12T20:41:03Z",
+      "side": 1,
+      "message": "This will work temporarily, but will break when we make rules run on remote builders because it won\u0027t know to send the docs.zip.  I\u0027ll upload a patch that adds a .docs.zip tag, and then you can use:\n\nsrcs: [\n    \":ds-docs-java{.docs.zip}\",\n    \":ds-docs-kt{.docs.zip}\",\n],",
+      "range": {
+        "startLine": 1505,
+        "startChar": 33,
+        "endLine": 1505,
+        "endChar": 88
+      },
+      "revId": "1ed2c7c9b9ef3ddf085309962c7d3b6615f5b789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
