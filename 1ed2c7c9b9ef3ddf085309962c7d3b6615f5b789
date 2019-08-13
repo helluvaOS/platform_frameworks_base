@@ -22,6 +22,30 @@
       "revId": "1ed2c7c9b9ef3ddf085309962c7d3b6615f5b789",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b0a52c_9a97e88d",
+        "filename": "Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1505,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-08-13T21:27:32Z",
+      "side": 1,
+      "message": "Can you add this patch and my patch to a topic and then convert this to \":ds-docs-kt{.docs.zip}\"?",
+      "parentUuid": "55420f07_477eaf94",
+      "range": {
+        "startLine": 1505,
+        "startChar": 33,
+        "endLine": 1505,
+        "endChar": 88
+      },
+      "revId": "1ed2c7c9b9ef3ddf085309962c7d3b6615f5b789",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
