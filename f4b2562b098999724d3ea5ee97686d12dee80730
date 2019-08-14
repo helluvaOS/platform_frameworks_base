@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f07040fd_4e140e6b",
+        "filename": "telephony/java/android/telephony/PhoneNumberUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2019-08-14T20:26:11Z",
+      "side": 1,
+      "message": "Having a null authority is not an error condition, in fact if the authority is null, we will not generate an NPE.\n\nWhy is this check needed?",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "f4b2562b098999724d3ea5ee97686d12dee80730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
