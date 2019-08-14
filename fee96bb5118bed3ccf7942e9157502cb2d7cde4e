@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd2cd72c_40abf9dc",
+        "filename": "Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1498,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-08-14T17:19:36Z",
+      "side": 1,
+      "message": "The canonical format for Android.bp files (bpfmt -w Android.bp) is 4 space indents.",
+      "revId": "fee96bb5118bed3ccf7942e9157502cb2d7cde4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "019ff585_c9d5d0ff",
+        "filename": "Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-08-14T17:19:36Z",
+      "side": 1,
+      "message": "Here too",
+      "revId": "fee96bb5118bed3ccf7942e9157502cb2d7cde4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
