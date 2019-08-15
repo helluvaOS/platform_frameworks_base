@@ -22,7 +22,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ParceledListSlice;
 import android.os.Bundle;
-import android.view.View;
 
 import com.android.systemui.R;
 
@@ -105,7 +104,7 @@ public class PipMenuActivity extends Activity implements PipManager.Listener {
     }
 
     @Override
-    public void onPipEntered() { }
+    public void onPipEntered(int userId) { }
 
     @Override
     public void onPipActivityClosed() {
