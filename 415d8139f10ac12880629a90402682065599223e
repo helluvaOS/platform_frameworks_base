@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc0118ef_c29f6cb8",
+        "filename": "services/core/java/com/android/server/hdmi/SystemAudioStatusAction.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1345588
+      },
+      "writtenOn": "2019-08-23T00:11:58Z",
+      "side": 0,
+      "message": "According to the spec, the TV can mute the sound bar when System Audio Mode is off and unmute itself.\n\nWhy do we want to remove this mute?",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "415d8139f10ac12880629a90402682065599223e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
