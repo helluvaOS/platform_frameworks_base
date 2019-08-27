@@ -22,6 +22,30 @@
       "revId": "415d8139f10ac12880629a90402682065599223e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92475cf1_db40f1a2",
+        "filename": "services/core/java/com/android/server/hdmi/SystemAudioStatusAction.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1501832
+      },
+      "writtenOn": "2019-08-27T13:02:07Z",
+      "side": 0,
+      "message": "The scenario you mentioned is in handleSystemAudioModeStatus(). \nThis function, however, is triggered when TV fails to send \u003cGive Audio Status\u003e to AVR.",
+      "parentUuid": "cc0118ef_c29f6cb8",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "415d8139f10ac12880629a90402682065599223e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
