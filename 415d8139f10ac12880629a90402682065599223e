@@ -46,6 +46,30 @@
       "revId": "415d8139f10ac12880629a90402682065599223e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb1d55a_a8e6baad",
+        "filename": "services/core/java/com/android/server/hdmi/SystemAudioStatusAction.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1345588
+      },
+      "writtenOn": "2019-08-28T02:40:51Z",
+      "side": 0,
+      "message": "The handleSendGiveAudioStatusFailure is called when the TV sends out Give Audio Status but the sound bar fails to respond within the timeout. It is also called at the situation you described: the TV fails to send the message.\n\nBut we only mute the AVR when the SAM is off, Audio Status of the AVR does not affect the current SAM status.\n\nThe point is, no matter the TV fails to send the Give Audio Status or not, we only mute the AVR when SAM is on according to the spec.\n\nWe have a separate mute key forward here is because when we successfully get the AVR\u0027s Audio Status, we can take actions accordingly. \n\nWhen the status is unknown, the current design is to send out MUTE regardless.",
+      "parentUuid": "92475cf1_db40f1a2",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 61
+      },
+      "revId": "415d8139f10ac12880629a90402682065599223e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
