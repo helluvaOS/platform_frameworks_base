@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fe7e810_d42e751b",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerShellCommand.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2821,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2019-08-29T15:52:44Z",
+      "side": 1,
+      "message": "As the name suggests, this won\u0027t kill any foreground processes. should probably use ActivityManagerService#killUid or similar instead",
+      "range": {
+        "startLine": 2821,
+        "startChar": 16,
+        "endLine": 2821,
+        "endChar": 85
+      },
+      "revId": "4eaee6c73db9f75a4adb0b0c844a7361e57dff83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
