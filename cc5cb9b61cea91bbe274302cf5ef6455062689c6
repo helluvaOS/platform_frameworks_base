@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42a67d26_2c00555a",
+        "filename": "telephony/java/android/telephony/ims/stub/ImsSmsImplBase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2019-08-30T17:48:49Z",
+      "side": 1,
+      "message": "Thanks for fixing this doc bug",
+      "range": {
+        "startLine": 175,
+        "startChar": 43,
+        "endLine": 175,
+        "endChar": 62
+      },
+      "revId": "cc5cb9b61cea91bbe274302cf5ef6455062689c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e010c07b_8c490a2c",
+        "filename": "telephony/java/android/telephony/ims/stub/ImsSmsImplBase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2019-08-30T17:48:49Z",
+      "side": 1,
+      "message": "this makes sense",
+      "range": {
+        "startLine": 184,
+        "startChar": 46,
+        "endLine": 184,
+        "endChar": 71
+      },
+      "revId": "cc5cb9b61cea91bbe274302cf5ef6455062689c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddbb0e9_42b86811",
+        "filename": "telephony/java/android/telephony/ims/stub/ImsSmsImplBase.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1098053
+      },
+      "writtenOn": "2019-08-30T17:48:49Z",
+      "side": 1,
+      "message": "This needs to be the same token as sendSms because we internally use the token as a key to get the SmsTracker associated with the SMS and status report.",
+      "range": {
+        "startLine": 285,
+        "startChar": 20,
+        "endLine": 286,
+        "endChar": 47
+      },
+      "revId": "cc5cb9b61cea91bbe274302cf5ef6455062689c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
