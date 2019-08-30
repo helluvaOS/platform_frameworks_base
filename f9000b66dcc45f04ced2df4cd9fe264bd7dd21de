@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af4c0a75_e0182c7a",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerShellCommand.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-08-30T15:07:36Z",
+      "side": 1,
+      "message": "not sure what you mean here? for all pids? Just force-stop package is enough I think as devs already used to it.",
+      "range": {
+        "startLine": 3145,
+        "startChar": 60,
+        "endLine": 3145,
+        "endChar": 72
+      },
+      "revId": "f9000b66dcc45f04ced2df4cd9fe264bd7dd21de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107358b4_dcdfd303",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerShellCommand.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-08-30T15:07:36Z",
+      "side": 1,
+      "message": "force stops",
+      "range": {
+        "startLine": 3145,
+        "startChar": 33,
+        "endLine": 3145,
+        "endChar": 44
+      },
+      "revId": "f9000b66dcc45f04ced2df4cd9fe264bd7dd21de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
