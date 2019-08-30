@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d04436d8_8df79ebd",
+        "filename": "api/system-current.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 4271,
+      "author": {
+        "id": 1086749
+      },
+      "writtenOn": "2019-08-30T16:15:42Z",
+      "side": 1,
+      "message": "This method was not annotated with nullability annotations. Please add @Nullable or @NonNull to all public and system apis going forward.",
+      "range": {
+        "startLine": 4271,
+        "startChar": 36,
+        "endLine": 4271,
+        "endChar": 80
+      },
+      "revId": "bcc56339bb74737b235376c338efd21db843d796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
