@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2bc3825_7b62f12f",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerShellCommand.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2019-09-03T10:21:07Z",
+      "side": 1,
+      "message": "nit: invert the test\n\n  if (uid \u003c 0) {\n    // uid is negative if the package wasn\u0027t found\n    pw.println(\"Didn\u0027t find package \" + packageName + \" on device.\");\n    return;\n  }\n  // do stuff with the application",
+      "range": {
+        "startLine": 2802,
+        "startChar": 8,
+        "endLine": 2802,
+        "endChar": 22
+      },
+      "revId": "7b095c0e6973b606329e8a8f2fe8a93a95d9780c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "925e6224_ead6e934",
+        "filename": "services/core/java/com/android/server/am/ActivityManagerShellCommand.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 2806,
+      "author": {
+        "id": 1060678
+      },
+      "writtenOn": "2019-09-03T10:21:07Z",
+      "side": 1,
+      "message": "can\u0027t guarantee this unless you pass in the reason to killPackage() ... you can probably just get by with using \"killPackage\" as the reason",
+      "range": {
+        "startLine": 2806,
+        "startChar": 41,
+        "endLine": 2806,
+        "endChar": 62
+      },
+      "revId": "7b095c0e6973b606329e8a8f2fe8a93a95d9780c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
