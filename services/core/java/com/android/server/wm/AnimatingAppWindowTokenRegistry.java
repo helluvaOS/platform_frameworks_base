@@ -59,6 +59,18 @@ class AnimatingAppWindowTokenRegistry {
         }
     }
 
+    //++[Issue Fix][2019/09/06][WindowManager] Don't transfer animation when animation has finished
+    /**
+     * Whether the animatable has finished animating or not.
+     */
+    boolean isFinishedToken(AppWindowToken token) {
+        if (mFinishedTokens.containsKey(token)) {
+            return true;
+        }
+        return false;
+    }
+    //--[Issue Fix][2019/09/06][WindowManager] Don't transfer animation when animation has finished
+
     /**
      * Called when an {@link AppWindowToken} is about to finish animating.
      *

@@ -2695,6 +2695,14 @@ class AppWindowToken extends WindowToken implements WindowManagerService.AppFree
                         this, endDeferFinishCallback);
     }
 
+    //++[Issue Fix][2019/09/06][WindowManager] Don't transfer animation when animation has finished
+    @Override
+    public boolean isFinishedAnimatable() {
+        return mAnimatingAppWindowTokenRegistry != null
+                && mAnimatingAppWindowTokenRegistry.isFinishedToken(this);
+    }
+    //--[Issue Fix][2019/09/06][WindowManager] Don't transfer animation when animation has finished
+
     @Override
     public void onAnimationLeashLost(Transaction t) {
         super.onAnimationLeashLost(t);

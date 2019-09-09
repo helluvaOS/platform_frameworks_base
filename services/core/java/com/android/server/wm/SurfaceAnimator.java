@@ -219,6 +219,17 @@ class SurfaceAnimator {
         if (from.mLeash == null) {
             return;
         }
+
+        //++[Issue Fix][2019/09/06][WindowManager] Don't transfer animation when animation has
+        //finished
+        if (from.mAnimatable != null && from.mAnimatable.isFinishedAnimatable()) {
+            Slog.w(TAG, "from animation has finished, no need to transfer animation,"
+                    + " from.mAnimatable = " + from.mAnimatable);
+            return;
+        }
+        //--[Issue Fix][2019/09/06][WindowManager] Don't transfer animation when animation has
+        //finished
+
         final SurfaceControl surface = mAnimatable.getSurfaceControl();
         final SurfaceControl parent = mAnimatable.getAnimationLeashParent();
         if (surface == null || parent == null) {
