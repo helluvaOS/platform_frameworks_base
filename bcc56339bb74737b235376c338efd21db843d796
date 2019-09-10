@@ -22,6 +22,30 @@
       "revId": "bcc56339bb74737b235376c338efd21db843d796",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "358ffdf0_ea31e6ba",
+        "filename": "api/system-current.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 4271,
+      "author": {
+        "id": 1238642
+      },
+      "writtenOn": "2019-09-10T05:18:12Z",
+      "side": 1,
+      "message": "Is it OK to make a new CL for this?",
+      "parentUuid": "d04436d8_8df79ebd",
+      "range": {
+        "startLine": 4271,
+        "startChar": 36,
+        "endLine": 4271,
+        "endChar": 80
+      },
+      "revId": "bcc56339bb74737b235376c338efd21db843d796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
