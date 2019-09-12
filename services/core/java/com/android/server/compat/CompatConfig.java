@@ -25,6 +25,7 @@ import android.util.Slog;
 
 import com.android.internal.annotations.GuardedBy;
 import com.android.internal.annotations.VisibleForTesting;
+import com.android.internal.compat.CompatConfigOverrides;
 import com.android.server.compat.config.Change;
 import com.android.server.compat.config.XmlParser;
 
@@ -36,6 +37,8 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.xml.datatype.DatatypeConfigurationException;
 /**
@@ -167,6 +170,35 @@ public final class CompatConfig {
     }
 
     /**
+     * Overrides the enabled state for a given change and app. This method is intended to be used
+     * *only* for debugging purposes, ultimately invoked either by an adb command, or from some
+     * developer settings UI.
+     *
+     * <p>Note, package overrides are not persistent and will be lost on system or runtime restart.
+     *
+     * @return {@code true} if the change existed before adding the override.
+     */
+    public Map<Long, Boolean> addAppOverrides(
+            ApplicationInfo info, CompatConfigOverrides overrides) {
+        Map<Long, Boolean> oldState;
+        synchronized (mChanges) {
+            oldState = dumpAppConfig(info);
+            for (int idx = 0; idx < overrides.overrides.size(); ++idx) {
+                Long changeId = overrides.overrides.keyAt(idx);
+                Boolean enabled = overrides.overrides.valueAt(idx);
+                CompatChange c = mChanges.get(changeId);
+                if (c == null) {
+                    c = new CompatChange(changeId);
+                    addChange(c);
+                }
+                Slog.e(TAG, "Add override " + changeId + " " + enabled);
+                c.addPackageOverride(overrides.packageName, enabled.booleanValue());
+            }
+        }
+        return oldState;
+    }
+
+    /**
      * Removes an override previously added via {@link #addOverride(long, String, boolean)}. This
      * restores the default behaviour for the given change and app, once any app processes have been
      * restarted.
@@ -188,6 +220,22 @@ public final class CompatConfig {
     }
 
     /**
+     * Removes all overrides previously added via {@link #addOverride(long, String, boolean)} for
+     * a certain package. This restores the default behaviour for the given change and app, once
+     * any app processes have been restarted.
+     *
+     * @param packageName The app package name that was overridden.
+     */
+    public void removePackageOverrides(String packageName) {
+        boolean overrideExists = false;
+        synchronized (mChanges) {
+            for (int i = 0; i < mChanges.size(); ++i) {
+                mChanges.valueAt(i).removePackageOverride(packageName);
+            }
+        }
+    }
+
+    /**
     * Dumps the current list of compatibility config information.
     *
     * @param pw The {@link PrintWriter} instance to which the information will be dumped.
@@ -203,6 +251,24 @@ public final class CompatConfig {
                 pw.println(c.toString());
             }
         }
+    }
+
+    /**
+     * Dumps the config for a given app.
+     *
+     * @param applicationInfo the {@link ApplicationInfo} for which the info should be dumped.
+     * @return A {@link Map} which contains the compat config info for the given app.
+     */
+
+    public Map<Long, Boolean> dumpAppConfig(ApplicationInfo applicationInfo) {
+        Map<Long, Boolean> state = new HashMap<>();
+        synchronized (mChanges) {
+            for (int i = 0; i < mChanges.size(); ++i) {
+                CompatChange c = mChanges.valueAt(i);
+                state.put(c.getId(), c.isEnabled(applicationInfo));
+            }
+        }
+        return state;
     }
 
     CompatConfig initConfigFromLib(File libraryDir) {

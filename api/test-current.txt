@@ -317,6 +317,11 @@ package android.app {
     field public static final String COLUMN_MEDIASTORE_URI = "mediastore_uri";
   }
 
+  public class Instrumentation {
+    method public void clearCompatChangesForTest(java.util.Map<java.lang.Long,java.lang.Boolean>);
+    method public java.util.Map<java.lang.Long,java.lang.Boolean> setCompatChangesForTest(android.util.ArrayMap<java.lang.Long,java.lang.Boolean>);
+  }
+
   public final class NotificationChannel implements android.os.Parcelable {
     method public boolean isImportanceLockedByCriticalDeviceFunction();
     method public boolean isImportanceLockedByOEM();
