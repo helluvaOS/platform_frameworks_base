@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82db5358_c5dc167a",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-09-13T10:32:58Z",
+      "side": 1,
+      "message": "There was no need for @TestApi in this class before, why do we need them now?",
+      "range": {
+        "startLine": 2212,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 12
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
