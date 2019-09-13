@@ -46,6 +46,30 @@
       "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcdc43c4_7ff4529e",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-09-13T16:07:05Z",
+      "side": 1,
+      "message": "I don\u0027t have a good intuition here.. but I am not sure if these should be here in Instrumentation. Can the change rule get IPlatformCompat directly inside itself?",
+      "parentUuid": "f2f505fb_d55663b9",
+      "range": {
+        "startLine": 2212,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 12
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
