@@ -22,6 +22,30 @@
       "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f505fb_d55663b9",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-09-13T11:02:48Z",
+      "side": 1,
+      "message": "It would otherwise have to be a public API, AFAIK; and I don\u0027t think this makes sense as a public API, as using it would just trigger an SELinux policy violation.",
+      "parentUuid": "82db5358_c5dc167a",
+      "range": {
+        "startLine": 2212,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 12
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
