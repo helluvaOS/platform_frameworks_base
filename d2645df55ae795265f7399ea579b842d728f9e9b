@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08108c8d_b88472d5",
+        "filename": "telephony/java/android/telephony/ims/aidl/IImsSmsListener.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-09-16T08:04:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27766b5_24c259f1",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 96
+      },
+      "revId": "d2645df55ae795265f7399ea579b842d728f9e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb45fb44_602d38ba",
         "filename": "telephony/java/android/telephony/ims/stub/ImsSmsImplBase.java",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "178656bd_774f4a90",
+        "filename": "telephony/java/android/telephony/ims/stub/ImsSmsImplBase.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-09-16T08:04:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb45fb44_602d38ba",
+      "range": {
+        "startLine": 308,
+        "startChar": 63,
+        "endLine": 308,
+        "endChar": 73
+      },
+      "revId": "d2645df55ae795265f7399ea579b842d728f9e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e22fb0c_494eb2bf",
         "filename": "telephony/java/android/telephony/ims/stub/ImsSmsImplBase.java",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "d2645df55ae795265f7399ea579b842d728f9e9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc8dfe49_be43803d",
+        "filename": "telephony/java/android/telephony/ims/stub/ImsSmsImplBase.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2019-09-16T08:04:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e22fb0c_494eb2bf",
+      "range": {
+        "startLine": 345,
+        "startChar": 26,
+        "endLine": 345,
+        "endChar": 68
+      },
+      "revId": "d2645df55ae795265f7399ea579b842d728f9e9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
