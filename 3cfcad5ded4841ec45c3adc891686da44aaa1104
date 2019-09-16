@@ -94,6 +94,30 @@
       "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af256dc_b477553d",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2212,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-09-16T15:57:56Z",
+      "side": 1,
+      "message": "What\u0027s the issue exactly? Getting the Binder interface would mean that we\u0027ll have to use reflection -- if so, it\u0027s non ideal..",
+      "parentUuid": "b3a17132_2aab4a7f",
+      "range": {
+        "startLine": 2212,
+        "startChar": 0,
+        "endLine": 2212,
+        "endChar": 12
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
