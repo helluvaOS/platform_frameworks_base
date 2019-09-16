@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36684a0d_43097b14",
+        "filename": "location/lib/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2019-09-16T22:16:33Z",
+      "side": 1,
+      "message": "The issue in b/140764681 is not metalava, its that all of these sources are passed to javac too, because java_sdk_library creates an installable java_library module with these srcs.  That means that com.android.location.provider.jar on the device contains all of the classes from framework.jar.",
+      "revId": "ae9972bda40fff4b0f67dc31d95e740a6973db72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
