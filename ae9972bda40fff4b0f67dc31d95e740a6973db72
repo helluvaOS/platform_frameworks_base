@@ -16,6 +16,24 @@
       "revId": "ae9972bda40fff4b0f67dc31d95e740a6973db72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18922cb_3f07ea5e",
+        "filename": "location/lib/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2019-09-17T03:27:51Z",
+      "side": 1,
+      "message": "Ok. I will fix that in a follow-up CL.",
+      "parentUuid": "36684a0d_43097b14",
+      "revId": "ae9972bda40fff4b0f67dc31d95e740a6973db72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
