@@ -250,11 +250,8 @@ public class JobInfo implements Parcelable {
      * still need to post the notification yourself.
      * <p>
      * To use this flag, the caller must hold the
-     * {@link android.Manifest.permission#CONNECTIVITY_INTERNAL} permission.
-     *
-     * @hide
+     * {@link android.Manifest.permission#FOREGROUND_SERVICE} permission.
      */
-    @UnsupportedAppUsage
     public static final int FLAG_WILL_BE_FOREGROUND = 1 << 0;
 
     /**
