@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "14586c0b_23bab77c",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2207,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-23T02:25:29Z",
+      "side": 1,
+      "message": "Then why is the method called \"toggle...\" rather than \"set...\"? The latter would make more sense to me.\n\nAlso \"at test time\" and (below) \"during the test\" is vague - how does this determine what is \"during the test\"? Perhaps what you actually mean is \"clearCompatChangesForTest\" is called, but then it\u0027s still ambiguous what happens if either of the two methods is called more than once in a row, or from different threads.\n\nI suspect the semantics would be much clearer if you only had a set() method (or compareAndSet(), if you want to safely deal with someone else also calling set() in-between when one caller set()s a temporary state and when the re-set the state afterwards).",
+      "range": {
+        "startLine": 2207,
+        "startChar": 7,
+        "endLine": 2207,
+        "endChar": 11
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "82db5358_c5dc167a",
         "filename": "core/java/android/app/Instrumentation.java",
         "patchSetId": 1
@@ -142,6 +165,144 @@
       "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14107852_3b4df45c",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2213,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-23T02:25:29Z",
+      "side": 1,
+      "message": "These two arguments \"belong together\" in that they will always be both specified when one is specified. This is a strong indication that there should be a named type that encapsulates the two, plus associated semantics. Perhaps a class \"Compatibility.ChangeSpec\" or \"CompatSpec\" or similar? Then this method would become:\n\n  public void setCompatSpecForTest(CompatSpec spec)\n\n\nThen the code \n\n   Compatibility def \u003d Compatibility.getImpl();\n   do {\n      def \u003d Compatibilty.getImpl();\n      test \u003d Compatibility.create(def, enabled, disabled);\n   } while (!Compatibility.compareAndSetImpl(def, test);\n   try {\n      [...test whatever we want ....]\n   } finally {\n      assertTrue(Compatibility.compareAndSetImpl(test, def);\n   }\n\nthat I mentioned in a comment on r.android.com/1113075 would become something like:\n\n   CompatSpec compatSpec \u003d CompatSpec.of(enabled, disabled);\n   Compatibility def \u003d Compatibility.getImpl();\n   do {\n      def \u003d Compatibilty.getImpl();\n      test \u003d Compatibility.create(def, compatSpec);\n   } while (!Compatibility.compareAndSetImpl(def, test);\n   try {\n      [...test whatever we want ....]\n   } finally {\n      assertTrue(Compatibility.compareAndSetImpl(test, def);\n   }\n\nor similar. WDYT?",
+      "range": {
+        "startLine": 2213,
+        "startChar": 43,
+        "endLine": 2213,
+        "endChar": 80
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec751c11_88e4d7ed",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-23T02:25:29Z",
+      "side": 1,
+      "message": "nit: this name seems a bit _too_ short. How about \"appInfo\"?",
+      "range": {
+        "startLine": 2214,
+        "startChar": 24,
+        "endLine": 2214,
+        "endChar": 26
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff2a505c_bdc4a135",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-23T02:25:29Z",
+      "side": 1,
+      "message": "Why we need so many IInterface method calls for this? Why not make CompatSpec implement Parceable and pass the whole thing across the wire in a single method call? (If we\u0027re worried that the parcel will get too large, we could split it into chunks of a few kilobytes). Probably worth asking some IBinder expert about best practices here; maco@ might know?",
+      "range": {
+        "startLine": 2221,
+        "startChar": 12,
+        "endLine": 2227,
+        "endChar": 13
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98b438a4_f8ee3b96",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-23T02:25:29Z",
+      "side": 1,
+      "message": "I don\u0027t understand why:\n\n1.) You\u0027re re-doing the same thing here that already happened in line 2217.\n2.) This try block does not have a finally { ... } block that restores the original state.\n\nIs either of these two a bug?",
+      "range": {
+        "startLine": 2228,
+        "startChar": 12,
+        "endLine": 2229,
+        "endChar": 65
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d614fc47_f83fba47",
+        "filename": "core/java/com/android/internal/compat/IPlatformCompat.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-23T02:25:29Z",
+      "side": 1,
+      "message": "Method name:\n\nsetChangeEnabledOverrideForTest()\n\nor similar because otherwise the boolean parameter is not very readable.\n\nCompare also https://ariya.io/2011/08/hall-of-api-shame-boolean-trap",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 88
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bfd2b5_3c8920ec",
+        "filename": "core/java/com/android/internal/compat/IPlatformCompat.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-09-23T02:25:29Z",
+      "side": 1,
+      "message": "This ia ambiguous - to which state is the change reverted?\n\nWhy can\u0027t instead set() return the previous state and the caller then call set...() a second time (from a finally block) to restore that original state?\n\n(Optionally we could use compareAndSet() semantics to guard against other code changing the state underneath us during our try block).",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 63
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
