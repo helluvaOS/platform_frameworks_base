@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "b4fccab5_2aa2688e",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2227,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-09-23T11:26:27Z",
+      "side": 1,
+      "message": "It\u0027s not really meant to receive more than 1-2 changes anyway, so size isn\u0027t a limiting factor. AIDL doesn\u0027t currently support Set as a parameter, so I\u0027d have to switch these sets back to arrays or lists - which is not ideal, but I guess is ultimately better.",
+      "parentUuid": "ff2a505c_bdc4a135",
+      "range": {
+        "startLine": 2221,
+        "startChar": 12,
+        "endLine": 2227,
+        "endChar": 13
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98b438a4_f8ee3b96",
         "filename": "core/java/android/app/Instrumentation.java",
         "patchSetId": 1
@@ -248,6 +272,30 @@
       "writtenOn": "2019-09-23T02:25:29Z",
       "side": 1,
       "message": "I don\u0027t understand why:\n\n1.) You\u0027re re-doing the same thing here that already happened in line 2217.\n2.) This try block does not have a finally { ... } block that restores the original state.\n\nIs either of these two a bug?",
+      "range": {
+        "startLine": 2228,
+        "startChar": 12,
+        "endLine": 2229,
+        "endChar": 65
+      },
+      "revId": "3cfcad5ded4841ec45c3adc891686da44aaa1104",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1ef37c_0d3ed54a",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2229,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-09-23T11:26:27Z",
+      "side": 1,
+      "message": "1. It\u0027s doing something slightly different; we have two APIs - one for gating changes within the app process, and one for gating changes elsewhere, on behalf of the app. \n\n2. That would defeat the whole purpose of this method. \nThe way the CompatChangeRule works is that it uses its annotation to gather the configuration, it prepends to the test method\u0027s `Statement` a call to `toggleCompatChangesForTest` and appends a call to `clearCompatChangesForTest` afterwards.\nI think what you\u0027re hinting at is changing this method to do all that logic by itself, i.e. make it receive a callback to be run with a certain configuration, after which it would clean up; I\u0027m not sure how much easier that would be, but I\u0027m open to ideas.",
+      "parentUuid": "98b438a4_f8ee3b96",
       "range": {
         "startLine": 2228,
         "startChar": 12,
