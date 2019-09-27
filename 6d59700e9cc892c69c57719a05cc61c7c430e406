@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "728aed3d_275af710",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "This code is now gone.",
+      "parentUuid": "3fd84b56_25b5955f",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 67
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b87144da_6b20b9c7",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "59fe72f4_a03a7452",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87144da_6b20b9c7",
+      "range": {
+        "startLine": 1336,
+        "startChar": 8,
+        "endLine": 1337,
+        "endChar": 36
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2981180_2404c6d2",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-04T04:25:35Z",
       "side": 1,
       "message": "I find it unexpected that expecting a notification now checks for it to have happened, buh checking for a delayed notification will actually schedule it. In fact, if this method was unexpectedly not called, then calling this will make the test pass when it should not.\n\nI suggest the simplest way to fix that is to check whether there are EVENT_PROMPT_INVALIDATED messages, and if there are, remove them and do this. That being said it\u0027s a fairly brittle way of doing it. You could also have WrappedCS override scheduleUnvalidatedPrompt to ignore the delay or appropriately instrument it to be able to test for it.",
+      "range": {
+        "startLine": 2410,
+        "startChar": 21,
+        "endLine": 2410,
+        "endChar": 46
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f142087_95f84b13",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Renamed to expectValidationFailureWillNotify.",
+      "parentUuid": "b2981180_2404c6d2",
       "range": {
         "startLine": 2410,
         "startChar": 21,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "e539b970_9a9a83b9",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2417,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "This code is gone.",
+      "parentUuid": "a74aa315_1be2db64",
+      "range": {
+        "startLine": 2414,
+        "startChar": 0,
+        "endLine": 2417,
+        "endChar": 48
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dba18a3_f818368f",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "66eac7ef_6d9932e3",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2427,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dba18a3_f818368f",
+      "range": {
+        "startLine": 2427,
+        "startChar": 19,
+        "endLine": 2427,
+        "endChar": 41
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07a62b9f_a1737818",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -128,6 +248,30 @@
       "writtenOn": "2019-07-04T04:25:35Z",
       "side": 1,
       "message": "I don\u0027t really think these methods bring anything over calling expectNotification() with true or false /* delayed */. Not feeling strongly.",
+      "range": {
+        "startLine": 2440,
+        "startChar": 16,
+        "endLine": 2440,
+        "endChar": 41
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "56419003_34538aeb",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2440,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Updated. Better?",
+      "parentUuid": "07a62b9f_a1737818",
       "range": {
         "startLine": 2440,
         "startChar": 16,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "b16a98b5_c8022b9a",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b382aad_7389771e",
+      "range": {
+        "startLine": 2457,
+        "startChar": 62,
+        "endLine": 2457,
+        "endChar": 63
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cb49f81_018e7b75",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -174,6 +342,30 @@
       "writtenOn": "2019-07-04T04:25:35Z",
       "side": 1,
       "message": "Maybe a comment similar to above :\nImplementation detail : NMM calls clearNotificaton(int) from clearNotification(int, int) iff an existing notification matches the type.\n\nYou may also want to check for once() here, and if you feel courageous pass the expected type of the existing notification to check the timing of clearNotification(int)",
+      "range": {
+        "startLine": 2482,
+        "startChar": 48,
+        "endLine": 2482,
+        "endChar": 65
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "830ebd64_79a8dd65",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2482,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "This code is gone.",
+      "parentUuid": "1cb49f81_018e7b75",
       "range": {
         "startLine": 2482,
         "startChar": 48,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "82f64ae9_2609d37d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2489,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Renamed to expectValidationFailureWillNotNotify.",
+      "parentUuid": "eb63d81f_b56d4136",
+      "range": {
+        "startLine": 2489,
+        "startChar": 17,
+        "endLine": 2489,
+        "endChar": 38
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "32fd7700_a4c887bb",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "152bf187_30d4ca93",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2537,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32fd7700_a4c887bb",
+      "range": {
+        "startLine": 2536,
+        "startChar": 8,
+        "endLine": 2537,
+        "endChar": 55
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72d5f0dc_43230547",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -243,6 +483,30 @@
       "writtenOn": "2019-07-04T04:25:35Z",
       "side": 1,
       "message": "Should we expectClearNotification here ?",
+      "range": {
+        "startLine": 2591,
+        "startChar": 17,
+        "endLine": 2591,
+        "endChar": 31
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6be79fc_8b03e62e",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "I don\u0027t think so. There\u0027s no notification displayed here, so nothing to clear. Am I missing something?",
+      "parentUuid": "72d5f0dc_43230547",
       "range": {
         "startLine": 2591,
         "startChar": 17,
@@ -272,6 +536,24 @@
     },
     {
       "key": {
+        "uuid": "cd598df4_039386bb",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "a3ca25dd_d6c31fd3",
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd25ee92_6ad0ae74",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "40f4a06d_f9b7af84",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2884,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd25ee92_6ad0ae74",
+      "range": {
+        "startLine": 2884,
+        "startChar": 22,
+        "endLine": 2884,
+        "endChar": 23
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a339a61_2027b218",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 3
@@ -306,6 +612,30 @@
       "writtenOn": "2019-07-04T04:25:35Z",
       "side": 1,
       "message": "...and that this case here expects no notification because the user said always.",
+      "range": {
+        "startLine": 2901,
+        "startChar": 8,
+        "endLine": 2901,
+        "endChar": 29
+      },
+      "revId": "6d59700e9cc892c69c57719a05cc61c7c430e406",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da23b0df_8d25feee",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-09-27T07:21:21Z",
+      "side": 1,
+      "message": "No, there is no notification because the network now has Internet access and thus there is nothing to notify.",
+      "parentUuid": "8a339a61_2027b218",
       "range": {
         "startLine": 2901,
         "startChar": 8,
