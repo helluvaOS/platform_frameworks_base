@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "587352f7_0f4defb0",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 2243,
+      "author": {
+        "id": 1463094
+      },
+      "writtenOn": "2019-10-01T15:27:07Z",
+      "side": 1,
+      "message": "nit: appInfo?",
+      "range": {
+        "startLine": 2243,
+        "startChar": 24,
+        "endLine": 2243,
+        "endChar": 26
+      },
+      "revId": "e540875088c5e18c780966289b03ba6b0346585c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3d9760_553b27fb",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 2256,
+      "author": {
+        "id": 1463094
+      },
+      "writtenOn": "2019-10-01T15:27:07Z",
+      "side": 1,
+      "message": "NullPointerException is also possible here ( platformCompat access)",
+      "range": {
+        "startLine": 2256,
+        "startChar": 17,
+        "endLine": 2256,
+        "endChar": 32
+      },
+      "revId": "e540875088c5e18c780966289b03ba6b0346585c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
