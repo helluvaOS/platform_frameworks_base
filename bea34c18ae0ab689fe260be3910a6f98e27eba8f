@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "148a7a02_a9bd01da",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2221,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "Why not take a single argument of type CompatConfigOverrides?",
+      "range": {
+        "startLine": 2221,
+        "startChar": 12,
+        "endLine": 2221,
+        "endChar": 59
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "240992ce_835c9ea5",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "Why not use CompatConfigOverrides here and everywhere else where you\u0027re now using Map\u003cLong,Boolean\u003e?",
+      "range": {
+        "startLine": 2228,
+        "startChar": 8,
+        "endLine": 2228,
+        "endChar": 26
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbf19d45_5c660d33",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2233,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "Is returning null (as opposed to, say, throwing) the correct behavior in case of a RemoteException?",
+      "range": {
+        "startLine": 2233,
+        "startChar": 0,
+        "endLine": 2233,
+        "endChar": 46
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d67441f_ae710127",
+        "filename": "core/java/com/android/internal/compat/CompatConfigOverrides.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "1. Shouldn\u0027t this value type be final and also implement equals(), hashCode() and toString()?\n\n2. Why not call this class \"CompatChangeConfig\"? There\u0027s nothing about it that is specific to overrides - e.g. I can\u0027t see any reason why your dumpAppConfig() method should not return an instance of this class.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07a52190_77924303",
+        "filename": "core/java/com/android/internal/compat/CompatConfigOverrides.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "Any reason why you\u0027re exposing these publicly? The name and type of these fields should probably be an internal implementation detail accessed only through getter methods like:\n\n\npublic boolean isForceEnabled(long changeId) {\n   return enabled.contains((Long) changeId);\n}",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 40
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2186d992_d3a799a4",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "Where does it \"dump\" it to? Do you mean \"Returns\"? How about getChangeConfigOf(ApplicationInfo)?",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 12
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c405ff0_21050461",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "I suggest you rename CompatOverrides -\u003e CompatChangeConfig and then introduce a class CompatChangeConfig.Builder. Then, you would do:\n\n\nCompatChangeConfig.Builder builder \u003d CompatChangeConfig.builder();\nfor (...) {\n   CompatChange c \u003d ...;\u0027\n   builder.put(c, c.isEnabled(applicationInfo));\n}\nreturn builder.build();",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 51
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c06a643e_e366f658",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T20:42:37Z",
+      "side": 1,
+      "message": "For a follow-on CL: I don\u0027t see why CompatChange.isEnabled() takes an entire ApplicationInfo. Shouldn\u0027t a packageName be enough?",
+      "range": {
+        "startLine": 266,
+        "startChar": 37,
+        "endLine": 266,
+        "endChar": 65
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
