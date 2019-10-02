@@ -4042,6 +4042,33 @@ package android.net {
     method public void onUpstreamChanged(@Nullable android.net.Network);
   }
 
+  public class IpConfiguration implements android.os.Parcelable {
+    ctor public IpConfiguration();
+    method public android.net.ProxyInfo getHttpProxy();
+    method public android.net.IpConfiguration.IpAssignment getIpAssignment();
+    method public android.net.StaticIpConfiguration getStaticIpConfiguration();
+    method public void setHttpProxy(android.net.ProxyInfo);
+    method public void setIpAssignment(android.net.IpConfiguration.IpAssignment);
+    method public void setProxySettings(android.net.IpConfiguration.ProxySettings);
+    method public void setStaticIpConfiguration(android.net.StaticIpConfiguration);
+    field public android.net.IpConfiguration.IpAssignment ipAssignment;
+    field public android.net.IpConfiguration.ProxySettings proxySettings;
+    field public android.net.StaticIpConfiguration staticIpConfiguration;
+  }
+
+  public enum IpConfiguration.IpAssignment {
+    enum_constant public static final android.net.IpConfiguration.IpAssignment DHCP;
+    enum_constant public static final android.net.IpConfiguration.IpAssignment STATIC;
+    enum_constant public static final android.net.IpConfiguration.IpAssignment UNASSIGNED;
+  }
+
+  public enum IpConfiguration.ProxySettings {
+    enum_constant public static final android.net.IpConfiguration.ProxySettings NONE;
+    enum_constant public static final android.net.IpConfiguration.ProxySettings PAC;
+    enum_constant public static final android.net.IpConfiguration.ProxySettings STATIC;
+    enum_constant public static final android.net.IpConfiguration.ProxySettings UNASSIGNED;
+  }
+
   public final class IpPrefix implements android.os.Parcelable {
     ctor public IpPrefix(@NonNull java.net.InetAddress, @IntRange(from=0, to=128) int);
     ctor public IpPrefix(@NonNull String);
@@ -4152,6 +4179,13 @@ package android.net {
     field public static final String PERMISSION_MAINLINE_NETWORK_STACK = "android.permission.MAINLINE_NETWORK_STACK";
   }
 
+  public class ProxyInfo implements android.os.Parcelable {
+    ctor public ProxyInfo(String, int, String);
+    ctor public ProxyInfo(String);
+    ctor public ProxyInfo(android.net.ProxyInfo);
+    method public String getExclusionListAsString();
+  }
+
   public final class RouteInfo implements android.os.Parcelable {
     ctor public RouteInfo(@Nullable android.net.IpPrefix, @Nullable java.net.InetAddress, @Nullable String, int);
     method public int getType();
@@ -4204,6 +4238,9 @@ package android.net {
     method @NonNull public java.util.List<android.net.RouteInfo> getRoutes(@Nullable String);
     method public void writeToParcel(android.os.Parcel, int);
     field @NonNull public static final android.os.Parcelable.Creator<android.net.StaticIpConfiguration> CREATOR;
+    field @NonNull public final java.util.ArrayList<java.net.InetAddress> dnsServers;
+    field @Nullable public java.net.InetAddress gateway;
+    field @Nullable public android.net.LinkAddress ipAddress;
   }
 
   public static final class StaticIpConfiguration.Builder {

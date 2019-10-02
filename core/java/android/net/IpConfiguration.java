@@ -16,6 +16,7 @@
 
 package android.net;
 
+import android.annotation.SystemApi;
 import android.annotation.UnsupportedAppUsage;
 import android.net.StaticIpConfiguration;
 import android.os.Parcel;
@@ -27,13 +28,13 @@ import java.util.Objects;
  * A class representing a configured network.
  * @hide
  */
+@SystemApi
 public class IpConfiguration implements Parcelable {
     private static final String TAG = "IpConfiguration";
 
     public enum IpAssignment {
         /* Use statically configured IP settings. Configuration can be accessed
          * with staticIpConfiguration */
-        @UnsupportedAppUsage
         STATIC,
         /* Use dynamically configured IP settings */
         DHCP,
@@ -49,7 +50,6 @@ public class IpConfiguration implements Parcelable {
     public enum ProxySettings {
         /* No proxy is to be used. Any existing proxy settings
          * should be cleared. */
-        @UnsupportedAppUsage
         NONE,
         /* Use statically configured proxy. Configuration can be accessed
          * with httpProxy. */
@@ -63,8 +63,7 @@ public class IpConfiguration implements Parcelable {
     }
 
     public ProxySettings proxySettings;
-
-    @UnsupportedAppUsage
+    /** @hide */
     public ProxyInfo httpProxy;
 
     private void init(IpAssignment ipAssignment,
@@ -83,6 +82,7 @@ public class IpConfiguration implements Parcelable {
         init(IpAssignment.UNASSIGNED, ProxySettings.UNASSIGNED, null, null);
     }
 
+    /** @hide */
     @UnsupportedAppUsage
     public IpConfiguration(IpAssignment ipAssignment,
                            ProxySettings proxySettings,
@@ -91,6 +91,7 @@ public class IpConfiguration implements Parcelable {
         init(ipAssignment, proxySettings, staticIpConfiguration, httpProxy);
     }
 
+    /** @hide */
     public IpConfiguration(IpConfiguration source) {
         this();
         if (source != null) {
@@ -115,6 +116,7 @@ public class IpConfiguration implements Parcelable {
         this.staticIpConfiguration = staticIpConfiguration;
     }
 
+    /** @hide */
     public ProxySettings getProxySettings() {
         return proxySettings;
     }
@@ -175,12 +177,18 @@ public class IpConfiguration implements Parcelable {
                83 * httpProxy.hashCode();
     }
 
-    /** Implement the Parcelable interface */
+    /**
+     * Implement the Parcelable interface
+     * @hide
+     */
     public int describeContents() {
         return 0;
     }
 
-    /** Implement the Parcelable interface  */
+    /**
+     * Implement the Parcelable interface
+     * @hide
+     */
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeString(ipAssignment.name());
         dest.writeString(proxySettings.name());
@@ -188,7 +196,10 @@ public class IpConfiguration implements Parcelable {
         dest.writeParcelable(httpProxy, flags);
     }
 
-    /** Implement the Parcelable interface */
+    /**
+     * Implement the Parcelable interface
+     * @hide
+     */
     public static final @android.annotation.NonNull Creator<IpConfiguration> CREATOR =
         new Creator<IpConfiguration>() {
             public IpConfiguration createFromParcel(Parcel in) {

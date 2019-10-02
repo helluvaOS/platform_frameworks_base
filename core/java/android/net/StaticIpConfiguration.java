@@ -53,15 +53,15 @@ import java.util.Objects;
 @TestApi
 public final class StaticIpConfiguration implements Parcelable {
     /** @hide */
-    @UnsupportedAppUsage
+    @SystemApi
     @Nullable
     public LinkAddress ipAddress;
     /** @hide */
-    @UnsupportedAppUsage
+    @SystemApi
     @Nullable
     public InetAddress gateway;
     /** @hide */
-    @UnsupportedAppUsage
+    @SystemApi
     @NonNull
     public final ArrayList<InetAddress> dnsServers;
     /** @hide */

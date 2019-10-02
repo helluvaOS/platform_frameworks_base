@@ -16,8 +16,7 @@
 
 package android.net;
 
-
-import android.annotation.UnsupportedAppUsage;
+import android.annotation.SystemApi;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
@@ -92,7 +91,7 @@ public class ProxyInfo implements Parcelable {
      * Create a ProxyProperties that points at a HTTP Proxy.
      * @hide
      */
-    @UnsupportedAppUsage
+    @SystemApi
     public ProxyInfo(String host, int port, String exclList) {
         mHost = host;
         mPort = port;
@@ -120,6 +119,7 @@ public class ProxyInfo implements Parcelable {
      * Create a ProxyProperties that points at a PAC URL.
      * @hide
      */
+    @SystemApi
     public ProxyInfo(String pacFileUrl) {
         mHost = LOCAL_HOST;
         mPort = LOCAL_PORT;
@@ -163,6 +163,7 @@ public class ProxyInfo implements Parcelable {
     /**
      * @hide
      */
+    @SystemApi
     public ProxyInfo(ProxyInfo source) {
         if (source != null) {
             mHost = source.getHost();
@@ -226,6 +227,7 @@ public class ProxyInfo implements Parcelable {
      * comma separated
      * @hide
      */
+    @SystemApi
     public String getExclusionListAsString() {
         return mExclusionList;
     }
