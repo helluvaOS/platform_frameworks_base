@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "d0746450_35018be4",
+        "filename": "core/java/com/android/internal/compat/CompatConfigOverrides.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-02T21:06:48Z",
+      "side": 1,
+      "message": "For example, making these public makes it impossible for you to have an implementation in future that defaults to overriding everything as enabled or disabled without explicitly holding on to a set of all possible changeIds in existence,",
+      "parentUuid": "07a52190_77924303",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 40
+      },
+      "revId": "bea34c18ae0ab689fe260be3910a6f98e27eba8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2186d992_d3a799a4",
         "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
         "patchSetId": 9
