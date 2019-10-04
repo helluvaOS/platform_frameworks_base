@@ -539,6 +539,7 @@ public class NavigationBarFragment extends LifecycleFragment implements Callback
                 }
                 mAutoHideController.touchAutoHide();
             }
+            mNavigationBarView.onSystemUiVisibilityChanged(mSystemUiVisibility);
         }
         mLightBarController.onNavigationVisibilityChanged(
                 vis, mask, nbModeChanged, mNavigationBarMode, navbarColorManagedByIme);
