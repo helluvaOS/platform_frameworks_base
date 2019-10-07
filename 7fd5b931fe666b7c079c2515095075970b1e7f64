@@ -22,6 +22,30 @@
       "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06c7487a_e9382f8a",
+        "filename": "core/java/android/net/ProxyInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-07T08:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3591d4_0fa4e6c3",
+      "range": {
+        "startLine": 263,
+        "startChar": 15,
+        "endLine": 263,
+        "endChar": 34
+      },
+      "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
