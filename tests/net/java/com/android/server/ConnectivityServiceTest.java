@@ -5798,10 +5798,9 @@ public class ConnectivityServiceTest {
         final ProxyInfo startedWifiProxyInfo = mService.getProxyForNetwork(
                 mWiFiNetworkAgent.getNetwork());
         final LinkProperties startedLp = mService.getLinkProperties(mWiFiNetworkAgent.getNetwork());
-        // TODO : activate these tests when b/138810051 is fixed.
-//        assertEquals(servingProxyInfo, startedDefaultProxyInfo);
-//        assertEquals(servingProxyInfo, startedWifiProxyInfo);
-//        assertEquals(servingProxyInfo, startedLp.getHttpProxy());
+        assertEquals(servingProxyInfo, startedDefaultProxyInfo);
+        assertEquals(servingProxyInfo, startedWifiProxyInfo);
+        assertEquals(servingProxyInfo, startedLp.getHttpProxy());
 
         // Make sure the cell network is still unaffected
         assertNull(mService.getLinkProperties(mCellNetworkAgent.getNetwork()).getHttpProxy());

@@ -3812,7 +3812,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
                     break;
                 }
                 case EVENT_PROXY_HAS_CHANGED: {
-                    handleApplyDefaultProxy((ProxyInfo)msg.obj);
+                    handlePacProxyChanged((ProxyInfo) msg.obj);
                     break;
                 }
                 case EVENT_REGISTER_NETWORK_FACTORY: {
@@ -4247,12 +4247,15 @@ public class ConnectivityService extends IConnectivityManager.Stub
         return mProxyTracker.getGlobalProxy();
     }
 
-    private void handleApplyDefaultProxy(ProxyInfo proxy) {
-        if (proxy != null && TextUtils.isEmpty(proxy.getHost())
-                && Uri.EMPTY.equals(proxy.getPacFileUrl())) {
-            proxy = null;
-        }
+    private void handlePacProxyChanged(ProxyInfo proxy) {
         mProxyTracker.setDefaultProxy(proxy);
+        for (NetworkAgentInfo nai : mNetworkAgentInfos.values()) {
+            // It is fine to update the proxy in all NAI's link properties if they have been
+            // configured through PAC because at any given time there can only be one local
+            // proxy service on the system. Note that there is a small delay between the
+            // service starting/stopping and the LinkProperties being updated.
+            nai.linkProperties = mProxyTracker.fixupLinkProperties(nai.linkProperties);
+        }
     }
 
     // If the proxy has changed from oldLp to newLp, resend proxy broadcast. This method gets called
@@ -5574,6 +5577,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         // whether there is a NAT64 prefix. Before we do anything else, make sure its LinkProperties
         // are accurate.
         networkAgent.clatd.fixupLinkProperties(oldLp, newLp);
+        newLp = mProxyTracker.fixupLinkProperties(newLp);
 
         updateInterfaces(newLp, oldLp, netId, networkAgent.networkCapabilities);
 
@@ -5599,7 +5603,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         mDnsManager.updatePrivateDnsStatus(netId, newLp);
 
         if (isDefaultNetwork(networkAgent)) {
-            handleApplyDefaultProxy(newLp.getHttpProxy());
+            mProxyTracker.setDefaultProxy(newLp.getHttpProxy());
         } else {
             updateProxy(newLp, oldLp);
         }
@@ -6180,7 +6184,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
 
         notifyLockdownVpn(newNetwork);
-        handleApplyDefaultProxy(newNetwork.linkProperties.getHttpProxy());
+        mProxyTracker.setDefaultProxy(newNetwork.linkProperties.getHttpProxy());
         updateTcpBufferSizes(newNetwork.linkProperties.getTcpBufferSizes());
         mDnsManager.setDefaultDnsSystemProperties(newNetwork.linkProperties.getDnsServers());
         notifyIfacesChangedForNetworkStats();
