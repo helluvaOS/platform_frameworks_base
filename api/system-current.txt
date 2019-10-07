@@ -4112,6 +4112,16 @@ package android.net {
     field public static final int NET_CAPABILITY_PARTIAL_CONNECTIVITY = 24; // 0x18
   }
 
+  @Deprecated public class NetworkInfo implements android.os.Parcelable {
+    ctor @Deprecated public NetworkInfo(int, int, String, String);
+    ctor @Deprecated public NetworkInfo(android.net.NetworkInfo);
+    method @Deprecated public void setDetailedState(android.net.NetworkInfo.DetailedState, String, String);
+    method @Deprecated public void setExtraInfo(String);
+    method @Deprecated public void setIsAvailable(boolean);
+    method @Deprecated public void setRoaming(boolean);
+    method @Deprecated public void setSubtype(int, String);
+  }
+
   public class NetworkKey implements android.os.Parcelable {
     ctor public NetworkKey(android.net.WifiKey);
     method public int describeContents();

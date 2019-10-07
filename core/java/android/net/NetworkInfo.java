@@ -17,6 +17,7 @@
 package android.net;
 
 import android.annotation.NonNull;
+import android.annotation.SystemApi;
 import android.annotation.UnsupportedAppUsage;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -152,7 +153,7 @@ public class NetworkInfo implements Parcelable {
     /**
      * @hide
      */
-    @UnsupportedAppUsage
+    @SystemApi
     public NetworkInfo(int type, int subtype, String typeName, String subtypeName) {
         if (!ConnectivityManager.isNetworkTypeValid(type)
                 && type != ConnectivityManager.TYPE_NONE) {
@@ -167,7 +168,7 @@ public class NetworkInfo implements Parcelable {
     }
 
     /** {@hide} */
-    @UnsupportedAppUsage
+    @SystemApi
     public NetworkInfo(NetworkInfo source) {
         if (source != null) {
             synchronized (source) {
@@ -236,7 +237,7 @@ public class NetworkInfo implements Parcelable {
     /**
      * @hide
      */
-    @UnsupportedAppUsage
+    @SystemApi
     public void setSubtype(int subtype, String subtypeName) {
         synchronized (this) {
             mSubtype = subtype;
@@ -355,7 +356,7 @@ public class NetworkInfo implements Parcelable {
      * @hide
      */
     @Deprecated
-    @UnsupportedAppUsage
+    @SystemApi
     public void setIsAvailable(boolean isAvailable) {
         synchronized (this) {
             mIsAvailable = isAvailable;
@@ -417,7 +418,7 @@ public class NetworkInfo implements Parcelable {
      */
     @VisibleForTesting
     @Deprecated
-    @UnsupportedAppUsage
+    @SystemApi
     public void setRoaming(boolean isRoaming) {
         synchronized (this) {
             mIsRoaming = isRoaming;
@@ -471,7 +472,7 @@ public class NetworkInfo implements Parcelable {
      * @hide
      */
     @Deprecated
-    @UnsupportedAppUsage
+    @SystemApi
     public void setDetailedState(DetailedState detailedState, String reason, String extraInfo) {
         synchronized (this) {
             this.mDetailedState = detailedState;
@@ -489,6 +490,7 @@ public class NetworkInfo implements Parcelable {
      * @hide
      */
     @Deprecated
+    @SystemApi
     public void setExtraInfo(String extraInfo) {
         synchronized (this) {
             this.mExtraInfo = extraInfo;
