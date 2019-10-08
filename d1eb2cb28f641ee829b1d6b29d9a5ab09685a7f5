@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d08bd4c8_5f1732d2",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4250,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-08T10:35:13Z",
+      "side": 1,
+      "message": "Why rename this? It doesn\u0027t just do PAC, it handles the default proxy as well.",
+      "range": {
+        "startLine": 4250,
+        "startChar": 17,
+        "endLine": 4250,
+        "endChar": 38
+      },
+      "revId": "d1eb2cb28f641ee829b1d6b29d9a5ab09685a7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c5d197_d581d690",
+        "filename": "services/core/java/com/android/server/connectivity/ProxyTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-08T10:35:13Z",
+      "side": 1,
+      "message": "Instead of doing this, I would just set the proxy to a copy of the default proxy (or to the default proxy itself, if ProxyInfo is immutable).\n\nRationale:\n\n1. The LinkProperties copy constructor is quite expensive in terms of number of copies and number of allocations (consider a VPN that has dozens of route objects) and this code can run quite frequently.\n\n2. This code is tightly-enough coupled to ConnectivityService that a defensive copy is probably not needed, but in any case, you\u0027ll still get the benefit of the defensive copy of ProxyInfo. When this code is called from updateLinkProperties, I think a defensive copy has just happened.\n\n3. The name \"fixup\" suggests in-place modification and other methods called fixupLinkProperties do modify in place.",
+      "range": {
+        "startLine": 348,
+        "startChar": 41,
+        "endLine": 348,
+        "endChar": 64
+      },
+      "revId": "d1eb2cb28f641ee829b1d6b29d9a5ab09685a7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

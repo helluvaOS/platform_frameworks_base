@@ -46,6 +46,75 @@
       "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5913ac71_d423e718",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-08T10:35:13Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 2670,
+        "startChar": 20,
+        "endLine": 2670,
+        "endChar": 95
+      },
+      "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164c6df6_a6218d48",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4256,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-08T10:35:13Z",
+      "side": 1,
+      "message": "While this is true because the PAC code is not multinetwork-aware, it\u0027s not great.\n\nWhat if instead we say: because PAC proxies only work on the default network, if a non-default network specifies a PAC proxy, that won\u0027t work. Therefore, we will only fix up the linkproperties for a network if it is the default.\n\nDo we know what happens if the default network switches from network A that has a PAC proxy to network B that has a PAC proxy? Will the system stop the PAC proxy for A and start the PAC proxy for B?\n\nWhat about if the default network switches from network A that has a PAC proxy to network B that doesn\u0027t have a proxy? Will the system stop the PAC proxy for A?\n\nIf so, then we should probably have code somewhere that removes the PAC proxy from the LinkProperties. Not sure if that code belongs here or not.",
+      "range": {
+        "startLine": 4254,
+        "startChar": 0,
+        "endLine": 4256,
+        "endChar": 44
+      },
+      "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d5baee3_e4010a81",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5768,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-08T10:35:13Z",
+      "side": 1,
+      "message": "Does this (almost) pass today? If so, would be great to check it in (or at least, the parts that pass) before we perform this refactoring.",
+      "range": {
+        "startLine": 5768,
+        "startChar": 16,
+        "endLine": 5768,
+        "endChar": 28
+      },
+      "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
