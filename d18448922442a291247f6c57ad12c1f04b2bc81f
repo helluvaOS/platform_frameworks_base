@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a113e8d8_68270603",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443ccb35_9c9bcb45",
+      "range": {
+        "startLine": 2205,
+        "startChar": 7,
+        "endLine": 2205,
+        "endChar": 14
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e0a144a_56edb3ad",
         "filename": "core/java/android/app/Instrumentation.java",
         "patchSetId": 10
@@ -45,6 +69,30 @@
       "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49487797_9bbe87d7",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e0a144a_56edb3ad",
+      "range": {
+        "startLine": 2211,
+        "startChar": 41,
+        "endLine": 2211,
+        "endChar": 42
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "aa0b0c80_63b7172e",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "This was the remaining thing I couldn\u0027t fix; setCompatChanges is @TestApi and ChangeConfig is @hide; exposing a @hide class as a parameter in a @TestApi (or public api for that matter) is not possible.",
+      "parentUuid": "dd6c2c00_a250319d",
+      "range": {
+        "startLine": 2216,
+        "startChar": 33,
+        "endLine": 2216,
+        "endChar": 70
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25c9d73f_f1b3bc88",
         "filename": "core/java/android/app/Instrumentation.java",
         "patchSetId": 10
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "e906c906_e6cc6146",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c9d73f_f1b3bc88",
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7aaa1f26_93a02ced",
         "filename": "core/java/android/app/Instrumentation.java",
         "patchSetId": 10
@@ -102,6 +192,24 @@
       "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "311c60c8_80416ecc",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aaa1f26_93a02ced",
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +259,54 @@
     },
     {
       "key": {
+        "uuid": "fb90126a_b0a6f23e",
+        "filename": "core/java/com/android/internal/compat/ParcelableCompatibilityChangeConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f9bf458_8e5b63f5",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f3a568aa_9c2b9613",
+        "filename": "core/java/com/android/internal/compat/ParcelableCompatibilityChangeConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edf2a76a_1babcabb",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77497277_86002277",
         "filename": "core/java/com/android/internal/compat/ParcelableCompatibilityChangeConfig.java",
         "patchSetId": 10
@@ -171,6 +327,30 @@
       "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3657ec5_e781b8ae",
+        "filename": "core/java/com/android/internal/compat/ParcelableCompatibilityChangeConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77497277_86002277",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "401005ac_5aea43ce",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a02fc23_3a03c9e2",
+      "range": {
+        "startLine": 181,
+        "startChar": 19,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fa73c96_6c99a8d3",
         "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
         "patchSetId": 10
@@ -211,6 +415,24 @@
       "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a77369_b7393cde",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fa73c96_6c99a8d3",
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -234,6 +456,30 @@
       "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85603c72_10a25bfc",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2019-10-10T16:13:42Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9d6a7d18_7ad5e46d",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 78
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
