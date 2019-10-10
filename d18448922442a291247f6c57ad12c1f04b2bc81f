@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "dd6c2c00_a250319d",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-10T11:47:15Z",
+      "side": 1,
+      "message": "stupid question: was there a reason why we can\u0027t pass in a ChangeConfig object here (and then pass that into ParcelableCompatibilityChangeConfig constructor)?\n\nI think there is a good chance that one day, we will want to refactor ChangeConfig to internally store long[] rather than Set\u003cLong\u003e, in which case we really want to encapsulate the choice of data structure within ChangeConfig as much as possible.",
+      "range": {
+        "startLine": 2216,
+        "startChar": 33,
+        "endLine": 2216,
+        "endChar": 70
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "25c9d73f_f1b3bc88",
         "filename": "core/java/android/app/Instrumentation.java",
         "patchSetId": 10
@@ -185,6 +208,29 @@
       "writtenOn": "2019-10-10T11:31:43Z",
       "side": 1,
       "message": "new line and \u003cp\u003e",
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d6a7d18_7ad5e46d",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1103203
+      },
+      "writtenOn": "2019-10-10T11:47:15Z",
+      "side": 1,
+      "message": "Is this method still needed?\n\nIf so, can it return an object of type ChangeConfig?\n\nNaming: How about getChangeConfigFor(ApplicationInfo)? \"Dump\" normally means to print or save somewhere, which this method doesn\u0027t do.\n\nDrop the empty line 254.\n\nI\u0027m also skeptical of the use of ApplicationInfo to represent an application - it holds on to more memory than we need, it is mutable and holds varying information (i.e. it\u0027s a weak type), and really the packageName or similar should be enough. But, okay for now because my understanding is that someone else is working on extracting an immutable value type that holds just packageName and uid, which we can later refactor this to be built on top of.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 255,
+        "endChar": 78
+      },
       "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
