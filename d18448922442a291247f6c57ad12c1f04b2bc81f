@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "443ccb35_9c9bcb45",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2205,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "nit: usually at the end of a javadoc without {} I think?",
+      "range": {
+        "startLine": 2205,
+        "startChar": 7,
+        "endLine": 2205,
+        "endChar": 14
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e0a144a_56edb3ad",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 2211,
+        "startChar": 41,
+        "endLine": 2211,
+        "endChar": 42
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c9d73f_f1b3bc88",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "remove empty line?",
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7aaa1f26_93a02ced",
+        "filename": "core/java/android/app/Instrumentation.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "empty line",
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9bf458_8e5b63f5",
+        "filename": "core/java/com/android/internal/compat/ParcelableCompatibilityChangeConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "nit: you don\u0027t really need Parcelable in the name?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf2a76a_1babcabb",
+        "filename": "core/java/com/android/internal/compat/ParcelableCompatibilityChangeConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "final?",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77497277_86002277",
+        "filename": "core/java/com/android/internal/compat/ParcelableCompatibilityChangeConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "nit: move after where it\u0027s used. This is to improve readability, where people reading top-down expect public API definitions of the class.",
+      "range": {
+        "startLine": 38,
+        "startChar": 29,
+        "endLine": 38,
+        "endChar": 38
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a02fc23_3a03c9e2",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "Package or just addOverrides",
+      "range": {
+        "startLine": 181,
+        "startChar": 19,
+        "endLine": 181,
+        "endChar": 22
+      },
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fa73c96_6c99a8d3",
+        "filename": "services/core/java/com/android/server/compat/CompatConfig.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2019-10-10T11:31:43Z",
+      "side": 1,
+      "message": "new line and \u003cp\u003e",
+      "revId": "d18448922442a291247f6c57ad12c1f04b2bc81f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
