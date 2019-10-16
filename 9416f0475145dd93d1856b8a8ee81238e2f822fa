@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ff8033d_9000f0c9",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-16T15:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ca5166_af2c8774",
+      "range": {
+        "startLine": 1908,
+        "startChar": 8,
+        "endLine": 1908,
+        "endChar": 20
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "041aa498_f654f73d",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 9
@@ -36,6 +60,30 @@
       "writtenOn": "2019-10-16T07:07:59Z",
       "side": 1,
       "message": "This network does not fail to validate here, so I\u0027m not sure the function is well named. It\u0027s spot on in line 2033. Maybe you want to rename it to expectPromptUnvalidatedWillNotNotify ? Or expectUnvalidationCheckWillNotNotify ?",
+      "range": {
+        "startLine": 2010,
+        "startChar": 8,
+        "endLine": 2010,
+        "endChar": 44
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae69f027_ee46fd79",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-16T15:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "041aa498_f654f73d",
       "range": {
         "startLine": 2010,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e010fe41_0b52fd72",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-16T15:22:06Z",
+      "side": 1,
+      "message": "If by \"afterwards\" you mean after EVENT_PROMPT_UNVALIDATED, then I think that test is not realistic. This is because the code that sends the notification being tested here is as follows:\n\n                    // If NetworkMonitor detects partial connectivity before\n                    // EVENT_PROMPT_UNVALIDATED arrives, show the partial connectivity notification\n                    // immediately. Re-notify partial connectivity silently if no internet\n                    // notification already there.\n                    if (!wasPartial \u0026\u0026 nai.partialConnectivity) {\n                        // Remove delayed message if there is a pending message.\n                        mHandler.removeMessages(EVENT_PROMPT_UNVALIDATED, nai.network);\n                        handlePromptUnvalidated(nai.network);\n                    }\n\nThus, as soon as the expectNotification is complete there are no pending EVENT_PROMPT_UNVALIDATED messages for this network.\n\nAt this point:\n- It is not safe to call expectUnvalidationCheckWillNotNotify because that causes an EVENT_PROMPT_UNVALIDATED to be placed in the queue, which is not realistic.\n- It\u0027s likely not safe to expect the absence of a notification without sending a message, because doing so would race with the CS handler thread.",
+      "parentUuid": "1a8cd5e9_08476fe7",
+      "range": {
+        "startLine": 2289,
+        "startChar": 22,
+        "endLine": 2289,
+        "endChar": 23
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "511e83d8_e702bd4d",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d24c81b8_2140227d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-16T15:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "511e83d8_e702bd4d",
+      "range": {
+        "startLine": 2406,
+        "startChar": 70,
+        "endLine": 2406,
+        "endChar": 71
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
