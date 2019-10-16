@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8ca5166_af2c8774",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-16T07:07:59Z",
+      "side": 1,
+      "message": "While this is fine, wasn\u0027t it simpler to just say eq(type.eventId) and return type.eventId ? This looks like a confusion between the netIds that we use to identify the notification versus the typeId of the notification.",
+      "range": {
+        "startLine": 1908,
+        "startChar": 8,
+        "endLine": 1908,
+        "endChar": 20
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041aa498_f654f73d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-16T07:07:59Z",
+      "side": 1,
+      "message": "This network does not fail to validate here, so I\u0027m not sure the function is well named. It\u0027s spot on in line 2033. Maybe you want to rename it to expectPromptUnvalidatedWillNotNotify ? Or expectUnvalidationCheckWillNotNotify ?",
+      "range": {
+        "startLine": 2010,
+        "startChar": 8,
+        "endLine": 2010,
+        "endChar": 44
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a8cd5e9_08476fe7",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-16T07:07:59Z",
+      "side": 1,
+      "message": "Suggest also expecting no NO_INTERNET notification afterwards, as its priority is lower. (or indeed any other notification for that matter)",
+      "range": {
+        "startLine": 2289,
+        "startChar": 22,
+        "endLine": 2289,
+        "endChar": 23
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "511e83d8_e702bd4d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2406,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-16T07:07:59Z",
+      "side": 1,
+      "message": "Though it\u0027d be harmless maybe we want to check there was no clearing of notifications here.",
+      "range": {
+        "startLine": 2406,
+        "startChar": 70,
+        "endLine": 2406,
+        "endChar": 71
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
