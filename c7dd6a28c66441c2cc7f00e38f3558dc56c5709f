@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f31f2b35_be3963ba",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-17T02:03:16Z",
+      "side": 1,
+      "message": "Nit : do we need to waitForIdle before this ? I think in practice the expectCallback before may imply the relevant wait, but barring that the notification could be queued following the disconnect and not trip this check.\nProbably this would still make the test flaky which would still draw our attention, so it\u0027s not really essential.",
+      "range": {
+        "startLine": 2411,
+        "startChar": 8,
+        "endLine": 2411,
+        "endChar": 32
+      },
+      "revId": "c7dd6a28c66441c2cc7f00e38f3558dc56c5709f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

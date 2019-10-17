@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bd0eedbd_184459da",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-17T02:03:16Z",
+      "side": 1,
+      "message": "Point taken.\n\nOn the last detail though, we do have a defense against this with waitForIdle if you mean a message might be enqueued already. If you mean it might be not enqueued yet but be about to be enqueued by another thread, then posting a message does not solve this race, it only reduces it in the same way a sleep() would by allowing more time for that thread to post the message.\n\nWith this, there is no further action to be taken here, thanks.",
+      "parentUuid": "e010fe41_0b52fd72",
+      "range": {
+        "startLine": 2289,
+        "startChar": 22,
+        "endLine": 2289,
+        "endChar": 23
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "511e83d8_e702bd4d",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 9
