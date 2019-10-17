@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ec67700_5eab5960",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-10-17T22:01:31Z",
+      "side": 1,
+      "message": "nit: leave a line before this",
+      "revId": "c9e5241b52aca57119e7472c1525a4821ad8165b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
