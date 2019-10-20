@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "c61b3182_33322057",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-20T05:44:32Z",
+      "side": 1,
+      "message": "Not sure I understand. Are you saying that after expectNotification, the test should call waitForIdle() and then check that no other notification has been posted? What would that accomplish? the assertNoCallback above has already called waitForIdle, and expectNotification posts no messages, so the thread is guaranteed to have been idle since assertNoCallback was called.",
+      "parentUuid": "bd0eedbd_184459da",
+      "range": {
+        "startLine": 2289,
+        "startChar": 22,
+        "endLine": 2289,
+        "endChar": 23
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "511e83d8_e702bd4d",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 9

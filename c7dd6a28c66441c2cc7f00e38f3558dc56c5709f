@@ -22,6 +22,30 @@
       "revId": "c7dd6a28c66441c2cc7f00e38f3558dc56c5709f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eb56e286_e14d8f81",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2019-10-20T05:44:32Z",
+      "side": 1,
+      "message": "Looking at disconnectAndDestroyNetwork, it looks like we send CALLBACK_LOST way too early. If that\u0027s true, then should we fix that instead of adding more waitForIdles?",
+      "parentUuid": "f31f2b35_be3963ba",
+      "range": {
+        "startLine": 2411,
+        "startChar": 8,
+        "endLine": 2411,
+        "endChar": 32
+      },
+      "revId": "c7dd6a28c66441c2cc7f00e38f3558dc56c5709f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
