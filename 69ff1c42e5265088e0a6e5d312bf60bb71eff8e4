@@ -70,6 +70,30 @@
       "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b102c477_604bbf10",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2019-10-21T20:17:45Z",
+      "side": 1,
+      "message": "That reminds me... The applicationinfo you get per user can be different as it\u0027s partially built on the install state. For your use, the targetSdk will be consistent between users, but something like the privFlags that indicate e.g.: whether it\u0027s installed as an instant app or a normal app (and so visible to the caller) may be different per user.",
+      "parentUuid": "9ce4753f_4dfe4ff8",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
