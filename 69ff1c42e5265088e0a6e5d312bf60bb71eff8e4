@@ -22,6 +22,30 @@
       "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71d3bce2_a20f750f",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1463094
+      },
+      "writtenOn": "2019-10-21T19:12:12Z",
+      "side": 1,
+      "message": "It\u0027s supposed to be device wide, but I can\u0027t figure out how to get app info here no matter what.\nI don\u0027t want to use the caller id, as it may not be called from the app.",
+      "parentUuid": "0e2ad41c_523985aa",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
