@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e2ad41c_523985aa",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2019-10-21T19:01:18Z",
+      "side": 1,
+      "message": "This isn\u0027t the android user ID, this is the unix UID. You\u0027d want UserHandle.myUserId() to get the user ID of user the app is calling from.\n\nI would imagine you\u0027ll probably need a userId argument at some point as well for apps \u0026 services with interact across users. Is the compatibility library able to turn features on and off per user or is it device wide?",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
