@@ -46,6 +46,30 @@
       "revId": "c7dd6a28c66441c2cc7f00e38f3558dc56c5709f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3f1ab51_ae8201e7",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 2411,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-21T13:28:57Z",
+      "side": 1,
+      "message": "We should probably fix that, and generally I agree it\u0027s better to structure the code in such a way as to need less waitForIdles.\n\nHowever I\u0027m not sure it\u0027s really relevant in this particular place. The point of testing there is no more interactions with the notification manager is to make sure that future changes won\u0027t post a notification. That could easily be done as a result of posting a message in response to the LOST callback or something. So even if we sent the callback last thing after the disconnection, or even for the sake of the argument if we sent it after a handler loop, it might still be safer to wait for idle before checking there were no interactions with the notification manager.\n\nAgain, all of this is pretty academic as the test hopefully would be made flaky by such a mistake, which should draw our attention.",
+      "parentUuid": "eb56e286_e14d8f81",
+      "range": {
+        "startLine": 2411,
+        "startChar": 8,
+        "endLine": 2411,
+        "endChar": 32
+      },
+      "revId": "c7dd6a28c66441c2cc7f00e38f3558dc56c5709f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

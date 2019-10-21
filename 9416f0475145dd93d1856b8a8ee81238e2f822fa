@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "3a2d5250_4c915268",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-21T13:28:57Z",
+      "side": 1,
+      "message": "Sorry what I meant is : specifically on \"at this point it\u0027s likely not safe to expect the absence of notification without sending a message\", I was observing that the reason it\u0027s not safe also applies to the case you do post a message.\n\nIt doesn\u0027t matter anyway.",
+      "parentUuid": "c61b3182_33322057",
+      "range": {
+        "startLine": 2289,
+        "startChar": 22,
+        "endLine": 2289,
+        "endChar": 23
+      },
+      "revId": "9416f0475145dd93d1856b8a8ee81238e2f822fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "511e83d8_e702bd4d",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 9
