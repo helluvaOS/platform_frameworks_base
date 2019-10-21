@@ -46,6 +46,30 @@
       "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ce4753f_4dfe4ff8",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2019-10-21T20:09:00Z",
+      "side": 1,
+      "message": "If you don\u0027t care about the caller, you\u0027d clear calling identity with Binder.clearCallingIdentity() and restore it before returning (e.g.: http://cs/android/frameworks/base/services/core/java/com/android/server/wm/ActivityTaskManagerService.java?l\u003d1469\u0026rcl\u003d9fc76a34c30b4aa0ab10e92a6ce1420c466e495f)\n\nHowever, the enabled state of feature for a package on device feels like something we shouldn\u0027t just vend out to any other arbitrary app. For example, instant apps are hidden from all other apps on device. If you cleared calling identity, any app  (including instant apps) could determine that an instant app existed by querying for a target SDK feature if they knew it targeted the appropriate SDK. For R we\u0027re filtering visibility of normal apps as well as instant, so this will become even more common.\n\nI\u0027d almost argue that you should be throwing package not found exceptions or similar if the packageName provided isn\u0027t visible to the caller, but returning false also seems reasonable depending on your goals.",
+      "parentUuid": "71d3bce2_a20f750f",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
