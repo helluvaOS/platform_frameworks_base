@@ -118,6 +118,30 @@
       "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "046b6a3c_c9f591ea",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2019-10-22T15:06:20Z",
+      "side": 1,
+      "message": "We can discuss the API further in another forum. Regardless of design, Process.myUid() here needs to be corrected to UserHandle.myUserId() so we\u0027re passing the correct thing.",
+      "parentUuid": "5c8c10cf_ce5d6e05",
+      "range": {
+        "startLine": 133,
+        "startChar": 20,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "69ff1c42e5265088e0a6e5d312bf60bb71eff8e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
