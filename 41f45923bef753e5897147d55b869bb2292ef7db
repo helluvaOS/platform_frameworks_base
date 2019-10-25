@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a67b028_2b734fa5",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-25T10:38:29Z",
+      "side": 1,
+      "message": "nai.isVpn()",
+      "range": {
+        "startLine": 152,
+        "startChar": 20,
+        "endLine": 152,
+        "endChar": 72
+      },
+      "revId": "41f45923bef753e5897147d55b869bb2292ef7db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16bfde20_90a8cf70",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-25T10:38:29Z",
+      "side": 1,
+      "message": "How about simply doing something like\n\ntransportType \u003d nai.isVpn() ? TRANSPORT_VPN : getFirstTransportType(nai);\n\nI think everything else in this change can be removed if you just do that.",
+      "range": {
+        "startLine": 151,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "41f45923bef753e5897147d55b869bb2292ef7db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
