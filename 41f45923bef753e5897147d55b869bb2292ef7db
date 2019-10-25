@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6d7b9fdf_d5f61c29",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-10-25T10:44:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a67b028_2b734fa5",
+      "range": {
+        "startLine": 152,
+        "startChar": 20,
+        "endLine": 152,
+        "endChar": 72
+      },
+      "revId": "41f45923bef753e5897147d55b869bb2292ef7db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16bfde20_90a8cf70",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "41f45923bef753e5897147d55b869bb2292ef7db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f213009_6b08d432",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-10-25T10:44:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16bfde20_90a8cf70",
+      "range": {
+        "startLine": 151,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "41f45923bef753e5897147d55b869bb2292ef7db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
