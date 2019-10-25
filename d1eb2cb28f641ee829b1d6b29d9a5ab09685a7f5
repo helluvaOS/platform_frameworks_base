@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "473e1f45_6e3cdf4a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4250,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-25T14:36:41Z",
+      "side": 1,
+      "message": "Renamed to \"handleProxyHasChanged\" to reflect the name of the event, as I think this is much easier to understand than \"handleApply...\"",
+      "parentUuid": "d08bd4c8_5f1732d2",
+      "range": {
+        "startLine": 4250,
+        "startChar": 17,
+        "endLine": 4250,
+        "endChar": 38
+      },
+      "revId": "d1eb2cb28f641ee829b1d6b29d9a5ab09685a7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "55c5d197_d581d690",
         "filename": "services/core/java/com/android/server/connectivity/ProxyTracker.java",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "d1eb2cb28f641ee829b1d6b29d9a5ab09685a7f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3bee024_6cf758e9",
+        "filename": "services/core/java/com/android/server/connectivity/ProxyTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-25T14:36:41Z",
+      "side": 1,
+      "message": "I hesitated and opted against it in fear that future maintainers might miss this one when searching for mutations of LinkProperties, but I was on the fence.\n\nDone.",
+      "parentUuid": "55c5d197_d581d690",
+      "range": {
+        "startLine": 348,
+        "startChar": 41,
+        "endLine": 348,
+        "endChar": 64
+      },
+      "revId": "d1eb2cb28f641ee829b1d6b29d9a5ab09685a7f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

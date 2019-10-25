@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "184f8d44_8d540863",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-25T14:36:41Z",
+      "side": 1,
+      "message": "I don\u0027t think we do after all. Removed.",
+      "parentUuid": "5913ac71_d423e718",
+      "range": {
+        "startLine": 2670,
+        "startChar": 20,
+        "endLine": 2670,
+        "endChar": 95
+      },
+      "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "164c6df6_a6218d48",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 2
@@ -83,6 +107,30 @@
       "writtenOn": "2019-10-08T10:35:13Z",
       "side": 1,
       "message": "While this is true because the PAC code is not multinetwork-aware, it\u0027s not great.\n\nWhat if instead we say: because PAC proxies only work on the default network, if a non-default network specifies a PAC proxy, that won\u0027t work. Therefore, we will only fix up the linkproperties for a network if it is the default.\n\nDo we know what happens if the default network switches from network A that has a PAC proxy to network B that has a PAC proxy? Will the system stop the PAC proxy for A and start the PAC proxy for B?\n\nWhat about if the default network switches from network A that has a PAC proxy to network B that doesn\u0027t have a proxy? Will the system stop the PAC proxy for A?\n\nIf so, then we should probably have code somewhere that removes the PAC proxy from the LinkProperties. Not sure if that code belongs here or not.",
+      "range": {
+        "startLine": 4254,
+        "startChar": 0,
+        "endLine": 4256,
+        "endChar": 44
+      },
+      "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d8b405_f2271bb3",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 4256,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-25T14:36:41Z",
+      "side": 1,
+      "message": "If the default network switches from network A with PAC to network B with PAC, all new connections get established on the new network, because each new connection looks up the PAC setting as it starts. In practice the service may or may not be stopped : the service gets unbound, and the server is stopped when the service is destroyed, which the system may or may not choose to do immediately, and if it doesn\u0027t then the server is still running when the service is bound again.\n\nWhen the default network switches from network A with PAC to network B that doesn\u0027t have a proxy, the service gets unbound. Eventually, the service gets destroyed which stops the server, though that happens whenever the system feels is the right time to do it.\n\nI do not think there is any need to remove the proxy. The reason for this is, the proxy is never received from the network agents ; instead, it\u0027s patched in the link properties in updateLinkProperties. The PAC proxy setting, as I understand, can\u0027t be changed without a change to the link properties, and at that point the code would stop patching the proxy in.\n\nAm I missing anything ?\n\n\nChanged the code to only handle the default network.",
+      "parentUuid": "164c6df6_a6218d48",
       "range": {
         "startLine": 4254,
         "startChar": 0,
@@ -115,6 +163,30 @@
       "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38079377_c78ece7e",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5768,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-25T14:36:41Z",
+      "side": 1,
+      "message": "Done in aosp/1134760",
+      "parentUuid": "4d5baee3_e4010a81",
+      "range": {
+        "startLine": 5768,
+        "startChar": 16,
+        "endLine": 5768,
+        "endChar": 28
+      },
+      "revId": "7fd5b931fe666b7c079c2515095075970b1e7f64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
