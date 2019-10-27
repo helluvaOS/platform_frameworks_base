@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a3b2346_6004814a",
+        "filename": "telephony/java/com/android/internal/telephony/gsm/SmsCbConstants.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1582782
+      },
+      "writtenOn": "2019-10-27T09:42:28Z",
+      "side": 1,
+      "message": "it\u0027s 4400",
+      "range": {
+        "startLine": 219,
+        "startChar": 77,
+        "endLine": 219,
+        "endChar": 81
+      },
+      "revId": "c3427c01b3efd575cad7a77c6d01f2128ceed8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
