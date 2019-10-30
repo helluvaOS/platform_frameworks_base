@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24ec2834_d63f2764",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-10-30T15:35:27Z",
+      "side": 1,
+      "message": "Normally we avoid changing the real code to accommodate tests. In this case because the NAI in the test is a mock, would it work if you just said in the test setup\n\n  when(mVpnNai.isVPN()).thenReturn(true);\n\n?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 15
+      },
+      "revId": "aa56bb0875525d9f93ced89354a9c18449fbf678",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
