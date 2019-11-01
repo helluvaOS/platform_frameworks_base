@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0b3db5ad_6f97bfcc",
+        "filename": "telephony/java/com/android/internal/telephony/gsm/GsmSmsCbMessage.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1582782
+      },
+      "writtenOn": "2019-11-01T02:39:04Z",
+      "side": 1,
+      "message": "wacDataLength will be into negative if any byte larger than 127",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 70
+      },
+      "revId": "c3427c01b3efd575cad7a77c6d01f2128ceed8ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0a3b2346_6004814a",
         "filename": "telephony/java/com/android/internal/telephony/gsm/SmsCbConstants.java",
         "patchSetId": 2
