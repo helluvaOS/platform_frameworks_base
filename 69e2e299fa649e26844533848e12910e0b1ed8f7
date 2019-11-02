@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09006661_477313b5",
+        "filename": "telecomm/java/android/telecom/Conference.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2019-11-02T01:30:21Z",
+      "side": 1,
+      "message": "Is this text copied over from Connection#sendConnectionEvent? If so, might be better to just add a @see tag so that we don\u0027t have to edit docs in two locations if we change something",
+      "range": {
+        "startLine": 1029,
+        "startChar": 7,
+        "endLine": 1029,
+        "endChar": 81
+      },
+      "revId": "69e2e299fa649e26844533848e12910e0b1ed8f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0027fd88_55c739a6",
+        "filename": "telecomm/java/android/telecom/ConnectionService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2019-11-02T01:30:21Z",
+      "side": 1,
+      "message": "We aren\u0027t actually checking for this permission in Telecom -- do we need to? this method doesn\u0027t really go above and beyond what connectionservices are usually allowed to do",
+      "range": {
+        "startLine": 2127,
+        "startChar": 0,
+        "endLine": 2127,
+        "endChar": 71
+      },
+      "revId": "69e2e299fa649e26844533848e12910e0b1ed8f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3257e15_29f0ec5c",
+        "filename": "telecomm/java/android/telecom/PhoneAccount.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2019-11-02T01:30:21Z",
+      "side": 1,
+      "message": "Do you need TestApi as well?",
+      "range": {
+        "startLine": 604,
+        "startChar": 9,
+        "endLine": 604,
+        "endChar": 18
+      },
+      "revId": "69e2e299fa649e26844533848e12910e0b1ed8f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
