@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70c41946_2005f513",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2019-11-04T20:06:28Z",
+      "side": 1,
+      "message": "Please add a Bug: tag",
+      "revId": "83e5bf03100ca3c98d775db1716123ebde07c5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "975ad52e_7adf4bdb",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2019-11-04T20:06:28Z",
+      "side": 1,
+      "message": "How does @hide even work for otherwise-public methods like #equals? This comes down all the way from Object, so there\u0027s no way to really hide it, but I\u0027m not sure how this interacts with runtime types and such.\n\nSame for #hashCode and #toString",
+      "range": {
+        "startLine": 589,
+        "startChar": 4,
+        "endLine": 589,
+        "endChar": 23
+      },
+      "revId": "83e5bf03100ca3c98d775db1716123ebde07c5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7083b4c1_94591794",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2019-11-04T20:06:28Z",
+      "side": 1,
+      "message": "The whole class is now @{System,Test}Api, these annotations on individual methods shouldn\u0027t be needed?",
+      "range": {
+        "startLine": 796,
+        "startChar": 8,
+        "endLine": 796,
+        "endChar": 27
+      },
+      "revId": "83e5bf03100ca3c98d775db1716123ebde07c5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
