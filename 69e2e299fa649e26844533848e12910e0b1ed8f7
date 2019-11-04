@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a12b0b5e_8dc1ec8d",
+        "filename": "telecomm/java/android/telecom/Conference.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-11-04T22:19:51Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "09006661_477313b5",
+      "range": {
+        "startLine": 1029,
+        "startChar": 7,
+        "endLine": 1029,
+        "endChar": 81
+      },
+      "revId": "69e2e299fa649e26844533848e12910e0b1ed8f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0027fd88_55c739a6",
         "filename": "telecomm/java/android/telecom/ConnectionService.java",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "4be1272d_85284f5a",
+        "filename": "telecomm/java/android/telecom/ConnectionService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2127,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-11-04T22:19:51Z",
+      "side": 1,
+      "message": "Yeah, guess its not really necessary.  It was checked in Telecom ConnectionServiceWrapper, but I\u0027ll pull that.",
+      "parentUuid": "0027fd88_55c739a6",
+      "range": {
+        "startLine": 2127,
+        "startChar": 0,
+        "endLine": 2127,
+        "endChar": 71
+      },
+      "revId": "69e2e299fa649e26844533848e12910e0b1ed8f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3257e15_29f0ec5c",
         "filename": "telecomm/java/android/telecom/PhoneAccount.java",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-11-02T01:30:21Z",
       "side": 1,
       "message": "Do you need TestApi as well?",
+      "range": {
+        "startLine": 604,
+        "startChar": 9,
+        "endLine": 604,
+        "endChar": 18
+      },
+      "revId": "69e2e299fa649e26844533848e12910e0b1ed8f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "678e9ec8_ff65dfa2",
+        "filename": "telecomm/java/android/telecom/PhoneAccount.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2019-11-04T22:19:51Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "c3257e15_29f0ec5c",
       "range": {
         "startLine": 604,
         "startChar": 9,
