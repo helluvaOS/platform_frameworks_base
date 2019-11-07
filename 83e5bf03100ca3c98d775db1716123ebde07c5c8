@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d6644e8_324a9d08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2019-11-07T19:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c41946_2005f513",
+      "revId": "83e5bf03100ca3c98d775db1716123ebde07c5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "975ad52e_7adf4bdb",
         "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "5374f37a_ec2467a5",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2019-11-07T19:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "975ad52e_7adf4bdb",
+      "range": {
+        "startLine": 589,
+        "startChar": 4,
+        "endLine": 589,
+        "endChar": 23
+      },
+      "revId": "83e5bf03100ca3c98d775db1716123ebde07c5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7083b4c1_94591794",
         "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
         "patchSetId": 2
@@ -62,6 +104,30 @@
       "revId": "83e5bf03100ca3c98d775db1716123ebde07c5c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "470c43e8_89568cdd",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2019-11-07T19:34:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7083b4c1_94591794",
+      "range": {
+        "startLine": 796,
+        "startChar": 8,
+        "endLine": 796,
+        "endChar": 27
+      },
+      "revId": "83e5bf03100ca3c98d775db1716123ebde07c5c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
