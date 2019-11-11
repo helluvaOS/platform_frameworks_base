@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7744114a_d7f48909",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-11T21:53:02Z",
+      "side": 1,
+      "message": "@SystemApi @TestApi.",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 13
+      },
+      "revId": "3d74cf98c5079ab091968adc818e8b244b6cb04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5abf77c_fec714fc",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-11T21:53:02Z",
+      "side": 1,
+      "message": "Should this actually be suffixed with \"List\"? @tgunn?",
+      "range": {
+        "startLine": 1818,
+        "startChar": 41,
+        "endLine": 1818,
+        "endChar": 71
+      },
+      "revId": "3d74cf98c5079ab091968adc818e8b244b6cb04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
