@@ -86,11 +86,15 @@ public final class CompatChange extends CompatibilityChangeInfo {
      * <p>Note, this method is not thread safe so callers must ensure thread safety.
      *
      * @param pname Package name to reset to defaults for.
+     * @return {@code true} if an override for changeId and pname existed.
      */
-    void removePackageOverride(String pname) {
+    boolean removePackageOverride(String pname) {
         if (mPackageOverrides != null) {
-            mPackageOverrides.remove(pname);
+            if (mPackageOverrides.remove(pname) != null) {
+                return true;
+            }
         }
+        return false;
     }
 
     /**
