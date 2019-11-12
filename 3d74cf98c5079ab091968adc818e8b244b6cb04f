@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5cdb5635_b6711cc0",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2019-11-12T22:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7744114a_d7f48909",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 13
+      },
+      "revId": "3d74cf98c5079ab091968adc818e8b244b6cb04f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5abf77c_fec714fc",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 7
