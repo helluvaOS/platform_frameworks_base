@@ -36,6 +36,8 @@ import com.android.internal.util.Preconditions;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Executor;
 
 /**
@@ -1889,6 +1891,23 @@ public final class PowerManager {
                 } else {
                     throw new RuntimeException("Listener failed to remove");
                 }
+            } catch (RemoteException e) {
+                throw e.rethrowFromSystemServer();
+            }
+        }
+    }
+
+    /**
+     *
+     */
+    public float getThermalHeadroom(int forecastSeconds) {
+        synchronized (this) {
+            if (mThermalService == null) {
+                mThermalService = IThermalService.Stub.asInterface(
+                        ServiceManager.getService(Context.THERMAL_SERVICE));
+            }
+            try {
+                return mThermalService.getThermalHeadroom(forecastSeconds);
             } catch (RemoteException e) {
                 throw e.rethrowFromSystemServer();
             }
