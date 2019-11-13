@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6504278a_9e5cfa10",
+        "filename": "api/current.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 44547,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-13T19:23:25Z",
+      "side": 1,
+      "message": "since we\u0027re exposing this we need to expose DOMAIN_CS and DOMAIN_PS.",
+      "range": {
+        "startLine": 44547,
+        "startChar": 22,
+        "endLine": 44547,
+        "endChar": 31
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8e9daa8_133516c6",
+        "filename": "api/current.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 44560,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-13T19:23:25Z",
+      "side": 1,
+      "message": "Since EMERGENCY is a service type, we probably don\u0027t need to expose it twice.",
+      "range": {
+        "startLine": 44560,
+        "startChar": 34,
+        "endLine": 44560,
+        "endChar": 56
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc3a1787_4962038b",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-13T19:23:25Z",
+      "side": 1,
+      "message": "Do we need to expose domain?",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9f59d21_379669a4",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-13T19:23:25Z",
+      "side": 1,
+      "message": "I\u0027m not particularly thrilled about exposing these as-is. This mixes 4 different (but related) concepts:\n\n1) Registration state\n2) emergency service availability\n3) roaming status\n4) searching status",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "234f4b7e_a9098e84",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-13T19:23:25Z",
+      "side": 1,
+      "message": "If we\u0027re going to expose  this as public, then we have to expose TRANSPORT_TYPE_WWAN and TRANSPORT_TYPE_WLAN. They are currently @SystemApi I think.",
+      "range": {
+        "startLine": 348,
+        "startChar": 30,
+        "endLine": 348,
+        "endChar": 46
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
