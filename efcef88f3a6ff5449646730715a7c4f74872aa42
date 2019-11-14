@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4e59df8_ab8cbbf7",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-11-14T16:05:50Z",
+      "side": 1,
+      "message": "Should we do this? From the naming of the function, it looks that it should return the transport type of the given nai. However, with this design this function already return VPN as priority.\n\nIn this case, should we check this logic in l.153? Like:\ntransportType \u003d nai.isVPN() ? getFirstTransportType(nai) : TRANSPORT_VPN;\n\nGiven that it\u0027s used in multiple places. probably pack into a seperate function?",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
