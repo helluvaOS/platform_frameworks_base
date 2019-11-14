@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "e3563254_93717479",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2019-11-14T19:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc3a1787_4962038b",
+      "range": {
+        "startLine": 61,
+        "startChar": 28,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9f59d21_379669a4",
         "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
         "patchSetId": 9
@@ -94,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "3f795815_7476547f",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2019-11-14T19:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f59d21_379669a4",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "234f4b7e_a9098e84",
         "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
         "patchSetId": 9
@@ -114,6 +162,30 @@
       "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "591c76e3_90eb1fee",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2019-11-14T19:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "234f4b7e_a9098e84",
+      "range": {
+        "startLine": 348,
+        "startChar": 30,
+        "endLine": 348,
+        "endChar": 46
+      },
+      "revId": "701777ef344e8229b45b9608b95b3eac91f1e3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
