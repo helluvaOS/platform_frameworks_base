@@ -16,12 +16,15 @@
 
 package android.telephony;
 
+import static android.Manifest.permission.WRITE_RLOG;
+
+import android.annotation.SystemApi;
+import android.annotation.UnsupportedAppUsage;
 import android.os.Build;
 import android.text.TextUtils;
-import android.util.Log;
-
-import android.annotation.UnsupportedAppUsage;
 import android.util.Base64;
+import android.util.Log;
+import android.util.SparseIntArray;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -32,9 +35,13 @@ import java.security.NoSuchAlgorithmException;
  *
  * @hide
  */
+@SystemApi
 public final class Rlog {
 
     private static final boolean USER_BUILD = Build.IS_USER;
+
+    // Cache of checkUidForRlogPermission: key - uid, value - PackageManager.PERMISSION_*
+    private static final SparseIntArray UID_RLOG_PERMISSION = new SparseIntArray();
 
     private Rlog() {
     }
@@ -159,5 +166,21 @@ public final class Rlog {
         return Base64.encodeToString(
                 result, Base64.URL_SAFE | Base64.NO_PADDING | Base64.NO_WRAP);
     }
-}
 
+    private static void enforceRlogPermissionForUid() throws SecurityException {
+        int uid = Process.myUid();
+        int permissionResult = false;
+
+        int indexOfUid = UID_RLOG_PERMISSION.indexOfKey(uid);
+        if (indexOfUid < 0) { // indexOfUid < 0 means uid not found in cache
+            permissionResult = ActivityManager.checkUidPermission(WRITE_RLOG, uid);
+            UID_RLOG_PERMISSION.put(uid, permissionResult);
+        } else {
+            permissionResult = UID_RLOG_PERMISSION.valueAt(indexOfUid);
+        }
+
+        if (permissionResult != PackageManager.PERMISSION_GRANTED) {
+            throw new SecurityException();
+        }
+    }
+}

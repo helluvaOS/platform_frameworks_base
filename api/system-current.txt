@@ -211,6 +211,7 @@ package android {
     field public static final String WRITE_EMBEDDED_SUBSCRIPTIONS = "android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS";
     field public static final String WRITE_MEDIA_STORAGE = "android.permission.WRITE_MEDIA_STORAGE";
     field public static final String WRITE_OBB = "android.permission.WRITE_OBB";
+    field public static final String WRITE_RLOG = "android.permission.WRITE_RLOG";
   }
 
   public static final class Manifest.permission_group {
@@ -8097,6 +8098,24 @@ package android.telephony {
     field public static final int TEMPORARY_FAILURE = 41; // 0x29
     field public static final int UNOBTAINABLE_NUMBER = 1; // 0x1
     field public static final int USER_NOT_MEMBER_OF_CUG = 87; // 0x57
+  }
+
+  public final class Rlog {
+    method public static int d(String, String);
+    method public static int d(String, String, Throwable);
+    method public static int e(String, String);
+    method public static int e(String, String, Throwable);
+    method public static int i(String, String);
+    method public static int i(String, String, Throwable);
+    method public static boolean isLoggable(String, int);
+    method public static String pii(String, Object);
+    method public static String pii(boolean, Object);
+    method public static int println(int, String, String);
+    method public static int v(String, String);
+    method public static int v(String, String, Throwable);
+    method public static int w(String, String);
+    method public static int w(String, String, Throwable);
+    method public static int w(String, Throwable);
   }
 
   public class ServiceState implements android.os.Parcelable {
