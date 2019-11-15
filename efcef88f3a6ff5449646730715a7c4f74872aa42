@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "c64ebf95_c510ba61",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2019-11-15T10:17:02Z",
+      "side": 1,
+      "message": "If -1 is expected here, you should remove @TransportType on getTransportName(). Because it doesn\u0027t expect that transportType can be -1.",
+      "parentUuid": "04747b97_c48ae027",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "706301db_f420a338",
         "filename": "tests/net/java/com/android/server/connectivity/NetworkNotificationManagerTest.java",
         "patchSetId": 3
