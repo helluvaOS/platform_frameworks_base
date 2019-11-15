@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb2e960c_7f8483e0",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-11-15T18:33:20Z",
+      "side": 1,
+      "message": "per discussion with tgunn@, please break this and expose boolean info:\n\n1) isRegistered()\n2) isRoaming()\n3) isSearching()",
+      "range": {
+        "startLine": 382,
+        "startChar": 34,
+        "endLine": 382,
+        "endChar": 54
+      },
+      "revId": "2d9093d8f3913ea8e5b9f76511e2363f627894db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
