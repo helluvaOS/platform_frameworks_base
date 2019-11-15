@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7c091ff0_438a830b",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-15T04:30:18Z",
+      "side": 1,
+      "message": "1. Well, after seeing your comment, I think there is a bug.\nThe problem is not the meaning of 0 or 64 too hard to understand.\nThe problem is the for-loop should run from 0 to 7 but not 0 to 63.\nSo the for-loop could be changed to:\nfor (int type \u003d MIN_TRANSPORT; type \u003c\u003d MAX_TRANSPORT; type++) {\n    if (nai.networkCapabilities.hasTransport(type)) return type;\n}\n\n2. According to the NetworkCapabilities#isValidTransport(), I don\u0027t think TRANSPORT_TEST is a invalid transport trpe.\npublic static boolean isValidTransport(@Transport int transportType) {\n    return (MIN_TRANSPORT \u003c\u003d transportType) \u0026\u0026 (transportType \u003c\u003d MAX_TRANSPORT);\n}",
+      "parentUuid": "5e575028_b9b98961",
+      "range": {
+        "startLine": 98,
+        "startChar": 17,
+        "endLine": 98,
+        "endChar": 30
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e420daf3_7cc24741",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 3
@@ -119,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "04747b97_c48ae027",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-15T04:30:18Z",
+      "side": 1,
+      "message": "I think the invalid value is expected so that getTransportName() can throw an exception.",
+      "parentUuid": "e420daf3_7cc24741",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "706301db_f420a338",
         "filename": "tests/net/java/com/android/server/connectivity/NetworkNotificationManagerTest.java",
         "patchSetId": 3
@@ -139,6 +187,30 @@
       "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6056a3_64609b29",
+        "filename": "tests/net/java/com/android/server/connectivity/NetworkNotificationManagerTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-15T04:30:18Z",
+      "side": 1,
+      "message": "Yes, I think it\u0027s a good idea!\nThanks.",
+      "parentUuid": "706301db_f420a338",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
