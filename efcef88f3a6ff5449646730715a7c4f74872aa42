@@ -22,6 +22,30 @@
       "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91599e8f_4c98f712",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-15T02:07:23Z",
+      "side": 1,
+      "message": "There is no doubt that the VPN is a multi-transport networks.\nI think the problem is should we care about the underlying network of VPN in network notification?\nIf we don\u0027t care about it, then return TRANSPORT_VPN as priority is fine.\nMaybe I should add a comment above that clause, something like:\nNetworkNotification doesn\u0027t care about the underlying network of VPN, so return TRANSPORT_VPN as priority if this network is VPN.\nWhat do you think?",
+      "parentUuid": "d4e59df8_ab8cbbf7",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
