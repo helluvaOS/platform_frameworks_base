@@ -46,6 +46,99 @@
       "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a30e60f_b78bb180",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2019-11-15T02:51:38Z",
+      "side": 1,
+      "message": "+1 to Chiachang\u0027s comment. But it should be\ntransportType \u003d nai.isVPN() ? TRANSPORT_VPN : getFirstTransportType(nai);",
+      "parentUuid": "91599e8f_4c98f712",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e575028_b9b98961",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2019-11-15T02:51:38Z",
+      "side": 1,
+      "message": "Could you also help to specify what is 0 and 64, it\u0027s hard to understand the meaning here.\nFurthermore, the MAX_TRANSPORT is TRANSPORT_TEST \u003d 7, why we need to check invalid transportType?",
+      "range": {
+        "startLine": 98,
+        "startChar": 17,
+        "endLine": 98,
+        "endChar": 30
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e420daf3_7cc24741",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2019-11-15T02:51:38Z",
+      "side": 1,
+      "message": "Why do we return -1 here? It\u0027s not a valid transportType.\nBecause you will use this returning value to get transportType name and getTransportName define that input value should be @TransportType.",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "706301db_f420a338",
+        "filename": "tests/net/java/com/android/server/connectivity/NetworkNotificationManagerTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2019-11-15T02:51:38Z",
+      "side": 1,
+      "message": "Nit: How about use desing below?\n\n    private void assertXXX(final int id, final NetworkAgentInfo nai) {\n        final String tag \u003d NetworkNotificationManager.tagFor(id);\n        mManager.showNotification(id, PRIVATE_DNS_BROKEN, nai, null, null, true);\n        verify(mNotificationManager, times(1))\n                .notifyAsUser(eq(tag), eq(PRIVATE_DNS_BROKEN.eventId), any(), any());\n        verify(mResources, times(1)).getString(R.string.mobile_no_internet);\n        verify(mResources, times(1)).getString(R.string.private_dns_broken_detailed); \n    }\n\n    @Test\n    public void testTitleOfPrivateDnsBroken() {\n        assertXXX(100, mCellNai);\n\n        reset(mResources);\n        assertXXX(101, mWifiNai);\n\n        reset(mResources);\n        assertXXX(102, mVpnNai);\n    }",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
