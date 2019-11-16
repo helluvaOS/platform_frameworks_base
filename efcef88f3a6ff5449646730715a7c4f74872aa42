@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "599fa9b5_8fb16857",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-16T06:33:10Z",
+      "side": 1,
+      "message": "We don\u0027t care about the underlying types of the VPN.\nI want to observe a few things to help answer the question.\n\n• It is true that today, only VPNs can have multiple transports. However, the entire API is written so that any network can, in principle, have multiple transports ; the fact that only VPNs use this is an implementation detail, and we should avoid relying on it whenever possible. • Short of making this function truly generic for all real cases, it\u0027s not possible here. We have to either rely on the implementation detail, or define what it means in the general sense to have multiple transports. The latter is a large amount of work, and a lot of guesswork, I don\u0027t want to take that on in this patch.\n• In this context, \"getFirstTransportType\" is already a hack.\n\nTherefore, I think we know for sure that we want a function that will abstract away the implementation detail. I think Lucas\u0027 original patch is fine, maybe we should rename the function to something like \"getRepresentativeTransportType\" or \"approximateTransportType\", but otherwise I am happy with the implementation in Patchet 3.\n\nNow, we can also layer that on top of the existing function :\n\n  private int approximateTransportType(nai) {\n    return nai.isVPN() ? TRANSPORT_VPN : getFirstTransportType(nai);\n  }\n\nI don\u0027t want to inline this in l.153 for the reasons above, but I would be happy if it\u0027s a function. Chiachang, Paul, do you like this solution better than patchset 3 ? If so, let\u0027s do that.",
+      "parentUuid": "8a30e60f_b78bb180",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e575028_b9b98961",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 3
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "Actually, I think the problem is that annotation is mis-added by aosp/929879.\nSee https://cs.corp.google.com/aosp-master/frameworks/base/telephony/java/android/telephony/AccessNetworkConstants.java?q\u003dAccessNetworkConstants.java\u0026sq\u003dpackage:%5Eaosp-master$\u0026g\u003d0\u0026l\u003d36\nLet\u0027s fix this in the following commit.",
       "parentUuid": "c64ebf95_c510ba61",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7b4ec3ea_a0cf7d4a",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-16T06:33:10Z",
+      "side": 1,
+      "message": "Another option is to define TRANSPORT_INVALID with -1.\n\nI don\u0027t think there is a great solution here. The theoretically correct thing to do is probably to change the return type to Integer and to return null. That is probably what we would do if this was public API.\n\nA realistic solution would be to keep the annotation and simply write comments saying that if this network does not have a transport, the function will not return a @TransportType but will return -1 instead.",
+      "parentUuid": "855c1cf0_023233cf",
       "range": {
         "startLine": 101,
         "startChar": 8,
