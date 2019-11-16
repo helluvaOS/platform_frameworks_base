@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "0e99eb10_d4d1761d",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2019-11-16T12:43:53Z",
+      "side": 1,
+      "message": "Yes, this solution works for me.",
+      "parentUuid": "599fa9b5_8fb16857",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e575028_b9b98961",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 3
