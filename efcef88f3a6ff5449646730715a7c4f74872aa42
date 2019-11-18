@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "8a13b441_a6368cd0",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-18T06:46:50Z",
+      "side": 1,
+      "message": "After re-thinking the design, I think having a function on top of the existing function is a good option with low risk.\nIf I change the original function, I may evaluate all the behavior of other notifications if they don\u0027t consider VPN before.\nSo, to keep the behavior of other notifications, having a function to check nai.isVPN() is fine or maybe we can just check nai.isVPN() directly when showNotification is handling the PRIVATE_DNS_NOTIFICATION.\nBut consider the future works/changes of other notifications, I vote to have a new function.",
+      "parentUuid": "0e99eb10_d4d1761d",
+      "range": {
+        "startLine": 95,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 9
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e575028_b9b98961",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 3
@@ -275,6 +299,30 @@
       "side": 1,
       "message": "Another option is to define TRANSPORT_INVALID with -1.\n\nI don\u0027t think there is a great solution here. The theoretically correct thing to do is probably to change the return type to Integer and to return null. That is probably what we would do if this was public API.\n\nA realistic solution would be to keep the annotation and simply write comments saying that if this network does not have a transport, the function will not return a @TransportType but will return -1 instead.",
       "parentUuid": "855c1cf0_023233cf",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "efcef88f3a6ff5449646730715a7c4f74872aa42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c76c4b3c_3bc772b0",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-18T06:46:50Z",
+      "side": 1,
+      "message": "According to the AccessNetworkConstants.java, I think the intention of @TransportType is to check if the type belongs to any of TRANSPORT_TYPE_INVALID,TRANSPORT_TYPE_WWAN or TRANSPORT_TYPE_WLAN but not the transport type of NetworkCapabilities.\nSo, why don\u0027t we just remove @TransportType from getTransportName() because it\u0027s not only a mis-adding but also a wrong check.\nIn fact, if we want to check the transport type of NetworkCapabilities, we should use @Transport instead, and define TRANSPORT_INVALID in NetworkCapabilities.java.\nSee https://cs.corp.google.com/aosp-master/frameworks/base/core/java/android/net/NetworkCapabilities.java?q\u003dnetworkcapabilities.java\u0026sq\u003dpackage:%5Eaosp-master$\u0026dr\u0026l\u003d648",
+      "parentUuid": "7b4ec3ea_a0cf7d4a",
       "range": {
         "startLine": 101,
         "startChar": 8,
