@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8279752_673a5745",
+        "filename": "api/current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29894,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-20T12:30:49Z",
+      "side": 1,
+      "message": "This really doesn\u0027t feel very good, but I guess we already have public methods documented to return this literal constant, I think it\u0027s fine (or at least, better than what we have).\n\nPlease get Etan\u0027s opinion on this before checking this in. Personally for the reasons above I am happy with it.",
+      "range": {
+        "startLine": 29894,
+        "startChar": 0,
+        "endLine": 29894,
+        "endChar": 69
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0308c1fc_a4936a8c",
+        "filename": "core/java/android/net/NetworkKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-20T12:30:49Z",
+      "side": 1,
+      "message": "Nit : final",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
