@@ -45,6 +45,29 @@
       "revId": "a4431004a06e39cc043740209160a5498e3f706c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6864dff_cc8abbbb",
+        "filename": "wifi/java/android/net/wifi/WifiManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-20T12:33:29Z",
+      "side": 1,
+      "message": "Do you plan to have WifiSsid.NONE be set to this ? I\u0027m a little nervous about this constant being copied in both places.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 31,
+        "endLine": 1132,
+        "endChar": 43
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
