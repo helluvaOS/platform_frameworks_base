@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2b7bc55_724317e1",
+        "filename": "api/current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29894,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2019-11-20T18:50:03Z",
+      "side": 1,
+      "message": "Sorry for the lack of context, Etan has approved this in ag/c/platform/frameworks/base/+/9714880/12/wifi/java/android/net/wifi/WifiSsid.java",
+      "parentUuid": "b8279752_673a5745",
+      "range": {
+        "startLine": 29894,
+        "startChar": 0,
+        "endLine": 29894,
+        "endChar": 69
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0308c1fc_a4936a8c",
         "filename": "core/java/android/net/NetworkKey.java",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1835cab0_1bfbb797",
+        "filename": "core/java/android/net/NetworkKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2019-11-20T18:50:03Z",
+      "side": 1,
+      "message": "Ah I didn\u0027t catch on to this. This is like using `val` by default in Kotlin right? I feel that in Java it just adds too much noise without the type inference, but fixed here.",
+      "parentUuid": "0308c1fc_a4936a8c",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6864dff_cc8abbbb",
         "filename": "wifi/java/android/net/wifi/WifiManager.java",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "a4431004a06e39cc043740209160a5498e3f706c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c4692b8_e312261c",
+        "filename": "wifi/java/android/net/wifi/WifiManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2019-11-20T18:50:03Z",
+      "side": 1,
+      "message": "Right, in [1] I migrated WifiSsid.NONE \u003d WifiManager.UNKNOWN_SSID. Fixed it here too.\n\n\n[1] ag/c/platform/frameworks/base/+/9714880/12/wifi/java/android/net/wifi/WifiSsid.java",
+      "parentUuid": "d6864dff_cc8abbbb",
+      "range": {
+        "startLine": 1132,
+        "startChar": 31,
+        "endLine": 1132,
+        "endChar": 43
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
