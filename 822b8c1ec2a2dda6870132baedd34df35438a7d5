@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2a1bb58_6aab8d72",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 9882,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2019-11-21T21:24:05Z",
+      "side": 1,
+      "message": "This should not control both.",
+      "range": {
+        "startLine": 9880,
+        "startChar": 0,
+        "endLine": 9882,
+        "endChar": 0
+      },
+      "revId": "822b8c1ec2a2dda6870132baedd34df35438a7d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
