@@ -267,6 +267,7 @@ filegroup {
     srcs: [
         ":framework-sdkext-sources",
         ":updatable-media-srcs",
+        ":ike-srcs",
     ]
 }
 
@@ -428,6 +429,7 @@ java_library {
     name: "framework-minus-apex",
     defaults: ["framework-defaults"],
     srcs: [":framework-non-updatable-sources"],
+    libs: ["ike-stubs"],
     installable: true,
     javac_shard_size: 150,
     required: [
@@ -462,6 +464,7 @@ java_library {
         "framework-minus-apex",
         "updatable_media_stubs",
         "framework-sdkext-stubs-systemapi",
+        "ike-stubs",
         // TODO(jiyong): add more stubs for APEXes here
     ],
     sdk_version: "core_platform",
