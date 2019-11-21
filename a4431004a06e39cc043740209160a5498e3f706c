@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cf43c96a_b965b3f6",
+        "filename": "api/current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29894,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-21T04:43:27Z",
+      "side": 1,
+      "message": "SGTM then",
+      "parentUuid": "d2b7bc55_724317e1",
+      "range": {
+        "startLine": 29894,
+        "startChar": 0,
+        "endLine": 29894,
+        "endChar": 69
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0308c1fc_a4936a8c",
         "filename": "core/java/android/net/NetworkKey.java",
         "patchSetId": 2
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Ah I didn\u0027t catch on to this. This is like using `val` by default in Kotlin right? I feel that in Java it just adds too much noise without the type inference, but fixed here.",
       "parentUuid": "0308c1fc_a4936a8c",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "a4431004a06e39cc043740209160a5498e3f706c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "226c63b2_5f28d2a6",
+        "filename": "core/java/android/net/NetworkKey.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-21T04:43:27Z",
+      "side": 1,
+      "message": "Yes it\u0027s the same. I think the readability improvement and guarantees are well worth the 6 additional chars as a general policy – it\u0027s a pity that Java hasn\u0027t a \"mutable\" modifier instead like all newer languages. But oh well.",
+      "parentUuid": "1835cab0_1bfbb797",
       "range": {
         "startLine": 85,
         "startChar": 12,
