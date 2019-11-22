@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fadc819d_a26f10d2",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-22T02:22:08Z",
+      "side": 1,
+      "message": "My initial thinking was to prevent to change the behavior of other notifications, but now it seems like other notifications won\u0027t be influenced by approximateTransportType() because most of them are checking if the type is TRANSPORT_WIFI or not.",
+      "parentUuid": "d34ff717_90d465fb",
+      "range": {
+        "startLine": 196,
+        "startChar": 49,
+        "endLine": 196,
+        "endChar": 73
+      },
+      "revId": "4d9b221ee13bd2d7a6f808017a31a331d369e32e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67800871_c40e3aa4",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "95633cf1_def5a006",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-22T02:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67800871_c40e3aa4",
+      "range": {
+        "startLine": 252,
+        "startChar": 50,
+        "endLine": 252,
+        "endChar": 71
+      },
+      "revId": "4d9b221ee13bd2d7a6f808017a31a331d369e32e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fef2cf6_6fd1ef6d",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "4d9b221ee13bd2d7a6f808017a31a331d369e32e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8927b223_d119c379",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-22T02:22:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fef2cf6_6fd1ef6d",
+      "range": {
+        "startLine": 354,
+        "startChar": 46,
+        "endLine": 354,
+        "endChar": 67
+      },
+      "revId": "4d9b221ee13bd2d7a6f808017a31a331d369e32e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
