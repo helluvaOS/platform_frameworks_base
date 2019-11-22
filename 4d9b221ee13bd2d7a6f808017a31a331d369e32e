@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "376b9819_5228c8ab",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-22T04:43:30Z",
+      "side": 1,
+      "message": "I think this important thing here is not behavior changes, but the code reader\u0027s expectation for readability : if the network is a VPN, should the code expect VPN or the type of the first underlying network ? Behavior changes we can always adapt ; unexpected designs are a lot harder to work with.",
+      "parentUuid": "fadc819d_a26f10d2",
+      "range": {
+        "startLine": 196,
+        "startChar": 49,
+        "endLine": 196,
+        "endChar": 73
+      },
+      "revId": "4d9b221ee13bd2d7a6f808017a31a331d369e32e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67800871_c40e3aa4",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 5
