@@ -22,6 +22,30 @@
       "revId": "ee3d0fdd21f44a6582fb89e656202343374f293f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc0f7d3_4413e14d",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-11-22T04:51:09Z",
+      "side": 1,
+      "message": "Ah~Sorry for missing this!",
+      "parentUuid": "3981cf61_c7b1bb83",
+      "range": {
+        "startLine": 352,
+        "startChar": 48,
+        "endLine": 352,
+        "endChar": 69
+      },
+      "revId": "ee3d0fdd21f44a6582fb89e656202343374f293f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
