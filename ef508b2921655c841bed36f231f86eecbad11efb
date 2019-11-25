@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24988eec_3cc6d3e9",
+        "filename": "core/java/android/net/DhcpInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "Don\u0027t we already have a constant for this somewhere ?",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 55
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76b95991_63336edf",
+        "filename": "core/java/android/net/DhcpInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb628895_8be5784f",
+        "filename": "core/java/android/net/DhcpInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "Sorry to impose but can you add some parcelable round trip to DhcpInfo to make sure this code continues to work ?",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e5e439c_716c0cbb",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "Maybe you want to move this to DhcpInfo",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 47
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86707583_e6711adc",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "Since getIpAddress returns a mutable member, in principle it\u0027s possible it changed between these two checks. For security, please put it into a (final of course) local before doing the second check.\nThe same thing applies to the address – it may have changed between the instanceof check and the cast, so move it into a local before making the test.",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 205,
+        "endChar": 37
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2ad0d9_067e2a64",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "Final and join with initialization",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 24
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02b09a3c_ee03977f",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "Please have a short comment. E.g.\n\n  Converts a DhcpResults instance into a DhcpInfo instance.",
+      "range": {
+        "startLine": 247,
+        "startChar": 7,
+        "endLine": 247,
+        "endChar": 9
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5f788c1_0aa77fcc",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "s/from/convert",
+      "range": {
+        "startLine": 249,
+        "startChar": 27,
+        "endLine": 249,
+        "endChar": 31
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea7d8b1c_2a2a2c8c",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-11-25T07:41:04Z",
+      "side": 1,
+      "message": "Why create a new one here if you\u0027re going to overwrite it in l.255 ?\n\nJust remove this variable and say\n\n  return fromStableParcelable(toStableParcelable(results));",
+      "range": {
+        "startLine": 252,
+        "startChar": 25,
+        "endLine": 252,
+        "endChar": 39
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
