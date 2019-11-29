@@ -210,6 +210,9 @@
     <!-- Permission requried for CTS test - UiModeManagerTest -->
     <uses-permission android:name="android.permission.ENTER_CAR_MODE_PRIORITIZED"/>
 
+    <!-- Permission required for CTS test - ConnectivityManagerTest#testSetAirplaneMode -->
+    <uses-permission android:name="android.permission.NETWORK_AIRPLANE_MODE"/>
+
     <application android:label="@string/app_label"
                 android:theme="@android:style/Theme.DeviceDefault.DayNight"
                 android:defaultToDeviceProtectedStorage="true"
