@@ -2004,4 +2004,22 @@ public class ServiceState implements Parcelable {
     public boolean isIwlanPreferred() {
         return mIsIwlanPreferred;
     }
+     /**
+     * @return {@code true}When OOS or in emergency service, this indicates whether the phone
+     * is searching for service.
+     */
+
+    public boolean isSearching() {
+        final NetworkRegistrationInfo regState = getNetworkRegistrationInfo(
+                NetworkRegistrationInfo.DOMAIN_PS, AccessNetworkConstants.TRANSPORT_TYPE_WWAN);
+        if (regState != null) {
+            if (regState.getRegistrationState()
+                    == NetworkRegistrationInfo.REGISTRATION_STATE_NOT_REGISTERED_OR_SEARCHING
+                    || regState.getRegistrationState()
+                    == NetworkRegistrationInfo.REGISTRATION_STATE_NOT_REGISTERED_SEARCHING) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
