@@ -23,7 +23,7 @@
     <!-- List of regexpressions describing the interface (if any) that represent tetherable
          USB interfaces.  If the device doesn't want to support tethering over USB this should
          be empty.  An example would be "usb.*" -->
-    <string-array translatable="false" name="config_tether_usb_regexs">
+    <string-array name="config_tether_usb_regexs">
         <item>"usb\\d"</item>
         <item>"rndis\\d"</item>
     </string-array>
@@ -31,7 +31,7 @@
     <!-- List of regexpressions describing the interface (if any) that represent tetherable
          Wifi interfaces.  If the device doesn't want to support tethering over Wifi this
          should be empty.  An example would be "softap.*" -->
-    <string-array translatable="false" name="config_tether_wifi_regexs">
+    <string-array name="config_tether_wifi_regexs">
         <item>"wlan\\d"</item>
         <item>"softap\\d"</item>
     </string-array>
@@ -39,21 +39,21 @@
     <!-- List of regexpressions describing the interface (if any) that represent tetherable
          Wifi P2P interfaces.  If the device doesn't want to support tethering over Wifi P2p this
          should be empty.  An example would be "p2p-p2p.*" -->
-    <string-array translatable="false" name="config_tether_wifi_p2p_regexs">
+    <string-array name="config_tether_wifi_p2p_regexs">
     </string-array>
 
     <!-- List of regexpressions describing the interface (if any) that represent tetherable
          bluetooth interfaces.  If the device doesn't want to support tethering over bluetooth this
          should be empty. -->
-    <string-array translatable="false" name="config_tether_bluetooth_regexs">
+    <string-array name="config_tether_bluetooth_regexs">
         <item>"bt-pan"</item>
     </string-array>
 
     <!-- Use the old dnsmasq DHCP server for tethering instead of the framework implementation. -->
-    <bool translatable="false" name="config_tether_enable_legacy_dhcp_server">false</bool>
+    <bool name="config_tether_enable_legacy_dhcp_server">false</bool>
 
     <!-- Dhcp range (min, max) to use for tethering purposes -->
-    <string-array translatable="false" name="config_tether_dhcp_range">
+    <string-array name="config_tether_dhcp_range">
     </string-array>
 
     <!-- Array of ConnectivityManager.TYPE_{BLUETOOTH, ETHERNET, MOBILE, MOBILE_DUN, MOBILE_HIPRI,
@@ -86,7 +86,7 @@
          Note also: the order of this is important. The first upstream type
          for which a satisfying network exists is used.
     -->
-    <integer-array translatable="false" name="config_tether_upstream_types">
+    <integer-array name="config_tether_upstream_types">
     </integer-array>
 
     <!-- When true, the tethering upstream network follows the current default
@@ -95,7 +95,7 @@
 
          When true, overrides the config_tether_upstream_types setting above.
     -->
-    <bool translatable="false" name="config_tether_upstream_automatic">true</bool>
+    <bool name="config_tether_upstream_automatic">true</bool>
 
 
     <!-- If the mobile hotspot feature requires provisioning, a package name and class name
@@ -112,7 +112,7 @@
         -->
     <!-- The first element is the package name and the second element is the class name
          of the provisioning app -->
-    <string-array translatable="false" name="config_mobile_hotspot_provision_app">
+    <string-array name="config_mobile_hotspot_provision_app">
     <!--
         <item>com.example.provisioning</item>
         <item>com.example.provisioning.Activity</item>
@@ -145,8 +145,37 @@
     <string translatable="false" name="config_mobile_hotspot_provision_response"></string>
 
     <!-- Number of hours between each background provisioning call -->
-    <integer translatable="false" name="config_mobile_hotspot_provision_check_period">24</integer>
+    <integer name="config_mobile_hotspot_provision_check_period">24</integer>
 
     <!-- ComponentName of the service used to run no ui tether provisioning. -->
     <string translatable="false" name="config_wifi_tether_enable">com.android.settings/.wifi.tether.TetherService</string>
+
+    <!-- Default tethering notification -->
+    <!-- Icons for showing tether enable notification.
+         Empty array means disable this notification. Empty item means not show notification for
+         this downstream type.
+         Can customize for each downstream types or just one icon for all downstream types. -->
+    <!-- Hotspot doesn't show notification due to status bar already has an icon -->
+    <array name="tethering_notification_icons">
+        <item></item>
+        <item></item>
+        <item>@drawable/stat_sys_tether_usb</item>
+        <item>@drawable/stat_sys_tether_general</item>
+        <item>@drawable/stat_sys_tether_bluetooth</item>
+        <item>@drawable/stat_sys_tether_general</item>
+        <item>@drawable/stat_sys_tether_general</item>
+        <item>@drawable/stat_sys_tether_general</item>
+    </array>
+    <!-- Strings for tether enable notification title. -->
+    <string name="tethering_notification_title_noclients">@string/tethered_notification_title</string>
+    <!-- Strings for tether enable notification message. -->
+    <string name="tethering_notification_text_noclients">@string/tethered_notification_message</string>
+    <!-- Strings for tether enable notification message when power saving mode is on. -->
+    <string name="tethering_notification_text_power_saving_noclients">@string/tethered_notification_message</string>
+
+    <!-- Strings for combination downstream info.
+         Empty array means no customization. Empty item means no info for this downstream type.
+         Can customize for each downstream types or just one string for all downstream types. -->
+    <string-array name="tethering_downstream_combinations">
+    </string-array>
 </resources>
