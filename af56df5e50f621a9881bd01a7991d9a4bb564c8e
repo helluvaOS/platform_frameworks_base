@@ -22,6 +22,30 @@
       "revId": "af56df5e50f621a9881bd01a7991d9a4bb564c8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1bc12ac4_4aaa822b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-12-03T05:30:14Z",
+      "side": 1,
+      "message": "I don\u0027t have a bug, there was just a TODO in the test. In fact I noticed that from the TODO. I think just the TODO is fine.\n\nBefore the refactoring we didn\u0027t have a list of added requests where it was necessary, presumably this is why it was more difficult. To be clear, it wasn\u0027t very difficult. It\u0027s just that now it\u0027s trivial.",
+      "parentUuid": "c04f3dca_f93d838d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "af56df5e50f621a9881bd01a7991d9a4bb564c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
