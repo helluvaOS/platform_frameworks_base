@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c04f3dca_f93d838d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-03T05:24:43Z",
+      "side": 1,
+      "message": "1. nit: Do we have a linked bug?\ngiven that test case in this commit is self-explaining.\nmaybe it is not necessary.\n\n2. question: how is it hard to fix before the refactoring?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "af56df5e50f621a9881bd01a7991d9a4bb564c8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
