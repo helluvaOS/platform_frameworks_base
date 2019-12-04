@@ -46,6 +46,30 @@
       "revId": "a265bfec6159573d50b77d0199a0854af1212e22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6feee851_7d37fcfa",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6542,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-12-04T12:18:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what you mean by 1. rematchNetworkAndRequests will store request status in the NAI, and the changes in the RequestReassignment. This patch makes sure the RequestReassignment also contains the networks that stop satisfying a request, for whom we send LOST, and avoids sending LOST during the rematch.\n\nTherefore in terms of externally observable side effects all this does is move sending the LOST callbacks at the end (but in the same order). Internally, the RequestReassignment gains some knowledge of what is happening.\n\nFor sure newNetwork in l.6491 is mOldNetwork here. LOST is sent to networks that stopped satisfying a request. The comment in NS A32 shows how to deduce that strictly from the logic, but in this patch you can also simply observe that we\u0027re sending LOST and LOST is sent for networks that stop satisfying a request. We\u0027re sending it to newNetwork in l.6491, but the network that stops satisfying a request is by definition the old satisfier, or mOldNetwork in the RequestReassignment.",
+      "parentUuid": "7f0ba14c_3773f7a9",
+      "range": {
+        "startLine": 6542,
+        "startChar": 55,
+        "endLine": 6542,
+        "endChar": 72
+      },
+      "revId": "a265bfec6159573d50b77d0199a0854af1212e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
