@@ -4307,4 +4307,7 @@
     <!-- The list of packages to automatically opt out of refresh rates higher than 60hz because
          of known compatibility issues. -->
     <string-array name="config_highRefreshRateBlacklist"></string-array>
+    <!-- Boolean indicating that the system will be suspended explicitly, so autoSuspend
+         should NOT be used -->
+    <bool translatable="false" name="config_inhibitAutoSuspend">false</bool>
 </resources>

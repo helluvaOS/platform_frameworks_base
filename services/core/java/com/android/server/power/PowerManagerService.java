@@ -458,6 +458,9 @@ public final class PowerManagerService extends SystemService
     // True if the lights should stay off until an explicit user action.
     private static boolean sQuiescent;
 
+    // True if autoSuspend should NOT be used (the system is suspended explicitly)
+    private static boolean sInhibitAutoSuspend;
+
     // True if the proximity sensor reads a positive result.
     private boolean mProximityPositive;
 
@@ -783,7 +786,8 @@ public final class PowerManagerService extends SystemService
 
             mWakefulness = WAKEFULNESS_AWAKE;
             sQuiescent = SystemProperties.get(SYSTEM_PROPERTY_QUIESCENT, "0").equals("1");
-
+            sInhibitAutoSuspend = mContext.getResources()
+                    .getBoolean(com.android.internal.R.bool.config_inhibitAutoSuspend);
             mNativeWrapper.nativeInit(this);
             mNativeWrapper.nativeSetAutoSuspend(false);
             mNativeWrapper.nativeSetInteractive(true);
@@ -2494,7 +2498,8 @@ public final class PowerManagerService extends SystemService
                         + ", useAutoBrightness=" + autoBrightness
                         + ", mScreenBrightnessBoostInProgress=" + mScreenBrightnessBoostInProgress
                         + ", mIsVrModeEnabled= " + mIsVrModeEnabled
-                        + ", sQuiescent=" + sQuiescent);
+                        + ", sQuiescent=" + sQuiescent
+                        + ", sInhibitAutoSuspend=" + sInhibitAutoSuspend);
             }
         }
         return mDisplayReady && !oldDisplayReady;
@@ -2609,7 +2614,7 @@ public final class PowerManagerService extends SystemService
                         if (!mDecoupleHalInteractiveModeFromDisplayConfig) {
                             setHalInteractiveModeLocked(false);
                         }
-                        if (!mDecoupleHalAutoSuspendModeFromDisplayConfig) {
+                        if (!sInhibitAutoSuspend && !mDecoupleHalAutoSuspendModeFromDisplayConfig) {
                             setHalAutoSuspendModeLocked(true);
                         }
                     } else {
@@ -2654,7 +2659,7 @@ public final class PowerManagerService extends SystemService
     private void updateSuspendBlockerLocked() {
         final boolean needWakeLockSuspendBlocker = ((mWakeLockSummary & WAKE_LOCK_CPU) != 0);
         final boolean needDisplaySuspendBlocker = needDisplaySuspendBlockerLocked();
-        final boolean autoSuspend = !needDisplaySuspendBlocker;
+        final boolean autoSuspend = !sInhibitAutoSuspend && !needDisplaySuspendBlocker;
         final boolean interactive = mDisplayPowerRequest.isBrightOrDim();
 
         // Disable auto-suspend if needed.
