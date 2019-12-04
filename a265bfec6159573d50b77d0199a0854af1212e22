@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64ea468_219daabf",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 6542,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-12-04T11:26:34Z",
+      "side": 1,
+      "message": "The original intention of this line is trying to tell everyone that the \"newNetwork\" cannot satisfy your request anymore.\nSo, I don\u0027t think we can move this line out of rematchNetworkAndRequests() because:\n1. There is no one can replace \"newNetwork\" outside the rematchNetworkAndRequests().\n2. event.mOldNetwork is not equal to \"newNetwork\".",
+      "range": {
+        "startLine": 6542,
+        "startChar": 55,
+        "endLine": 6542,
+        "endChar": 72
+      },
+      "revId": "a265bfec6159573d50b77d0199a0854af1212e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
