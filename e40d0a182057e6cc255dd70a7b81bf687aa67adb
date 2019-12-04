@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a85f347_2d5e36f6",
+        "filename": "api/current.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 44568,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-12-04T00:12:04Z",
+      "side": 1,
+      "message": "Suggest getLastCauseCode();\n\nI\u0027m exposing the PS call API with that verbiage, so if they match that\u0027s better. Alternatively, based on tgunn@ we can change that one to getRejectCause().\n\nOther API:\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1171765/4/api/current.txt",
+      "range": {
+        "startLine": 44568,
+        "startChar": 22,
+        "endLine": 44568,
+        "endChar": 36
+      },
+      "revId": "e40d0a182057e6cc255dd70a7b81bf687aa67adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "659143b7_2151b013",
+        "filename": "api/current.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 44733,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2019-12-04T00:12:04Z",
+      "side": 1,
+      "message": "Can we check to be sure that we really *have* to (or should for API council reasons) postfix the return type onto the method name?",
+      "range": {
+        "startLine": 44733,
+        "startChar": 111,
+        "endLine": 44733,
+        "endChar": 115
+      },
+      "revId": "e40d0a182057e6cc255dd70a7b81bf687aa67adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
