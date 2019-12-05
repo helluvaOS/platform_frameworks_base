@@ -21,6 +21,7 @@ import android.annotation.Nullable;
 import android.annotation.SystemApi;
 import android.annotation.TestApi;
 import android.annotation.UnsupportedAppUsage;
+import android.util.Pair;
 import android.os.Build;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -86,17 +87,26 @@ public final class LinkProperties implements Parcelable {
     public static class CompareResult<T> {
         public final List<T> removed = new ArrayList<>();
         public final List<T> added = new ArrayList<>();
+        public final List<Pair<T,T>> changed = new ArrayList<>();
 
         public CompareResult() {}
 
         public CompareResult(Collection<T> oldItems, Collection<T> newItems) {
+            T oldItemTemp;
             if (oldItems != null) {
                 removed.addAll(oldItems);
             }
             if (newItems != null) {
                 for (T newItem : newItems) {
+                    oldItemTemp = null;
+                    if(removed.indexOf(newItem) >= 0) {
+                        oldItemTemp = removed.get(removed.indexOf(newItem)).clone();
+                    }
                     if (!removed.remove(newItem)) {
                         added.add(newItem);
+                    }
+                    else if(oldItemTemp != null) {
+                        changed.add(new Pair(oldItemTemp, newItem));
                     }
                 }
             }
