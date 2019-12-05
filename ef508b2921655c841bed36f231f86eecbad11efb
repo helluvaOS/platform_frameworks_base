@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "071ff382_5b410b9a",
+        "filename": "core/java/android/net/DhcpInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "There\u0027s one in NetworkStack and it is invisible here so I add a static constant in this class.",
+      "parentUuid": "24988eec_3cc6d3e9",
+      "range": {
+        "startLine": 74,
+        "startChar": 40,
+        "endLine": 74,
+        "endChar": 55
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76b95991_63336edf",
         "filename": "core/java/android/net/DhcpInfo.java",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cf71a24_0ced8a4e",
+        "filename": "core/java/android/net/DhcpInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b95991_63336edf",
+      "range": {
+        "startLine": 103,
+        "startChar": 8,
+        "endLine": 103,
+        "endChar": 16
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "540b6d63_e961f68c",
+        "filename": "core/java/android/net/DhcpInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "387ee3ac_e3c48b92",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb628895_8be5784f",
         "filename": "core/java/android/net/DhcpInfo.java",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-11-25T07:41:04Z",
       "side": 1,
       "message": "Sorry to impose but can you add some parcelable round trip to DhcpInfo to make sure this code continues to work ?",
+      "range": {
+        "startLine": 142,
+        "startChar": 16,
+        "endLine": 142,
+        "endChar": 29
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "243f848f_8e6e3c6c",
+        "filename": "core/java/android/net/DhcpInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll add it to cts Test",
+      "parentUuid": "bb628895_8be5784f",
       "range": {
         "startLine": 142,
         "startChar": 16,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "127ee0fd_71412a42",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Per offline discussion, this class is in service.net and DhcpInfo is in frameworks. It will need to add aidl lib to framework so keep this here.",
+      "parentUuid": "5e5e439c_716c0cbb",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 47
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86707583_e6711adc",
         "filename": "services/net/java/android/net/ip/IpClientUtil.java",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d133ea51_cba42655",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86707583_e6711adc",
+      "range": {
+        "startLine": 204,
+        "startChar": 16,
+        "endLine": 205,
+        "endChar": 37
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "0604c096_ec6ee6f0",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec2ad0d9_067e2a64",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 24
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02b09a3c_ee03977f",
         "filename": "services/net/java/android/net/ip/IpClientUtil.java",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359ee72c_32298423",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b09a3c_ee03977f",
+      "range": {
+        "startLine": 247,
+        "startChar": 7,
+        "endLine": 247,
+        "endChar": 9
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "8a214fc1_51c308aa",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f788c1_0aa77fcc",
+      "range": {
+        "startLine": 249,
+        "startChar": 27,
+        "endLine": 249,
+        "endChar": 31
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea7d8b1c_2a2a2c8c",
         "filename": "services/net/java/android/net/ip/IpClientUtil.java",
         "patchSetId": 1
@@ -229,6 +445,30 @@
       "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59edc3b1_d1a00b1d",
+        "filename": "services/net/java/android/net/ip/IpClientUtil.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2019-12-05T18:05:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7d8b1c_2a2a2c8c",
+      "range": {
+        "startLine": 252,
+        "startChar": 25,
+        "endLine": 252,
+        "endChar": 39
+      },
+      "revId": "ef508b2921655c841bed36f231f86eecbad11efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
