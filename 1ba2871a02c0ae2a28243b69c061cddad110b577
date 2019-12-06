@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73cabfdd_e081b014",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2019-12-06T21:57:08Z",
+      "side": 1,
+      "message": "Merged-in?",
+      "revId": "1ba2871a02c0ae2a28243b69c061cddad110b577",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
