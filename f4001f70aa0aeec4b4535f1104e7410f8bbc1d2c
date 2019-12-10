@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f1508abb_c7bffe49",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 5644,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-12-10T10:50:45Z",
+      "side": 1,
+      "message": "This annotation should be used by testBatteryStatsNetworkType().",
+      "range": {
+        "startLine": 5644,
+        "startChar": 4,
+        "endLine": 5644,
+        "endChar": 61
+      },
+      "revId": "f4001f70aa0aeec4b4535f1104e7410f8bbc1d2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
