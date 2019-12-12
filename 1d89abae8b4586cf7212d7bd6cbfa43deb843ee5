@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f87ab76c_330befa7",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 6438,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-12T08:56:31Z",
+      "side": 1,
+      "message": "question: IIUC the RequestReassignment can be completely deduced from reassignedRequests.\nIf so, do we want to keep tracking of these 2 similar structures?",
+      "range": {
+        "startLine": 6437,
+        "startChar": 12,
+        "endLine": 6438,
+        "endChar": 59
+      },
+      "revId": "1d89abae8b4586cf7212d7bd6cbfa43deb843ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
