@@ -70,6 +70,30 @@
       "revId": "1d89abae8b4586cf7212d7bd6cbfa43deb843ee5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02dbd74f_ddbdd07a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 6438,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2019-12-13T10:11:28Z",
+      "side": 1,
+      "message": "We would still have to add all those reassignments to `changes`. This writes into the passed argument which is carried across calls of this method.\n\nThe reason it\u0027s like this temporarily is really just because it was more convenient in earlier patches (it was clearer that it was identical to the previous logic when it was inside if (satisfier !\u003d null), wouldn\u0027t you agree ?), and just moving this up is a lot easier to check than to do this additional refactoring that you suggest together with this step.\n\nNow I do agree this is not a good long-term solution, but it\u0027s unrelated to this specific patch, which would make me tell you I\u0027d like to fix it in a followup patch. Turns out, followup patches already fix this :) It\u0027s done in [NS A42].",
+      "parentUuid": "63d274e6_274ee6c5",
+      "range": {
+        "startLine": 6437,
+        "startChar": 12,
+        "endLine": 6438,
+        "endChar": 59
+      },
+      "revId": "1d89abae8b4586cf7212d7bd6cbfa43deb843ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
