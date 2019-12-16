@@ -223,6 +223,7 @@ filegroup {
         ":framework-mca-filterfw-sources",
         ":framework-mca-filterpacks-sources",
         ":framework-mms-sources",
+        ":framework-net-common-srcs",
         ":framework-opengl-sources",
         ":framework-rs-sources",
         ":framework-sax-sources",
