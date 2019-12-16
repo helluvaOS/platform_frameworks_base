@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "833a3ae0_29689989",
+        "filename": "apex/sdkext/framework/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2019-12-16T11:58:32Z",
+      "side": 1,
+      "message": "+jiyong you have any plans to make this the module-defined stubs instead? :)",
+      "revId": "2337daf1c582aa99cf31a96678186dd9ffa3b09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
