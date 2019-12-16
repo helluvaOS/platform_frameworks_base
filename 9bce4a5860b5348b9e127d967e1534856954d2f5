@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a24f5500_1de1184d",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-16T08:21:44Z",
+      "side": 1,
+      "message": "1. nit: maybe just me but I found that I\u0027m easily confusing this with newSatisfier.\nIs it better to use targetNetwork, evalNetwork or something else?\nAlso for computeRequestReassignmentForNetwork.\nFeel free to ignore.\n\n2. question: IIUC it is true since we sort it at l.6511.\nWill it be true in future? Does nais still sortable in future?",
+      "range": {
+        "startLine": 6480,
+        "startChar": 41,
+        "endLine": 6480,
+        "endChar": 51
+      },
+      "revId": "9bce4a5860b5348b9e127d967e1534856954d2f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

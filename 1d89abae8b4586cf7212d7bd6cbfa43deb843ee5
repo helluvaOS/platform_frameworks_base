@@ -94,6 +94,30 @@
       "revId": "1d89abae8b4586cf7212d7bd6cbfa43deb843ee5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "500dbe39_3da96294",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 6438,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-16T08:21:44Z",
+      "side": 1,
+      "message": "No point to object given that followup patches already fix this.",
+      "parentUuid": "02dbd74f_ddbdd07a",
+      "range": {
+        "startLine": 6437,
+        "startChar": 12,
+        "endLine": 6438,
+        "endChar": 59
+      },
+      "revId": "1d89abae8b4586cf7212d7bd6cbfa43deb843ee5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
