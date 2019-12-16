@@ -22,6 +22,30 @@
       "revId": "9bce4a5860b5348b9e127d967e1534856954d2f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9367d98b_c8637c8d",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 6480,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2019-12-16T08:31:26Z",
+      "side": 1,
+      "message": "\u003e Does nais still sortable in future?\n\n[NS B04] will change to use Collections.sort(nais) to do the sort.\nFinally, the sort will be done in NetworkRanger#getBestNetwork() in [NS B09].",
+      "parentUuid": "a24f5500_1de1184d",
+      "range": {
+        "startLine": 6480,
+        "startChar": 41,
+        "endLine": 6480,
+        "endChar": 51
+      },
+      "revId": "9bce4a5860b5348b9e127d967e1534856954d2f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
