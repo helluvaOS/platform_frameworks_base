@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a1a703_c9bdfdc5",
+        "filename": "core/java/android/os/VintfObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-12-18T23:26:33Z",
+      "side": 1,
+      "message": "and we can\u0027t remove it because the old CTS tests are referencing it anyway?\n\nCan we get rid of this as a native function? Seems this would be easy to implement in Java only now",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "d206d705f66b8ce0de4be92fc85056a576b1a806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
