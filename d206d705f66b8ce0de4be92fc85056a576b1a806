@@ -22,6 +22,30 @@
       "revId": "d206d705f66b8ce0de4be92fc85056a576b1a806",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a47f2ad_4617a4cb",
+        "filename": "core/java/android/os/VintfObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-12-18T23:51:59Z",
+      "side": 1,
+      "message": "We can\u0027t because GMSCore is still calling it. Since OTA packages are never generated with compatibility.zip any more, it\u0027ll just be called with empty packageInfo.\n\nSure, I can write this in Java.",
+      "parentUuid": "c6a1a703_c9bdfdc5",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "d206d705f66b8ce0de4be92fc85056a576b1a806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
