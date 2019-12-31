@@ -25,7 +25,6 @@ import android.content.IntentFilter;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.UserHandle;
 
 import com.android.internal.os.BackgroundThread;
 
@@ -49,15 +48,15 @@ public abstract class PackageChangeReceiver extends BroadcastReceiver {
      * To register the intents that needed for monitoring the state of packages
      */
     public void register(@NonNull Context context, @Nullable Looper thread,
-            @Nullable UserHandle user) {
+            boolean forAllUsers) {
         if (mRegisteredContext != null) {
             throw new IllegalStateException("Already registered");
         }
         Handler handler = (thread == null) ? BackgroundThread.getHandler() : new Handler(thread);
         mRegisteredContext = context;
         if (handler != null) {
-            if (user != null) {
-                context.registerReceiverAsUser(this, user, sPackageIntentFilter, null, handler);
+            if (forAllUsers) {
+                context.registerReceiverForAllUsers(this, sPackageIntentFilter, null, handler);
             } else {
                 context.registerReceiver(this, sPackageIntentFilter,
                         null, handler);

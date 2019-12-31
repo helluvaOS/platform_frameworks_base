@@ -829,7 +829,7 @@ public final class SmsApplication {
 
     public static void initSmsPackageMonitor(Context context) {
         sSmsPackageMonitor = new SmsPackageMonitor(context);
-        sSmsPackageMonitor.register(context, context.getMainLooper(), UserHandle.ALL);
+        sSmsPackageMonitor.register(context, context.getMainLooper(), true /* forAllUsers */);
     }
 
     @UnsupportedAppUsage
