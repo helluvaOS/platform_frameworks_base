@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb964048_2d38b1e2",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 6444,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-31T07:21:57Z",
+      "side": 1,
+      "message": "maybe oldBgNetworks to give the context that this is to record bg networks before updating capability?",
+      "range": {
+        "startLine": 6444,
+        "startChar": 41,
+        "endLine": 6444,
+        "endChar": 51
+      },
+      "revId": "5dfd3f6fa65daa29950c1fe2b28a2adbfc77cb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "682b41ab_2dcdccd0",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 6508,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2019-12-31T07:21:57Z",
+      "side": 1,
+      "message": "IIUC this has to be process after updateNetworkAgentInfoForRematchRequest, right?\nnit: is it better to add comment that describes this?\nFeel free to ignore if you think this is obvious.",
+      "range": {
+        "startLine": 6508,
+        "startChar": 8,
+        "endLine": 6508,
+        "endChar": 11
+      },
+      "revId": "5dfd3f6fa65daa29950c1fe2b28a2adbfc77cb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
