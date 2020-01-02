@@ -45371,6 +45371,7 @@ package android.telephony {
   public final class SubscriptionPlan implements android.os.Parcelable {
     method public java.util.Iterator<android.util.Range<java.time.ZonedDateTime>> cycleIterator();
     method public int describeContents();
+    method @NonNull public android.util.RecurrenceRule getCycleRule();
     method public int getDataLimitBehavior();
     method public long getDataLimitBytes();
     method public long getDataUsageBytes();
@@ -48967,6 +48968,27 @@ package android.util {
     field public static final android.util.Rational NaN;
     field public static final android.util.Rational POSITIVE_INFINITY;
     field public static final android.util.Rational ZERO;
+  }
+
+  public final class RecurrenceRule implements android.os.Parcelable {
+    ctor public RecurrenceRule(@Nullable java.time.ZonedDateTime, @Nullable java.time.ZonedDateTime, @Nullable java.time.Period);
+    ctor public RecurrenceRule(@NonNull java.io.DataInputStream) throws java.io.IOException;
+    method @Deprecated public static android.util.RecurrenceRule buildNever();
+    method @Deprecated public static android.util.RecurrenceRule buildRecurringMonthly(int, @NonNull java.time.ZoneId);
+    method @Nullable public static String convertPeriod(@Nullable java.time.Period);
+    method @Nullable public static java.time.Period convertPeriod(@Nullable String);
+    method @Nullable public static String convertZonedDateTime(@Nullable java.time.ZonedDateTime);
+    method @Nullable public static java.time.ZonedDateTime convertZonedDateTime(@Nullable String);
+    method @NonNull public java.util.Iterator<android.util.Range<java.time.ZonedDateTime>> cycleIterator();
+    method public int describeContents();
+    method @Deprecated public boolean isMonthly();
+    method public boolean isRecurring();
+    method public void writeToParcel(@NonNull android.os.Parcel, int);
+    method public void writeToStream(@NonNull java.io.DataOutputStream) throws java.io.IOException;
+    field @NonNull public static final android.os.Parcelable.Creator<android.util.RecurrenceRule> CREATOR;
+    field @Nullable public final java.time.ZonedDateTime end;
+    field @Nullable public final java.time.Period period;
+    field @Nullable public final java.time.ZonedDateTime start;
   }
 
   public final class Size {
