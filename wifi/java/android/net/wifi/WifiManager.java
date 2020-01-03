@@ -32,6 +32,7 @@ import android.annotation.SystemService;
 import android.annotation.UnsupportedAppUsage;
 import android.app.ActivityManager;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.content.pm.ParceledListSlice;
 import android.net.ConnectivityManager;
 import android.net.DhcpInfo;
@@ -4637,6 +4638,26 @@ public class WifiManager {
      */
     public boolean isEasyConnectSupported() {
         return isFeatureSupported(WIFI_FEATURE_DPP);
+    }
+
+    /**
+     * @return true if the device supports secure ADB over Wi-Fi.
+     * @hide
+     */
+    @RequiresPermission(android.Manifest.permission.MANAGE_DEBUGGING)
+    public boolean isADBDebugSupported() {
+        return mContext.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WIFI);
+    }
+
+    /**
+     * @return true if the device supports secure ADB over Wi-Fi and device pairing by
+     * QR code.
+     * @hide
+     */
+    @RequiresPermission(android.Manifest.permission.MANAGE_DEBUGGING)
+    public boolean isADBDebugQRSupported() {
+        return isADBDebugSupported() && mContext.getPackageManager().hasSystemFeature(
+                PackageManager.FEATURE_CAMERA_ANY);
     }
 
     /**
