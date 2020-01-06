@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10b20f9f_6737fa7e",
+        "filename": "core/java/android/app/StatusBarManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1170206
+      },
+      "writtenOn": "2020-01-06T23:39:39Z",
+      "side": 1,
+      "message": "it\u0027s more like API comment...\ni\u0027m lack of background but it\u0027s a little confusing that the API name is about SimNetorkLock yet the description is about status bar. i think it will be helpful to put more comments to link those two.\n\nand/or since \"disabled\" is a negative term, should we change it or at least clarify the expectation of parameter? e.g.\n@param disabled if true, it applies...; if false, it removes...",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 7
+      },
+      "revId": "99a2a2d06cd86bdb0b62c95241d779f86df78ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
