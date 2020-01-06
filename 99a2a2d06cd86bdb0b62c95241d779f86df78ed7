@@ -46,6 +46,30 @@
       "revId": "99a2a2d06cd86bdb0b62c95241d779f86df78ed7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea29da59_7ce0689c",
+        "filename": "core/java/android/app/StatusBarManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1170206
+      },
+      "writtenOn": "2020-01-06T23:59:46Z",
+      "side": 1,
+      "message": "ack. didn\u0027t realize it\u0027s called StatusBarManager",
+      "parentUuid": "3ef8b351_78cafedb",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 7
+      },
+      "revId": "99a2a2d06cd86bdb0b62c95241d779f86df78ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
