@@ -22,6 +22,30 @@
       "revId": "99a2a2d06cd86bdb0b62c95241d779f86df78ed7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef8b351_78cafedb",
+        "filename": "core/java/android/app/StatusBarManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2020-01-06T23:48:09Z",
+      "side": 1,
+      "message": "API naming: the method name is about SIM network lock, but the class is all about the status bar. I tried to make the description about what SIM network lock should do to the status bar and to keep it consistent with the above setDisabledForSetup method.\n\nWill clean up the param description a bit.",
+      "parentUuid": "10b20f9f_6737fa7e",
+      "range": {
+        "startLine": 392,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 7
+      },
+      "revId": "99a2a2d06cd86bdb0b62c95241d779f86df78ed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
