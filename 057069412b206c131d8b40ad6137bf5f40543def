@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d098f31f_326dc29d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-07T00:33:04Z",
+      "side": 1,
+      "message": "Should you just pass isPreconsented, and have the method above use isVpnUserPreconsented, while provisionVpnProfile would pass isVpnProfilePreConsented ? Or maybe any way to deduce this inside this function ? Or at least if all else fails, having something like\n\n  final boolean isPreconsented \u003d isPlatformVpn ? isProfilePC() : isUserPC();",
+      "range": {
+        "startLine": 688,
+        "startChar": 58,
+        "endLine": 688,
+        "endChar": 71
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ce1710_56300e26",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-07T00:33:04Z",
+      "side": 1,
+      "message": "This is a fairly confusing difference in implementation, is there a strong reason to do this instead of doing the same thing as for non-platform VPNs ?",
+      "range": {
+        "startLine": 704,
+        "startChar": 41,
+        "endLine": 704,
+        "endChar": 90
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "655fa5c4_103d0f78",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-07T00:33:04Z",
+      "side": 1,
+      "message": "This becomes really confusing when you know this will not actually call through to prepareInternal",
+      "range": {
+        "startLine": 2286,
+        "startChar": 15,
+        "endLine": 2286,
+        "endChar": 22
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ad6c50e_7a5f70e8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-07T00:33:04Z",
+      "side": 1,
+      "message": "getProfileNameForPackage\n\nPlease write a test to make sure this works.",
+      "range": {
+        "startLine": 2308,
+        "startChar": 36,
+        "endLine": 2308,
+        "endChar": 74
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98327581_12539835",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-07T00:33:04Z",
+      "side": 1,
+      "message": "I understand the system server has all rights to do whatever it wants, but shouldn\u0027t that be a programming error for the system server to start a profile that\u0027s not pre consented ?",
+      "range": {
+        "startLine": 2325,
+        "startChar": 39,
+        "endLine": 2325,
+        "endChar": 55
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0733cc99_dc05f0f4",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-07T00:33:04Z",
+      "side": 1,
+      "message": "Is there a way for an app to stop the VPN from another app, considering we don\u0027t check the caller UID ?",
+      "range": {
+        "startLine": 2343,
+        "startChar": 36,
+        "endLine": 2343,
+        "endChar": 83
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
