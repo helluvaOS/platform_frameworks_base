@@ -110,6 +110,15 @@ public class CarrierConfigManager {
             "disable_supplementary_services_in_airplane_mode_bool";
 
     /**
+     * Boolean indicating support call forwarding menu per service class.
+     * {@code true}: call forwarding menu support service class.
+     * {@code false}: call forwarding menu does not support service class.
+     * The default value for this key is {@code false}
+     */
+    public static final String  KEY_CARRIER_SUPPORTS_CALLFORWARD_PER_SERVICE_CLASS_BOOL =
+            "carrier_support_cf_per_serviceclass_bool";
+
+    /**
      * Boolean indicating if the "Call forwarding" item is visible in the Call Settings menu.
      * true means visible. false means gone.
      * @hide
@@ -3467,6 +3476,7 @@ public class CarrierConfigManager {
         sDefaults.putBoolean(KEY_ADDITIONAL_SETTINGS_CALLER_ID_VISIBILITY_BOOL, true);
         sDefaults.putBoolean(KEY_ADDITIONAL_SETTINGS_CALL_WAITING_VISIBILITY_BOOL, true);
         sDefaults.putBoolean(KEY_DISABLE_SUPPLEMENTARY_SERVICES_IN_AIRPLANE_MODE_BOOL, false);
+        sDefaults.putBoolean(KEY_CARRIER_SUPPORTS_CALLFORWARD_PER_SERVICE_CLASS_BOOL, false);
         sDefaults.putBoolean(KEY_IGNORE_SIM_NETWORK_LOCKED_EVENTS_BOOL, false);
         sDefaults.putBoolean(KEY_MDN_IS_ADDITIONAL_VOICEMAIL_NUMBER_BOOL, false);
         sDefaults.putBoolean(KEY_OPERATOR_SELECTION_EXPAND_BOOL, true);
