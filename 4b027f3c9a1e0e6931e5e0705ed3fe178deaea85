@@ -70,6 +70,30 @@
       "revId": "4b027f3c9a1e0e6931e5e0705ed3fe178deaea85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b6cfa6b7_f80aefe6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-01-07T17:23:57Z",
+      "side": 1,
+      "message": "nvm, found the discussion in aosp/1179108\nplease do the follow up and find out what we missed there.",
+      "parentUuid": "1a085124_7bceb208",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "4b027f3c9a1e0e6931e5e0705ed3fe178deaea85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
