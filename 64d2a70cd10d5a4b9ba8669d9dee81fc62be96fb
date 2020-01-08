@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdc05b80_6ae38942",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-01-08T11:49:00Z",
+      "side": 1,
+      "message": "nit: Given that change-Id might change after cherry-pick.\nmaybe add (cherry-pick from ag/9459941)",
+      "revId": "64d2a70cd10d5a4b9ba8669d9dee81fc62be96fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
