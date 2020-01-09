@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "699e2da0_ed0cec09",
+        "filename": "api/system-current.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 8528,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T17:45:44Z",
+      "side": 1,
+      "message": "can we leave this @hide for now?",
+      "range": {
+        "startLine": 8528,
+        "startChar": 76,
+        "endLine": 8528,
+        "endChar": 96
+      },
+      "revId": "4e8679fa544659ff359a8db9884e41bba2ac3d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a46efe_587e887d",
+        "filename": "api/system-current.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 9162,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T17:45:44Z",
+      "side": 1,
+      "message": "can we leave this @hide for now?",
+      "range": {
+        "startLine": 9162,
+        "startChar": 21,
+        "endLine": 9162,
+        "endChar": 50
+      },
+      "revId": "4e8679fa544659ff359a8db9884e41bba2ac3d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06aad83b_ad8ac541",
+        "filename": "api/test-current.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 2952,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T17:45:44Z",
+      "side": 1,
+      "message": "suggest to @hide the voiceSpecificInfo",
+      "range": {
+        "startLine": 2952,
+        "startChar": 76,
+        "endLine": 2952,
+        "endChar": 96
+      },
+      "revId": "4e8679fa544659ff359a8db9884e41bba2ac3d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "38eecf3d_8d8bfaaf",
         "filename": "telephony/java/android/telephony/VoiceSpecificRegistrationInfo.java",
         "patchSetId": 21
