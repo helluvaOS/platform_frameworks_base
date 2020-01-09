@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fd9127e_48f87668",
+        "filename": "api/system-current.txt",
+        "patchSetId": 18
+      },
+      "lineNbr": 9024,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2020-01-09T21:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb21218_7ff76b0f",
+      "range": {
+        "startLine": 9021,
+        "startChar": 4,
+        "endLine": 9024,
+        "endChar": 41
+      },
+      "revId": "f72b21f2cc812dfb8535269b47b4ed3ab4cb3d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd075de1_ff3abf4e",
         "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
         "patchSetId": 18
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "eafd090b_496f062b",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2020-01-09T21:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4547c24e_3906e1ff",
+      "range": {
+        "startLine": 400,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 7
+      },
+      "revId": "f72b21f2cc812dfb8535269b47b4ed3ab4cb3d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc36926e_dfb580b3",
         "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
         "patchSetId": 18
@@ -91,6 +139,30 @@
       "revId": "f72b21f2cc812dfb8535269b47b4ed3ab4cb3d5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf8779dc_fea8af67",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 18
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2020-01-09T21:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc36926e_dfb580b3",
+      "range": {
+        "startLine": 475,
+        "startChar": 5,
+        "endLine": 475,
+        "endChar": 7
+      },
+      "revId": "f72b21f2cc812dfb8535269b47b4ed3ab4cb3d5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
