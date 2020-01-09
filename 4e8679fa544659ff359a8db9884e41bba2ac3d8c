@@ -193,6 +193,24 @@
       "revId": "4e8679fa544659ff359a8db9884e41bba2ac3d8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54cba484_86cf4d39",
+        "filename": "telephony/java/android/telephony/VoiceSpecificRegistrationInfo.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1269899
+      },
+      "writtenOn": "2020-01-09T23:41:46Z",
+      "side": 1,
+      "message": "we will hide VoiceSpecificRegistrationInfo",
+      "parentUuid": "6b487cef_e40b185c",
+      "revId": "4e8679fa544659ff359a8db9884e41bba2ac3d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
