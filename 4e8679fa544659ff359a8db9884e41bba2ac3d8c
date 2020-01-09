@@ -175,6 +175,24 @@
       "revId": "4e8679fa544659ff359a8db9884e41bba2ac3d8c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b487cef_e40b185c",
+        "filename": "telephony/java/android/telephony/VoiceSpecificRegistrationInfo.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-09T21:35:13Z",
+      "side": 1,
+      "message": "Repeat comment: I don\u0027t think Fi needs to expose this, so unless mainline wants it no need to expose; however, if it does get exposed, then getters are more appropriate.",
+      "parentUuid": "fcb01d8e_de26dde4",
+      "revId": "4e8679fa544659ff359a8db9884e41bba2ac3d8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
