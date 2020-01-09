@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0187c3b2_8833f18b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-09T21:32:34Z",
+      "side": 1,
+      "message": "Unfortunately, I think that\u0027d also mean we duplicate the logic for checking whether we\u0027re using oldPackage or newPackage, and whether they are LEGACY_VPN. This was about the closest I could come to something that more clearly states what the conditions are based on.\n\n(I did tweak the flows and update the below to make it hopefully clearer though)",
+      "parentUuid": "d098f31f_326dc29d",
+      "range": {
+        "startLine": 688,
+        "startChar": 58,
+        "endLine": 688,
+        "endChar": 71
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d8ce1710_56300e26",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bb650c2e_195219c3",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-09T21:32:34Z",
+      "side": 1,
+      "message": "Tweaked the flow to prevent this being quite as confusing.",
+      "parentUuid": "d8ce1710_56300e26",
+      "range": {
+        "startLine": 704,
+        "startChar": 41,
+        "endLine": 704,
+        "endChar": 90
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "655fa5c4_103d0f78",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -68,6 +116,30 @@
       "revId": "057069412b206c131d8b40ad6137bf5f40543def",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c75c5dd_62f2921b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2286,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-09T21:32:34Z",
+      "side": 1,
+      "message": "Done; switched to isVpnProfilePreConsented(), and moved the prepare() call to the startVpnProfile() method (which should be clearer)",
+      "parentUuid": "655fa5c4_103d0f78",
+      "range": {
+        "startLine": 2286,
+        "startChar": 15,
+        "endLine": 2286,
+        "endChar": 22
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "d04eb360_a3e92394",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-09T21:32:34Z",
+      "side": 1,
+      "message": "Kinda. isVpnProfilePreConsented() also returns false if the UID of the caller and package names don\u0027t match up. The thought was that if startAlwaysOnVpn() called this method, it\u0027d be running as the System Server, so it\u0027d need to allow this.\n\nI think what might be more readable is to add a privileged method here, and have startAlwaysOnVpn() call that instead.",
+      "parentUuid": "98327581_12539835",
+      "range": {
+        "startLine": 2325,
+        "startChar": 39,
+        "endLine": 2325,
+        "endChar": 55
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0733cc99_dc05f0f4",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 15
@@ -128,6 +224,30 @@
       "writtenOn": "2020-01-07T00:33:04Z",
       "side": 1,
       "message": "Is there a way for an app to stop the VPN from another app, considering we don\u0027t check the caller UID ?",
+      "range": {
+        "startLine": 2343,
+        "startChar": 36,
+        "endLine": 2343,
+        "endChar": 83
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87c6d329_36436365",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-09T21:32:34Z",
+      "side": 1,
+      "message": "the isCurrentPreparedPackage() call below does the caller UID check :)\n\nSo even the System Server and Settings won\u0027t be able to call this (but they all use prepare(null, LegacyVpn) anyways)",
+      "parentUuid": "0733cc99_dc05f0f4",
       "range": {
         "startLine": 2343,
         "startChar": 36,
