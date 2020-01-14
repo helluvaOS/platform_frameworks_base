@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "122a5046_5b21f46d",
+        "filename": "telephony/java/android/telephony/NetworkRegistrationInfo.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2020-01-14T08:29:23Z",
+      "side": 1,
+      "message": "Can we also expose this and NR_STATE_XXX? The info is useful for 5G development work.",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 38
+      },
+      "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
