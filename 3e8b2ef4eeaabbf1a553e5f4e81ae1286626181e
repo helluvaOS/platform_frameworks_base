@@ -69,6 +69,30 @@
       "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df658744_68804b8d",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-15T23:54:29Z",
+      "side": 1,
+      "message": "If we\u0027d prefer a different name then we can add a second method and deprecate this little fella. I suggest that we merge as-is and continue discussion if desired.",
+      "parentUuid": "880c1874_134973e7",
+      "range": {
+        "startLine": 1838,
+        "startChar": 41,
+        "endLine": 1838,
+        "endChar": 71
+      },
+      "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
