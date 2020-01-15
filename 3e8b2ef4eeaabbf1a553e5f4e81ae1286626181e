@@ -46,6 +46,29 @@
       "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "880c1874_134973e7",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-01-15T23:50:35Z",
+      "side": 1,
+      "message": "Since this was a SystemApi in the past, we\u0027re kinda stuck with it.",
+      "range": {
+        "startLine": 1838,
+        "startChar": 41,
+        "endLine": 1838,
+        "endChar": 71
+      },
+      "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
