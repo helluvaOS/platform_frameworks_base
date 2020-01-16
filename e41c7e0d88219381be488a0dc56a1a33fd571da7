@@ -22,6 +22,30 @@
       "revId": "e41c7e0d88219381be488a0dc56a1a33fd571da7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a8644c_2afe4b98",
+        "filename": "core/java/android/telephony/PhoneStateListener.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2020-01-16T23:54:33Z",
+      "side": 1,
+      "message": "Yes, it is needed. Thanks for catching this.",
+      "parentUuid": "6c0846a0_8c04ff31",
+      "range": {
+        "startLine": 344,
+        "startChar": 28,
+        "endLine": 344,
+        "endChar": 58
+      },
+      "revId": "e41c7e0d88219381be488a0dc56a1a33fd571da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
