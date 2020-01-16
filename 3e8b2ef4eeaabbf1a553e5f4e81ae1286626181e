@@ -116,6 +116,30 @@
       "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864075fb_032ae25d",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-16T18:05:43Z",
+      "side": 1,
+      "message": "Can we do this in a following patchset? I think it\u0027s fine, but I want the \"bulk\" to merge to reduce the need for re-review and the risk of merge conflicts.",
+      "parentUuid": "41046bb0_20e4caa8",
+      "range": {
+        "startLine": 1902,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 14
+      },
+      "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
