@@ -188,6 +188,30 @@
       "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df40b50b_64e14741",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-16T19:33:29Z",
+      "side": 1,
+      "message": "If it helps, we can file a follow-up bug.",
+      "parentUuid": "3b5852c8_eab6d9dd",
+      "range": {
+        "startLine": 1902,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 14
+      },
+      "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
