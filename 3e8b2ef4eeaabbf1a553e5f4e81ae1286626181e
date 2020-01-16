@@ -93,6 +93,29 @@
       "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41046bb0_20e4caa8",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2020-01-16T00:21:27Z",
+      "side": 1,
+      "message": "Can we also expose this as well? I think this one is used more frequently and convenient.",
+      "range": {
+        "startLine": 1902,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 14
+      },
+      "revId": "3e8b2ef4eeaabbf1a553e5f4e81ae1286626181e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
