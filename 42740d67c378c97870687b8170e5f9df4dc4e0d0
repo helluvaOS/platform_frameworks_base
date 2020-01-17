@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0561fcdd_8073c49b",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2020-01-17T22:37:00Z",
+      "side": 1,
+      "message": "I don\u0027t know this does what you want?\n\nConnect shouldn\u0027t be changing the allowed/forbidden policy. The policy functions now implicitly connect/disconnect as needed based on whether the device is connected currently or not.\n\nSo I think these functions should be deleted, since CachedBluetoothProfile now uses the connect/disconnect all functions on adapter?",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 79
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84e37b6c_b02978f6",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2020-01-17T22:37:00Z",
+      "side": 1,
+      "message": "what does it mean for a device to be preferred? is it actually enabled/disabled?",
+      "range": {
+        "startLine": 199,
+        "startChar": 16,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
