@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b57c902_0b0ba279",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-18T01:55:13Z",
+      "side": 1,
+      "message": "That sounds scary.",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "a3208b7d7df26995430eab540548e933ebeb0680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c288502_a4492178",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-18T01:55:13Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t have CTS tests; however, it is appropriate to list the new CTS test in the \"Test\" line. You can also add multiple \"Test:\" lines if there are unit tests too.",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "a3208b7d7df26995430eab540548e933ebeb0680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc39f366_a213be60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-18T01:55:13Z",
+      "side": 1,
+      "message": "-Allow carrier privileged apps to access listener APIs that require READ_PRECISE_PHONE_STATE.\n-Consolidate permissions checks into READ_PRECISE permission group.",
+      "revId": "a3208b7d7df26995430eab540548e933ebeb0680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730b3004_5c274b45",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2394,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-18T01:55:13Z",
+      "side": 1,
+      "message": "Please remove if added to the \"group\" check.",
+      "range": {
+        "startLine": 2394,
+        "startChar": 41,
+        "endLine": 2394,
+        "endChar": 70
+      },
+      "revId": "a3208b7d7df26995430eab540548e933ebeb0680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce906e20_8b72fd8e",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-18T01:55:13Z",
+      "side": 1,
+      "message": "Same... Please remove if added to the \"group\" check.",
+      "range": {
+        "startLine": 2399,
+        "startChar": 41,
+        "endLine": 2399,
+        "endChar": 71
+      },
+      "revId": "a3208b7d7df26995430eab540548e933ebeb0680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01be4b3b_0e58b8c8",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2414,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-01-18T01:55:13Z",
+      "side": 1,
+      "message": "Same... Please remove if added to the \"group\" check.",
+      "range": {
+        "startLine": 2414,
+        "startChar": 41,
+        "endLine": 2414,
+        "endChar": 74
+      },
+      "revId": "a3208b7d7df26995430eab540548e933ebeb0680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
