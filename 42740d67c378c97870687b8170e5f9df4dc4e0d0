@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5dee11a4_d858df51",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1320071
+      },
+      "writtenOn": "2020-01-20T03:44:35Z",
+      "side": 1,
+      "message": "Because User can enable/disable individual profile on the Settings.\nhttps://screenshot.googleplex.com/H51LvwzvUWV.png\n\nSettings needs this api to connect/disconnect profile.",
+      "parentUuid": "0561fcdd_8073c49b",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 79
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84e37b6c_b02978f6",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-17T22:37:00Z",
       "side": 1,
       "message": "what does it mean for a device to be preferred? is it actually enabled/disabled?",
+      "range": {
+        "startLine": 199,
+        "startChar": 16,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba10d4b5_9fd5efa4",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1320071
+      },
+      "writtenOn": "2020-01-20T03:44:35Z",
+      "side": 1,
+      "message": "Yes, It means enabled/disabled.",
+      "parentUuid": "84e37b6c_b02978f6",
       "range": {
         "startLine": 199,
         "startChar": 16,
