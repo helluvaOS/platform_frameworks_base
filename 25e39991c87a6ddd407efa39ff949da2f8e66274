@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c722e190_5d7f309e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 36
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-20T05:39:16Z",
+      "side": 1,
+      "message": "FYI, the change that adds VPN_TYPE constants (aosp/1164548) also changes this from a boolean to the integer type.",
+      "range": {
+        "startLine": 688,
+        "startChar": 58,
+        "endLine": 688,
+        "endChar": 71
+      },
+      "revId": "25e39991c87a6ddd407efa39ff949da2f8e66274",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
