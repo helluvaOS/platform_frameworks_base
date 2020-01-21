@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60e44aea_2afe7993",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "these can be static if you pass mContext to the method.",
+      "range": {
+        "startLine": 817,
+        "startChar": 4,
+        "endLine": 837,
+        "endChar": 13
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d67e3d_703fa0fa",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "add a comment that this one is only meant for VpnService based VPNs, and platform-based VPNs use \u003cadd {@link }\u003e.",
+      "range": {
+        "startLine": 1030,
+        "startChar": 45,
+        "endLine": 1030,
+        "endChar": 54
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c690f27_a5a0675c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2283,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "annotate (just the name of the parameter).",
+      "range": {
+        "startLine": 2283,
+        "startChar": 28,
+        "endLine": 2283,
+        "endChar": 30
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca131c25_ebd6dd52",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "Is this necessary? Since an app having CONTROL_VPN will get ACTIVATE_VPN.\n\nThe return statement below already seem to be checking for ACTIVATE_VPN as well.",
+      "range": {
+        "startLine": 2286,
+        "startChar": 11,
+        "endLine": 2288,
+        "endChar": 0
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca0c694_34bf5abc",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "consider replacing this with a static helper for this (and provisionVpnProfile)",
+      "range": {
+        "startLine": 2304,
+        "startChar": 8,
+        "endLine": 2308,
+        "endChar": 9
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87cbed4f_881a336d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2319,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "should we add a check for this?",
+      "range": {
+        "startLine": 2319,
+        "startChar": 10,
+        "endLine": 2319,
+        "endChar": 41
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dbd4839_6adfe36c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "add @Nullable.",
+      "range": {
+        "startLine": 2322,
+        "startChar": 4,
+        "endLine": 2322,
+        "endChar": 14
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8da867b4_dc65e94c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2345,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "annotate",
+      "range": {
+        "startLine": 2345,
+        "startChar": 34,
+        "endLine": 2345,
+        "endChar": 44
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6531e275_af88545e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "under what circumstances would this become necessary?\nTODOs in general should also explain the reasoning. IOW, not just \"what\" needs to be done, but also \"why\". This helps (not only reviewers, but also) someone else in future to work on this TODO.",
+      "range": {
+        "startLine": 2375,
+        "startChar": 15,
+        "endLine": 2375,
+        "endChar": 82
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10ee88ed_87697d38",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "Is it necessary to wrap prepareInternal within Binder#withCleanCallingIdentity?\nIt seems that prepareInternal already does that - http://cs/aosp-master/frameworks/base/services/core/java/com/android/server/connectivity/Vpn.java?l\u003d730",
+      "range": {
+        "startLine": 2379,
+        "startChar": 8,
+        "endLine": 2380,
+        "endChar": 23
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0209dfb7_22fcc4f2",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "provisioning does not require AppOp right?",
+      "range": {
+        "startLine": 656,
+        "startChar": 13,
+        "endLine": 658,
+        "endChar": 54
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d8116f_685ad23b",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "Can we also verify the return value is as expected?\nAlso add another test in case AppOp is not granted and expected return value is \u0027false\u0027.",
+      "range": {
+        "startLine": 660,
+        "startChar": 12,
+        "endLine": 660,
+        "endChar": 31
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2afad629_0b5af006",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-21T16:31:48Z",
+      "side": 1,
+      "message": "All of these tests are verifying against the new AppOp. Can we add some tests that verifies the expected outcome with just the old AppOp granted (ACTIVATE_VPN).",
+      "range": {
+        "startLine": 757,
+        "startChar": 41,
+        "endLine": 757,
+        "endChar": 65
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
