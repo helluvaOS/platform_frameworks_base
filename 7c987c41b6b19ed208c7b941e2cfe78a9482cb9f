@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0116c711_1339bf27",
+        "filename": "media/java/android/media/tv/DvbDeviceInfo.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1345588
+      },
+      "writtenOn": "2020-01-21T21:43:24Z",
+      "side": 1,
+      "message": "Should hide be at the end of the doc?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "7c987c41b6b19ed208c7b941e2cfe78a9482cb9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d83d9ff4_caf13004",
+        "filename": "media/java/android/media/tv/TvInputManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1345588
+      },
+      "writtenOn": "2020-01-21T21:43:24Z",
+      "side": 1,
+      "message": "Extra tab",
+      "range": {
+        "startLine": 1687,
+        "startChar": 18,
+        "endLine": 1687,
+        "endChar": 25
+      },
+      "revId": "7c987c41b6b19ed208c7b941e2cfe78a9482cb9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1968162_cdf2b4c2",
+        "filename": "media/java/android/media/tv/TvInputManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1345588
+      },
+      "writtenOn": "2020-01-21T21:43:24Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1693,
+        "startChar": 0,
+        "endLine": 1693,
+        "endChar": 12
+      },
+      "revId": "7c987c41b6b19ed208c7b941e2cfe78a9482cb9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
