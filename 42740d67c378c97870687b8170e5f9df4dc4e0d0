@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4b12627c_9ba2fd92",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2020-01-21T19:19:00Z",
+      "side": 1,
+      "message": "yup you can enable/disable profiles (by the current setPreferred method), but the BT stack itself will see that you\u0027re enabling/disabling and do connect/disconnect for you automatically (so this code shouldn\u0027t be needed anymore)",
+      "parentUuid": "5dee11a4_d858df51",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 79
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84e37b6c_b02978f6",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Yes, It means enabled/disabled.",
       "parentUuid": "84e37b6c_b02978f6",
+      "range": {
+        "startLine": 199,
+        "startChar": 16,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a31629_84fd56c2",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1051483
+      },
+      "writtenOn": "2020-01-21T19:19:00Z",
+      "side": 1,
+      "message": "Can we rename to setEnabled so it\u0027s clear?",
+      "parentUuid": "ba10d4b5_9fd5efa4",
       "range": {
         "startLine": 199,
         "startChar": 16,
