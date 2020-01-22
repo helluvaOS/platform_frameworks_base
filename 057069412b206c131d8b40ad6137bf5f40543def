@@ -305,6 +305,30 @@
       "revId": "057069412b206c131d8b40ad6137bf5f40543def",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8df43b23_af156e27",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-22T18:52:11Z",
+      "side": 1,
+      "message": "Not particularly; this codepath is used only by apps. When the onForget() is called for a VPN via settings, it calls three things, which together allow for revoking of even an always-on VPN.\n\n// This removes the appop from the VPN package.\nmService.setVpnPackageAuthorization(...)\n\n// This revokes the always-on setting\nmService.setAlwaysOnVpnPackage(...)\n\n// This will call prepareInternal, which causes VpnRunner(s) to shut down.\n// It also changes the currently prepared package\nmService.prepareVpn(currentPackage, LEGACY_VPN, userId)",
+      "parentUuid": "a2ad299e_638b9605",
+      "range": {
+        "startLine": 2343,
+        "startChar": 36,
+        "endLine": 2343,
+        "endChar": 83
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
