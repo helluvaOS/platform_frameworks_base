@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66ab00d7_be1d1e4d",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4318,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "My memory fails me : why is that ? Shouldn\u0027t Settings just use VpnManager like everyone else ?",
+      "range": {
+        "startLine": 4317,
+        "startChar": 57,
+        "endLine": 4318,
+        "endChar": 38
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48c92e01_fbf0b5c5",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4320,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "nit : I think you\u0027re missing an \"if\"",
+      "range": {
+        "startLine": 4320,
+        "startChar": 27,
+        "endLine": 4320,
+        "endChar": 28
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2e773c_f5c3c0fe",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "If I\u0027m the currently prepared app, lockdown is enabled, and I ask the system to provision a new profile, should this throw ?\n\nI think it\u0027s not unreasonable because the prepared app should have every right to stop itself before updating the profile and arguably should do so, but thought I should bring it up.\nIt also raises the question of how we should behave when the app updates a profile when it\u0027s already running. The VpnService system will try to do handover, but that\u0027s not going to be possible at all for platform VPN I think, except maybe in some very rare cases (like, only the MTU changed or something)",
+      "range": {
+        "startLine": 4327,
+        "startChar": 12,
+        "endLine": 4327,
+        "endChar": 34
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbd08be4_9df83f63",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "Can you please update this comment ? I\u0027m not asking you to resolve the TODOs, but you need to document the effect of your new argument carefully, as this documentation is the only thing keeping this confusing method together.",
+      "range": {
+        "startLine": 681,
+        "startChar": 5,
+        "endLine": 681,
+        "endChar": 7
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f86c45a9_78997f78",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "Sorry I\u0027m only thinking of this now but how does this behave with respect to multi-user ? ISTM we might need to store one profile per user.",
+      "range": {
+        "startLine": 2284,
+        "startChar": 20,
+        "endLine": 2284,
+        "endChar": 32
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c10ddcd_3e52416d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 2329,
+        "startChar": 8,
+        "endLine": 2329,
+        "endChar": 12
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe7247fa_f8918ab7",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "I guess apps use VpnManager, which then calls to this through CS",
+      "range": {
+        "startLine": 2338,
+        "startChar": 57,
+        "endLine": 2338,
+        "endChar": 76
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7378d66d_29b60692",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 2357,
+        "startChar": 20,
+        "endLine": 2357,
+        "endChar": 30
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab35f62_33dd9db7",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "Don\u0027t make me think and make this final",
+      "range": {
+        "startLine": 645,
+        "startChar": 8,
+        "endLine": 645,
+        "endChar": 14
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7a5112_79048033",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "Looks like this should maybe do all the same checks that are done by the Profile version, so maybe you can put factorize the code and pass the appop and whether it is consented (so you can also factorize the method that tests for refusal). You\u0027d need the common code to have one or two ugly if()s but that may still be preferable to these copies.\n\nNot feeling strongly though.",
+      "range": {
+        "startLine": 702,
+        "startChar": 16,
+        "endLine": 702,
+        "endChar": 61
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

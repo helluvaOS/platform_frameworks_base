@@ -281,6 +281,30 @@
       "revId": "057069412b206c131d8b40ad6137bf5f40543def",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2ad299e_638b9605",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-22T17:21:26Z",
+      "side": 1,
+      "message": "Well isn\u0027t that a problem ? When I revoke permissions for an always-on VPN I hope the system can actually stop it",
+      "parentUuid": "87c6d329_36436365",
+      "range": {
+        "startLine": 2343,
+        "startChar": 36,
+        "endLine": 2343,
+        "endChar": 83
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
