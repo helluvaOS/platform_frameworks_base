@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b79ecdfc_ca044673",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4318,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-22T18:45:51Z",
+      "side": 1,
+      "message": "It could, but that might require significant re-tooling of how settings manages profiles.\n\nRight now, Settings is the entity that puts into and retrieves from the keystore, and it passes the entire profile to the System Server, whereas the VpnManager model flips this on it\u0027s head.\n\nSo from a technical perspective, this is feasible, but I\u0027d suggest that moving Settings to this new API makes more sense when we remove the LegacyVpn codepath altogether.",
+      "parentUuid": "66ab00d7_be1d1e4d",
+      "range": {
+        "startLine": 4317,
+        "startChar": 57,
+        "endLine": 4318,
+        "endChar": 38
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48c92e01_fbf0b5c5",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 44
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "dd66c76d_a33b67bd",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-22T18:45:51Z",
+      "side": 1,
+      "message": "LockdownVpnTracker appears to only track Settings VPN (currently only LegacyVpn) always-on mode. The actual app-based VPN (VpnService and VpnManager) always-on mode is tracked by the Vpn.mAlwaysOn field\n\nThis same method throwIfLockdownEnabled() is also called for prepareVpn() and establishVpn()",
+      "parentUuid": "db2e773c_f5c3c0fe",
+      "range": {
+        "startLine": 4327,
+        "startChar": 12,
+        "endLine": 4327,
+        "endChar": 34
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbd08be4_9df83f63",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44
@@ -105,6 +153,30 @@
       "writtenOn": "2020-01-22T17:21:26Z",
       "side": 1,
       "message": "Sorry I\u0027m only thinking of this now but how does this behave with respect to multi-user ? ISTM we might need to store one profile per user.",
+      "range": {
+        "startLine": 2284,
+        "startChar": 20,
+        "endLine": 2284,
+        "endChar": 32
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5ecc0df_237da870",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-22T18:45:51Z",
+      "side": 1,
+      "message": "the profile name generated below via getProfileNameForPackage() actually appends the \"mUserHandle\" field, which should be sufficient for allowing multi-user and multi-profile use cases.",
+      "parentUuid": "f86c45a9_78997f78",
       "range": {
         "startLine": 2284,
         "startChar": 20,
