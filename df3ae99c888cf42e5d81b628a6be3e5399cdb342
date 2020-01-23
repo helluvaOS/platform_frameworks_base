@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e0817185_d1ed0f02",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:30:42Z",
+      "side": 1,
+      "message": "O.o\nIs that really the case? I don\u0027t see that documented anywhere - neither in the boolean, nor LockdownVpnTracker.\nConsider renaming/documenting these. Separate CL should be fine. Though consider adding a TODO in this CL.",
+      "parentUuid": "dd66c76d_a33b67bd",
+      "range": {
+        "startLine": 4327,
+        "startChar": 12,
+        "endLine": 4327,
+        "endChar": 34
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbd08be4_9df83f63",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44
