@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0ee245c_f1bb6dc1",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "Should we prevent a VPN app from provisioning/deleting a profile if lockdown is enabled?\nIIUC, neither of this calls should bring down another VPN. And if its the VPN itself that is running under lockdown, then shouldn\u0027t that app have control over whether they want to continue running?",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4354,
+        "endChar": 32
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c09ef96b_4e0a29c7",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4357,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "I haven\u0027t looked at this piece of code for a while. Might be good to at least verify that these are working as intended:\n1) If the VPN app that is running is uninstalled (both with always-on/lockdown mode and without).\n2) If the user itself is deleted (both with always-on/lockdown mode and without).",
+      "range": {
+        "startLine": 4357,
+        "startChar": 12,
+        "endLine": 4357,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0917be_950d5184",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4371,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "For start, it seems reasonable to throw",
+      "range": {
+        "startLine": 4371,
+        "startChar": 12,
+        "endLine": 4371,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab72106e_210c560a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "Same in case of stop - should we prevent a VPN app from stopping itself if lockdown is enabled?\n(this is probably fine for another VPN that is not running - but I\u0027d argue that for such a VPN, it should be a noop anyways in the first place since it is not running).\n\nThink of cases where a VPN charges user for its services, and may want to stop after say a billing cycle ends or something like that.",
+      "range": {
+        "startLine": 4385,
+        "startChar": 12,
+        "endLine": 4385,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12d2b2d8_9a164bb8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "can be static?",
+      "range": {
+        "startLine": 818,
+        "startChar": 4,
+        "endLine": 836,
+        "endChar": 28
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7a70c0f_cc5cc591",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "Calling",
+      "range": {
+        "startLine": 2255,
+        "startChar": 23,
+        "endLine": 2255,
+        "endChar": 29
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ad3bac_59a3ddc5",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "wtf",
+      "range": {
+        "startLine": 2327,
+        "startChar": 16,
+        "endLine": 2327,
+        "endChar": 17
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04dbf3de_9dab5d11",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "annotate.\nI\u0027m not asking to annotate every parameter in this file. But at least we should annotate the new ones we are adding, so that can be the trend going forward.",
+      "range": {
+        "startLine": 472,
+        "startChar": 35,
+        "endLine": 472,
+        "endChar": 40
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "eeb85c49_0af8901e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-23T19:28:14Z",
+      "side": 1,
+      "message": "\u003e calling stopVpnProfile should not stop anything other than VPN profiles.\n\nAgreed. But the \u0027if\u0027 check (!isCurrentPreparedPackage) seems to be covering that. Is it not?\n\n\u003e I\u0027m not sure I agree that TODOs should explain reasoning\n\nIt should in cases where it is not obvious. In this case the part that is not obvious is the fact that we are checking for !isCurrentPreparedPackage which I think prevents a VPN app from stopping another running VPN. \nAlso, TODO should be in one of the formats:\nTODO(username) or TODO(b/...) - In the former case, it is not the responsibility of the person who added the todo to resolve it. It is merely there to indicate that this person has the most context about what needs to be done (and why).\n\nSee, http://go/tott/486 and http://go/java-practices/comments#todo\n\nAlso, for most of these TODOs, it is unclear if you plan to address them in a CL up in the stack. Would be good to know what\u0027s coming soon vs what may take another year or so.",
+      "parentUuid": "8a1e09c0_b5519cd9",
+      "range": {
+        "startLine": 2375,
+        "startChar": 15,
+        "endLine": 2375,
+        "endChar": 82
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10ee88ed_87697d38",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 41
