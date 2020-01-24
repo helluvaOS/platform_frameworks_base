@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5ebbc394_cdc82af3",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4320,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c92e01_fbf0b5c5",
+      "range": {
+        "startLine": 4320,
+        "startChar": 27,
+        "endLine": 4320,
+        "endChar": 28
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db2e773c_f5c3c0fe",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 44
@@ -166,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "28fbcbb5_ffacb179",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Done. I\u0027ve also removed the shim method, since that makes it slightly less confusing, and it actually was called in less places than I expected.\n\nI\u0027ve filed a bug (b/148189594) for me to cleanup this entire javadoc; I think it\u0027s somewhat out of date, and may no longer solve the race conditions it purports to.",
+      "parentUuid": "bbd08be4_9df83f63",
+      "range": {
+        "startLine": 681,
+        "startChar": 5,
+        "endLine": 681,
+        "endChar": 7
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f86c45a9_78997f78",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44
@@ -236,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "9ba73bb0_70215af2",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2329,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c10ddcd_3e52416d",
+      "range": {
+        "startLine": 2329,
+        "startChar": 8,
+        "endLine": 2329,
+        "endChar": 12
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fe7247fa_f8918ab7",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44
@@ -256,6 +328,30 @@
       "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de7e0b10_d239647b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Ack. Added \"via VpnManager and ConnectivityService\"",
+      "parentUuid": "fe7247fa_f8918ab7",
+      "range": {
+        "startLine": 2338,
+        "startChar": 57,
+        "endLine": 2338,
+        "endChar": 76
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -282,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "b8a88eac_eab1af30",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 2357,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7378d66d_29b60692",
+      "range": {
+        "startLine": 2357,
+        "startChar": 20,
+        "endLine": 2357,
+        "endChar": 30
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ab35f62_33dd9db7",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 44
@@ -305,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "e6685313_191f576d",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab35f62_33dd9db7",
+      "range": {
+        "startLine": 645,
+        "startChar": 8,
+        "endLine": 645,
+        "endChar": 14
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b7a5112_79048033",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 44
@@ -316,6 +460,30 @@
       "writtenOn": "2020-01-22T17:21:26Z",
       "side": 1,
       "message": "Looks like this should maybe do all the same checks that are done by the Profile version, so maybe you can put factorize the code and pass the appop and whether it is consented (so you can also factorize the method that tests for refusal). You\u0027d need the common code to have one or two ugly if()s but that may still be preferable to these copies.\n\nNot feeling strongly though.",
+      "range": {
+        "startLine": 702,
+        "startChar": 16,
+        "endLine": 702,
+        "endChar": 61
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d4c2a97_bbb37f1e",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b7a5112_79048033",
       "range": {
         "startLine": 702,
         "startChar": 16,

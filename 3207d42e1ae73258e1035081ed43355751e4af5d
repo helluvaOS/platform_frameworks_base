@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "94016b0b_0c5ebd9c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "No, unfortunately the if check only checks that it is the right package, but not which type of VPN is running. A VpnService right now would also get stopped by this method.\n\nThere\u0027s no good way to do this in this patch, since we don\u0027t have a Ikev2VpnRunner yet.",
+      "parentUuid": "eeb85c49_0af8901e",
+      "range": {
+        "startLine": 2375,
+        "startChar": 15,
+        "endLine": 2375,
+        "endChar": 82
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10ee88ed_87697d38",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 41

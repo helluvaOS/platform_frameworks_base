@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9961bd80_8c741831",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "We could, but that would potentially allow an app to show a vpn consent dialog while in lockdown mode, which I felt would be hard to explain.\n\nAlso, until lockdown mode is disabled, nothing can use these profiles anyways, so adding it just takes up space in the keystore.\n\nAs per comment in a different patchset, this only tracks LegacyVpn lockdown, so there isn\u0027t really an app controlling it.",
+      "parentUuid": "f0ee245c_f1bb6dc1",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4354,
+        "endChar": 32
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c09ef96b_4e0a29c7",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 48
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-23T19:28:14Z",
       "side": 1,
       "message": "I haven\u0027t looked at this piece of code for a while. Might be good to at least verify that these are working as intended:\n1) If the VPN app that is running is uninstalled (both with always-on/lockdown mode and without).\n2) If the user itself is deleted (both with always-on/lockdown mode and without).",
+      "range": {
+        "startLine": 4357,
+        "startChar": 12,
+        "endLine": 4357,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3da82b7e_2d50179d",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4357,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Legacy-VPN only",
+      "parentUuid": "c09ef96b_4e0a29c7",
       "range": {
         "startLine": 4357,
         "startChar": 12,
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "fc00f6ce_38e86bfa",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Ditto; legacyVpn only",
+      "parentUuid": "ab72106e_210c560a",
+      "range": {
+        "startLine": 4385,
+        "startChar": 12,
+        "endLine": 4385,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12d2b2d8_9a164bb8",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 48
@@ -114,6 +186,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2027677f_92f97eb0",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Oops, plumbed everything through but forgot to static everything Thanks",
+      "parentUuid": "12d2b2d8_9a164bb8",
+      "range": {
+        "startLine": 818,
+        "startChar": 4,
+        "endLine": 836,
+        "endChar": 28
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "228841b8_8acf2c9f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2255,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a70c0f_cc5cc591",
+      "range": {
+        "startLine": 2255,
+        "startChar": 23,
+        "endLine": 2255,
+        "endChar": 29
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08ad3bac_59a3ddc5",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 48
@@ -151,6 +271,30 @@
       "writtenOn": "2020-01-23T19:28:14Z",
       "side": 1,
       "message": "wtf",
+      "range": {
+        "startLine": 2327,
+        "startChar": 16,
+        "endLine": 2327,
+        "endChar": 17
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f723ac1a_97031072",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Haha, i thought your comment was \"wtf is this\"\n\nIf this is wtf it becomes untestable; all tests run as something other than the SYSTEM_UID. And there\u0027s no way to mock the Binder.getCallingUid() call. And since tests use a created Vpn instance, binder.clearCallingIdentity doesn\u0027t help.",
+      "parentUuid": "08ad3bac_59a3ddc5",
       "range": {
         "startLine": 2327,
         "startChar": 16,
@@ -183,6 +327,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10eec31c_a64caaf4",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-24T02:11:07Z",
+      "side": 1,
+      "message": "Ack. thanks.",
+      "parentUuid": "04dbf3de_9dab5d11",
+      "range": {
+        "startLine": 472,
+        "startChar": 35,
+        "endLine": 472,
+        "endChar": 40
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
