@@ -382,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "b30c4b25_0199bc1d",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-28T22:30:05Z",
+      "side": 1,
+      "message": "Ahh, yeah. Settings does this a different way. If you stop an always-on VPN profile, it will do the following:\n\n1. Disables Always-On VPN by clearing the keystore entry\n2. Calls CS.updateLockdownVpn(), which disables mLockdownEnabled\n3. Then calls stopLegacyVpn()\n\nSo we\u0027re good here.",
+      "parentUuid": "c19e4dd1_860439a9",
+      "range": {
+        "startLine": 4385,
+        "startChar": 12,
+        "endLine": 4385,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12d2b2d8_9a164bb8",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 48
