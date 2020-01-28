@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "fe463f51_42eccf8d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2288,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T21:29:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ae35ce9_9948ea83",
+      "range": {
+        "startLine": 2286,
+        "startChar": 11,
+        "endLine": 2288,
+        "endChar": 0
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ca0c694_34bf5abc",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 41
@@ -281,6 +305,30 @@
       "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac491e6_e48318aa",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2319,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T21:29:25Z",
+      "side": 1,
+      "message": "This is addressed in the latest PS by adding a comment for clarity.",
+      "parentUuid": "b91b1b2e_a4e2623d",
+      "range": {
+        "startLine": 2319,
+        "startChar": 10,
+        "endLine": 2319,
+        "endChar": 41
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -470,6 +518,30 @@
       "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023f817c_f21e7f38",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 41
+      },
+      "lineNbr": 2375,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T21:29:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94016b0b_0c5ebd9c",
+      "range": {
+        "startLine": 2375,
+        "startChar": 15,
+        "endLine": 2375,
+        "endChar": 82
+      },
+      "revId": "3207d42e1ae73258e1035081ed43355751e4af5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

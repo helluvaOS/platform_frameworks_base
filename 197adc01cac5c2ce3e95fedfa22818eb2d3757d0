@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "ef8de146_e71329ee",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T21:29:25Z",
+      "side": 1,
+      "message": "Got it. Thanks for sharing the link.",
+      "parentUuid": "4fd35e8f_eaf61a52",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4354,
+        "endChar": 32
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c09ef96b_4e0a29c7",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 48
@@ -189,6 +213,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da3af33_3e21662f",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4357,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T21:29:25Z",
+      "side": 1,
+      "message": "SGTM. Thanks for adding a comment. Even that helps.",
+      "parentUuid": "06edc069_33d04c18",
+      "range": {
+        "startLine": 4357,
+        "startChar": 12,
+        "endLine": 4357,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -298,6 +346,30 @@
       "side": 1,
       "message": "Apps shouldn\u0027t be allowed to stop a Legacy VPN; that\u0027s exclusively controlled via Settings.\n\nIf the Legacy VPN was not in always-on/lockdown mode, this check succeeds, so an app-based VPN can call startVpnProfile() or prepare() to kick the Legacy VPN off. (as works today)",
       "parentUuid": "21878ad6_9bcbd8db",
+      "range": {
+        "startLine": 4385,
+        "startChar": 12,
+        "endLine": 4385,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c19e4dd1_860439a9",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T21:29:25Z",
+      "side": 1,
+      "message": "\u003e Apps shouldn\u0027t be allowed to stop a Legacy VPN; that\u0027s exclusively controlled via Settings.\n\nYes, I meant settings VPN should be able to stop itself (not other apps).",
+      "parentUuid": "4cc7e24c_3125ed77",
       "range": {
         "startLine": 4385,
         "startChar": 12,
