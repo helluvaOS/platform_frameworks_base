@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1dac4303_cb5b34eb",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T18:56:22Z",
+      "side": 1,
+      "message": "\u003e We could, but that would potentially allow an app to show a vpn consent dialog while in lockdown mode, which I felt would be hard to explain.\n\nHmm, what if the VPN apps wanted to show the dialog based on a user action - say, user enabling another VPN?.\n\nSo what\u0027s the behavior (with your patches) when a non-legacy VPN is in lockdown mode? Are these methods allowed then?",
+      "parentUuid": "9961bd80_8c741831",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4354,
+        "endChar": 32
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c09ef96b_4e0a29c7",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 48
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Legacy-VPN only",
       "parentUuid": "c09ef96b_4e0a29c7",
+      "range": {
+        "startLine": 4357,
+        "startChar": 12,
+        "endLine": 4357,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "712bee84_9739e115",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4357,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T18:56:22Z",
+      "side": 1,
+      "message": "Would be good to add a comment on this method, or better yet - rename it (maybe throwIfLegacyVpnLockdownEnabled()).",
+      "parentUuid": "3da82b7e_2d50179d",
       "range": {
         "startLine": 4357,
         "startChar": 12,
@@ -154,6 +202,30 @@
       "side": 1,
       "message": "Ditto; legacyVpn only",
       "parentUuid": "ab72106e_210c560a",
+      "range": {
+        "startLine": 4385,
+        "startChar": 12,
+        "endLine": 4385,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21878ad6_9bcbd8db",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T18:56:22Z",
+      "side": 1,
+      "message": "Let\u0027s make sure that these calls are allowed at least for legacy VPN. Ex - a user trying to disable Legacy VPN should be able to do so.",
+      "parentUuid": "fc00f6ce_38e86bfa",
       "range": {
         "startLine": 4385,
         "startChar": 12,
@@ -295,6 +367,30 @@
       "side": 1,
       "message": "Haha, i thought your comment was \"wtf is this\"\n\nIf this is wtf it becomes untestable; all tests run as something other than the SYSTEM_UID. And there\u0027s no way to mock the Binder.getCallingUid() call. And since tests use a created Vpn instance, binder.clearCallingIdentity doesn\u0027t help.",
       "parentUuid": "08ad3bac_59a3ddc5",
+      "range": {
+        "startLine": 2327,
+        "startChar": 16,
+        "endLine": 2327,
+        "endChar": 17
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81219ac7_0ad8bf42",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1399364
+      },
+      "writtenOn": "2020-01-28T18:56:22Z",
+      "side": 1,
+      "message": "Hmm, I see. Would be nice to add a comment so that it is clear why we log at WARN (instead of crashing or .wtf)",
+      "parentUuid": "f723ac1a_97031072",
       "range": {
         "startLine": 2327,
         "startChar": 16,
