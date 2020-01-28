@@ -1806,17 +1806,22 @@ public class ActivityStackSupervisor implements RecentTasks.Callbacks {
         final TaskRecord tr =
                 mRootActivityContainer.anyTaskForId(taskId, MATCH_TASK_IN_STACKS_OR_RECENT_TASKS);
         if (tr != null) {
-            tr.removeTaskActivitiesLocked(pauseImmediately, reason);
-            cleanUpRemovedTaskLocked(tr, killProcess, removeFromRecents);
-            mService.getLockTaskController().clearLockedTask(tr);
-            mService.getTaskChangeNotificationController().notifyTaskStackChanged();
-            if (tr.isPersistable) {
-                mService.notifyTaskPersisterLocked(null, true);
-            }
+            removeTaskLocked(tr, killProcess, removeFromRecents, pauseImmediately, reason);
             return true;
         }
         Slog.w(TAG, "Request to remove task ignored for non-existent task " + taskId);
         return false;
+    }
+
+    private void removeTaskLocked(TaskRecord tr, boolean killProcess, boolean removeFromRecents,
+            boolean pauseImmediately, String reason) {
+        tr.removeTaskActivitiesLocked(pauseImmediately, reason);
+        cleanUpRemovedTaskLocked(tr, killProcess, removeFromRecents);
+        mService.getLockTaskController().clearLockedTask(tr);
+        mService.getTaskChangeNotificationController().notifyTaskStackChanged();
+        if (tr.isPersistable) {
+            mService.notifyTaskPersisterLocked(null, true);
+        }
     }
 
     void cleanUpRemovedTaskLocked(TaskRecord tr, boolean killProcess, boolean removeFromRecents) {
@@ -1930,7 +1935,7 @@ public class ActivityStackSupervisor implements RecentTasks.Callbacks {
         if (wasTrimmed) {
             // Task was trimmed from the recent tasks list -- remove the active task record as well
             // since the user won't really be able to go back to it
-            removeTaskByIdLocked(task.taskId, killProcess, false /* removeFromRecents */,
+            removeTaskLocked(task, killProcess, false /* removeFromRecents */,
                     !PAUSE_IMMEDIATELY, "recent-task-trimmed");
         }
         task.removedFromRecents();
