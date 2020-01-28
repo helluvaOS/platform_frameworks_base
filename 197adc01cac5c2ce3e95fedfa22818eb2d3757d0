@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "4fd35e8f_eaf61a52",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-28T20:45:34Z",
+      "side": 1,
+      "message": "\u003e Hmm, what if the VPN apps wanted to show the dialog based on a user action - say, user enabling another VPN?.\n\nIf always-on or lockdown is ever enabled, VPN apps should be able to do nothing about it; it\u0027s an indication that the user has explicitly chosen one specific VPN. In terms of dialogs based on user action, that should always be possible by listening for networks and comparing to service state.\n\n\u003e So what\u0027s the behavior (with your patches) when a non-legacy VPN is in lockdown mode? Are these methods allowed then?\n\nWhen an app-based (non-legacy) VPN is in lockdown mode, the throwIfLockdownEnabled() will succeed, and these methods are allowed here. However, the checks in the VPN class might fail (linked below). This is the same behavior as VpnService sees right now in terms of always-on/lockdown mode interactions\n\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:frameworks/base/services/core/java/com/android/server/connectivity/Vpn.java;l\u003d683?q\u003dvpn.java\u0026ss\u003dandroid%2Fplatform%2Fsuperproject",
+      "parentUuid": "1dac4303_cb5b34eb",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4354,
+        "endChar": 32
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c09ef96b_4e0a29c7",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 48
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Would be good to add a comment on this method, or better yet - rename it (maybe throwIfLegacyVpnLockdownEnabled()).",
       "parentUuid": "3da82b7e_2d50179d",
+      "range": {
+        "startLine": 4357,
+        "startChar": 12,
+        "endLine": 4357,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06edc069_33d04c18",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4357,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-28T20:45:34Z",
+      "side": 1,
+      "message": "Ack. I\u0027d push for this to be part of a wider refactor/rename. In the meantime, this is used in way too many places in CS for me to feel comfortable adding it to this CL.\n\nBug filed - b/148464677.",
+      "parentUuid": "712bee84_9739e115",
       "range": {
         "startLine": 4357,
         "startChar": 12,
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "Let\u0027s make sure that these calls are allowed at least for legacy VPN. Ex - a user trying to disable Legacy VPN should be able to do so.",
       "parentUuid": "fc00f6ce_38e86bfa",
+      "range": {
+        "startLine": 4385,
+        "startChar": 12,
+        "endLine": 4385,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cc7e24c_3125ed77",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4385,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-28T20:45:34Z",
+      "side": 1,
+      "message": "Apps shouldn\u0027t be allowed to stop a Legacy VPN; that\u0027s exclusively controlled via Settings.\n\nIf the Legacy VPN was not in always-on/lockdown mode, this check succeeds, so an app-based VPN can call startVpnProfile() or prepare() to kick the Legacy VPN off. (as works today)",
+      "parentUuid": "21878ad6_9bcbd8db",
       "range": {
         "startLine": 4385,
         "startChar": 12,
@@ -400,6 +472,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b63624d3_7d904c9b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-28T20:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81219ac7_0ad8bf42",
+      "range": {
+        "startLine": 2327,
+        "startChar": 16,
+        "endLine": 2327,
+        "endChar": 17
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
