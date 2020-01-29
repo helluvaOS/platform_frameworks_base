@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a3a4605_1422c087",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 4622,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Done; updated Javadoc",
+      "parentUuid": "4b122677_6d7edd8b",
+      "range": {
+        "startLine": 4622,
+        "startChar": 40,
+        "endLine": 4622,
+        "endChar": 47
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f600e8a_27487fe8",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8467bdb9_bf4332ae",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Done. todo added",
+      "parentUuid": "2f600e8a_27487fe8",
+      "range": {
+        "startLine": 689,
+        "startChar": 58,
+        "endLine": 689,
+        "endChar": 71
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d14141d4_804d02b6",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-29T04:01:31Z",
       "side": 1,
       "message": "nit : as long as you have a ref to AppOpsManager you could just call AppOpsManager#checkPackage. Not very important.",
+      "range": {
+        "startLine": 2257,
+        "startChar": 17,
+        "endLine": 2257,
+        "endChar": 43
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949634a4_748a2cd1",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "I think that only validates that the UID and package match, but doesn\u0027t do a UserHandle check.\n\nProbably doesn\u0027t matter, but this does have the nice property of validating that not just is the package and UID matching, it\u0027s also from the right user.",
+      "parentUuid": "d14141d4_804d02b6",
       "range": {
         "startLine": 2257,
         "startChar": 17,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "afae2f5c_11227763",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Yeah. IIRC that was a request from Lorenzo to simplify the flow. Otherwise the plan was to pass the profile as an extra to the consent dialog if the caller did not have preconsent. The consent dialog would grant permissions before calling provisionVpnProfile again (which would then store it into the keystore).\n\nI think the conclusion was that the single-profile-per-app makes the code simplification outweigh the minor increase in keystore size.",
+      "parentUuid": "e4bae79f_862ab90d",
+      "range": {
+        "startLine": 2284,
+        "startChar": 8,
+        "endLine": 2284,
+        "endChar": 55
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91e0e965_f9d7f412",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
@@ -114,6 +210,30 @@
       "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbad0b88_6ac51513",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Done. Injecting as part of mSystemServices during instantiation.\n\nThat said, this is relying on the Keystore\u0027s security checks, so I feel like this is safe from a security perspective. The log line is mostly as a debug tool to understand why a profile is not being retrieved.",
+      "parentUuid": "91e0e965_f9d7f412",
+      "range": {
+        "startLine": 2323,
+        "startChar": 43,
+        "endLine": 2324,
+        "endChar": 16
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "ffc150e0_4991eb33",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Hmm, perhaps this shouldn\u0027t be as prescriptive.\n\nThis is mostly an implementation detail, and if a vendor decided to use a different prefix, I\u0027m not sure we can stop them (especially for the cases of vendors that may have IKEv2/IPsec VPN profiles already)",
+      "parentUuid": "c4124bf8_9ce4a74d",
+      "range": {
+        "startLine": 640,
+        "startChar": 7,
+        "endLine": 640,
+        "endChar": 71
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f83994a_817147cd",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 52
@@ -151,6 +295,30 @@
       "writtenOn": "2020-01-29T05:46:49Z",
       "side": 1,
       "message": "You need to also verify that it checked (and got refusal) for OP_ACTIVATE_PLATFORM_VPN right ? Does that point to a need to check in checkProvisionVpnProfile that other permissions than the one passed haven\u0027t been checked ?\n\nOr is this too much of an implementation detail to check maybe ?",
+      "range": {
+        "startLine": 703,
+        "startChar": 79,
+        "endLine": 703,
+        "endChar": 94
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ebc6e63_69f12cc8",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "I\u0027m inclined to say that in this case, verifying that no other appops were checked may be enforcing implementation details.\n\nSpecifically, the order in which the OP_ACTIVATE_VPN and OP_ACTIVATE_PLATFORM_VPN shouldn\u0027t really matter.",
+      "parentUuid": "1f83994a_817147cd",
       "range": {
         "startLine": 703,
         "startChar": 79,

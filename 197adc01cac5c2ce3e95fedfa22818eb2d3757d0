@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "61b8b91b_5bb2831c",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4338,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Done; Allowed all but startVpnProfile(). This was mostly for consistency to prevent any new codepaths while LegacyVpn is enabled.",
+      "parentUuid": "d9fcfcf7_eff6a986",
+      "range": {
+        "startLine": 4338,
+        "startChar": 12,
+        "endLine": 4338,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0ee245c_f1bb6dc1",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 48
@@ -165,6 +189,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32deb53a_0579ef81",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Don\u0027t feel strongly either, so I\u0027ve removed it from everything except startVpnProfile() for now.\n\nI don\u0027t **think** this triggers any state changes that would affect LegacyVpn lockdown mode.",
+      "parentUuid": "834619e1_d8dad192",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4354,
+        "endChar": 32
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -663,6 +711,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8d7a39c_b54ad62f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T07:18:08Z",
+      "side": 1,
+      "message": "Ack, replied on other comment regarding this.",
+      "parentUuid": "7fa8472d_4b46f05c",
+      "range": {
+        "startLine": 2327,
+        "startChar": 16,
+        "endLine": 2327,
+        "endChar": 17
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
