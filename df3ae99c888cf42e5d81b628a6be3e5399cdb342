@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bee8b4bc_e1af32a4",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4318,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "Fair enough. Do we have a bug tracking this ?",
+      "parentUuid": "b79ecdfc_ca044673",
+      "range": {
+        "startLine": 4317,
+        "startChar": 57,
+        "endLine": 4318,
+        "endChar": 38
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "48c92e01_fbf0b5c5",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 44
@@ -167,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "29e41aa8_59b84725",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "Agree with Varun : if this is true it\u0027s obscure enough that we want to get you to document this knowledge as soon as possible (in a separate patch).\n\nI took a look and I think it\u0027s true : Vpn#mLockdown is whether the VPN is legacy+always on, while Vpn#mAlwaysOn is whether the VPN is not legacy+always on. This is pretty horrible \u003e.\u003e",
+      "parentUuid": "e0817185_d1ed0f02",
+      "range": {
+        "startLine": 4327,
+        "startChar": 12,
+        "endLine": 4327,
+        "endChar": 34
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bbd08be4_9df83f63",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44
@@ -202,6 +250,30 @@
       "side": 1,
       "message": "Done. I\u0027ve also removed the shim method, since that makes it slightly less confusing, and it actually was called in less places than I expected.\n\nI\u0027ve filed a bug (b/148189594) for me to cleanup this entire javadoc; I think it\u0027s somewhat out of date, and may no longer solve the race conditions it purports to.",
       "parentUuid": "bbd08be4_9df83f63",
+      "range": {
+        "startLine": 681,
+        "startChar": 5,
+        "endLine": 681,
+        "endChar": 7
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f13262ba_179fa532",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "I think the implementation is what needs attention here. Of course good and up-to-date doc is always better but the contract of this method is ridiculously confusing to boot. Let\u0027s fix that first.\n\nMaybe renaming the arguments is enough here and as such I didn\u0027t add a comment to refactor the whole thing on the bug (I haven\u0027t tried to think through how to do it), but it kind of feels like this can maybe be made a lot less confusing by some amount of splitting or something.",
+      "parentUuid": "28fbcbb5_ffacb179",
       "range": {
         "startLine": 681,
         "startChar": 5,

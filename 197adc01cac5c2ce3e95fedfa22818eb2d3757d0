@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d9fcfcf7_eff6a986",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4338,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "Okay but at the end of the day what sense does it make to throw on this if the legacy VPN is in lockdown mode, but not if some other VPN is in lockdown mode ?",
+      "range": {
+        "startLine": 4338,
+        "startChar": 12,
+        "endLine": 4338,
+        "endChar": 34
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0ee245c_f1bb6dc1",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 48
@@ -118,6 +141,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "834619e1_d8dad192",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 4354,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "I don\u0027t feel very strongly, but I do think it\u0027s kind of strange that it would be forbidden to do configuration just because something else is running. After all, I could turn off lockdown, call provision, then turn on lockdown, and I\u0027d be in the same state, and I don\u0027t see a good justification for refusing this, and this applies even more strongly to deletion (I could imagine a user switching to another VPN app, enabling lockdown, then going to their former app and request deletion of the profile. oops). Running it of course isn\u0027t possible.\n\nBut I also understand your point about being possibly confusing to let an app show the dialog when lockdown is enabled. If anything I think the main concern comes from the apps not expecting this and not testing this, and crashing upon being thrown ISE.",
+      "parentUuid": "9961bd80_8c741831",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4354,
+        "endChar": 32
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
@@ -592,6 +639,30 @@
       "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7fa8472d_4b46f05c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 48
+      },
+      "lineNbr": 2327,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "Varun has a point though : there is little point in having this log and not return or do anything. If you want to keep a log you could inject a dependency that would call the wtf and that tests would replace with something else. You can probably just return null in this case at least.",
+      "parentUuid": "f723ac1a_97031072",
+      "range": {
+        "startLine": 2327,
+        "startChar": 16,
+        "endLine": 2327,
+        "endChar": 17
+      },
+      "revId": "197adc01cac5c2ce3e95fedfa22818eb2d3757d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {

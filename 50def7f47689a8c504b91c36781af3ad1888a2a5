@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b122677_6d7edd8b",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 4622,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "That\u0027s only true if it\u0027s lock-down",
+      "range": {
+        "startLine": 4622,
+        "startChar": 40,
+        "endLine": 4622,
+        "endChar": 47
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14141d4_804d02b6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "nit : as long as you have a ref to AppOpsManager you could just call AppOpsManager#checkPackage. Not very important.",
+      "range": {
+        "startLine": 2257,
+        "startChar": 17,
+        "endLine": 2257,
+        "endChar": 43
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4bae79f_862ab90d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "So there are no permissions at all necessary to actually write a profile to the keystore, they are only necessary to start the VPN. Is this fine/expected ? I guess because it\u0027s only one profile per app there isn\u0027t a lot of damage that can be made this way, but maybe it\u0027s a bit counter intuitive.",
+      "range": {
+        "startLine": 2284,
+        "startChar": 8,
+        "endLine": 2284,
+        "endChar": 55
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91e0e965_f9d7f412",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2324,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "I find it uncomfortable to only warn and then rely on this to not return anything. Insofar as this can be seen as a security check, softening it for the purposes of testing is dangerous.\n\nThere are multiple ways to implement tests that won\u0027t compromise security. The most obvious is to inject dependencies that check the permissions. Another would be the newer mockito that lets you mock static methods.",
+      "range": {
+        "startLine": 2323,
+        "startChar": 43,
+        "endLine": 2324,
+        "endChar": 16
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

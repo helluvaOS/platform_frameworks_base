@@ -329,6 +329,30 @@
       "revId": "057069412b206c131d8b40ad6137bf5f40543def",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e42734c_c08e7480",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 2343,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T04:01:31Z",
+      "side": 1,
+      "message": "Fair enough. Please document in javadoc for this method that this codepath is only used by apps.",
+      "parentUuid": "8df43b23_af156e27",
+      "range": {
+        "startLine": 2343,
+        "startChar": 36,
+        "endLine": 2343,
+        "endChar": 83
+      },
+      "revId": "057069412b206c131d8b40ad6137bf5f40543def",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
