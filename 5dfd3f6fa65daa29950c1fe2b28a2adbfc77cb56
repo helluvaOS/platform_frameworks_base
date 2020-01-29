@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68c606ba_59c9ff3c",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 6444,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T10:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb964048_2d38b1e2",
+      "range": {
+        "startLine": 6444,
+        "startChar": 41,
+        "endLine": 6444,
+        "endChar": 51
+      },
+      "revId": "5dfd3f6fa65daa29950c1fe2b28a2adbfc77cb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "682b41ab_2dcdccd0",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "5dfd3f6fa65daa29950c1fe2b28a2adbfc77cb56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6fd75cc_9817c37d",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 6508,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T10:16:19Z",
+      "side": 1,
+      "message": "It\u0027s not very obvious but I think the comments that your remarks made me add on the previous patches are sufficient. Now we have comments on the updateNAI method saying it\u0027s necessary for what follows and explains why, and there are comments on applyBackgroundChangeForRematch saying what it does and how, so I think that\u0027s sufficient. Please feel free to reopen if you think it can be clarified further.",
+      "parentUuid": "682b41ab_2dcdccd0",
+      "range": {
+        "startLine": 6508,
+        "startChar": 8,
+        "endLine": 6508,
+        "endChar": 11
+      },
+      "revId": "5dfd3f6fa65daa29950c1fe2b28a2adbfc77cb56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
