@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "d9d15458_8fc26b21",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-29T08:01:02Z",
+      "side": 1,
+      "message": "Thinking about the longer-term implications, if/when we allow VPN apps to install multiple profiles, we may have to cycle back to this.\n\nBut at that point we\u0027d also have to reconsider how the profiles are stored in the keystore, and which to choose for the always-on VPN.",
+      "parentUuid": "afae2f5c_11227763",
+      "range": {
+        "startLine": 2284,
+        "startChar": 8,
+        "endLine": 2284,
+        "endChar": 55
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91e0e965_f9d7f412",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
