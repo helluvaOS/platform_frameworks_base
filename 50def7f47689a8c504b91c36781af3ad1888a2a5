@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "2f600e8a_27487fe8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T05:46:49Z",
+      "side": 1,
+      "message": "This is still pretty ugly, but as you\u0027re making it better 2 patches later, how about adding a TODO to pass a symbolic type instead of a boolean ?",
+      "range": {
+        "startLine": 689,
+        "startChar": 58,
+        "endLine": 689,
+        "endChar": 71
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d14141d4_804d02b6",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
@@ -87,6 +110,52 @@
         "startChar": 43,
         "endLine": 2324,
         "endChar": 16
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4124bf8_9ce4a74d",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T05:46:49Z",
+      "side": 1,
+      "message": "...which really calls for CTS.",
+      "range": {
+        "startLine": 640,
+        "startChar": 7,
+        "endLine": 640,
+        "endChar": 71
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f83994a_817147cd",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T05:46:49Z",
+      "side": 1,
+      "message": "You need to also verify that it checked (and got refusal) for OP_ACTIVATE_PLATFORM_VPN right ? Does that point to a need to check in checkProvisionVpnProfile that other permissions than the one passed haven\u0027t been checked ?\n\nOr is this too much of an implementation detail to check maybe ?",
+      "range": {
+        "startLine": 703,
+        "startChar": 79,
+        "endLine": 703,
+        "endChar": 94
       },
       "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
