@@ -16,6 +16,24 @@
       "revId": "ecd56f4966d5496ef47f609c6c1263fcc5a5cc5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd3436d_f6fffb25",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 5644,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-29T10:14:07Z",
+      "side": 1,
+      "message": "Good thinking. Done.",
+      "parentUuid": "e4e719e6_f37e1a35",
+      "revId": "ecd56f4966d5496ef47f609c6c1263fcc5a5cc5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
