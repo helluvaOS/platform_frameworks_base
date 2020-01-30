@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "dd8ceec3_737fa380",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "Not sure what you mean, because \"block connections without VPN\" is what \"always on\" means. Yeah it\u0027s confusing enough already without introducing the fact that \"lockdown\" is the same thing, except in some places it\u0027s the same thing only when applied to the legacy VPN. Unless you mean bypassable ?\n\nReally there are two externally-facing concepts :\n• \"Always on\". This means two things : ① the system will always try to bring the VPN up ② all networks are blocked when the VPN is not connected\n• \"Bypassable\". When the VPN is connected, apps in the right band of privilege are allowed to use connections that are not the VPN. It\u0027s a band of privilege because completely unprivileged apps can\u0027t do this even if the VPN is bypassable, and the system can do this even if the VPN is not.\n\nMore and more I think using the term \"lockdown\" is extremely confusing, because in our code it means \"always on\" but it sounds closer to \"bypassable\".\n\nCan you point where mLockdown is used for what you meant in this comment ?",
+      "parentUuid": "6f2ed460_8548c115",
+      "range": {
+        "startLine": 4327,
+        "startChar": 12,
+        "endLine": 4327,
+        "endChar": 34
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbd08be4_9df83f63",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44

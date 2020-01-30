@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2b3fc429_c11eb377",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "949634a4_748a2cd1",
+      "range": {
+        "startLine": 2257,
+        "startChar": 17,
+        "endLine": 2257,
+        "endChar": 43
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4bae79f_862ab90d",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "Thinking about the longer-term implications, if/when we allow VPN apps to install multiple profiles, we may have to cycle back to this.\n\nBut at that point we\u0027d also have to reconsider how the profiles are stored in the keystore, and which to choose for the always-on VPN.",
       "parentUuid": "afae2f5c_11227763",
+      "range": {
+        "startLine": 2284,
+        "startChar": 8,
+        "endLine": 2284,
+        "endChar": 55
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65b39eeb_a67ee6ee",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "Are the apps billed for this storage ? Can my app accidentally a profile with 93MB of RAR files encoded into strings and store it here and not be billed for it ?\n\nAlso do we clear this storage when the app\u0027s data is deleted ?",
+      "parentUuid": "d9d15458_8fc26b21",
       "range": {
         "startLine": 2284,
         "startChar": 8,
@@ -308,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "9b8e5c08_84b26672",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "Well we can because we control CTS ; the question is : should we ?\nI think your original point is right : backwards compatibility dictates that it must still be readable/found. Checking it is some exact string achieves that and some more. I\u0027m happy too if you want to implement a lesser check that still gives us the backward compatibility guarantee, but I think this check is fine.",
+      "parentUuid": "ffc150e0_4991eb33",
+      "range": {
+        "startLine": 640,
+        "startChar": 7,
+        "endLine": 640,
+        "endChar": 71
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f83994a_817147cd",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 52
@@ -352,6 +424,30 @@
       "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61c3e943_8536c526",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "1ebc6e63_69f12cc8",
+      "range": {
+        "startLine": 703,
+        "startChar": 79,
+        "endLine": 703,
+        "endChar": 94
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

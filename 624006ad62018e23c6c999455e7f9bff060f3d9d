@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a88beae_ef23de83",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "What if lockdown is enabled for the VPN service of another app ?",
+      "range": {
+        "startLine": 4427,
+        "startChar": 12,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d042b985_7708d59a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "Still, let\u0027s return after the wtf.",
+      "range": {
+        "startLine": 2334,
+        "startChar": 29,
+        "endLine": 2334,
+        "endChar": 43
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6362fe71_05c1c576",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-30T03:07:31Z",
+      "side": 1,
+      "message": "Let\u0027s not encourage anyone to fragment anything",
+      "range": {
+        "startLine": 644,
+        "startChar": 11,
+        "endLine": 644,
+        "endChar": 38
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
