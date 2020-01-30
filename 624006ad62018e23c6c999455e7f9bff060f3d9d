@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "29dda000_b8d7f9b2",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-30T09:39:30Z",
+      "side": 1,
+      "message": "As I read it, this doesn\u0027t throw if a VPN app is in lockdown mode - only LegacyVpn (this lockdown tracker is system-wide)\n\nBut if a VPN app is in lockdown mode, Settings first clears that here: \n\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:packages/apps/Settings/src/com/android/settings/vpn2/ConfigDialogFragment.java;l\u003d182?q\u003dupdateLockdownVpn\u0026ss\u003dandroid%2Fplatform%2Fsuperproject\n\nThen it sets the keystore key designating the profile, and updates the lockdownVpnTracker:\n\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:packages/apps/Settings/src/com/android/settings/vpn2/VpnUtils.java;l\u003d49?q\u003dupdateLockdownVpn\u0026ss\u003dandroid%2Fplatform%2Fsuperproject",
+      "parentUuid": "6a88beae_ef23de83",
+      "range": {
+        "startLine": 4427,
+        "startChar": 12,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d042b985_7708d59a",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 54
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "f82bef95_95a8ea40",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 2334,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-30T09:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d042b985_7708d59a",
+      "range": {
+        "startLine": 2334,
+        "startChar": 29,
+        "endLine": 2334,
+        "endChar": 43
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6362fe71_05c1c576",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 54
@@ -68,6 +116,30 @@
       "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77220a2d_d847892d",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-30T09:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6362fe71_05c1c576",
+      "range": {
+        "startLine": 644,
+        "startChar": 11,
+        "endLine": 644,
+        "endChar": 38
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

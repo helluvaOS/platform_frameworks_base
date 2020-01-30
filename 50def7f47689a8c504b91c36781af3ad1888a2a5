@@ -262,6 +262,30 @@
     },
     {
       "key": {
+        "uuid": "0005e99e_96a83d8e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-30T09:39:30Z",
+      "side": 1,
+      "message": "Apps aren\u0027t billed for this storage, and Binder does enforce a 1MB limit, so the profile is guaranteed to be less than that.\n\nSince that\u0027s probably on the high side, I\u0027ve also added a check here to make sure the profile is \u003c 64kB (the largest x509 cert is 12kB, and the realistic limit on a private key is about 32kB (takes 30 minutes+ to generate on a high-end desktop, much less sign on a phone), so I\u0027m capping the total at 64kB. I\u0027ll have a test in CTS to enforce this too.\n\nRegarding the clearing of storage, I\u0027ll have to add that to ConnectivityService (for package removal, clearing of app data and phone resets). I\u0027ve filed a bug to track this as part of the always-on VPN work: b/148575856. It\u0027s probably too invasive to put into this CL.",
+      "parentUuid": "65b39eeb_a67ee6ee",
+      "range": {
+        "startLine": 2284,
+        "startChar": 8,
+        "endLine": 2284,
+        "endChar": 55
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "91e0e965_f9d7f412",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "Well we can because we control CTS ; the question is : should we ?\nI think your original point is right : backwards compatibility dictates that it must still be readable/found. Checking it is some exact string achieves that and some more. I\u0027m happy too if you want to implement a lesser check that still gives us the backward compatibility guarantee, but I think this check is fine.",
       "parentUuid": "ffc150e0_4991eb33",
+      "range": {
+        "startLine": 640,
+        "startChar": 7,
+        "endLine": 640,
+        "endChar": 71
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9f2a8c_c505b2ec",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-30T09:39:30Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll leave the check as is, and when I\u0027m adding CTS, I\u0027ll try to find a way to add a check for this. Filed a bug here: b/148582947",
+      "parentUuid": "9b8e5c08_84b26672",
       "range": {
         "startLine": 640,
         "startChar": 7,

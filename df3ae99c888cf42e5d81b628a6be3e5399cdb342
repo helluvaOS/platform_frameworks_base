@@ -287,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "3a9fefbd_1249c53e",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-30T09:39:30Z",
+      "side": 1,
+      "message": "My understanding was that there were 3 different states. A preliminary test on my phone appears to confirm this.\n\n\u003e Always-on\n\nFor VpnService based VPNs, this means that the VPN is brought up by the system (only the very first time, if it crashes afterwards, it just pops a notification). Connections are NOT blocked if the VPN is not connected. This state is tracked in the Vpn class itself.\n\nTesting with a VPN app, the system auto-starts the VPN when you toggle Always-On to the \"on\" position, but if it\u0027s manually disconnected by going into the app, traffic will happily flow without a VPN.\n\n\nFor LegacyVpn, this means that the VPN is brought up (and kept up by LegacyVpnTracker). Connections outside the VPN are blocked. This state is stored in the terribly named LockdownVpnTracker and mLockdownEnabled. Testing on my phone, once always-on is enabled, it auto-connects, and does NOT let you disconnect (pressing the disconnect button does nothing) UNLESS you first disable the always-on checkbox.\n\n\n\u003e Bypassable\n\nThis only applies to VpnService. If a VPN is bypassable, apps that request and bind directly to a network are allowed to. This is only ever stored in the VpnConfig (and is ephemeral)\n\n\n\u003e \"Block connections without VPN\" aka Lockdown (as seen in Settings \u003e VPN (Select VpnService VPN) \u003e Gear)\n\nThis also only applies to VpnService. If the VPN is not running, apps are NOT allowed to access the internet.  This state is exclusively store in the Vpn class\u0027 mLockdown field. This also turns overrides a VPN\u0027s setBypassable() to false. When turned on, Chrome gave \"DNS_PROBE_NO_INTERNET\" when the VPN was turned off.\n\n\nThe code that governs 1 and 3 for VpnService is in Vpn.setAlwaysOnPackage():\n\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:frameworks/base/services/core/java/com/android/server/connectivity/Vpn.java;l\u003d469?q\u003dmlockdown\u0026ss\u003dandroid%2Fplatform%2Fsuperproject\n\nAnd this feeds into Vpn.setVpnForcedLocked(), which is used for both LegacyVpn and VpnService:\n\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:frameworks/base/services/core/java/com/android/server/connectivity/Vpn.java;l\u003d1340?q\u003dmlockdown\u0026ss\u003dandroid%2Fplatform%2Fsuperproject",
+      "parentUuid": "dd8ceec3_737fa380",
+      "range": {
+        "startLine": 4327,
+        "startChar": 12,
+        "endLine": 4327,
+        "endChar": 34
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbd08be4_9df83f63",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44
