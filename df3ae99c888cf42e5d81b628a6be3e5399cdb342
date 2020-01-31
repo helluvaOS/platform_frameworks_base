@@ -311,6 +311,30 @@
     },
     {
       "key": {
+        "uuid": "e047053c_99b9a5d8",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 44
+      },
+      "lineNbr": 4327,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T01:37:09Z",
+      "side": 1,
+      "message": "Thanks for the explanation. See my remaining comments on the other thread.",
+      "parentUuid": "3a9fefbd_1249c53e",
+      "range": {
+        "startLine": 4327,
+        "startChar": 12,
+        "endLine": 4327,
+        "endChar": 34
+      },
+      "revId": "df3ae99c888cf42e5d81b628a6be3e5399cdb342",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bbd08be4_9df83f63",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 44

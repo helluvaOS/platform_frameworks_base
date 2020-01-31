@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c48ca37_d419b9a0",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 56
+      },
+      "lineNbr": 4387,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T01:37:09Z",
+      "side": 1,
+      "message": "If you respin this change document the behavior when there is no profile for the given package",
+      "range": {
+        "startLine": 4387,
+        "startChar": 4,
+        "endLine": 4387,
+        "endChar": 6
+      },
+      "revId": "4caff3cbab44a10dc09d2e372b693f128cc2f735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759ddc60_2a26d4ae",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 56
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T01:37:09Z",
+      "side": 1,
+      "message": "I\u0027d suggest 128 to more easily accommodate future additions to this",
+      "range": {
+        "startLine": 170,
+        "startChar": 81,
+        "endLine": 170,
+        "endChar": 85
+      },
+      "revId": "4caff3cbab44a10dc09d2e372b693f128cc2f735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "33e7da54_a86e09a0",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 56
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T01:37:09Z",
+      "side": 1,
+      "message": "Does it matter that this permission has been checked ? I think if there is no profile, it would also be valid to fish the profile first, and you appropriately check that this is done.\n\nNot very important.",
+      "range": {
+        "startLine": 813,
+        "startChar": 10,
+        "endLine": 817,
+        "endChar": 42
+      },
+      "revId": "4caff3cbab44a10dc09d2e372b693f128cc2f735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ec1fcda4_173274f5",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T01:37:09Z",
+      "side": 1,
+      "message": "Right, so that means we still have this bad situation where the code throws if lockdown legacy VPN but happily continues if lockdown service VPN. Can you make them consistent ?",
+      "parentUuid": "29dda000_b8d7f9b2",
+      "range": {
+        "startLine": 4427,
+        "startChar": 12,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d042b985_7708d59a",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 54

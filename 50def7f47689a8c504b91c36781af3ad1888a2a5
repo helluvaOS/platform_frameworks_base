@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "37c093d8_5257d0d6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 2284,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T01:37:09Z",
+      "side": 1,
+      "message": "The binder limit is an implementation detail and can in principle be different on other devices or suddenly be lifted completely. Relying on it is not a good idea. 64kB is fine I think.\n\nI expect that factory resets already clears the keystore (do check), but the others are important indeed. A followup is fine of course.",
+      "parentUuid": "0005e99e_96a83d8e",
+      "range": {
+        "startLine": 2284,
+        "startChar": 8,
+        "endLine": 2284,
+        "endChar": 55
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91e0e965_f9d7f412",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 52
@@ -425,6 +449,30 @@
       "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cfe2f75_8049e608",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 52
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T01:37:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f9f2a8c_c505b2ec",
+      "range": {
+        "startLine": 640,
+        "startChar": 7,
+        "endLine": 640,
+        "endChar": 71
+      },
+      "revId": "50def7f47689a8c504b91c36781af3ad1888a2a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
