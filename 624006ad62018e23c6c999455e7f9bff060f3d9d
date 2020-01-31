@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "dd138b56_81c153cd",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-01-31T07:03:35Z",
+      "side": 1,
+      "message": "There are two ways to make this consistent : either you throw in both cases or you don\u0027t throw at all.\n\nWhat happens if we do call startLegacyVpn when here is already a lockdown VPN, both in the legacy/platform case and the service case ? If the behavior is reasonable (and importantly, consistent) then I think we should simply not throw here.",
+      "parentUuid": "49d93eef_5b70d3c4",
+      "range": {
+        "startLine": 4427,
+        "startChar": 12,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d042b985_7708d59a",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 54
