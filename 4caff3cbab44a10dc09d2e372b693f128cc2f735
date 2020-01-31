@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d948acad_c2097ce9",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 56
+      },
+      "lineNbr": 4387,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-31T05:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c48ca37_d419b9a0",
+      "range": {
+        "startLine": 4387,
+        "startChar": 4,
+        "endLine": 4387,
+        "endChar": 6
+      },
+      "revId": "4caff3cbab44a10dc09d2e372b693f128cc2f735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "759ddc60_2a26d4ae",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 56
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c4092c63_f04a41a1",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 56
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-31T05:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759ddc60_2a26d4ae",
+      "range": {
+        "startLine": 170,
+        "startChar": 81,
+        "endLine": 170,
+        "endChar": 85
+      },
+      "revId": "4caff3cbab44a10dc09d2e372b693f128cc2f735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33e7da54_a86e09a0",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 56
@@ -59,6 +107,30 @@
       "writtenOn": "2020-01-31T01:37:09Z",
       "side": 1,
       "message": "Does it matter that this permission has been checked ? I think if there is no profile, it would also be valid to fish the profile first, and you appropriately check that this is done.\n\nNot very important.",
+      "range": {
+        "startLine": 813,
+        "startChar": 10,
+        "endLine": 817,
+        "endChar": 42
+      },
+      "revId": "4caff3cbab44a10dc09d2e372b693f128cc2f735",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3903f22_7f093537",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 56
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-31T05:43:14Z",
+      "side": 1,
+      "message": "A little, but minor - this was my attempt to minimize the potential for any information leakage (not that there is much here).\n\nThe current ordering does somewhat guarantee that the caller cannot deduce whether they\u0027ve ever provisioned a profile in the past (which could signal that they were not granted user consent when they popped a dialog, or had their VPN forgotten). Not that it\u0027d be very useful information, but I also see no use case that the caller should need that info",
+      "parentUuid": "33e7da54_a86e09a0",
       "range": {
         "startLine": 813,
         "startChar": 10,

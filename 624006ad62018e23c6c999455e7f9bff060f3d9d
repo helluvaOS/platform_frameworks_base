@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "49d93eef_5b70d3c4",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 54
+      },
+      "lineNbr": 4427,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-01-31T05:43:14Z",
+      "side": 1,
+      "message": "From the perspective of Settings, this is working as intended. If a user is currently running a LegacyVpn, and selects a new LegacyVpn (the only use case of this), Settings will:\n\n1. Confirm that the user intends to replace the VPN\n2. Disable the lockdown mode of the previous VPN\n3. Either:\n   a. Set a new LegacyVpn lockdown mode if required, or\n   b. Start the LegacyVpn profile via this method.\n\nIn all codepaths, by the time Settings calls this method, the lockdown mode has been disabled.\n\nIf we wanted to make this consistent, it would have to have more information about whether this new profile that is being activated is supposed to be a new lockdown/always-on VPN (and thus being started by the LockdownVpnTracker), or a one-time VPN called directly from Settings. This also changes the workflow of setting or unsetting an always-on LegacyVpn (currently entirely managed by Settings)\n\nI personally think that modifying this codepath adds risk for minimal benefit, but am open to being convinced: This method works well (for LegacyVpn) now, and changing it requires making sure we don\u0027t introduce any security issues by removing this check. My proposal is to remove all these in a year, or two at the most, at which point there\u0027s little to no risk since it\u0027s delete-only",
+      "parentUuid": "ec1fcda4_173274f5",
+      "range": {
+        "startLine": 4427,
+        "startChar": 12,
+        "endLine": 4427,
+        "endChar": 34
+      },
+      "revId": "624006ad62018e23c6c999455e7f9bff060f3d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d042b985_7708d59a",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 54
