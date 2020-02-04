@@ -1,7 +1,10 @@
 cc_binary {
     name: "app_process",
 
-    srcs: ["app_main.cpp"],
+    srcs: [
+        "app_main.cpp",
+        "is_zygote_note.S",
+    ],
 
     multilib: {
         lib32: {
