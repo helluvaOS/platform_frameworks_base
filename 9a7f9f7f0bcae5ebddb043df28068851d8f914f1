@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cafbabaf_9f63d79a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2116,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-02-05T06:19:44Z",
+      "side": 1,
+      "message": "This computational step can be moved out; is done in a subsequent patch.",
+      "range": {
+        "startLine": 2116,
+        "startChar": 46,
+        "endLine": 2116,
+        "endChar": 75
+      },
+      "revId": "9a7f9f7f0bcae5ebddb043df28068851d8f914f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0395828a_6ec31cf6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-02-05T06:19:44Z",
+      "side": 1,
+      "message": "Theoretically this could be a race condition, but since ALL the IkeSessionCallbacks/NetworkCallbacks are served on the same Executor, this **SHOULD** be safe.\n\nBut the future is hard to predict. Perhaps a javadoc would help?",
+      "range": {
+        "startLine": 2164,
+        "startChar": 27,
+        "endLine": 2164,
+        "endChar": 72
+      },
+      "revId": "9a7f9f7f0bcae5ebddb043df28068851d8f914f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
