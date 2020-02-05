@@ -157,6 +157,7 @@ import android.util.Slog;
 import android.util.SparseArray;
 import android.util.SparseIntArray;
 import android.util.Xml;
+import android.net.ipsec.ike.IkeSessionParams;
 
 import com.android.internal.R;
 import com.android.internal.annotations.GuardedBy;
@@ -1144,6 +1145,13 @@ public class ConnectivityService extends IConnectivityManager.Stub
 
         mDnsManager = new DnsManager(mContext, mDnsResolver, mSystemProperties);
         registerPrivateDnsSettingsCallbacks();
+
+        try {
+            new IkeSessionParams.Builder();
+            Log.e("IKE", "Success");
+        } catch (Exception e) {
+            Log.e("IKE", e.toString());
+        }
     }
 
     private static NetworkCapabilities createDefaultNetworkCapabilitiesForUid(int uid) {
