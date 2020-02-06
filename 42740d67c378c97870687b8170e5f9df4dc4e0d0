@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "fd221969_374ae8dc",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1320071
+      },
+      "writtenOn": "2020-02-06T06:14:09Z",
+      "side": 1,
+      "message": "ACK, I create other CL(aosp/1227980) to remove the connect / disconnect methods.",
+      "parentUuid": "4b12627c_9ba2fd92",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 79
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "84e37b6c_b02978f6",
         "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
         "patchSetId": 1
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Can we rename to setEnabled so it\u0027s clear?",
       "parentUuid": "ba10d4b5_9fd5efa4",
+      "range": {
+        "startLine": 199,
+        "startChar": 16,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "42740d67c378c97870687b8170e5f9df4dc4e0d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeb90e54_b66a2493",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/bluetooth/A2dpProfile.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1320071
+      },
+      "writtenOn": "2020-02-06T06:14:09Z",
+      "side": 1,
+      "message": "Done, I create other CL(aosp/1227980) to rename this method to setEnabled()",
+      "parentUuid": "66a31629_84fd56c2",
       "range": {
         "startLine": 199,
         "startChar": 16,
