@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f018ac9c_eed04c18",
+        "filename": "wifi/tests/src/android/net/wifi/WifiNetworkAgentSpecifierTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1167034
+      },
+      "writtenOn": "2020-02-07T03:09:58Z",
+      "side": 0,
+      "message": "This test isn\u0027t included in the internal master. Roshan, can you confirm it\u0027s OK to remove this?",
+      "revId": "e1cebc7556d60336d8bb17c598f0e00866735567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ce43799_2051deeb",
+        "filename": "wifi/tests/src/android/net/wifi/aware/WifiAwareAgentNetworkSpecifierTest.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1167034
+      },
+      "writtenOn": "2020-02-07T03:09:58Z",
+      "side": 0,
+      "message": "This test isn\u0027t included in the internal master. Roshan, can you confirm it\u0027s OK to remove this?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 5
+      },
+      "revId": "e1cebc7556d60336d8bb17c598f0e00866735567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
