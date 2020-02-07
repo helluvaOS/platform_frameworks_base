@@ -33,6 +33,7 @@ import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.ServiceConnection;
 import android.content.pm.PackageItemInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -50,6 +51,7 @@ import android.os.Debug;
 import android.os.Environment;
 import android.os.FactoryTest;
 import android.os.FileUtils;
+import android.os.IBinder;
 import android.os.IIncidentManager;
 import android.os.Looper;
 import android.os.Message;
@@ -337,6 +339,8 @@ public final class SystemServer {
 
     private Future<?> mSensorServiceStart;
     private Future<?> mZygotePreload;
+
+    private IBinder mEmptyService;
 
     /**
      * Start the sensor service. This is a blocking call and can take time.
@@ -2234,6 +2238,37 @@ public final class SystemServer {
                         });
             } catch (Throwable e) {
                 reportWtf("starting Tethering", e);
+            }
+            traceEnd();
+
+            traceBeginAndSlog("StartEmptyService");
+            try {
+                final Intent intent = new Intent("com.android.emptyservice.EmptyService.Action");
+                final ComponentName comp = intent.resolveSystemService(
+                        context.getPackageManager(), 0);
+                if (comp == null) {
+                    throw new IllegalStateException("EmptyService not found");
+                }
+                intent.setComponent(comp);
+
+                if (!context.bindServiceAsUser(
+                        intent, new ServiceConnection() {
+                            @Override
+                            public void onServiceConnected(ComponentName name, IBinder service) {
+                                Slog.e("System", "EmptyService bound");
+                                mEmptyService = service;
+                            }
+
+                            @Override
+                            public void onServiceDisconnected(ComponentName name) {
+                                Slog.e("System", "EmptyService lost");
+                            }
+                        },
+                        Context.BIND_AUTO_CREATE | Context.BIND_IMPORTANT, UserHandle.SYSTEM)) {
+                    throw new IllegalStateException("Could not bind to empty service");
+                }
+            } catch (Throwable e) {
+                reportWtf("starting EmptyService", e);
             }
             traceEnd();
 

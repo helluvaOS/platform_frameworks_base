@@ -1,0 +1,8 @@
+android_app {
+    name: "EmptyService",
+    srcs: ["src/**/*.java"],
+    sdk_version: "system_current",
+    privileged: true,
+    certificate: "networkstack",
+    manifest: "AndroidManifest.xml",
+}
