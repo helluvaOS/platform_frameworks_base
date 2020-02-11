@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "bdacc23f_295b6a6d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-02-11T19:05:30Z",
+      "side": 1,
+      "message": "I thought you were trying to narrow down the critical section ?",
+      "range": {
+        "startLine": 2053,
+        "startChar": 14,
+        "endLine": 2053,
+        "endChar": 96
+      },
+      "revId": "0373e348fd9c55cc42eb2b12d5f91aeca80f0b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8755fec_413fbbfe",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-02-11T19:05:30Z",
+      "side": 1,
+      "message": "The problem you are trying to fix is : the code is blocking with the VPN lock held. And to solve this, you... block on a new lock with the VPN lock held ?",
+      "range": {
+        "startLine": 2098,
+        "startChar": 16,
+        "endLine": 2098,
+        "endChar": 44
+      },
+      "revId": "0373e348fd9c55cc42eb2b12d5f91aeca80f0b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa848adb_6d09e536",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 12
