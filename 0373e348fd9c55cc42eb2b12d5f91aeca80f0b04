@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa848adb_6d09e536",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-02-11T14:06:18Z",
+      "side": 1,
+      "message": "You\u0027re still blocking for an unbounded period of time with a lock held, and another thread may take the VPN lock and block on this lock (e.g. in exit()), still deadlocking the system server.",
+      "range": {
+        "startLine": 2217,
+        "startChar": 46,
+        "endLine": 2217,
+        "endChar": 67
+      },
+      "revId": "0373e348fd9c55cc42eb2b12d5f91aeca80f0b04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
