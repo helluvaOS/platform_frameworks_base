@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbe17075_e7f0bb8f",
+        "filename": "core/java/android/net/NetworkCapabilities.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-02-12T04:32:23Z",
+      "side": 1,
+      "message": "This is different from the code in master and will cause merge conflicts. Please do the same as in master ; if the tools give you style complaints, please address them in a followup.",
+      "range": {
+        "startLine": 883,
+        "startChar": 5,
+        "endLine": 883,
+        "endChar": 12
+      },
+      "revId": "ecf8dd45302dc39f4a044f737fead438a1193375",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
