@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58762b36_31acaed1",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-02-13T17:57:08Z",
+      "side": 1,
+      "message": "Can you explain why this is a single value even though mInterfaceQuotas and mForwardedStats are both a per-interface map?",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 26
+      },
+      "revId": "d7a9bd84f94faf35f2bc6cb24585318ec3b3cbf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35166260_9427cb22",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-02-13T17:57:08Z",
+      "side": 1,
+      "message": "How can this be true? task is a local variable that has just been created so it cannot be already in the handler queue. If you want to do something like this you probably want to have this Runnable be a private final task member that never changes.",
+      "range": {
+        "startLine": 421,
+        "startChar": 21,
+        "endLine": 421,
+        "endChar": 33
+      },
+      "revId": "d7a9bd84f94faf35f2bc6cb24585318ec3b3cbf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1218c4b_06ed73e2",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/OffloadController.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-02-13T17:57:08Z",
+      "side": 1,
+      "message": "Do we need to do anything here to update the alert quota?",
+      "revId": "d7a9bd84f94faf35f2bc6cb24585318ec3b3cbf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964a4e37_304eae9d",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/OffloadHardwareInterface.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-02-13T17:57:08Z",
+      "side": 1,
+      "message": "will",
+      "range": {
+        "startLine": 203,
+        "startChar": 16,
+        "endLine": 203,
+        "endChar": 21
+      },
+      "revId": "d7a9bd84f94faf35f2bc6cb24585318ec3b3cbf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57344afe_5fd99e4f",
+        "filename": "packages/Tethering/src/com/android/server/connectivity/tethering/OffloadHardwareInterface.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-02-13T17:57:08Z",
+      "side": 1,
+      "message": "Consider just removing this log entirely, or rate-limiting it to some lower frequency such as once every 10s or once every minute or so.",
+      "range": {
+        "startLine": 205,
+        "startChar": 42,
+        "endLine": 205,
+        "endChar": 46
+      },
+      "revId": "d7a9bd84f94faf35f2bc6cb24585318ec3b3cbf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
