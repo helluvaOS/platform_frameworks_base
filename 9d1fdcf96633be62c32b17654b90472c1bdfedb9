@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "baacdd6d_ef749b18",
+        "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-02-18T10:37:01Z",
+      "side": 1,
+      "message": "Log.d(TAG, ..., detail);\notherwise, key validation related exceptions will not be logged",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 72
+      },
+      "revId": "9d1fdcf96633be62c32b17654b90472c1bdfedb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e9bdec9_a2680d92",
+        "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/InstallationAsyncTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-02-18T10:37:01Z",
+      "side": 1,
+      "message": "Do not make them RuntimeException. They are expected to be handled by callers.\nWe should fix the above ones as well...",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "9d1fdcf96633be62c32b17654b90472c1bdfedb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
