@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3616eba_bc08f67c",
+        "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-02-18T09:31:51Z",
+      "side": 1,
+      "message": "How about consolidating all these cases into one:\n\"Failed to validate the image. Installation aborted.\"\n\nDetail can be retrieved from logcat.",
+      "range": {
+        "startLine": 472,
+        "startChar": 20,
+        "endLine": 480,
+        "endChar": 92
+      },
+      "revId": "609a7dadc6784d77fd7449d664ae8b3290ece1cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
