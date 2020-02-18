@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a796ec76_d25a8f5c",
+        "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-02-18T10:58:30Z",
+      "side": 1,
+      "message": "Yeah, I see it\u0027s already logged in InstallationAsyncTask so maybe just append the exception to the description:\nLog.d(TAG, ... + (detail \u003d\u003d null ? \"\" : \", e\u003d\" + detail));",
+      "parentUuid": "267b81ae_232ad439",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 72
+      },
+      "revId": "9d1fdcf96633be62c32b17654b90472c1bdfedb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9e9bdec9_a2680d92",
         "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/InstallationAsyncTask.java",
         "patchSetId": 5
