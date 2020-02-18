@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "1825facc_2a38dd8d",
+        "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-02-18T11:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a796ec76_d25a8f5c",
+      "range": {
+        "startLine": 541,
+        "startChar": 0,
+        "endLine": 541,
+        "endChar": 72
+      },
+      "revId": "9d1fdcf96633be62c32b17654b90472c1bdfedb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e9bdec9_a2680d92",
         "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/InstallationAsyncTask.java",
         "patchSetId": 5
@@ -93,6 +117,30 @@
       "revId": "9d1fdcf96633be62c32b17654b90472c1bdfedb9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05364beb_9b4f3069",
+        "filename": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/InstallationAsyncTask.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-02-18T11:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e9bdec9_a2680d92",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "9d1fdcf96633be62c32b17654b90472c1bdfedb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
