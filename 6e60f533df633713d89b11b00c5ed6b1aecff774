@@ -46,6 +46,30 @@
       "revId": "6e60f533df633713d89b11b00c5ed6b1aecff774",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be4e7539_f7859b48",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-02-19T09:26:19Z",
+      "side": 1,
+      "message": "No need to re-test it but it\u0027d be better to describe clearly what\u0027s been tested here.",
+      "parentUuid": "db7b13ac_cf849564",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "6e60f533df633713d89b11b00c5ed6b1aecff774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
