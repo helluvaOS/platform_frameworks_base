@@ -22,6 +22,30 @@
       "revId": "6e60f533df633713d89b11b00c5ed6b1aecff774",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db7b13ac_cf849564",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-02-19T09:23:32Z",
+      "side": 1,
+      "message": "I tested it with aosp/1228525 together. Now that they are not in the same topic, I shall re-test it. However I think it\u0027s very unlikely the test result would be different",
+      "parentUuid": "037adb6f_7004a680",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "6e60f533df633713d89b11b00c5ed6b1aecff774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
