@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6728d700_3d5eca80",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1306903
+      },
+      "writtenOn": "2020-02-21T07:33:10Z",
+      "side": 1,
+      "message": "Could you share more detail about how do you make sure that this message would not be run before MESSAGE_REGISTER_ADAPTER?",
+      "range": {
+        "startLine": 1778,
+        "startChar": 59,
+        "endLine": 1778,
+        "endChar": 92
+      },
+      "revId": "0dc5c14c3ebd4ef24b1b6b46a5c05c86d01c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
