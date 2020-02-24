@@ -22,6 +22,30 @@
       "revId": "0dc5c14c3ebd4ef24b1b6b46a5c05c86d01c9dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52c6bf7_204ba9d4",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1399000
+      },
+      "writtenOn": "2020-02-24T07:56:57Z",
+      "side": 1,
+      "message": "We tried to repro this issue by delaying adapter register until BT on is completed i.e. MESSAGE_BLUETOOTH_SERVICE_CONNECTED is processed and issue got fixed with the patch.\n\nIn non working case , onBluetoothServiceUp()  broadcasted to two recievers , then  registerAdapter is called by uid 1001.\nWhereas in working case uid 1001 is registered and then onBluetoothServiceUp() is sent to 3 recievers.\nThe service corresponding to uid-1001  might be causing  this issue.  \n\nShared debug patch and reference logs both working and non-working in Bugniser.",
+      "parentUuid": "6728d700_3d5eca80",
+      "range": {
+        "startLine": 1778,
+        "startChar": 59,
+        "endLine": 1778,
+        "endChar": 92
+      },
+      "revId": "0dc5c14c3ebd4ef24b1b6b46a5c05c86d01c9dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
