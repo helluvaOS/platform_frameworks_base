@@ -52,9 +52,13 @@ public:
     virtual Status onReportServiceStatus(const String16& service, int32_t status);
     virtual Status onReportFinished();
     virtual Status onReportFailed();
+
+    int getExitCodeOrElse(int defaultCode);
+ private:
+    int mExitCode;
 };
 
-StatusListener::StatusListener()
+StatusListener::StatusListener(): mExitCode(-1)
 {
 }
 
@@ -89,7 +93,7 @@ StatusListener::onReportFinished()
 {
     fprintf(stderr, "done\n");
     ALOGD("done\n");
-    exit(0);
+    mExitCode = 0;
     return Status::ok();
 }
 
@@ -98,8 +102,13 @@ StatusListener::onReportFailed()
 {
     fprintf(stderr, "failed\n");
     ALOGD("failed\n");
-    exit(1);
+    mExitCode = 1;
     return Status::ok();
+}
+
+int
+StatusListener::getExitCodeOrElse(int defaultCode) {
+    return mExitCode == -1 ? defaultCode : mExitCode;
 }
 
 // ================================================================================
@@ -198,6 +207,22 @@ parse_receiver_arg(const string& arg, string* pkg, string* cls)
 }
 
 // ================================================================================
+<<<<<<< HEAD   (0259e8 Merge "Throw XmlParserException when client tag cannot be fo)
+=======
+static int
+stream_output(const int read_fd, const int write_fd) {
+    while (true) {
+        int amt = splice(read_fd, NULL, write_fd, NULL, 4096, 0);
+        if (amt < 0) {
+            return errno;
+        } else if (amt == 0) {
+            return 0;
+        }
+    }
+}
+
+// ================================================================================
+>>>>>>> CHANGE (c43df5 Fix a race conditon in `incident`.)
 static void
 usage(FILE* out)
 {
@@ -355,6 +380,7 @@ main(int argc, char** argv)
 
         // Wait for the result and print out the data they send.
         //IPCThreadState::self()->joinThreadPool();
+<<<<<<< HEAD   (0259e8 Merge "Throw XmlParserException when client tag cannot be fo)
 
         while (true) {
             uint8_t buf[4096];
@@ -369,7 +395,21 @@ main(int argc, char** argv)
             if (wamt != amt) {
                 return errno;
             }
+=======
+        return listener->getExitCodeOrElse(stream_output(fds[0], STDOUT_FILENO));
+    } else if (destination == DEST_DUMPSTATE) {
+        // Call into the service
+        sp<StatusListener> listener(new StatusListener());
+        status = service->reportIncidentToDumpstate(std::move(writeEnd), listener);
+        if (!status.isOk()) {
+            fprintf(stderr, "reportIncident returned \"%s\"\n", status.toString8().string());
+            return 1;
+>>>>>>> CHANGE (c43df5 Fix a race conditon in `incident`.)
         }
+<<<<<<< HEAD   (0259e8 Merge "Throw XmlParserException when client tag cannot be fo)
+=======
+        return listener->getExitCodeOrElse(stream_output(fds[0], STDOUT_FILENO));
+>>>>>>> CHANGE (c43df5 Fix a race conditon in `incident`.)
     } else {
         status = service->reportIncident(args);
         if (!status.isOk()) {
