@@ -237,6 +237,11 @@ public class EthernetManager {
          * Called when the tethered interface is now unavailable.
          */
         void onUnavailable();
+
+        /**
+         * Called when ethernet is removed.
+         */
+        void onDisconnect();
     }
 
     /**
@@ -260,6 +265,11 @@ public class EthernetManager {
             @Override
             public void onUnavailable() {
                 callback.onUnavailable();
+            }
+
+            @Override
+            public void onDisconnect() {
+                callback.onDisconnect();
             }
         };
 

@@ -1445,6 +1445,7 @@ package android.net {
 
   public static interface EthernetManager.TetheredInterfaceCallback {
     method public void onAvailable(@NonNull String);
+    method public void onDisconnect();
     method public void onUnavailable();
   }
 

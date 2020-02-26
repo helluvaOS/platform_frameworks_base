@@ -20,4 +20,5 @@ package android.net;
 interface ITetheredInterfaceCallback {
     void onAvailable(in String iface);
     void onUnavailable();
+    void onDisconnect();
 }

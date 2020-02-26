@@ -649,10 +649,24 @@ public class Tethering {
             mHandler.post(() -> {
                 synchronized (mPublicSync) {
                     if (this != mEthernetCallback) {
-                        // onAvailable called after stopping Ethernet tethering.
+                        // onUnAvailable called after stopping Ethernet tethering.
                         return;
                     }
                     stopEthernetTetheringLocked();
+                }
+            });
+        }
+
+        @Override
+        public void onDisconnect() {
+            mHandler.post(() -> {
+                synchronized (mPublicSync) {
+                    if (this != mEthernetCallback) {
+                        // onDisconnect called after stopping Ethernet tethering.
+                        return;
+                    }
+                    stopEthernetTetheringLocked();
+                    mEthernetIfaceRequest.release();
                 }
             });
         }
