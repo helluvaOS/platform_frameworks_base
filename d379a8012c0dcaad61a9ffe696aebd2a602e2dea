@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84a51471_0233714d",
+        "filename": "services/core/java/com/android/server/om/OverlayManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-02-27T14:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d64b289_94c66479",
+      "range": {
+        "startLine": 875,
+        "startChar": 16,
+        "endLine": 876,
+        "endChar": 29
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7912f04a_dc9ac6f3",
         "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "695656d4_c0c044a1",
+        "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-02-27T14:15:44Z",
+      "side": 1,
+      "message": "That makes sense. I\u0027d rather make that change in a separate CL if that\u0027s OK with you?",
+      "parentUuid": "7912f04a_dc9ac6f3",
+      "range": {
+        "startLine": 383,
+        "startChar": 12,
+        "endLine": 383,
+        "endChar": 61
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "cb4a420d_179f54ab",
         "filename": "services/core/java/com/android/server/om/Result.java",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2020-02-27T00:42:16Z",
       "side": 1,
       "message": "Why not packageName, userId, and errorMessage?",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b273a680_d4d1fc7f",
+        "filename": "services/core/java/com/android/server/om/Result.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-02-27T14:15:44Z",
+      "side": 1,
+      "message": "I didn\u0027t want to add another String field: packageName and errorMessage are never used simultaneously. I\u0027ll change it to increase readability.\n\nUpdate: the code does look better now. :)",
+      "parentUuid": "cb4a420d_179f54ab",
       "range": {
         "startLine": 28,
         "startChar": 24,
