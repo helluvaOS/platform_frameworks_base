@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d64b289_94c66479",
+        "filename": "services/core/java/com/android/server/om/OverlayManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-02-27T00:42:16Z",
+      "side": 1,
+      "message": "This should be an exception because the Result returned from the OMSImpl is not valid.",
+      "range": {
+        "startLine": 875,
+        "startChar": 16,
+        "endLine": 876,
+        "endChar": 29
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7912f04a_dc9ac6f3",
+        "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-02-27T00:42:16Z",
+      "side": 1,
+      "message": "This should never happen since we just initialized the overlay settings, right? I think we should throw an exception when error is actually by a bug within the OMS. This comment applies to all instances of Result.error.",
+      "range": {
+        "startLine": 383,
+        "startChar": 12,
+        "endLine": 383,
+        "endChar": 61
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb4a420d_179f54ab",
+        "filename": "services/core/java/com/android/server/om/Result.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-02-27T00:42:16Z",
+      "side": 1,
+      "message": "Why not packageName, userId, and errorMessage?",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
