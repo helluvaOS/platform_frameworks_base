@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc9c1673_f310c5d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-02-27T21:02:19Z",
+      "side": 1,
+      "message": "something funny here",
+      "range": {
+        "startLine": 14,
+        "startChar": 33,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "abe7e5ae70f526951067f044e5401b825b441923",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
