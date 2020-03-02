@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27df32c2_2481baf3",
+        "filename": "packages/Shell/AndroidManifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1423861
+      },
+      "writtenOn": "2020-03-02T23:07:21Z",
+      "side": 1,
+      "message": "FYI I think we already have a section for networking tests here",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 58
+      },
+      "revId": "0689c4a80fca3ac7fcbb81803bd0fa81e4ca1a55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
