@@ -19,6 +19,8 @@ package android.net;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import java.util.Objects;
+
 /**
  * A simple object for retrieving the results of a DHCP request.
  */
@@ -61,6 +63,31 @@ public class DhcpInfo implements Parcelable {
         str.append(" lease ").append(leaseDuration).append(" seconds");
 
         return str.toString();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == this) {
+            return true;
+        }
+
+        if (!(o instanceof DhcpInfo)) {
+            return false;
+        }
+
+        DhcpInfo other = (DhcpInfo) o;
+        return this.ipAddress == other.ipAddress
+                && this.gateway == other.gateway
+                && this.netmask == other.netmask
+                && this.dns1 == other.dns1
+                && this.dns2 == other.dns2
+                && this.serverAddress == other.serverAddress
+                && this.leaseDuration == other.leaseDuration;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(ipAddress, gateway, netmask, dns1, dns2, serverAddress, leaseDuration);
     }
 
     private static void putAddress(StringBuffer buf, int addr) {
