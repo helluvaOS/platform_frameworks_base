@@ -33,6 +33,24 @@
       "revId": "a9e4c67aa5372150e931bec4fdaeb9c77988ee79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0940b7ab_c7345d5e",
+        "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-03-04T13:25:19Z",
+      "side": 1,
+      "message": "mSettings.init will put the OverlayInfo into STATE_UNKNOWN, which means updateState will return true, because calculateNewState can\u0027t return STATE_UNKNOWN. This means the modified variable can be removed.",
+      "parentUuid": "8dd95773_fc28c406",
+      "revId": "a9e4c67aa5372150e931bec4fdaeb9c77988ee79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
