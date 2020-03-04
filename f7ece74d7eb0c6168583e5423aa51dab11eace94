@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04dbb922_f5b2cf49",
+        "filename": "core/java/android/os/Binder.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-04T21:10:29Z",
+      "side": 1,
+      "message": "is it that they receive zero instead? This could be improved more. I\u0027m open to suggestions or feel free to edit",
+      "range": {
+        "startLine": 264,
+        "startChar": 51,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "f7ece74d7eb0c6168583e5423aa51dab11eace94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
