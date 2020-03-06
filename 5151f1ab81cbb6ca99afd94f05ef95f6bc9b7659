@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1cdc669e_76cf1aab",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 7864,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-03-06T20:54:11Z",
+      "side": 1,
+      "message": "I\u0027d generally say this is more readable if it\u0027s taken as an instance variable, but not a strong opinion. Feel free to ignore.",
+      "range": {
+        "startLine": 7864,
+        "startChar": 26,
+        "endLine": 7864,
+        "endChar": 71
+      },
+      "revId": "5151f1ab81cbb6ca99afd94f05ef95f6bc9b7659",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
