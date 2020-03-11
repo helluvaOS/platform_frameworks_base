@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000001927957",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1255367?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "30c93834_80f413b0",
+          "description": "Change to \"telephony/java/android/telephony/Annotation.java\"",
+          "replacements": [
+            {
+              "path": "telephony/java/android/telephony/Annotation.java",
+              "range": {
+                "startLine": 436,
+                "startChar": 36,
+                "endLine": 436,
+                "endChar": 47
+              },
+              "replacement": "UNAUTHORIZED"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0dea4229_2021c0e9",
+        "filename": "telephony/java/android/telephony/Annotation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-11T20:22:15Z",
+      "side": 1,
+      "message": "Common typo found: \"UNATHORIZED\" -- should it be \"UNAUTHORIZED\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 436,
+        "startChar": 36,
+        "endLine": 436,
+        "endChar": 47
+      },
+      "revId": "e48a98c5921a4d290a7902d63c061fed6a2eb950",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
