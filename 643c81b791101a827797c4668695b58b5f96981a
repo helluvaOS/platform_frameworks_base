@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf968ee2_c7fb8549",
+        "filename": "core/java/android/net/NetworkCapabilities.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-03-26T17:47:52Z",
+      "side": 1,
+      "message": "I\u0027d suggest just \"if\"; it\u0027s correct right now, but may not be in future.",
+      "range": {
+        "startLine": 912,
+        "startChar": 40,
+        "endLine": 912,
+        "endChar": 43
+      },
+      "revId": "643c81b791101a827797c4668695b58b5f96981a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6277f0a4_e8838d77",
+        "filename": "tests/net/common/java/android/net/NetworkCapabilitiesTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-03-26T17:47:52Z",
+      "side": 1,
+      "message": "Nit: Having this jumbled (eg {3, 1, 2}) ensures that our conditions aren\u0027t simply that the previous one is less than the next (since that method of duplicate checking only works for sorted arrays/lists)",
+      "range": {
+        "startLine": 446,
+        "startChar": 22,
+        "endLine": 446,
+        "endChar": 29
+      },
+      "revId": "643c81b791101a827797c4668695b58b5f96981a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "450f6c5b_f87c8b0d",
+        "filename": "tests/net/common/java/android/net/NetworkCapabilitiesTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-03-26T17:47:52Z",
+      "side": 1,
+      "message": "Nit: In general, I\u0027d suggest splitting this out into a separate test with a descriptive name. \n\nWhen we\u0027re running test batteries, it\u0027s useful to know what edge case failed.\n\nAlso, this doesn\u0027t require much setup; it can just be:\n\nnew NetworkCapabilities().setAdministratorUids()",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 453,
+        "endChar": 54
+      },
+      "revId": "643c81b791101a827797c4668695b58b5f96981a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
