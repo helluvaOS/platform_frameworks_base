@@ -22,6 +22,30 @@
       "revId": "c78c200290c1950ff21f4fef608a5957d85036fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014af756_2f6422cd",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 7874,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-03-30T19:49:30Z",
+      "side": 1,
+      "message": "I think we still need to rely on all of this being synchronized via the Handler (otherwise we have to change the data structure or use synchronized()) because we don\u0027t want to decrement...() multiple times, and I don\u0027t know if it\u0027s safe to unlinkToDeath() multiple times.\n\nBut, we don\u0027t have to do the explicit UID check (the Binder object is globally unique and cannot be spoofed: access is proof of ownership), which means that we can just directly call remove() rather than doing containsKey() and then just perform the rest of the operations here if remove() is successful.",
+      "parentUuid": "8444e2b8_d1151b29",
+      "range": {
+        "startLine": 7873,
+        "startChar": 8,
+        "endLine": 7874,
+        "endChar": 62
+      },
+      "revId": "c78c200290c1950ff21f4fef608a5957d85036fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
