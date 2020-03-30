@@ -46,6 +46,30 @@
       "revId": "c78c200290c1950ff21f4fef608a5957d85036fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c085608_96ac4c8e",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 7874,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2020-03-30T22:29:23Z",
+      "side": 1,
+      "message": "addressed Jean\u0027s suggestion in aosp/1273184.\n\nAdditionally, filed b/152805375 to track removing the use of uid here.",
+      "parentUuid": "8444e2b8_d1151b29",
+      "range": {
+        "startLine": 7873,
+        "startChar": 8,
+        "endLine": 7874,
+        "endChar": 62
+      },
+      "revId": "c78c200290c1950ff21f4fef608a5957d85036fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
