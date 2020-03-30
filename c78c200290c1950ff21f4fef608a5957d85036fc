@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8444e2b8_d1151b29",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 7874,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-03-30T02:33:13Z",
+      "side": 1,
+      "message": "In practice this is safe because all this code is always running on the handler thread, but I think it would be more robust if you had this the other way around :\n\n  final IBinder iCb \u003d cb.asBinder();\n  final CDCI cbInfo \u003d mCDC.remove(iCb);\n  if (null \u003d\u003d cbInfo) {\n    log(\"removing not currently registered\");\n    return;\n  }\n\n  // the rest of the code",
+      "range": {
+        "startLine": 7873,
+        "startChar": 8,
+        "endLine": 7874,
+        "endChar": 62
+      },
+      "revId": "c78c200290c1950ff21f4fef608a5957d85036fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
