@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf3437be_a06074b6",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1306903
+      },
+      "writtenOn": "2020-04-07T01:26:24Z",
+      "side": 1,
+      "message": "We still have a chance that register adapter is called while we are handling MESSAGE_BLUETOOTH_SERVICE_CONNECTED and lead to the same problem. We should move the callback registration away from the message handler since RemoteCallbackList is thread safe.",
+      "range": {
+        "startLine": 1855,
+        "startChar": 21,
+        "endLine": 1855,
+        "endChar": 54
+      },
+      "revId": "3f091d818bf0c182f90eaa379965ba1f1c7a4f69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
