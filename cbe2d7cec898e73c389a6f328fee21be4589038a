@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "cf2836e4_48fafb1d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1421169
+      },
+      "writtenOn": "2020-04-08T18:27:58Z",
+      "side": 1,
+      "message": "\u003e Unrecognized license :\n\u003e third-party\n\u003e \n\nPlease fix.",
+      "parentUuid": "29a6ba25_3b93b302",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "cbe2d7cec898e73c389a6f328fee21be4589038a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60f8ac69_dd70fa55",
         "filename": "proto/src/metrics_constants/metrics_constants.proto",
         "patchSetId": 4
@@ -22,6 +46,30 @@
       "revId": "cbe2d7cec898e73c389a6f328fee21be4589038a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a27b6a93_bd510deb",
+        "filename": "proto/src/metrics_constants/metrics_constants.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7435,
+      "author": {
+        "id": 1421169
+      },
+      "writtenOn": "2020-04-08T18:27:58Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "60f8ac69_dd70fa55",
+      "range": {
+        "startLine": 7430,
+        "startChar": 0,
+        "endLine": 7435,
+        "endChar": 0
+      },
+      "revId": "cbe2d7cec898e73c389a6f328fee21be4589038a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

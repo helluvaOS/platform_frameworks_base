@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19d2180b_4bce5444",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1421169
+      },
+      "writtenOn": "2020-04-08T18:27:58Z",
+      "side": 1,
+      "message": "\u003e Unrecognized license :\n\u003e third-party\n\u003e \n\nPlease fix.",
+      "parentUuid": "c308ee7a_7d288857",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "49f9a9cdbf4ca87a60ee2d34671dbe8525244f07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
