@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60f8ac69_dd70fa55",
+        "filename": "proto/src/metrics_constants/metrics_constants.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 7435,
+      "author": {
+        "id": 1258293
+      },
+      "writtenOn": "2020-04-08T08:46:36Z",
+      "side": 1,
+      "message": "metrics_constants.proto is deprecated as of R. Please revert this file.",
+      "range": {
+        "startLine": 7430,
+        "startChar": 0,
+        "endLine": 7435,
+        "endChar": 0
+      },
+      "revId": "cbe2d7cec898e73c389a6f328fee21be4589038a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
