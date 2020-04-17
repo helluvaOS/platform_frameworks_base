@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3628cf76_5cab64cc",
+        "filename": "services/core/java/com/android/server/UserspaceRebootLogger.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1448822
+      },
+      "writtenOn": "2020-04-17T13:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bac61b7_fc7ef9a7",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "3b3d36b30f8f066249ccf747ee9ecb9f2246b83a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b9f2972_5a695e48",
         "filename": "services/core/java/com/android/server/UserspaceRebootLogger.java",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3b3d36b30f8f066249ccf747ee9ecb9f2246b83a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87660ad7_7fbd6379",
+        "filename": "services/core/java/com/android/server/UserspaceRebootLogger.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1448822
+      },
+      "writtenOn": "2020-04-17T13:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b9f2972_5a695e48",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "3b3d36b30f8f066249ccf747ee9ecb9f2246b83a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
