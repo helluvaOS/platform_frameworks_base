@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bac61b7_fc7ef9a7",
+        "filename": "services/core/java/com/android/server/UserspaceRebootLogger.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2020-04-17T11:57:29Z",
+      "side": 1,
+      "message": "Mention in the javadoc that this call should only be made on devices supporting userspace reboot.\n\nditto for methods below.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "3b3d36b30f8f066249ccf747ee9ecb9f2246b83a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b9f2972_5a695e48",
+        "filename": "services/core/java/com/android/server/UserspaceRebootLogger.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2020-04-17T11:57:29Z",
+      "side": 1,
+      "message": "Instead, let\u0027s do the other way around (it will be easier to read):\n\nif (!PowerManager.isUserspaceRebootSupportedImpl()) {\n  Slog.wtf(\"....\")\n  return;\n}\n\nDitto for other cases below. I think it\u0027s okay to duplicate same code, since it makes it easier to read the flow of a single method.",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 43
+      },
+      "revId": "3b3d36b30f8f066249ccf747ee9ecb9f2246b83a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
