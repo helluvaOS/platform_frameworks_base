@@ -22,7 +22,7 @@ cc_defaults {
         type: "lite",
         static: true,
     },
-    sdk_version: "current",
+    min_sdk_version: "30",
     stl: "c++_static",
     shared_libs: [ "liblog" ],
     static_libs: [
