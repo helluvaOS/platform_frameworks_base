@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb156563_94fa75ac",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadHardwareInterface.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 0,
+      "message": "FWIW, while this message is verbose, it has often been useful in diagnosing \"tethering is not working\" or \"tethering data usage is not working\" isuses. Consider leaving this in unless it\u0027s really superfluous.",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 42
+      },
+      "revId": "ad00b4c7f16c43d848d125d60c245f5fe7d5dca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

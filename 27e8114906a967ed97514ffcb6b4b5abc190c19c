@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf55f50a_9b4905db",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 1,
+      "message": "Are there any other uses of this that are not on the handler thread? If so, I\u0027d explicitly list what they are (but it seems very risky to have any such uses, except maybe for the constructor). If it\u0027s only used on the handler thread and in the constructor, then I guess you could just say that.",
+      "range": {
+        "startLine": 122,
+        "startChar": 41,
+        "endLine": 122,
+        "endChar": 69
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e7334d2_33410484",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 1,
+      "message": "to schedule the next stats poll",
+      "range": {
+        "startLine": 124,
+        "startChar": 26,
+        "endLine": 124,
+        "endChar": 61
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06065169_c61d140c",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 1,
+      "message": "s/Schedule/Scheduled/\n\notherwise it seems that the job of this Runnable is to schedule a polling task. Instead, it *is* the scheduled polling task.",
+      "range": {
+        "startLine": 125,
+        "startChar": 28,
+        "endLine": 125,
+        "endChar": 36
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4918542_075fe307",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 1,
+      "message": "I thought this method was already running on the handler thread? If so, no need to post.",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 61
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "196662db_93adb10a",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 1,
+      "message": "Is there anything you need to do here, like cancel the scheduled polling task?",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 5
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8542facb_17ff7e79",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 1,
+      "message": "Out of curiosity: if there\u0027s already a callback scheduled, then why do we need to remove it and schedule another one? Is it because we want the next one to be scheduled DEFAULT_PERFORM_POLL_INTERVAL_MS from now, and not when it was previously scheduled?",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 9
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c23e0b71_5f47c560",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-04-27T10:58:17Z",
+      "side": 1,
+      "message": "Is this method already running on the handler thread? If so, no need to post.",
+      "range": {
+        "startLine": 487,
+        "startChar": 8,
+        "endLine": 487,
+        "endChar": 58
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
