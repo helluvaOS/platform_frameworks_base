@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57aed828_3007fd57",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2020-04-27T04:02:52Z",
+      "side": 1,
+      "message": "nit: How frequently for these log, would it flooded tethering log ?",
+      "range": {
+        "startLine": 362,
+        "startChar": 12,
+        "endLine": 362,
+        "endChar": 51
+      },
+      "revId": "8a79e23531b1acc85b3b477ae5a425fbb70a8da9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
