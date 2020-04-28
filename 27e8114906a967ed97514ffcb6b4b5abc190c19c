@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d7776c6_887ef266",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 1,
+      "message": "1. the constructor (TetherService.onCreated)\n2. OffloadController unit test, since calls from setUpstreamLinkProperties is on the test case thread. To fix that, move tasks to handler thread is needed in somewhere of the call path. And also need some code change in the tests to wait and verify.\n\nAny thought?\nAssuming 2 doesn\u0027t count and changed the comments, see if it works for you.",
+      "parentUuid": "cf55f50a_9b4905db",
+      "range": {
+        "startLine": 122,
+        "startChar": 41,
+        "endLine": 122,
+        "endChar": 69
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e7334d2_33410484",
         "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db02e51c_61c7c188",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7334d2_33410484",
+      "range": {
+        "startLine": 124,
+        "startChar": 26,
+        "endLine": 124,
+        "endChar": 61
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "96f3ae42_7841c0b2",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 1,
+      "message": "Done, thanks for explanation.",
+      "parentUuid": "06065169_c61d140c",
+      "range": {
+        "startLine": 125,
+        "startChar": 28,
+        "endLine": 125,
+        "endChar": 36
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4918542_075fe307",
         "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005d6926_44d7a16a",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 1,
+      "message": "Yes indeed.",
+      "parentUuid": "b4918542_075fe307",
+      "range": {
+        "startLine": 255,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 61
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9b46126a_7bc39317",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "196662db_93adb10a",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 5
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8542facb_17ff7e79",
         "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
         "patchSetId": 7
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0afb4af1_92bee092",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 1,
+      "message": "Yes. We want the later one.\nConsider that before entering this function we just ran updateStatsForCurrentUpstream.\nThat means stats are just updated.\nIt does not make sense to me to perform another poll soon just because another scheduled poll is coming.\nBut I could be wrong, feel free to open if I missed something.",
+      "parentUuid": "8542facb_17ff7e79",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 9
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c23e0b71_5f47c560",
         "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
         "patchSetId": 7
@@ -160,6 +304,30 @@
       "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc908f1f_4fff12ae",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 1,
+      "message": "In the unit test it doesn\u0027t.\nDone, assuming that doesn\u0027t count.",
+      "parentUuid": "c23e0b71_5f47c560",
+      "range": {
+        "startLine": 487,
+        "startChar": 8,
+        "endLine": 487,
+        "endChar": 58
+      },
+      "revId": "27e8114906a967ed97514ffcb6b4b5abc190c19c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

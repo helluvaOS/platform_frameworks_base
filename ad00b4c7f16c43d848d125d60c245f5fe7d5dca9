@@ -22,6 +22,30 @@
       "revId": "ad00b4c7f16c43d848d125d60c245f5fe7d5dca9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b99262b3_c12adfe6",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/OffloadHardwareInterface.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-04-28T10:31:18Z",
+      "side": 0,
+      "message": "Hmm, this will be printed every 5 second if we leave this untouched.\nBut you were the one who suggested remove it entirely ?_?\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1234986/1/packages/Tethering/src/com/android/server/connectivity/tethering/OffloadHardwareInterface.java#205\n\nMaybe the way in patchset 1 works for you. Although it will be still a flood if user continuously generated traffic over tethering.\nIf not, unless we have better way to prevent the flooding, otherwise IIUC we need to disable this log first.\nAny idea?",
+      "parentUuid": "cb156563_94fa75ac",
+      "range": {
+        "startLine": 310,
+        "startChar": 8,
+        "endLine": 310,
+        "endChar": 42
+      },
+      "revId": "ad00b4c7f16c43d848d125d60c245f5fe7d5dca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
