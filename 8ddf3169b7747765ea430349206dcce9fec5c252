@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad914ac0_5a67e857",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-07T11:12:45Z",
+      "side": 1,
+      "message": "we\u0027re working on getting rid of these targets. How does this change work with the (internal) change go/ag/10996976 ? Do those new droidstub targets also need implicit sources passed to them, if so which?",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "8ddf3169b7747765ea430349206dcce9fec5c252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
