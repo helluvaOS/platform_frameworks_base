@@ -22,6 +22,30 @@
       "revId": "8ddf3169b7747765ea430349206dcce9fec5c252",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeade7cf_612690b1",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-07T11:22:21Z",
+      "side": 1,
+      "message": "The new droidstub targets in your CL would need implicits to work on RBE (or be correct for local incremental builds, see the soong change in this topic (aosp/1305140)). I would have to run them with Makoto\u0027s implicit input dump tool (ag/11062343) and then add implicits to bp. I can follow your CL with a CL that adds implicits.",
+      "parentUuid": "ad914ac0_5a67e857",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "8ddf3169b7747765ea430349206dcce9fec5c252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
