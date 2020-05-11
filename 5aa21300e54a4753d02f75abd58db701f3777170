@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "557ddb61_44fc93ec",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-11T13:22:16Z",
+      "side": 1,
+      "message": "Done.\n\n1. Yes, unit test will be added. Thanks for your reminder\n2. Add a TODO for OffloadHardwareInterface",
+      "parentUuid": "d488f819_9d4e88a0",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "5aa21300e54a4753d02f75abd58db701f3777170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7a88b72_9d2d1bd0",
         "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "5aa21300e54a4753d02f75abd58db701f3777170",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e67260ef_0b5dd50b",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-11T13:22:16Z",
+      "side": 1,
+      "message": "Done.\n\nIt is used for current OffloadHardwareInterface for TODO.\nhttps://android.googlesource.com/platform/frameworks/base/+/refs/heads/master/packages/Tethering/src/com/android/networkstack/tethering/OffloadController.java#356\nmIfaceStats \u003d mIfaceStats.add(ifaceDiff);\n\nPer talked with you, we may need a change to return a new object in previous line of OffloadController and set the members to be final\n\nThank you",
+      "parentUuid": "f7a88b72_9d2d1bd0",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "5aa21300e54a4753d02f75abd58db701f3777170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
