@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7a88b72_9d2d1bd0",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-11T02:29:18Z",
+      "side": 1,
+      "message": "It looks strange to me that add is mutable while subtract is immutable.\nMaybe also change add to immutable?\nIf so, IIUC all of your members chould be final?",
+      "range": {
+        "startLine": 76,
+        "startChar": 20,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "5aa21300e54a4753d02f75abd58db701f3777170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2421e06d_90f827a1",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-11T02:29:18Z",
+      "side": 1,
+      "message": "maybe @NonNull\npublic ... ?",
+      "revId": "5aa21300e54a4753d02f75abd58db701f3777170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
