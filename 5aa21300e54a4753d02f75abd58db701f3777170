@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d488f819_9d4e88a0",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-11T04:32:35Z",
+      "side": 1,
+      "message": "And a TODO in OffloadController says migrade xxx to ooo.",
+      "parentUuid": "8dd7bfcb_a599411e",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 38
+      },
+      "revId": "5aa21300e54a4753d02f75abd58db701f3777170",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7a88b72_9d2d1bd0",
         "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
         "patchSetId": 1
