@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a91fc94d_a2f30cf3",
+        "filename": "Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-12T05:15:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a1c5de_c76db80d",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "8ddf3169b7747765ea430349206dcce9fec5c252",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad914ac0_5a67e857",
         "filename": "StubLibraries.bp",
         "patchSetId": 3
