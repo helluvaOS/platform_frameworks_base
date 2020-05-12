@@ -22,6 +22,30 @@
       "revId": "ef1202feea66e70d59286c0e42b4fa37bf4f713b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f09dea8_33ad8081",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-05-12T08:16:56Z",
+      "side": 1,
+      "message": "Yes in production code.\nGts does remove provider.",
+      "parentUuid": "cf06f901_b3f80c03",
+      "range": {
+        "startLine": 1461,
+        "startChar": 54,
+        "endLine": 1461,
+        "endChar": 88
+      },
+      "revId": "ef1202feea66e70d59286c0e42b4fa37bf4f713b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
