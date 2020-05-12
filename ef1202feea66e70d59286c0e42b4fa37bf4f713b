@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf06f901_b3f80c03",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-05-12T05:32:22Z",
+      "side": 1,
+      "message": "Just to make sure I understand this correctly : in practice in R AOSP this only happens at boot when we add the providers, and we never remove them right ?",
+      "range": {
+        "startLine": 1461,
+        "startChar": 54,
+        "endLine": 1461,
+        "endChar": 88
+      },
+      "revId": "ef1202feea66e70d59286c0e42b4fa37bf4f713b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
