@@ -287,6 +287,30 @@
     },
     {
       "key": {
+        "uuid": "13ddd5ac_49a4ebf8",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-12T17:18:50Z",
+      "side": 1,
+      "message": "I\u0027ll try this for all modified targets in the CL and see if it works. I think for system apis it should work since as you said it already has all the sources, and for targets in ApiDocs.bp I can diff the src rsp against the implicit rsp to see if there\u0027s overlap and exclude it from frameworks-implicit-sources.",
+      "parentUuid": "ec4c27e2_fb2b6b51",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
