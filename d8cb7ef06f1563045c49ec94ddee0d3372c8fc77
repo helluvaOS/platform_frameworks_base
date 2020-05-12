@@ -191,6 +191,30 @@
     },
     {
       "key": {
+        "uuid": "d4c83816_a2007df1",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-12T13:45:02Z",
+      "side": 1,
+      "message": "If by fixing it you mean fixing it in metalava, then yes this is possible, but I don\u0027t think its necessary. Metalava from the build perspective is similar to clang, it reads files that are not explicitly passed to it on the command line. clang dumps a dependency file that contains implicit dependencies post running the compilation. What I\u0027m adding here is defining implicits before running the action. As long as soong is aware of what it touches then incremental builds will be correct. One thing I can do is diff the src rsp file against the implicit rsp file and only add the diff to \"implicits\". That would be more work but would avoid duplication. This will be a one time effort because once the sandbox is in, implicits will be passed to metalava and any new files will need to be added to bp.",
+      "parentUuid": "05990b43_23401917",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
