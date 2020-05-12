@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6623f812_c52aa359",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-12T12:58:49Z",
+      "side": 1,
+      "message": "This is based on running metalava with --hack-show-implicit-roots from ag/11062343. I added filegroups referring to sources under the roots printed by metalava. Then comparing outputs of a run on RBE with a local run, I found metalava needed the html files under sourcepath as well.\n\nIf some sources are already explicitly set in srcs then this is a noop, correct?",
+      "parentUuid": "c802afca_54599946",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef489504_e38dfb73",
         "filename": "Android.bp",
         "patchSetId": 5
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "9cfe4e9d_32aa6b1f",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-12T12:58:49Z",
+      "side": 1,
+      "message": "Its missing package html files, updatable-media-srcs, tethering-srcs, sdkextensions-srcs. But just running it with these sources doesn\u0027t work on RBE with errors in MissingNullability of many parameters. My suspicion is that the filtering code here: https://cs.android.com/android/platform/superproject/+/master:build/soong/java/droiddoc.go;l\u003d582 impacts what actually goes in to metalava explicitly, and so framework-implicit-sources makes sure these sources exist without being explicitly passed.",
+      "parentUuid": "a9e0b49a_a1035c7c",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
@@ -91,6 +139,30 @@
       "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00647c97_b531af3d",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-12T12:58:49Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "9a555664_4c0d98d2",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
