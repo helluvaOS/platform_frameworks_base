@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "ec4c27e2_fb2b6b51",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-12T17:06:48Z",
+      "side": 1,
+      "message": "Thank you, yes it does. The caller doesn\u0027t really care if filter_packages is done by metalava or soong.\n\nWhat about the system and module_libs apis ?",
+      "parentUuid": "9a80ec59_b860a334",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
