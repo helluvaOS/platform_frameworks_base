@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "067effb5_590407d3",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-12T13:14:23Z",
+      "side": 1,
+      "message": "Right. Any comment on the package filtering code? Does it sound plausible that this is what\u0027s happening?",
+      "parentUuid": "fc146421_baff421e",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
