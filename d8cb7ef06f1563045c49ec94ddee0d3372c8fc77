@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "05990b43_23401917",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-12T13:19:38Z",
+      "side": 1,
+      "message": "It sounds plausible, but if that\u0027s what\u0027s happening, shouldn\u0027t we fix it? Slapping this \"implicits\" things as some universal fix, even duplicating things that\u0027s already in srcs does not make sense to me.",
+      "parentUuid": "067effb5_590407d3",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
