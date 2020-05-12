@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fc146421_baff421e",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-12T13:02:52Z",
+      "side": 1,
+      "message": "\u003e Its missing package html files, updatable-media-srcs, tethering-srcs, sdkextensions-srcs.\n\nno, that\u0027s not right. metalava-full-api-stubs-default has srcs: framework-updatable-sources, which includes framework-sdkextensions-sources, framework-tethering-srcs, updatable-media-srcs",
+      "parentUuid": "9cfe4e9d_32aa6b1f",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
