@@ -39,6 +39,29 @@
       "revId": "463cf66add0c0743725670ffd62de6698b724966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a368acba_037277bf",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-13T16:26:19Z",
+      "side": 1,
+      "message": "instead of isVintf, can we add \u0027default ... getStability()\u0027 so that we only have to have one API? We wouldn\u0027t want a 3-4+ functions on this (we still need to support system/vendor, and potentially APEX after b/139325195)",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
