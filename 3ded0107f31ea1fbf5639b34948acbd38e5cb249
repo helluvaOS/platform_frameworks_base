@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4575d4b3_8caee26a",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-05-13T16:06:10Z",
+      "side": 1,
+      "message": "Add some documentation about what this is for.",
+      "revId": "3ded0107f31ea1fbf5639b34948acbd38e5cb249",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
