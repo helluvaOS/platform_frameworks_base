@@ -561,6 +561,14 @@ public class ConnectivityService extends IConnectivityManager.Stub
     private static final int EVENT_CAPPORT_DATA_CHANGED = 46;
 
     /**
+     * Event for NetworkMonitor to inform ConnectivityService that user has chosen "do not use this
+     * network".
+     * arg1 = unused
+     * arg2 = netId
+     */
+    private static final int EVENT_APP_RETURN_UNWANTED = 47;
+
+    /**
      * Argument for {@link #EVENT_PROVISIONING_NOTIFICATION} to indicate that the notification
      * should be shown.
      */
@@ -2874,6 +2882,13 @@ public class ConnectivityService extends IConnectivityManager.Stub
                     handleCaptivePortalDataUpdate(nai, (CaptivePortalData) msg.obj);
                     break;
                 }
+                case EVENT_APP_RETURN_UNWANTED: {
+                    final NetworkAgentInfo nai = getNetworkAgentInfoForNetId(msg.arg2);
+                    if (nai == null) break;
+                    nai.asyncChannel.sendMessage(NetworkAgent.CMD_PREVENT_AUTOMATIC_RECONNECT);
+                    teardownUnneededNetwork(nai);
+                    break;
+                }
             }
             return true;
         }
@@ -3051,6 +3066,12 @@ public class ConnectivityService extends IConnectivityManager.Stub
             mTrackerHandler.sendMessage(mTrackerHandler.obtainMessage(
                     EVENT_CAPPORT_DATA_CHANGED,
                     0, mNetId, data));
+        }
+
+        @Override
+        public void notifyAppReturnUnwanted() {
+            mTrackerHandler.sendMessage(mTrackerHandler.obtainMessage(
+                    EVENT_APP_RETURN_UNWANTED, 0, mNetId));
         }
 
         @Override
