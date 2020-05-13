@@ -16,6 +16,24 @@
       "revId": "3ded0107f31ea1fbf5639b34948acbd38e5cb249",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a1d70aa_09d594ef",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2020-05-13T16:21:15Z",
+      "side": 1,
+      "message": "Updated this as well as aosp/1309213 which is about native.",
+      "parentUuid": "4575d4b3_8caee26a",
+      "revId": "3ded0107f31ea1fbf5639b34948acbd38e5cb249",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
