@@ -62,6 +62,30 @@
       "revId": "463cf66add0c0743725670ffd62de6698b724966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2486bfb3_9742c427",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-05-13T16:38:59Z",
+      "side": 1,
+      "message": "I don\u0027t think we need multiple levels of stabilities, especially in Java where we can\u0027t distinguish system and vendor.\n\nI don\u0027t know the reason to have different stability levels for vintf and apex. Do you?\n\nGiven these, we might need to name this isStable().",
+      "parentUuid": "a368acba_037277bf",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
