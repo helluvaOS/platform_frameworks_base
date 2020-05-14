@@ -110,6 +110,30 @@
       "revId": "463cf66add0c0743725670ffd62de6698b724966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b3ac3d2_a31c235a",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-05-14T03:28:08Z",
+      "side": 1,
+      "message": "Sorry if I have caused any confusion. At first, I thought we need another stability level for APEX. But later I realized that we actually don\u0027t need to distinguish them. Since then I think I didn\u0027t change my mind. \n\nAnd yes, not being able to distinguish system/vendor in Java is a bug. But that\u0027s out of scope of this change.",
+      "parentUuid": "d7acdf0b_0b8bd1b5",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
