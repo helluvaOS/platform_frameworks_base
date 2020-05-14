@@ -13,17 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef ANDROID_ATRACE_HEADERS_H
-#define ANDROID_ATRACE_HEADERS_H
+#ifndef ANDROID_AIDL_ATRACE_HEADERS_H
+#define ANDROID_AIDL_ATRACE_HEADERS_H
 
 #include <cutils/trace.h>
 
 inline void ATrace_beginSection(const char* sectionName) {
-    atrace_begin(ATRACE_TAG_APP, sectionName);
+    atrace_begin(ATRACE_TAG_AIDL, sectionName);
 }
 
 inline void ATrace_endSection() {
-    atrace_end(ATRACE_TAG_APP);
+    atrace_end(ATRACE_TAG_AIDL);
 }
 
-#endif // ANDROID_ATRACE_HEADERS_H
+#endif // ANDROID_AIDL_ATRACE_HEADERS_H
