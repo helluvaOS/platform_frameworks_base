@@ -134,6 +134,30 @@
       "revId": "463cf66add0c0743725670ffd62de6698b724966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7508676c_1823cf96",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-14T19:17:33Z",
+      "side": 1,
+      "message": "I agree that\u0027s out of scope of the change, but even without fixing it, this leads to some strange inconsistencies.\n\nFor instance, imagine we have a vendor\u003c-\u003esystem VINTF interface being used where the system side is in Java. Here, we can pass a non-VINTF parcelable (defined by vendor) form vendor to system, and it will work.",
+      "parentUuid": "8b3ac3d2_a31c235a",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
