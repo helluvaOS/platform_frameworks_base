@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe6e78da_170f7ed2",
+        "filename": "Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-15T19:36:11Z",
+      "side": 1,
+      "message": "Removed from this CL since its not really using implicits, but changing sources, and so doesn\u0027t need to be part of this topic. Will send a separate CL.",
+      "parentUuid": "77a598d7_ed6442e4",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "d4e47a0543420d3dbf4100c6c77460ab86799d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3f57f5bb_ccb7d089",
         "filename": "ApiDocs.bp",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "0928ac8a_e85e42d7",
+        "filename": "ApiDocs.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-15T19:36:11Z",
+      "side": 1,
+      "message": "The frameworks/opt/telephony/src/java/ root is dumped by --hack-show-implicit-roots, but I don\u0027t think hack-show-implicit-sources is working correctly. I will need to strace this to see which files are actually read. Removing from this CL since its a source change, and to unblock this change.",
+      "parentUuid": "3f57f5bb_ccb7d089",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "d4e47a0543420d3dbf4100c6c77460ab86799d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ab7d443_71c0b7e2",
         "filename": "ApiDocs.bp",
         "patchSetId": 8
@@ -68,6 +116,30 @@
       "revId": "d4e47a0543420d3dbf4100c6c77460ab86799d23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "622e760f_e0759f8a",
+        "filename": "ApiDocs.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-15T19:36:11Z",
+      "side": 1,
+      "message": "same as above.",
+      "parentUuid": "1ab7d443_71c0b7e2",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "d4e47a0543420d3dbf4100c6c77460ab86799d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
