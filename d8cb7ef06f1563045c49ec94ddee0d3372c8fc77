@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8c04a20f_6bc7a27d",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-15T08:16:11Z",
+      "side": 1,
+      "message": "Using the new approach of passing inputs before filtering, turns out I don\u0027t need this for the targets in ApiDocs.bp. Removed.",
+      "parentUuid": "6623f812_c52aa359",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef489504_e38dfb73",
         "filename": "Android.bp",
         "patchSetId": 5
@@ -69,6 +93,30 @@
       "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b211960_dc6c6e91",
+        "filename": "Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-15T08:16:11Z",
+      "side": 1,
+      "message": "Reverted.",
+      "parentUuid": "ef489504_e38dfb73",
+      "range": {
+        "startLine": 559,
+        "startChar": 24,
+        "endLine": 561,
+        "endChar": 33
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -311,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "60ddcdfb_eefcedc6",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-15T08:16:11Z",
+      "side": 1,
+      "message": "soong updated with agreed on approach and frameworks-implicit-sources removed.",
+      "parentUuid": "13ddd5ac_49a4ebf8",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a555664_4c0d98d2",
         "filename": "StubLibraries.bp",
         "patchSetId": 5
@@ -346,6 +418,30 @@
       "side": 1,
       "message": "same as above.",
       "parentUuid": "9a555664_4c0d98d2",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 6
+      },
+      "revId": "d8cb7ef06f1563045c49ec94ddee0d3372c8fc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d339479_024d57ef",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1465028
+      },
+      "writtenOn": "2020-05-15T08:16:11Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "00647c97_b531af3d",
       "range": {
         "startLine": 141,
         "startChar": 0,
