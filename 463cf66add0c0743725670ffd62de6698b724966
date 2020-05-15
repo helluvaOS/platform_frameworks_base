@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f636255c_81310a0f",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2020-05-15T03:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a49cd570_d7928e96",
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27575a65_bf5c8ce8",
         "filename": "core/java/android/os/Parcelable.java",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "463cf66add0c0743725670ffd62de6698b724966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33fe82bb_58543927",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2020-05-15T03:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27575a65_bf5c8ce8",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 84
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +239,30 @@
       "side": 1,
       "message": "This interface allows you to use an arbitrary parcelable from an arbitrary library. It doesn\u0027t have to be in the same aidl_interface module or a dependency of that aidl_interface.",
       "parentUuid": "32b5034d_4b4da901",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b21a0e7d_1e38a1c0",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2020-05-15T03:12:37Z",
+      "side": 1,
+      "message": "Does `vendor\u003c-\u003esystem VINTF interface` means @VintfStability? In this CL, every VINTF parcelable allows only VINTF parcelable to extend it, so we cannot pass a non-VINTF parcelable though ParcelableHolder.",
+      "parentUuid": "b7e3b71c_58cae9b3",
       "range": {
         "startLine": 122,
         "startChar": 4,
