@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77a598d7_ed6442e4",
+        "filename": "Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-15T16:09:25Z",
+      "side": 1,
+      "message": "This one looks a bit reckless (not to mention it makes all the other list entries redundant). Can we list the necessary ones instead? It shouldn\u0027t really need many files at all.\n\nBTW -- I think it deserves to be in a separate change as it\u0027s specifically for the test-mock lib",
+      "range": {
+        "startLine": 53,
+        "startChar": 57,
+        "endLine": 54,
+        "endChar": 30
+      },
+      "revId": "d4e47a0543420d3dbf4100c6c77460ab86799d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f57f5bb_ccb7d089",
+        "filename": "ApiDocs.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-15T16:09:25Z",
+      "side": 1,
+      "message": "This is a bit surprising. How many of the ones added here are actually necessary?",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "d4e47a0543420d3dbf4100c6c77460ab86799d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab7d443_71c0b7e2",
+        "filename": "ApiDocs.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-15T16:09:25Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 34
+      },
+      "revId": "d4e47a0543420d3dbf4100c6c77460ab86799d23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
