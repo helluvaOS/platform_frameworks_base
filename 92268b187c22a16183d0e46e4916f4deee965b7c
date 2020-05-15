@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d504539_85a8468a",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-15T14:49:00Z",
+      "side": 1,
+      "message": "Can we limit it to **/package.html ? I see a lot of html files that I presume are irrelevant",
+      "range": {
+        "startLine": 140,
+        "startChar": 16,
+        "endLine": 141,
+        "endChar": 20
+      },
+      "revId": "92268b187c22a16183d0e46e4916f4deee965b7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
