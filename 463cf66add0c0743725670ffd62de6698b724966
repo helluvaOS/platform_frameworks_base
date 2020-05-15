@@ -296,6 +296,30 @@
       "revId": "463cf66add0c0743725670ffd62de6698b724966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bd3767_ba715bfa",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-15T16:47:25Z",
+      "side": 1,
+      "message": "Hmmm - that is a good point, we would not allow unstable parcelable to be passed through any unstable interface.\n\nRight now - b/139325195 means that we won\u0027t catch this across APEX boundary. I guess I should consider that a very high priority issue.\n\nI still might prefer \u0027GetStability\u0027 so that this is easier to modify in the future, but okay, I see this makes sense now. Thanks for your patience.",
+      "parentUuid": "dffd1aca_d3394e5a",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e060b69a_2e96b25e",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-05-15T16:47:25Z",
+      "side": 1,
+      "message": "I think we should specify here, e.g. \u0027must be guaranteed stable by building with aidl_interface OR marked @JavaOnlyStableParcelable if there is guaranteed to be only once copy of the parcelable on the system\u0027",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 84
+      },
+      "revId": "5440ec23a47593f193d530adb92cb24cf63e0aad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
