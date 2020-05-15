@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3df2abb8_08b5d63a",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-15T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3287b7a7_8b145e06",
+      "range": {
+        "startLine": 79,
+        "startChar": 35,
+        "endLine": 79,
+        "endChar": 36
+      },
+      "revId": "d3d135d916a9562e3223b787dc792bdd7746c0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7fb661a_188a13fd",
         "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "fd55dcfe_b6634dc1",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-15T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fb661a_188a13fd",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 14
+      },
+      "revId": "d3d135d916a9562e3223b787dc792bdd7746c0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d44fc778_5c3f0b0d",
         "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "d3d135d916a9562e3223b787dc792bdd7746c0af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a4d7628_04cea8c6",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-15T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d44fc778_5c3f0b0d",
+      "range": {
+        "startLine": 97,
+        "startChar": 33,
+        "endLine": 97,
+        "endChar": 89
+      },
+      "revId": "d3d135d916a9562e3223b787dc792bdd7746c0af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
