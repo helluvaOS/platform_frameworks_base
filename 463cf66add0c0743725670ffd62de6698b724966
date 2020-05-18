@@ -320,6 +320,30 @@
       "revId": "463cf66add0c0743725670ffd62de6698b724966",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c0fd530_6eb5a59f",
+        "filename": "core/java/android/os/Parcelable.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2020-05-18T22:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bd3767_ba715bfa",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "463cf66add0c0743725670ffd62de6698b724966",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
