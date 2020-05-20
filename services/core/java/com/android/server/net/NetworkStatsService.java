@@ -87,6 +87,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.database.ContentObserver;
 import android.net.DataUsageRequest;
 import android.net.INetworkManagementEventObserver;
 import android.net.INetworkStatsService;
@@ -103,6 +104,7 @@ import android.net.NetworkStats.NonMonotonicObserver;
 import android.net.NetworkStatsHistory;
 import android.net.NetworkTemplate;
 import android.net.TrafficStats;
+import android.net.Uri;
 import android.net.netstats.provider.INetworkStatsProvider;
 import android.net.netstats.provider.INetworkStatsProviderCallback;
 import android.net.netstats.provider.NetworkStatsProvider;
@@ -181,6 +183,8 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
     // A message for broadcasting ACTION_NETWORK_STATS_UPDATED in handler thread to prevent
     // deadlock.
     private static final int MSG_BROADCAST_NETWORK_STATS_UPDATED = 4;
+    // To dynamically enable/disable watch for networkType changes.
+    private static final int MSG_COMBINE_SUBTYPE_CHANGE = 5;
 
     /** Flags to control detail level of poll event. */
     private static final int FLAG_PERSIST_NETWORK = 0x1;
@@ -212,6 +216,9 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
     private final PowerManager.WakeLock mWakeLock;
 
     private final boolean mUseBpfTrafficStats;
+
+    private final ContentObserver mContentObserver;
+    private final ContentResolver mContentResolver;
 
     @VisibleForTesting
     public static final String ACTION_NETWORK_STATS_POLL =
@@ -390,6 +397,15 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
                             READ_NETWORK_USAGE_HISTORY);
                     break;
                 }
+                case MSG_COMBINE_SUBTYPE_CHANGE: {
+                    boolean enabled = mSettings.getCombineSubtypeEnabled();
+                    if (!enabled) {
+                        mNetworkStatsSubscriptionsMonitor.start();
+                    } else {
+                        mNetworkStatsSubscriptionsMonitor.stop();
+                    }
+                    break;
+                }
             }
         }
     }
@@ -438,6 +454,8 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
         mHandler = new NetworkStatsHandler(handlerThread.getLooper());
         mNetworkStatsSubscriptionsMonitor = deps.makeSubscriptionsMonitor(mContext,
                 new HandlerExecutor(mHandler), this);
+        mContentResolver = mContext.getContentResolver();
+        mContentObserver = mDeps.makeContentObserver(mHandler);
     }
 
     /**
@@ -465,6 +483,16 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
             //  when forceUpdateIface.
             return new NetworkStatsSubscriptionsMonitor(context, executor, (subscriberId, type) ->
                     service.handleOnCollapsedRatTypeChanged());
+        }
+
+        /** Create a ContentObserver instance which is used to observe settings changes */
+        public ContentObserver makeContentObserver(Handler handler) {
+            return new ContentObserver(null) {
+                @Override
+                public void onChange(boolean selfChange, Uri uri) {
+                    handler.obtainMessage(MSG_COMBINE_SUBTYPE_CHANGE).sendToTarget();
+                }
+            };
         }
     }
 
@@ -530,11 +558,13 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
         mAlarmManager.setInexactRepeating(AlarmManager.ELAPSED_REALTIME, currentRealtime,
                 mSettings.getPollInterval(), pollIntent);
 
-        // TODO: listen to settings changed to support dynamically enable/disable.
-        // watch for networkType changes
         if (!mSettings.getCombineSubtypeEnabled()) {
             mNetworkStatsSubscriptionsMonitor.start();
         }
+
+        mContentResolver.registerContentObserver(Settings.Global
+                .getUriFor(Settings.Global.NETSTATS_COMBINE_SUBTYPE_ENABLED), false,
+                        mContentObserver);
 
         registerGlobalAlert();
     }
@@ -559,6 +589,8 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
         if (!mSettings.getCombineSubtypeEnabled()) {
             mNetworkStatsSubscriptionsMonitor.stop();
         }
+
+        mContentResolver.unregisterContentObserver(mContentObserver);
 
         final long currentTime = mClock.millis();
 
