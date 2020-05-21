@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e93aa594_0a52e845",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-05-21T16:34:02Z",
+      "side": 1,
+      "message": "Seems duplicated on everything that inherits metalava-base-api-stubs-default, so just put it there?\n\n(would still prefer to put it in srcs though, we should exhaust that before resorting to implicits)",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 6
+      },
+      "revId": "e70326fd654b6f0dce151baa39a5fe5d2bc8452b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
