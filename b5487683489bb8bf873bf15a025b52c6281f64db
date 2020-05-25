@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be6c6afe_520d3adc",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-25T15:21:05Z",
+      "side": 1,
+      "message": "Is this done in another CL int this series? If we can use this new class to support that existing code, and delete the old code, then that would give us confidence that the new class has the right API.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6433e20_2fd754fc",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-25T15:21:05Z",
+      "side": 1,
+      "message": "I notice that the existing ForwardedStats class doesn\u0027t return a new object when adding, but adds in place. This may be because object allocation and garbage collection are not free. Do we expect this method to be called often? If so, we should consider having add mutate the object.\n\nThe current design with all final fields does have benefits, especially with regard to threading, because immutable objects aren\u0027t affected by race conditions, but most of the tethering code runs on one thread anyway.",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 73
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95592309_24647f14",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-25T15:21:05Z",
+      "side": 1,
+      "message": "Subtraction has often been difficult to get right in the networkstats world. Do we really need the ability to subtract these objects? Can we live without this method?",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 94
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f6b31da_48ae4d28",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-25T15:21:05Z",
+      "side": 1,
+      "message": "Why %s instead of %d? Also, consider putting the name of the class as well, such as:\n\n    return String.format(\"ForwardedStats(rxb\u003d%d, rpx\u003d%d, txb\u003d%d, txp\u003d%d)\", ...);",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 68
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
