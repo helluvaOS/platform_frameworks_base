@@ -68,6 +68,30 @@
       "revId": "b0a32e34b441f58a3ca793dc44b860323c33fdd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "943aeacd_5cb6483e",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-27T16:10:41Z",
+      "side": 1,
+      "message": "Note: even if feasible, this could (and perhaps should) go into its own CL with accompanying changes to the tests.",
+      "parentUuid": "252ca0d7_76c31d87",
+      "range": {
+        "startLine": 1095,
+        "startChar": 0,
+        "endLine": 1097,
+        "endChar": 53
+      },
+      "revId": "b0a32e34b441f58a3ca793dc44b860323c33fdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
