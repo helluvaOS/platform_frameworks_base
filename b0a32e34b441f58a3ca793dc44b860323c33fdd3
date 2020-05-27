@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "f3b14845_3a3cae78",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-05-27T23:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45bffa3c_fff78dc2",
+      "range": {
+        "startLine": 1078,
+        "startChar": 54,
+        "endLine": 1078,
+        "endChar": 58
+      },
+      "revId": "b0a32e34b441f58a3ca793dc44b860323c33fdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "252ca0d7_76c31d87",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 7
@@ -83,6 +107,30 @@
       "side": 1,
       "message": "Note: even if feasible, this could (and perhaps should) go into its own CL with accompanying changes to the tests.",
       "parentUuid": "252ca0d7_76c31d87",
+      "range": {
+        "startLine": 1095,
+        "startChar": 0,
+        "endLine": 1097,
+        "endChar": 53
+      },
+      "revId": "b0a32e34b441f58a3ca793dc44b860323c33fdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb976a70_ae011752",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-05-27T23:44:05Z",
+      "side": 1,
+      "message": "(presumably your comment means \u0027stacked\u0027 where it says \u0027base\u0027)\n\nIt wasn\u0027t ever my plan ;-) but it might indeed be what\u0027s in the bug...\n\nI think this current approach is lower overhead, since it\u0027s once per poll, instead of once per packet.  But since it would only matter for xt_qtaguid devices... who cares?\n\nHonestly the complexity of this stuff blows my brains.",
+      "parentUuid": "943aeacd_5cb6483e",
       "range": {
         "startLine": 1095,
         "startChar": 0,
