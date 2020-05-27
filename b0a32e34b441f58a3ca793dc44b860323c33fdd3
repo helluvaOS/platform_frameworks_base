@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2441792_761f3cfb",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1065,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-27T16:09:01Z",
+      "side": 1,
+      "message": "Does\u0027t this comment need to be modified substantially? Seems to me that it needs to say:\n\n- UID stats, which are only on stacked interface, need to be increased by 20 bytes/packet to account for translation overhead.\n- Interface stats need to sum traffic on both stacked and base interface because:\n  - offloaded packets appear only on the stacked interface\n  - Non-offloaded ingress packets appear only on the stacked interface \n  - Non-offloaded egress packets appear on both",
+      "range": {
+        "startLine": 1055,
+        "startChar": 0,
+        "endLine": 1065,
+        "endChar": 27
+      },
+      "revId": "b0a32e34b441f58a3ca793dc44b860323c33fdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45bffa3c_fff78dc2",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-27T16:09:01Z",
+      "side": 1,
+      "message": "Passing null here is less efficient because it incurs allocation and garbage collection overhead. Suggest reusing the same object, like the current code does:\n\n    // For recycling\n    Entry entry \u003d null;\n    for (int i \u003d 0; i \u003c stackedTraffic.size; i++) {\n        entry \u003d stackedTraffic.getValues(i, null);\n        ...\n    }",
+      "range": {
+        "startLine": 1078,
+        "startChar": 54,
+        "endLine": 1078,
+        "endChar": 58
+      },
+      "revId": "b0a32e34b441f58a3ca793dc44b860323c33fdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252ca0d7_76c31d87",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-27T16:09:01Z",
+      "side": 1,
+      "message": "Can we remove this simply by making this change to BandwidthController.cpp:\n\n            // Prevents IPSec double counting (Tunnel mode and Transport mode,\n            // respectively)\n            (\"-A bw_OUTPUT -o \" IPSEC_IFACE_PREFIX \"+ -j RETURN\"),\n            \"-A bw_OUTPUT -m policy --pol ipsec --dir out -j RETURN\",\n+\n+           // Don\u0027t count clat traffic, as it has already been counted (and subject to\n+           // costly / happy_box / data_saver / penalty_box etc. based on the real UID)\n+           // on the base interface.\n+           \"-A bw_OUTPUT -m owner --uid-owner clat -j RETURN\",\n+\n            // This is egress application UID xt_qtaguid (pre-ebpf) accounting,\n            // for bpf this is handled out of cgroup hooks instead.\n            useBpf ? \"\" : \"-A bw_OUTPUT -m owner --socket-exists\",\n\nand an equivalent change to bpf_traffic_account in netd.c such as:\n\n    }\n+\n+   // Always allow and never count clat traffic. Only the IPv4 traffic on the stacked\n+   // interface is accounted for and subject to usage restrictions.\n+   if (sock_uid \u003d\u003d AID_CLAT) {\n+       return BPF_PASS;\n+   }\n+\n    uint64_t cookie \u003d bpf_get_socket_cookie(skb);\n\n\nThat seems simpler and easier to understand and I think it was also the original plan in http://b/150738490#comment1 . It also makes the adjustments in this method perform better because they don\u0027t have to rework the baseTraffic to remove CLAT_UID traffic.",
+      "range": {
+        "startLine": 1095,
+        "startChar": 0,
+        "endLine": 1097,
+        "endChar": 53
+      },
+      "revId": "b0a32e34b441f58a3ca793dc44b860323c33fdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
