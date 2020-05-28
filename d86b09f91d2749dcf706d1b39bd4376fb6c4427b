@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a1fe3a6f_2ec12dcc",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-05-28T07:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcd47d15_78c0d798",
+      "range": {
+        "startLine": 1066,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 27
+      },
+      "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91fd389e_350f6178",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c30b2d30_bae0d4a5",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-05-28T07:28:14Z",
+      "side": 1,
+      "message": "It\u0027s a rabbit hole, IMHO not worth chasing until we kill non-bpf support.",
+      "parentUuid": "91fd389e_350f6178",
+      "range": {
+        "startLine": 1081,
+        "startChar": 74,
+        "endLine": 1081,
+        "endChar": 95
+      },
+      "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d8873ac_a4824f41",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 11
@@ -68,6 +116,30 @@
       "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "805afe33_c9f8cd79",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-05-28T07:28:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8873ac_a4824f41",
+      "range": {
+        "startLine": 1105,
+        "startChar": 0,
+        "endLine": 1108,
+        "endChar": 53
+      },
+      "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
