@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fcd47d15_78c0d798",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-28T06:34:15Z",
+      "side": 1,
+      "message": "I think this needs to be removed, right?",
+      "range": {
+        "startLine": 1066,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 27
+      },
+      "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91fd389e_350f6178",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-28T06:34:15Z",
+      "side": 1,
+      "message": "Unused, can be removed.",
+      "range": {
+        "startLine": 1081,
+        "startChar": 74,
+        "endLine": 1081,
+        "endChar": 95
+      },
+      "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d8873ac_a4824f41",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-28T06:34:15Z",
+      "side": 1,
+      "message": "Can we add a TODO or file a bug to remove this? It might speed up stats collection and will allow us to remove the baseTraffic parameter to this method.",
+      "range": {
+        "startLine": 1105,
+        "startChar": 0,
+        "endLine": 1108,
+        "endChar": 53
+      },
+      "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
