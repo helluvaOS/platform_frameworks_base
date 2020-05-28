@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ca9a255b_f571bb60",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-28T08:00:34Z",
+      "side": 1,
+      "message": "Is it painful to remove? Having an unused parameter is confusing. No need to fix in this CL, but let\u0027s try to clean it up before R ships if we can.",
+      "parentUuid": "c30b2d30_bae0d4a5",
+      "range": {
+        "startLine": 1081,
+        "startChar": 74,
+        "endLine": 1081,
+        "endChar": 95
+      },
+      "revId": "d86b09f91d2749dcf706d1b39bd4376fb6c4427b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d8873ac_a4824f41",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 11

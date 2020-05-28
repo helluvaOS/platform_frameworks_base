@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b30f01da_6165835e",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-05-28T08:00:34Z",
+      "side": 1,
+      "message": "Actually I think it\u0027s safe now. But doesn\u0027t need to be in this CL.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 72
+      },
+      "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
