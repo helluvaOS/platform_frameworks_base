@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d300fc9d_6d99b98c",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-29T12:54:26Z",
+      "side": 1,
+      "message": "Not yet. Need to be a TODO.\n\nI make OffloadController to use this common class in very early patchset. But I found that the TreeHugger result passes on aosp but master branch. \n\nI found that WIFI team has added some \"import\" only on master but aosp. So TreeHugger merge conflict on all master branch. Junyu advice me to upload patch to master for solving this problem. So I decide to do this later.\n\nEarly src (OffloadController use this class):\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1256189/14\n\nTreeHugger Result\"\nhttps://android-build.googleplex.com/builds/treetop/android-review/1256189?revision\u003d14\u0026revisionAttempt\u003d2\u0026ref\u003dPLUGIN\n6410895 test_suites_x86_64 on aosp-master -\u003e OK\n6410947 taimen-userdebug on git_master -\u003e MERGE CONFLICT\n\nMaster branch \nhttps://android-build.googleplex.com/builds/pending/P13722081/taimen-userdebug/latest/view/logs/build_error.log\nCherryPickError: Changes failed to apply, merge conflict detected.",
+      "parentUuid": "be6c6afe_520d3adc",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6433e20_2fd754fc",
         "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93764a27_759742a5",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-29T12:54:26Z",
+      "side": 1,
+      "message": "OffloadController will use immutable add as well.\n\nPer request from Junyu, he advises to use immutable and modify the existing usage in OffloadController. He thinks that immutable is safer. So I change the add as immutable.\n\nplease see our discussion in the following link.\n\nIn the early patchset#1, add() is mutable.\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1306257/1/packages/Tethering/src/android/net/util/TetheringUtils.java#34\n        public void add(@NonNull ForwardedStats other)",
+      "parentUuid": "c6433e20_2fd754fc",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 73
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c58212c5_2392482d",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-29T12:54:26Z",
+      "side": 1,
+      "message": "For now, we need subtract method.\n\nBecause the netd reports *total* stats of bpf offload, we need subtract them to get the delta. Unless netd reports *diff* stats as hardware offload. And that is why hardware offload can use add method.",
+      "parentUuid": "95592309_24647f14",
+      "range": {
+        "startLine": 89,
+        "startChar": 12,
+        "endLine": 89,
+        "endChar": 94
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f6b31da_48ae4d28",
         "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac4479e0_c501bb3e",
+        "filename": "packages/Tethering/src/android/net/util/TetheringUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1348424
+      },
+      "writtenOn": "2020-05-29T12:54:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f6b31da_48ae4d28",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 68
+      },
+      "revId": "b5487683489bb8bf873bf15a025b52c6281f64db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
