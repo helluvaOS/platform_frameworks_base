@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1d8e5b0_1a2d2291",
+        "filename": "core/java/android/net/NetworkAgent.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-06-01T06:10:12Z",
+      "side": 1,
+      "message": "mInitialConfiguration should be immutable. Don\u0027t touch it from here ; this is only possible for sad legacy reasons.\n\nInstead, make sure the field is set in the NetworkInfo passed when registering.",
+      "range": {
+        "startLine": 723,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 9
+      },
+      "revId": "1c68dba5d55ddc6d745b3e4a7b31c1f9a5418aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
