@@ -22,6 +22,30 @@
       "revId": "1c68dba5d55ddc6d745b3e4a7b31c1f9a5418aee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6596597a_a6607f0f",
+        "filename": "core/java/android/net/NetworkAgent.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-06-01T06:13:52Z",
+      "side": 1,
+      "message": "As I commented on aosp/1310495, the way to make sure the network info passed when registering has this is to move it into NetworkAgentConfig.",
+      "parentUuid": "c1d8e5b0_1a2d2291",
+      "range": {
+        "startLine": 723,
+        "startChar": 0,
+        "endLine": 728,
+        "endChar": 9
+      },
+      "revId": "1c68dba5d55ddc6d745b3e4a7b31c1f9a5418aee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
