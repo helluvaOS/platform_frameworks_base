@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d355118e_047a835b",
+        "filename": "core/java/android/net/NetworkAgentConfig.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-06-03T04:03:45Z",
+      "side": 1,
+      "message": "Let\u0027s make this private as it\u0027s new and nobody can possibly rely on this. Ideally it\u0027d be final but it\u0027s a bit annoying in this case",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 10
+      },
+      "revId": "523646201f25ed819f627a901627b424f57f2ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
