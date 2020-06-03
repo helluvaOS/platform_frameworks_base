@@ -22,6 +22,30 @@
       "revId": "523646201f25ed819f627a901627b424f57f2ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d939bb8e_f75641b5",
+        "filename": "core/java/android/net/NetworkAgentConfig.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-06-03T05:11:31Z",
+      "side": 1,
+      "message": "update to private",
+      "parentUuid": "d355118e_047a835b",
+      "range": {
+        "startLine": 197,
+        "startChar": 4,
+        "endLine": 197,
+        "endChar": 10
+      },
+      "revId": "523646201f25ed819f627a901627b424f57f2ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
