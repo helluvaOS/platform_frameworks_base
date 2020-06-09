@@ -19,6 +19,7 @@ package com.android.networkstack.tethering
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
@@ -42,6 +43,9 @@ import com.android.networkstack.tethering.TetheringNotificationUpdater.NO_UPSTRE
 import com.android.networkstack.tethering.TetheringNotificationUpdater.RESTRICTED_NOTIFICATION_ID
 import com.android.networkstack.tethering.TetheringNotificationUpdater.ROAMING_NOTIFICATION_ID
 import com.android.networkstack.tethering.TetheringNotificationUpdater.VERIZON_CARRIER_ID
+import com.android.networkstack.tethering.TetheringNotificationUpdater.ImmutablePendingIntent
+import com.android.testutils.ExceptionUtils.ThrowingRunnable
+import com.android.testutils.assertThrows
 import com.android.testutils.waitForIdle
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -377,5 +381,25 @@ class TetheringNotificationUpdaterTest {
         doReturn(resolveInfo).`when`(pm).resolveActivity(any(), anyInt())
         assertEquals(testSettingsPackageName,
                 TetheringNotificationUpdater.getSettingsPackageName(pm))
+    }
+
+    @Test
+    fun testImmutablePendingIntent_NoImmutableFlag() {
+        assertThrows(IllegalArgumentException::class.java, ThrowingRunnable {
+            ImmutablePendingIntent.getActivity(
+                    mockContext,
+                    0 /* requestCode */,
+                    Intent(),
+                    0 /* flags */,
+                    null /* options */)
+        })
+
+        assertThrows(IllegalArgumentException::class.java, ThrowingRunnable {
+            ImmutablePendingIntent.getBroadcast(
+                    mockContext,
+                    0 /* requestCode */,
+                    Intent(),
+                    0 /* flags */)
+        })
     }
 }
