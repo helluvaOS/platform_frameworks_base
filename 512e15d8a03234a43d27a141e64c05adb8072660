@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003417508",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1315576?revision\u003d7",
+      "fixSuggestions": [
+        {
+          "fixId": "f7b234c1_bfd90b1d",
+          "description": "Change to \"packages/Tethering/src/com/android/networkstack/tethering/BpfCoordinator.java\"",
+          "replacements": [
+            {
+              "path": "packages/Tethering/src/com/android/networkstack/tethering/BpfCoordinator.java",
+              "range": {
+                "startLine": 767,
+                "startChar": 38,
+                "endLine": 767,
+                "endChar": 47
+              },
+              "replacement": "less than"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d1a5a1fe_b03ba5cc",
+        "filename": "packages/Tethering/src/com/android/networkstack/tethering/BpfCoordinator.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-06-13T05:20:30Z",
+      "side": 1,
+      "message": "Common typo found: \"less then\" -- should it be \"less than\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 767,
+        "startChar": 38,
+        "endLine": 767,
+        "endChar": 47
+      },
+      "revId": "512e15d8a03234a43d27a141e64c05adb8072660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
