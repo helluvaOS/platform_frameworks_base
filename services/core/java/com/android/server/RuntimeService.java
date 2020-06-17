@@ -23,7 +23,7 @@ import android.service.runtime.RuntimeServiceInfoProto;
 import android.util.Slog;
 import android.util.proto.ProtoOutputStream;
 
-import libcore.timezone.TimeZoneDataFiles;
+import com.android.icu.timezone.TimeZoneDataFiles;
 import libcore.util.CoreLibraryDebug;
 import libcore.util.DebugInfo;
 

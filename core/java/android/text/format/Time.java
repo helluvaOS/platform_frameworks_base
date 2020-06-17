@@ -18,8 +18,8 @@ package android.text.format;
 
 import android.util.TimeFormatException;
 
-import libcore.timezone.ZoneInfoDb;
-import libcore.util.ZoneInfo;
+import com.android.icu.timezone.TzFile;
+import com.android.icu.timezone.ZoneInfoDb;
 
 import java.util.Locale;
 import java.util.TimeZone;
@@ -1059,15 +1059,15 @@ public class Time {
      * to the enclosing object, but others do not: thus separate state is retained.
      */
     private static class TimeCalculator {
-        public final ZoneInfo.WallTime wallTime;
+        public final TzFile.WallTime wallTime;
         public String timezone;
 
         // Information about the current timezone.
-        private ZoneInfo zoneInfo;
+        private TzFile tzFile;
 
         public TimeCalculator(String timezoneId) {
-            this.zoneInfo = lookupZoneInfo(timezoneId);
-            this.wallTime = new ZoneInfo.WallTime();
+            this.tzFile = lookupZoneInfoDelegate(timezoneId);
+            this.wallTime = new TzFile.WallTime();
         }
 
         public long toMillis(boolean ignoreDst) {
@@ -1075,7 +1075,7 @@ public class Time {
                 wallTime.setIsDst(-1);
             }
 
-            int r = wallTime.mktime(zoneInfo);
+            int r = wallTime.mktime(tzFile);
             if (r == -1) {
                 return -1;
             }
@@ -1087,7 +1087,7 @@ public class Time {
             int intSeconds = (int) (millis / 1000);
 
             updateZoneInfoFromTimeZone();
-            wallTime.localtime(intSeconds, zoneInfo);
+            wallTime.localtime(intSeconds, tzFile);
         }
 
         public String format(String format) {
@@ -1095,31 +1095,32 @@ public class Time {
                 format = "%c";
             }
             TimeFormatter formatter = new TimeFormatter();
-            return formatter.format(format, wallTime, zoneInfo);
+            return formatter.format(format, wallTime, tzFile);
         }
 
         private void updateZoneInfoFromTimeZone() {
-            if (!zoneInfo.getID().equals(timezone)) {
-                this.zoneInfo = lookupZoneInfo(timezone);
+            if (!tzFile.getID().equals(timezone)) {
+                this.tzFile = lookupZoneInfoDelegate(timezone);
             }
         }
 
-        private static ZoneInfo lookupZoneInfo(String timezoneId) {
-            ZoneInfo zoneInfo = ZoneInfoDb.getInstance().makeTimeZone(timezoneId);
-            if (zoneInfo == null) {
-                zoneInfo = ZoneInfoDb.getInstance().makeTimeZone("GMT");
+
+        private static TzFile lookupZoneInfoDelegate(String timezoneId) {
+            TzFile tzFile = ZoneInfoDb.getInstance().makeZoneInfoDelegate(timezoneId);
+            if (tzFile == null) {
+                tzFile = ZoneInfoDb.getInstance().makeZoneInfoDelegate("GMT");
             }
-            if (zoneInfo == null) {
+            if (tzFile == null) {
                 throw new AssertionError("GMT not found: \"" + timezoneId + "\"");
             }
-            return zoneInfo;
+            return tzFile;
         }
 
         public void switchTimeZone(String timezone) {
-            int seconds = wallTime.mktime(zoneInfo);
+            int seconds = wallTime.mktime(tzFile);
             this.timezone = timezone;
             updateZoneInfoFromTimeZone();
-            wallTime.localtime(seconds, zoneInfo);
+            wallTime.localtime(seconds, tzFile);
         }
 
         public String format2445(boolean hasTime) {
