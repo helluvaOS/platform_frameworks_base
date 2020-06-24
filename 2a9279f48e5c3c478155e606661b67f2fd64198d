@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f28f9184_5e3c670f",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-06-24T07:08:54Z",
+      "side": 1,
+      "message": "I didn\u0027t submit these all at the same time, I built it bottom up.",
+      "parentUuid": "03617ff5_8111e626",
+      "range": {
+        "startLine": 1102,
+        "startChar": 27,
+        "endLine": 1102,
+        "endChar": 62
+      },
+      "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b30f01da_6165835e",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 12
@@ -69,6 +93,30 @@
       "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50532255_b338cbee",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-06-24T07:08:54Z",
+      "side": 1,
+      "message": "Comments seem correct.  I think you\u0027re missing the aosp/1318264 change to bpf_traffic_account() in bpf_progs/netd.c which is referred to in line 1101.",
+      "parentUuid": "d01d6291_54cc24dc",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 72
+      },
+      "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
