@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "03617ff5_8111e626",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-06-24T06:59:22Z",
+      "side": 1,
+      "message": "nit: IIUC this means aosp/1318264.\nmaybe group related CLs by the same tag for future reference?",
+      "range": {
+        "startLine": 1102,
+        "startChar": 27,
+        "endLine": 1102,
+        "endChar": 62
+      },
+      "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b30f01da_6165835e",
         "filename": "core/java/android/net/NetworkStats.java",
         "patchSetId": 12
@@ -13,6 +36,30 @@
       "writtenOn": "2020-05-28T08:00:34Z",
       "side": 1,
       "message": "Actually I think it\u0027s safe now. But doesn\u0027t need to be in this CL.",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 72
+      },
+      "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d01d6291_54cc24dc",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-06-24T06:59:22Z",
+      "side": 1,
+      "message": "I think we still need this for non-offloaded egress case? Refer to comment at l.1063.\nIf so comment at l.1100, l.1103 might be misleading for non-offloaded cases?\nOr I missed something?",
+      "parentUuid": "b30f01da_6165835e",
       "range": {
         "startLine": 1103,
         "startChar": 8,
