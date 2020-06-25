@@ -26,9 +26,9 @@ import android.net.NetworkProviderTest.TestNetworkCallback.CallbackEntry.OnUnava
 import android.net.NetworkProviderTest.TestNetworkProvider.CallbackEntry.OnNetworkRequested
 import android.net.NetworkProviderTest.TestNetworkProvider.CallbackEntry.OnNetworkRequestWithdrawn
 import androidx.test.InstrumentationRegistry
-import com.android.testutils.ArrayTrackRecord
 import com.android.testutils.DevSdkIgnoreRule.IgnoreUpTo
 import com.android.testutils.DevSdkIgnoreRunner
+import com.android.utils.ArrayTrackRecord
 import java.util.UUID
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
