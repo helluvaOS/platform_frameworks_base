@@ -80,6 +80,7 @@ public class ImmersiveModeConfirmation {
     // the lock held.
     private boolean mVrModeEnabled;
     private int mLockTaskState = LOCK_TASK_MODE_NONE;
+    private boolean attachedToWindow = false;
 
     ImmersiveModeConfirmation(Context context, Looper looper, boolean vrModeEnabled) {
         final Display display = context.getDisplay();
@@ -173,10 +174,11 @@ public class ImmersiveModeConfirmation {
     }
 
     private void handleHide() {
-        if (mClingWindow != null) {
+        if (mClingWindow != null && attachedToWindow) {
             if (DEBUG) Slog.d(TAG, "Hiding immersive mode confirmation");
             getWindowManager().removeView(mClingWindow);
             mClingWindow = null;
+            attachedToWindow = false;
         }
     }
 
@@ -326,6 +328,7 @@ public class ImmersiveModeConfirmation {
 
             mContext.registerReceiver(mReceiver,
                     new IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED));
+            onWindowAttached();
         }
 
         @Override
@@ -337,6 +340,10 @@ public class ImmersiveModeConfirmation {
         public boolean onTouchEvent(MotionEvent motion) {
             return true;
         }
+    }
+
+    private void onWindowAttached() {
+        attachedToWindow = true;
     }
 
     /**
@@ -353,6 +360,9 @@ public class ImmersiveModeConfirmation {
     }
 
     private void handleShow() {
+        if (mClingWindow != null) {
+            return;
+        }
         if (DEBUG) Slog.d(TAG, "Showing immersive mode confirmation");
 
         mClingWindow = new ClingWindowView(mContext, mConfirm);
