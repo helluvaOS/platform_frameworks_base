@@ -117,6 +117,30 @@
       "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "565df954_bf02929f",
+        "filename": "core/java/android/net/NetworkStats.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-06-29T06:35:05Z",
+      "side": 1,
+      "message": "Thanks. IIUC the behavior of below 3 cases are now somehow unified:\n 1. w/o ebpf\n 2. ebpf offload is not supported\n 3. ebpf offload is supported.\nFor the 464xlat traffic, it will looks like:\n a. iface/clat uid tx traffic will not show up on base interface (aosp/1318264)\n b. iface/root uid rx traffic will not show up on base interface (aosp/1001354)\n c. framework now include stack iface traffic for all cases (aosp/1199155)\n d. framework now doesn\u0027t do any root uid fixup for all cases (this CL)\n e. framework remove clat uid traffic here but it should be nothing to remove.\nCan you help to double confirm if my understanding is correct?",
+      "parentUuid": "50532255_b338cbee",
+      "range": {
+        "startLine": 1103,
+        "startChar": 8,
+        "endLine": 1103,
+        "endChar": 72
+      },
+      "revId": "2a9279f48e5c3c478155e606661b67f2fd64198d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
