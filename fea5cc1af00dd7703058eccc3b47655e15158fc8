@@ -22,6 +22,30 @@
       "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31e97387_67d45182",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-08T23:51:16Z",
+      "side": 1,
+      "message": "Hi Jindong,\n\nCan you try to change ln202\nsExtconInfos \u003d list.toArray(new ExtconInfo[0])  \nto:\nsExtconInfos \u003d list.toArray(new ExtconInfo[files.length])  \n\nand try it again ?",
+      "parentUuid": "0dba885f_da6b1f22",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
