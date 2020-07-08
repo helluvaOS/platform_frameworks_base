@@ -5919,7 +5919,7 @@ message CapportApiData {
     optional int32 remaining_ttl_secs = 1;
 
     // The limit traffic data of the network connection provided by captive portal
-    optional int32 remaining_bytes = 2;
+    optional int32 remaining_kilobytes = 2;
 
     // Is portal url option included in the DHCP packet (Yes, No)
     optional bool has_portal_url = 3;

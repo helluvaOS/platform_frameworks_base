@@ -66,6 +66,8 @@ enum TransportType {
     TT_WIFI_CELLULAR_VPN = 11;
     // Indicates this network uses for test only
     TT_TEST = 12;
+    // Indicates this network uses a VPN transport
+    TT_VPN = 13;
 }
 
 enum DhcpFeature {
@@ -102,6 +104,7 @@ enum ValidationResult {
     VR_FAILURE = 2;
     VR_PORTAL = 3;
     VR_PARTIAL = 4;
+    VR_PARTIAL_SUCCESS = 5;
 }
 
 enum ProbeType {
