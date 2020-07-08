@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0dba885f_da6b1f22",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-08T12:28:32Z",
+      "side": 1,
+      "message": "Hi nchalko, we still need this patch to handle more than one extcon device cases.\nI just tested this patch, this method (getExtconInfoForTypes) will return a null List.\nI am not familiar with these grammar. Could you check here again? Thanks.\nMy board\u0027s extcon device:\nmek_8q:/ # cat /sys/class/extcon/extcon0/cable.0/name                                     \u003c\nHDMI\nmek_8q:/ # cat /sys/class/extcon/extcon1/cable.0/name\nUSB-HOST\nmek_8q:/ # cat /sys/class/extcon/extcon1/cable.1/name\nUSB\nmek_8q:/ # cat /sys/class/extcon/extcon2/cable.0/name\nMICROPHONE\nmek_8q:/ # cat /sys/class/extcon/extcon2/cable.1/name\nHEADPHONE",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
