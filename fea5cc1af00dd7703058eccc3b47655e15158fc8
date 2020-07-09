@@ -94,6 +94,30 @@
       "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b54e50c_b9de2970",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-09T23:21:47Z",
+      "side": 1,
+      "message": "Do you mean I need change extcon device node name from /sys/class/extcon/extcon0  to /sys/class/extcon/HDMI ? It is not easy to do such change in kernel for me.\nI just tried to do below changes, but no help. \n-        public static final String EXTCON_HEADPHONE \u003d \"HEADPHONE\";\n+        public static final String EXTCON_HEADPHONE \u003d \"extcon2\";\n\n-        public static final String EXTCON_HDMI \u003d \"HDMI\";\n+        public static final String EXTCON_HDMI \u003d \"extcon0\";",
+      "parentUuid": "7e936837_2a4e1e37",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
