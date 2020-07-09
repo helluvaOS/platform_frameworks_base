@@ -46,6 +46,30 @@
       "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78878d93_1d950b25",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-09T02:59:40Z",
+      "side": 1,
+      "message": "Hi Henry,\nThanks for your reply.\nsExtconInfos is correct before and after this change,\nits size is 3 in my case, named as extcon2, extcon0 and extcon1.\nBut the return value of getExtconInfoForTypes in Line213 is still empty.",
+      "parentUuid": "31e97387_67d45182",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
