@@ -241,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "ddefed1a_4dd2e506",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-10T05:00:07Z",
+      "side": 1,
+      "message": "public static List\u003cExtconInfo\u003e getExtconInfoForTypes(\n                 @ExtconDeviceType String[] extconTypes) {\n             init();\n+            for (int i \u003d 0; i \u003c extconTypes.length; i++) {\n+                               Slog.e(TAG, \"ExtconTypes: \" + extconTypes[i]);\n+            }\n\n07-10 04:54:46.037   563   563 E ExtconInfo: ExtconTypes: HEADPHONE\n07-10 04:54:46.037   563   563 E ExtconInfo: ExtconTypes: MICROPHONE\n07-10 04:54:46.037   563   563 E ExtconInfo: ExtconTypes: HDMI\n07-10 04:54:46.037   563   563 E ExtconInfo: ExtconTypes: LINE-OUT",
+      "parentUuid": "03700e0d_b05869fe",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
