@@ -193,6 +193,30 @@
     },
     {
       "key": {
+        "uuid": "b69f8783_0f77304a",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-10T02:43:06Z",
+      "side": 1,
+      "message": "I add code to dump mCables without change getDir(), it is correct:\n         private ExtconInfo(String name) {\n             mName \u003d name;\n             mCables \u003d initCables();\n+            Slog.e(TAG, \"ExtconInfo: \" + mName);\n+            for (int i \u003d 0; i \u003c mCables.length; i++) {\n+                               Slog.e(TAG, \"mCables: \" + mCables[i].mIndex + \" \"+ mCables[i].mName);\n+            }\n         }\n\nLogcats:\n07-10 02:35:54.163   566   586 E ExtconInfo: ExtconInfo: extcon2\n07-10 02:35:54.163   566   586 E ExtconInfo: mCables: 0 HEADPHONE\n07-10 02:35:54.163   566   586 E ExtconInfo: mCables: 1 MICROPHONE\n07-10 02:35:54.164   566   586 E ExtconInfo: ExtconInfo: extcon0\n07-10 02:35:54.164   566   586 E ExtconInfo: mCables: 0 HDMI\n07-10 02:35:54.165   566   586 E ExtconInfo: ExtconInfo: extcon1\n07-10 02:35:54.165   566   586 E ExtconInfo: mCables: 0 USB\n07-10 02:35:54.165   566   586 E ExtconInfo: mCables: 1 USB-HOST",
+      "parentUuid": "6a234152_31f0bcec",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
