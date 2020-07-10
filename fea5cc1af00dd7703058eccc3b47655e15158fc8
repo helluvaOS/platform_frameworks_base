@@ -142,6 +142,30 @@
       "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54946eaf_17635140",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-10T01:01:45Z",
+      "side": 1,
+      "message": "Sorry I do not understand.\nCurrently EXTCON_* is already defined the same name as my board\u0027s extcon name.\nmek_8q:/ # cat /sys/class/extcon/extcon0/cable.0/name\nHDMI\nmek_8q:/ # cat /sys/class/extcon/extcon1/cable.0/name\nUSB-HOST\nmek_8q:/ # cat /sys/class/extcon/extcon1/cable.1/name\nUSB\nmek_8q:/ # cat /sys/class/extcon/extcon2/cable.0/name\nMICROPHONE\nmek_8q:/ # cat /sys/class/extcon/extcon2/cable.1/name\nHEADPHONE\n\nExtconUEventObserver.java:\n        public static final String EXTCON_USB \u003d \"USB\";\n        public static final String EXTCON_USB_HOST \u003d \"USB-HOST\";\n        public static final String EXTCON_HEADPHONE \u003d \"HEADPHONE\";\n        public static final String EXTCON_HDMI \u003d \"HDMI\";\n\nCould you give me a short diff patch?",
+      "parentUuid": "60aec4ee_6097550a",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
