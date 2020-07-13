@@ -289,6 +289,30 @@
     },
     {
       "key": {
+        "uuid": "29b8d164_672d5476",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-13T02:41:16Z",
+      "side": 1,
+      "message": "Please check below logcats with new patchset:\n130|mek_8q:/ # logcat | grep Extcon\n07-13 01:30:08.481   543   563 E ExtconInfo: ExtconInfo: extcon2\n07-13 01:30:08.481   543   563 E ExtconInfo: mCables: 0 HEADPHONE\n07-13 01:30:08.481   543   563 E ExtconInfo: mCables: 1 MICROPHONE\n07-13 01:30:08.482   543   563 E ExtconInfo: ExtconInfo: extcon0\n07-13 01:30:08.482   543   563 E ExtconInfo: mCables: 0 HDMI\n07-13 01:30:08.482   543   563 E ExtconInfo: ExtconInfo: extcon1\n07-13 01:30:08.482   543   563 E ExtconInfo: mCables: 0 USB\n07-13 01:30:08.482   543   563 E ExtconInfo: mCables: 1 USB-HOST\n07-13 01:30:08.483   543   563 E ExtconInfo: ExtconTypes: HDMI\n07-13 01:30:08.483   543   563 E ExtconInfo: Checking ExtconInfo: extcon2\n07-13 01:30:08.483   543   563 E ExtconInfo: Nothing matched in ExtconInfo: extcon2\n07-13 01:30:08.483   543   563 E ExtconInfo: Checking ExtconInfo: extcon0\n07-13 01:30:08.483   543   563 E ExtconInfo: Nothing matched in ExtconInfo: extcon0\n07-13 01:30:08.483   543   563 E ExtconInfo: Checking ExtconInfo: extcon1\n07-13 01:30:08.483   543   563 E ExtconInfo: Nothing matched in ExtconInfo: extcon1\n07-13 01:30:09.430   543   543 E ExtconInfo: ExtconTypes: HEADPHONE\n07-13 01:30:09.430   543   543 E ExtconInfo: ExtconTypes: MICROPHONE\n07-13 01:30:09.430   543   543 E ExtconInfo: ExtconTypes: HDMI\n07-13 01:30:09.430   543   543 E ExtconInfo: ExtconTypes: LINE-OUT\n07-13 01:30:09.430   543   543 E ExtconInfo: Checking ExtconInfo: extcon2\n07-13 01:30:09.430   543   543 E ExtconInfo: Nothing matched in ExtconInfo: extcon2\n07-13 01:30:09.430   543   543 E ExtconInfo: Checking ExtconInfo: extcon0\n07-13 01:30:09.430   543   543 E ExtconInfo: Nothing matched in ExtconInfo: extcon0\n07-13 01:30:09.430   543   543 E ExtconInfo: Checking ExtconInfo: extcon1\n07-13 01:30:09.430   543   543 E ExtconInfo: Nothing matched in ExtconInfo: extcon1",
+      "parentUuid": "3e3eb57c_b458c233",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
