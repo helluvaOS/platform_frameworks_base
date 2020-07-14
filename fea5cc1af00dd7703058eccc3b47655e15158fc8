@@ -313,6 +313,30 @@
     },
     {
       "key": {
+        "uuid": "034b0b48_6d19397f",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-14T00:34:09Z",
+      "side": 1,
+      "message": "H Jindong,\n\nThank you to help on log, but it\u0027s still strange to me.\nUploaded a patch to capture more log.",
+      "parentUuid": "29b8d164_672d5476",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
@@ -333,6 +357,30 @@
       "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bebd79a_ca071e4b",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-14T00:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c3feb3_bb9febe7",
+      "range": {
+        "startLine": 287,
+        "startChar": 12,
+        "endLine": 287,
+        "endChar": 56
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
