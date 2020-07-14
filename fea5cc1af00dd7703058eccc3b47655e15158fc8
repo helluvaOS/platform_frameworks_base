@@ -409,6 +409,30 @@
     },
     {
       "key": {
+        "uuid": "3c8f746e_6912f2c8",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-14T04:10:58Z",
+      "side": 1,
+      "message": "Thanks for your remind. The content indeed has a \"enter\".\nIf I do below change, they can patch.\n+        public static final String EXTCON_HEADPHONE \u003d \"HEADPHONE\\n\";\nAnd we may need below changes:\n@@ -298,7 +299,7 @@ public abstract class ExtconUEventObserver extends UEventObserver {\n                 if (devPath.exists()) {\n                     String canonicalPath \u003d devPath.getCanonicalPath();\n                     int start \u003d canonicalPath.indexOf(\"/devices\");\n -                    return canonicalPath.substring(start);\n+                    return canonicalPath.substring(start) + \"/extcon/\" + mName;\n\nFor HDMI case, canonicalPath.substring(start) is /devices/platform/bus@56260000/56268000.hdmi; But HDMI hot plug uevent is \n... DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0 ...\nWithout this change, onUEvent in ExtconUEventObserver.java will not send out uevent, only print logs: No match found for DEVPATH of {SUBSYSTEM\u003dextcon, SEQNUM\u003d4589, ACTION\u003dchange, DEVTYPE\u003dextcon0, STATE\u003dHD\nMI\u003d0, DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0, NAME\u003d56268000.hdmi} in {/devices/platform/bus@56260000/56268000.hdmi\u003dcom.android.s\nerver.ExtconUEventObserver$ExtconInfo@933463d}\n\nWith all these changes, whole system still not works as expected. I will debug more.",
+      "parentUuid": "3e55ec05_4c0bc7eb",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
