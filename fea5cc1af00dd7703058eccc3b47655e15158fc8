@@ -337,6 +337,30 @@
     },
     {
       "key": {
+        "uuid": "62eb4d23_7d9c606c",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-14T01:28:42Z",
+      "side": 1,
+      "message": "130|mek_8q:/ # logcat | grep Extcon\n07-14 01:22:09.452   551   571 E ExtconInfo: ExtconInfo: extcon2\n07-14 01:22:09.452   551   571 E ExtconInfo: mCables: 0 HEADPHONE\n07-14 01:22:09.452   551   571 E ExtconInfo: mCables: 1 MICROPHONE\n07-14 01:22:09.452   551   571 E ExtconInfo: ExtconInfo: extcon0\n07-14 01:22:09.452   551   571 E ExtconInfo: mCables: 0 HDMI\n07-14 01:22:09.453   551   571 E ExtconInfo: ExtconInfo: extcon1\n07-14 01:22:09.453   551   571 E ExtconInfo: mCables: 0 USB\n07-14 01:22:09.453   551   571 E ExtconInfo: mCables: 1 USB-HOST\n07-14 01:22:09.453   551   571 E ExtconInfo: ExtconTypes: HDMI\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking ExtconInfo: extcon2\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking mCables: 0 HEADPHONE\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking mCables: 1 MICROPHONE\n07-14 01:22:09.454   551   571 E ExtconInfo: not match for type: HDMI\n07-14 01:22:09.454   551   571 E ExtconInfo: Nothing matched in ExtconInfo: extcon2\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking ExtconInfo: extcon0\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking mCables: 0 HDMI\n07-14 01:22:09.454   551   571 E ExtconInfo: not match for type: HDMI\n07-14 01:22:09.454   551   571 E ExtconInfo: Nothing matched in ExtconInfo: extcon0\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking ExtconInfo: extcon1\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking mCables: 0 USB\n07-14 01:22:09.454   551   571 E ExtconInfo: Checking mCables: 1 USB-HOST\n07-14 01:22:09.454   551   571 E ExtconInfo: not match for type: HDMI\n07-14 01:22:09.454   551   571 E ExtconInfo: Nothing matched in ExtconInfo: extcon1\n07-14 01:22:11.141   551   551 E ExtconInfo: ExtconTypes: HEADPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: ExtconTypes: MICROPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: ExtconTypes: HDMI\n07-14 01:22:11.141   551   551 E ExtconInfo: ExtconTypes: LINE-OUT\n07-14 01:22:11.141   551   551 E ExtconInfo: Checking ExtconInfo: extcon2\n07-14 01:22:11.141   551   551 E ExtconInfo: Checking mCables: 0 HEADPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: Checking mCables: 1 MICROPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: not match for type: HEADPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: Checking mCables: 0 HEADPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: Checking mCables: 1 MICROPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: not match for type: MICROPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: Checking mCables: 0 HEADPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: Checking mCables: 1 MICROPHONE\n07-14 01:22:11.141   551   551 E ExtconInfo: not match for type: HDMI\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 HEADPHONE\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 1 MICROPHONE\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: LINE-OUT\n07-14 01:22:11.142   551   551 E ExtconInfo: Nothing matched in ExtconInfo: extcon2\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking ExtconInfo: extcon0\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 HDMI\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: HEADPHONE\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 HDMI\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: MICROPHONE\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 HDMI\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: HDMI\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 HDMI\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: LINE-OUT\n07-14 01:22:11.142   551   551 E ExtconInfo: Nothing matched in ExtconInfo: extcon0\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking ExtconInfo: extcon1\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 USB\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 1 USB-HOST\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: HEADPHONE\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 USB\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 1 USB-HOST\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: MICROPHONE\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 USB\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 1 USB-HOST\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: HDMI\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 0 USB\n07-14 01:22:11.142   551   551 E ExtconInfo: Checking mCables: 1 USB-HOST\n07-14 01:22:11.142   551   551 E ExtconInfo: not match for type: LINE-OUT\n07-14 01:22:11.142   551   551 E ExtconInfo: Nothing matched in ExtconInfo: extcon1",
+      "parentUuid": "034b0b48_6d19397f",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
