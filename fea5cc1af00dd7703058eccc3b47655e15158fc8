@@ -361,6 +361,30 @@
     },
     {
       "key": {
+        "uuid": "d6b78a73_1093fb59",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-14T02:01:06Z",
+      "side": 1,
+      "message": "After below changes, mCables.mName can match with type:\n         public boolean hasCableType(@ExtconDeviceType String type) {\n-                if (mCables[i].mName.equals(type)) {\n+                if (mCables[i].mName.contains(type)) {\n\nBelow are HDMI plut-out/in logcats:\n[  418.626951] [drm] HDMI Cable Plug Out\n07-14 01:57:38.693   560   647 W ExtconUEventObserver: No match found for DEVPATH of {SUBSYSTEM\u003dextcon, SEQNUM\u003d4597, ACTION\u003dchange, DEVTYPE\u003dextcon0, STATE\u003dHD\nMI\u003d0, DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0, NAME\u003d56268000.hdmi} in {/devices/platform/bus@56260000/56268000.hdmi\u003dcom.android.s\nerver.ExtconUEventObserver$ExtconInfo@933463d}\n07-14 01:57:38.693   560   647 W ExtconUEventObserver: No match found for DEVPATH of {SUBSYSTEM\u003dextcon, SEQNUM\u003d4597, ACTION\u003dchange, DEVTYPE\u003dextcon0, STATE\u003dHD\nMI\u003d0, DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0, NAME\u003d56268000.hdmi} in {/devices/platform/bus@56260000/56268000.hdmi\u003dcom.android.s\nerver.ExtconUEventObserver$ExtconInfo@933463d, /devices/platform/sound-wm8960\u003dcom.android.server.ExtconUEventObserver$ExtconInfo@a69ae32}\n\n[  425.418834] [drm] HDMI Cable Plug In\n07-14 01:57:45.485   560   647 W ExtconUEventObserver: No match found for DEVPATH of {SUBSYSTEM\u003dextcon, SEQNUM\u003d4599, ACTION\u003dchange, DEVTYPE\u003dextcon0, STATE\u003dHD\nMI\u003d1, DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0, NAME\u003d56268000.hdmi} in {/d[  425.444451] cdns-mhdp-imx 56268000.hdmi: 0,ff,ff,ff,f\nf,ff,ff,0\nevices/platform/bus@56260000/56268000.hdmi\u003dcom.android.server.ExtconUEventObserver$ExtconInfo@933463d}\n07-14 01:57:45.485   560   647 W ExtconUEventObserver: No match found for DEVPATH of {SUBSYSTEM\u003dextcon, SEQNUM\u003d4599, ACTION\u003dchange, DEVTYPE\u003dextcon0, STATE\u003dHD\nMI\u003d1, DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0, NAME\u003d56268000.hdmi} in {/devices/platform/bus@56260000/56268000.hdmi\u003dcom.android.s\nerver.ExtconUEventObserver$ExtconInfo@933463d, /devices/platform/sound-wm8960\u003dcom.android.server.ExtconUEventObserver$ExtconInfo@a69ae32}",
+      "parentUuid": "62eb4d23_7d9c606c",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
