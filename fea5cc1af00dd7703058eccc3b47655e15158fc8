@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a0f62504_2f9f9b53",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-14T06:33:42Z",
+      "side": 1,
+      "message": "Please remove unused space line.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dba885f_da6b1f22",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
@@ -421,6 +444,30 @@
       "side": 1,
       "message": "Thanks for your remind. The content indeed has a \"enter\".\nIf I do below change, they can patch.\n+        public static final String EXTCON_HEADPHONE \u003d \"HEADPHONE\\n\";\nAnd we may need below changes:\n@@ -298,7 +299,7 @@ public abstract class ExtconUEventObserver extends UEventObserver {\n                 if (devPath.exists()) {\n                     String canonicalPath \u003d devPath.getCanonicalPath();\n                     int start \u003d canonicalPath.indexOf(\"/devices\");\n -                    return canonicalPath.substring(start);\n+                    return canonicalPath.substring(start) + \"/extcon/\" + mName;\n\nFor HDMI case, canonicalPath.substring(start) is /devices/platform/bus@56260000/56268000.hdmi; But HDMI hot plug uevent is \n... DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0 ...\nWithout this change, onUEvent in ExtconUEventObserver.java will not send out uevent, only print logs: No match found for DEVPATH of {SUBSYSTEM\u003dextcon, SEQNUM\u003d4589, ACTION\u003dchange, DEVTYPE\u003dextcon0, STATE\u003dHD\nMI\u003d0, DEVPATH\u003d/devices/platform/bus@56260000/56268000.hdmi/extcon/extcon0, NAME\u003d56268000.hdmi} in {/devices/platform/bus@56260000/56268000.hdmi\u003dcom.android.s\nerver.ExtconUEventObserver$ExtconInfo@933463d}\n\nWith all these changes, whole system still not works as expected. I will debug more.",
       "parentUuid": "3e55ec05_4c0bc7eb",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7068cd5_2106b505",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-14T06:33:42Z",
+      "side": 1,
+      "message": "Using patch set 2, with below changes, all works on my side now:\n--- a/services/core/java/com/android/server/ExtconUEventObserver.java\n+++ b/services/core/java/com/android/server/ExtconUEventObserver.java\n@@ -228,7 +228,7 @@ public abstract class ExtconUEventObserver extends UEventObserver {\n\n         /** True if any cable has the type given */\n         public boolean hasCableType(@ExtconDeviceType String type) {\n -            return Arrays.stream(mCables).anyMatch(cable -\u003e cable.mName.equals(type));\n+            return Arrays.stream(mCables).anyMatch(cable -\u003e cable.mName.contains(type));\n         }\n\n         private ExtconCable[] initCables() {\n@@ -274,7 +274,7 @@ public abstract class ExtconUEventObserver extends UEventObserver {\n                 if (devPath.exists()) {\n                     String canonicalPath \u003d devPath.getCanonicalPath();\n                     int start \u003d canonicalPath.indexOf(\"/devices\");\n -                    return canonicalPath.substring(start);\n+                    return canonicalPath.substring(start) + \"/extcon/\" + mName;\n                 }\n                 return null;\n             } catch (IOException e) {",
+      "parentUuid": "3c8f746e_6912f2c8",
       "range": {
         "startLine": 213,
         "startChar": 0,
