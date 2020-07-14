@@ -385,6 +385,30 @@
     },
     {
       "key": {
+        "uuid": "3e55ec05_4c0bc7eb",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-14T02:39:38Z",
+      "side": 1,
+      "message": "Does the content of the files under sys have space or enter ?\nIt\u0027s strange.\nI think if you replace original version with contain, it will also work.",
+      "parentUuid": "d6b78a73_1093fb59",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6c3feb3_bb9febe7",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2
