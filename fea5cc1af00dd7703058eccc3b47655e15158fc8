@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "568195c6_8771a74e",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-14T21:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f62504_2f9f9b53",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 0
+      },
+      "revId": "fea5cc1af00dd7703058eccc3b47655e15158fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dba885f_da6b1f22",
         "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
         "patchSetId": 2

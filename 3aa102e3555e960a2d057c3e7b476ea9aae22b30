@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5609ce23_e6d40733",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-14T21:29:25Z",
+      "side": 1,
+      "message": "Hi Jindong,\n\nPlease test latest patch(#5).  Thanks\n",
+      "revId": "3aa102e3555e960a2d057c3e7b476ea9aae22b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
