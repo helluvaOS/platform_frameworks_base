@@ -34,6 +34,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21f4e730_2b2c3754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-15T22:51:56Z",
+      "side": 1,
+      "message": "Hi Jindong,\n\nCan you upload sepolicy patch for crosshatch_hwasan-userdebug ?\nthen we put the Cl together and run presubmit test.",
+      "parentUuid": "b61a90b4_73c457d8",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
