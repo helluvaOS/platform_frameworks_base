@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e994971c_d24758d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-15T05:50:50Z",
+      "side": 1,
+      "message": "Do we need refine commit message?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "3aa102e3555e960a2d057c3e7b476ea9aae22b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07466604_c2f7d7e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-15T05:50:50Z",
+      "side": 1,
+      "message": "Also here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "3aa102e3555e960a2d057c3e7b476ea9aae22b30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5609ce23_e6d40733",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
