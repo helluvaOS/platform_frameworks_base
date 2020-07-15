@@ -52,6 +52,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8639a0ac_0643ba35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-15T23:03:49Z",
+      "side": 1,
+      "message": "Hi Henry,\nMy selinux rule is platform specific, such as node: /devices/platform/bus@56260000/56268000.hdmi/extcon.\nI don\u0027t know how to add such rules for crosshatch.",
+      "parentUuid": "21f4e730_2b2c3754",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
