@@ -70,6 +70,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f01d25f_5616d823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-19T23:14:05Z",
+      "side": 1,
+      "message": "Hi Henry, could you give me some help/guide to upload such selinux patch for crosshatch? Thanks.",
+      "parentUuid": "8639a0ac_0643ba35",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
