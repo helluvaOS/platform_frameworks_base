@@ -112,7 +112,11 @@ public class ConnectivityDiagnosticsManager {
 
         /**
          * Due to the properties of the network, validation was not performed.
+         *
+         * <p>@deprecated because NETWORK_VALIDATION_RESULT is being updated to be a bitmask.
+         * Skipped will not be reported from the system and conflicts with VALID | PARTIALLY_VALID.
          */
+        @Deprecated
         public static final int NETWORK_VALIDATION_RESULT_SKIPPED = 3;
 
         /** @hide */
@@ -128,13 +132,12 @@ public class ConnectivityDiagnosticsManager {
         public @interface NetworkValidationResult {}
 
         /**
-         * The overall validation result for the Network being reported on.
+         * A bitmask of validation results for the Network being reported on.
          *
-         * <p>The possible values for this key are:
+         * <p>The possible bit values for this key are:
          * {@link #NETWORK_VALIDATION_RESULT_INVALID},
          * {@link #NETWORK_VALIDATION_RESULT_VALID},
-         * {@link #NETWORK_VALIDATION_RESULT_PARTIALLY_VALID},
-         * {@link #NETWORK_VALIDATION_RESULT_SKIPPED}.
+         * {@link #NETWORK_VALIDATION_RESULT_PARTIALLY_VALID}.
          *
          * @see android.net.NetworkCapabilities#NET_CAPABILITY_VALIDATED
          */
