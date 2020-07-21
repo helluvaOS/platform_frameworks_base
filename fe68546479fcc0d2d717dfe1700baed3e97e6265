@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7e4631f9_81f3bc58",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-07-21T15:33:51Z",
+      "side": 1,
+      "message": "This is made a bit uglier because we carry these around.. we could probably delete them and see what breaks, but that can be done in a separate CL to avoid rolling this one back.",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 334,
+        "endChar": 6
+      },
+      "revId": "fe68546479fcc0d2d717dfe1700baed3e97e6265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
