@@ -88,6 +88,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f08f2b4_6b4f217d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-21T18:19:13Z",
+      "side": 1,
+      "message": "The presubmit message below indicate that system_server need permission to sysfs  \"\n07-15 17:36:01.705  1593  1593 I auditd  : type\u003d1400 audit(0.0:5): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon3\" dev\u003d\"sysfs\" ino\u003d59053 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n....\n\"\n\nsystem/sepolicy/public/system_server.te  may be a place.",
+      "parentUuid": "7f01d25f_5616d823",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
