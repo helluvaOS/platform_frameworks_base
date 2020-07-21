@@ -93,6 +93,30 @@
       "revId": "fe68546479fcc0d2d717dfe1700baed3e97e6265",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a706523d_10b99b06",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-07-21T15:50:43Z",
+      "side": 1,
+      "message": "yup, I\u0027m kind of abusing the \"multi-dist\" support Jingwen added, because I want to inherit props for the \"dist\" property through the defaults :)",
+      "parentUuid": "c7e27414_f00950c6",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 334,
+        "endChar": 6
+      },
+      "revId": "fe68546479fcc0d2d717dfe1700baed3e97e6265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
