@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63cd68b9_aeaab208",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-07-21T15:37:39Z",
+      "side": 1,
+      "message": "I think we can delete this, and if something depends on it we can migrate them to apistubs/public/system/android.jar instead. Currently this is creating both of those jars",
+      "parentUuid": "aa24a61e_9c11a2d8",
+      "range": {
+        "startLine": 329,
+        "startChar": 15,
+        "endLine": 329,
+        "endChar": 21
+      },
+      "revId": "fe68546479fcc0d2d717dfe1700baed3e97e6265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e4631f9_81f3bc58",
         "filename": "StubLibraries.bp",
         "patchSetId": 2
