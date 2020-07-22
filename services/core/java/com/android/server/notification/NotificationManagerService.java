@@ -443,6 +443,7 @@ public class NotificationManagerService extends SystemService {
     private static final String LOCKSCREEN_ALLOW_SECURE_NOTIFICATIONS_TAG =
             "allow-secure-notifications-on-lockscreen";
     private static final String LOCKSCREEN_ALLOW_SECURE_NOTIFICATIONS_VALUE = "value";
+    private static final int DELAY_TO_SORT = 10;
 
     private RankingHelper mRankingHelper;
     private PreferencesHelper mPreferencesHelper;
@@ -6615,7 +6616,7 @@ public class NotificationManagerService extends SystemService {
             removeMessages(MESSAGE_RANKING_SORT);
             Message msg = Message.obtain();
             msg.what = MESSAGE_RANKING_SORT;
-            sendMessage(msg);
+            sendMessageDelayed(msg, DELAY_TO_SORT);
         }
 
         public void requestReconsideration(RankingReconsideration recon) {
