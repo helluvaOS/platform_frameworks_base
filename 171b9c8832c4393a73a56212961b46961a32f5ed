@@ -106,6 +106,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5996f17_f5d18cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-23T06:45:52Z",
+      "side": 1,
+      "message": "Hi Henry,\nI met selinux neverallow compile error after add below rules.\n+allow system_server sysfs:dir { read };\n+allow system_server sysfs:file { read };\nError log:\nlibsepol.report_failure: neverallow on line 97 of system/sepolicy/private/coredomain.te (or line 36470 of policy.conf) violated by allow system_server sysfs:\nfile { read };\nlibsepol.check_assertions: 1 neverallow failures occurred\n\nAt line 97 of system/sepolicy/private/coredomain.te:\n  # /sys\n  neverallow {\n    coredomain\n    -init\n    -ueventd\n    -vold\n  } sysfs:file no_rw_file_perms;\n\nPer my understanding, we should not allow system_server to touch sysfs type file. Instead, we should apply \"sysfs_extcon\" label to extcon device, then let system_server to access \"sysfs_extcon\" files.\nActually, we already did this by below selinux rules in our code:\n+genfscon sysfs /devices/platform/sound-wm8960/extcon              u:object_r:sysfs_extcon:s0\n+genfscon sysfs /devices/platform/bus@56260000/56268000.hdmi/extcon      u:object_r:sysfs_extcon:s0\n+allow system_server sysfs_extcon:file { getattr open read };\n\nNow the problem is that, I need a specific /sys/devices path(like /devices/platform/bus@56260000/56268000.hdmi/extcon) to mark crosshatch extcon device as \"sysfs_extcon\", but I don\u0027t know this info.\nPlease correct me if I understand wrong. Thanks.\nAnd below are my extcon device selinux context:\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0  0 2020-07-22 18:23 /sys/class/extcon/\n130|console:/sys/class/extcon/extcon1 # ls -lZ\ntotal 0\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0     0 2020-07-22 18:23 cable.0\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0     0 2020-07-22 18:23 cable.1\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:24 consumers\nlrwxrwxrwx 1 root root u:object_r:sysfs:s0            0 2020-07-22 18:23 device -\u003e ../../../sound-wm8960\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:24 name\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0     0 2020-07-22 18:23 power\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:23 state\nlrwxrwxrwx 1 root root u:object_r:sysfs:s0            0 2020-07-22 18:24 subsystem -\u003e ../../../../../class/extcon\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:24 suppliers\n-rw-r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:23 uevent",
+      "parentUuid": "9f08f2b4_6b4f217d",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
