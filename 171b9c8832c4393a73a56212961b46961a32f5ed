@@ -124,6 +124,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2798694e_d493a0fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-24T00:49:57Z",
+      "side": 1,
+      "message": "\"genfscon sysfs /class/extcon                      u:object_r:sysfs_extcon:s0\" is in sepolicy/private/genfs_contexts\n\nI added se policy in https://android-review.googlesource.com/c/platform/frameworks/base/+/1123579\n\nStill report error below.\nLikely \"read sys/class/extcon\" is fine. ( we did it before this CL),\nhowever, meet issue when read subdir extcon#\n\n07-22 04:43:33.493  1623  1623 I auditd  : type\u003d1400 audit(0.0:4): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon4\" dev\u003d\"sysfs\" ino\u003d76034 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n07-22 04:43:33.497  1623  1623 I auditd  : type\u003d1400 audit(0.0:5): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon2\" dev\u003d\"sysfs\" ino\u003d59270 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n07-22 04:43:33.497  1623  1623 I auditd  : type\u003d1400 audit(0.0:6): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon0\" dev\u003d\"sysfs\" ino\u003d52337 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n07-22 04:43:33.497  1623  1623 I",
+      "parentUuid": "c5996f17_f5d18cb4",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
