@@ -178,6 +178,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5742fd1_ece457ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-24T01:22:51Z",
+      "side": 1,
+      "message": "We added below selinux rules in our code(listing all subdirs..):\n+genfscon sysfs /devices/platform/sound-wm8960/extcon              u:object_r:sysfs_extcon:s0\n+genfscon sysfs /devices/platform/bus@56260000/56268000.hdmi/extcon      u:object_r:sysfs_extcon:s0\n+allow system_server sysfs_extcon:file { getattr open read };",
+      "parentUuid": "a3119259_e88a55d0",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
