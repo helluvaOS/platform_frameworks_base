@@ -142,6 +142,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f79c0f3_2e7d9e73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2020-07-24T01:14:05Z",
+      "side": 1,
+      "message": "Yes, the selinux label of subdir(sys/class/extcon/extcon0) is still \"sysfs\", not \"sysfs_extcon\".",
+      "parentUuid": "2798694e_d493a0fc",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
