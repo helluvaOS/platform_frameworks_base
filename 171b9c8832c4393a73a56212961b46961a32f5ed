@@ -196,6 +196,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8806a661_7d4bf385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-24T16:03:34Z",
+      "side": 1,
+      "message": "Your log show that extcon0/1/.. and cable.0/1.  (subdirs),\nhowever, your modification doesn\u0027t include all these subdirs.\nHow do you handle these subdirs ?",
+      "parentUuid": "e5742fd1_ece457ff",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
