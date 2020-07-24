@@ -160,6 +160,24 @@
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3119259_e88a55d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2020-07-24T01:20:13Z",
+      "side": 1,
+      "message": "then how do you handle it in your platform ?\nlisting all subdirs sounds not good to me.",
+      "parentUuid": "7f79c0f3_2e7d9e73",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
