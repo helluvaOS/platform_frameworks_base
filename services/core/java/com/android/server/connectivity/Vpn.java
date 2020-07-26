@@ -48,6 +48,7 @@ import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.pm.ResolveInfo;
 import android.content.pm.UserInfo;
 import android.net.ConnectivityManager;
+import android.net.DnsResolver;
 import android.net.INetworkManagementEventObserver;
 import android.net.Ikev2VpnProfile;
 import android.net.IpPrefix;
@@ -79,6 +80,7 @@ import android.net.ipsec.ike.IkeSessionParams;
 import android.os.Binder;
 import android.os.Build.VERSION_CODES;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.FileUtils;
 import android.os.IBinder;
 import android.os.INetworkManagementService;
@@ -136,6 +138,8 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -329,14 +333,48 @@ public class Vpn {
             // Nothing to do here, this is used by the test to check state.
         }
 
-        // TODO : implement and use this.
         public InetAddress resolve(final String endPoint) throws UnknownHostException {
             try {
                 return InetAddress.parseNumericAddress(endPoint);
             } catch (IllegalArgumentException e) {
-                Log.e(TAG, "Endpoint is not numeric");
+                Log.e(TAG, "Endpoint is not numeric, resolving");
             }
-            throw new UnknownHostException(endPoint);
+
+            final CancellationSignal cancellationSignal = new CancellationSignal();
+            try {
+                final DnsResolver resolver = DnsResolver.getInstance();
+                final CompletableFuture<InetAddress> result = new CompletableFuture();
+                final DnsResolver.Callback<List<InetAddress>> cb =
+                        new DnsResolver.Callback<List<InetAddress>>() {
+                            @Override
+                            public void onAnswer(@NonNull final List<InetAddress> answer,
+                                    final int rcode) {
+                                if (answer.size() > 0) {
+                                    result.complete(answer.get(0));
+                                } else {
+                                    result.completeExceptionally(new UnknownHostException());
+                                }
+                            }
+
+                            @Override
+                            public void onError(@Nullable final DnsResolver.DnsException error) {
+                                // Unfortunately UnknownHostException doesn't accept a cause, so
+                                // print a message here instead
+                                Log.e(TAG, "Async dns resolver error", error);
+                                result.completeExceptionally(new UnknownHostException());
+                            }
+                        };
+                resolver.query(null /* network, null for default */, endPoint,
+                        DnsResolver.FLAG_EMPTY, r -> r.run(), cancellationSignal, cb);
+                return result.get();
+            } catch (final ExecutionException e) {
+                Log.e(TAG, "Exception resolving endpoint : " + endPoint + ". "
+                        + "Throw route won't be installed.", e);
+            } catch (final InterruptedException e) {
+                Log.e(TAG, "Legacy VPN was interrupted while resolving the endpoint", e);
+                cancellationSignal.cancel();
+            }
+            return null;
         }
     }
 
@@ -2749,6 +2787,24 @@ public class Vpn {
         private void bringup() {
             // Catch all exceptions so we can clean up a few things.
             try {
+                final InetAddress endpointAddress = mDeps.resolve(mProfile.server);
+                if (null == endpointAddress) {
+                    // No end point (address can't be resolved, or the thread was interrupted)
+                    // Nothing can be done in any case, so bail.
+                    agentDisconnect();
+                    return;
+                }
+
+                final String endpointAddressString = endpointAddress.getHostAddress();
+                // Big hack : dynamically replace the address of the server in the arguments
+                // with the resolved address.
+                // mArguments[0] is racoon. It contains the server argument in position 1, see
+                // startLegacyVpnPrivileged.
+                mArguments[0][1] = endpointAddressString;
+                // mArguments[1] is mtpd. It contains the server argument in position 2, see
+                // startLegacyVpnPrivileged.
+                mArguments[1][2] = endpointAddressString;
+
                 // Initialize the timer.
                 mBringupStartTime = SystemClock.elapsedRealtime();
 
@@ -2847,19 +2903,16 @@ public class Vpn {
                 }
 
                 // Add a throw route for the VPN server endpoint, if one was specified.
-                String endpoint = parameters[5].isEmpty() ? mProfile.server : parameters[5];
-                if (!endpoint.isEmpty()) {
-                    try {
-                        InetAddress addr = InetAddress.parseNumericAddress(endpoint);
-                        if (addr instanceof Inet4Address) {
-                            mConfig.routes.add(new RouteInfo(new IpPrefix(addr, 32), RTN_THROW));
-                        } else if (addr instanceof Inet6Address) {
-                            mConfig.routes.add(new RouteInfo(new IpPrefix(addr, 128), RTN_THROW));
-                        } else {
-                            Log.e(TAG, "Unknown IP address family for VPN endpoint: " + endpoint);
-                        }
-                    } catch (IllegalArgumentException e) {
-                        Log.e(TAG, "Exception constructing throw route to " + endpoint + ": " + e);
+                if (endpointAddress != null) {
+                    if (endpointAddress instanceof Inet4Address) {
+                        mConfig.routes.add(new RouteInfo(
+                                new IpPrefix(endpointAddress, 32), RTN_THROW));
+                    } else if (endpointAddress instanceof Inet6Address) {
+                        mConfig.routes.add(new RouteInfo(
+                                new IpPrefix(endpointAddress, 128), RTN_THROW));
+                    } else {
+                        Log.e(TAG, "Unknown IP address family for VPN endpoint: "
+                                + endpointAddress);
                     }
                 }
 
