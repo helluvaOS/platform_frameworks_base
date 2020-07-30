@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "789f7e65_8b18ebcf",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6149f00_f5ee7e24",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "516d12a8_72b9e85a",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -62,6 +86,30 @@
       "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e151e203_9a5d6a2e",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "516d12a8_72b9e85a",
+      "range": {
+        "startLine": 166,
+        "startChar": 19,
+        "endLine": 166,
+        "endChar": 23
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "0318cfef_1dd209d5",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "This logic has updated in RFPM05.",
+      "parentUuid": "77fc57e3_4786f3e1",
+      "range": {
+        "startLine": 172,
+        "startChar": 23,
+        "endLine": 172,
+        "endChar": 41
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92799eea_9d3da00c",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -108,6 +180,30 @@
       "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f39bdcc_86eac07a",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "This logic has updated in RFPM05.",
+      "parentUuid": "92799eea_9d3da00c",
+      "range": {
+        "startLine": 173,
+        "startChar": 15,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "5cd7d116_c739fa65",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59207881_4b93bb35",
+      "range": {
+        "startLine": 219,
+        "startChar": 12,
+        "endLine": 219,
+        "endChar": 19
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66f7b926_ffb954da",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -180,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "435125f3_99bcae3d",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Update accordingly.",
+      "parentUuid": "66f7b926_ffb954da",
+      "range": {
+        "startLine": 221,
+        "startChar": 15,
+        "endLine": 221,
+        "endChar": 19
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b90fb8c3_5c34cae4",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -191,6 +335,30 @@
       "writtenOn": "2020-07-23T03:31:30Z",
       "side": 1,
       "message": "As I explained in l.496, I think this code would be a lot easier to understand with :\n\n  final int permissions \u003d getNetdPermissionsMask(uid);\n  mUidsNetdPerms.put(uid, new UidNetdPermissionInfo(permissions, legacyPackage));\n\n...because you don\u0027t have to understand the bizarre behavior of getUidNetdPermissions.\n\nAnother large advantage of doing this is that you can now have the map be a local in this function and only assign to the member at the end. This will avoid having periods of time where the member has half-constructed state, which is always a good idea to avoid future mistakes.",
+      "range": {
+        "startLine": 224,
+        "startChar": 54,
+        "endLine": 224,
+        "endChar": 75
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31233565_b717f383",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Update accordingly.",
+      "parentUuid": "b90fb8c3_5c34cae4",
       "range": {
         "startLine": 224,
         "startChar": 54,
@@ -226,6 +394,30 @@
     },
     {
       "key": {
+        "uuid": "e5b1e2dc_09239a50",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "This has been removed since RFPM03.",
+      "parentUuid": "3ff7c170_af1f1e13",
+      "range": {
+        "startLine": 269,
+        "startChar": 12,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa626237_34974838",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -249,6 +441,30 @@
     },
     {
       "key": {
+        "uuid": "f21d0c8f_3a4a723f",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Update accordingly.",
+      "parentUuid": "aa626237_34974838",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 78
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4087545b_98859284",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -260,6 +476,30 @@
       "writtenOn": "2020-07-23T03:31:30Z",
       "side": 1,
       "message": "This looks exactly like sendPackagePermissionsToNetd, and it also sends package permissions to netd (making \"update\" a confusing name). It looks like the code inside this function should just migrate into sendPackagePermissionsToNetd.\n\nDo you have plans to do this in a followup ?\n(this change is complicated enough, I don\u0027t think you should do it in this change, but maybe add a TODO)",
+      "range": {
+        "startLine": 318,
+        "startChar": 17,
+        "endLine": 318,
+        "endChar": 23
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf43a317_b752fcab",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "I plane to have a followup commit to merge them. Add a TODO here.",
+      "parentUuid": "4087545b_98859284",
       "range": {
         "startLine": 318,
         "startChar": 17,
@@ -318,6 +558,30 @@
     },
     {
       "key": {
+        "uuid": "05853876_904f4e41",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df431745_13e350d3",
+      "range": {
+        "startLine": 394,
+        "startChar": 50,
+        "endLine": 394,
+        "endChar": 71
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fe309ab_3ff7fbad",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -338,6 +602,30 @@
       "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "248095a9_34f1ee26",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Oops, it\u0027s redundant.",
+      "parentUuid": "5fe309ab_3ff7fbad",
+      "range": {
+        "startLine": 402,
+        "startChar": 8,
+        "endLine": 402,
+        "endChar": 36
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -364,6 +652,30 @@
     },
     {
       "key": {
+        "uuid": "71219b9b_a46dfec4",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e833077_efd99414",
+      "range": {
+        "startLine": 405,
+        "startChar": 42,
+        "endLine": 405,
+        "endChar": 47
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e111c3f4_3b822b72",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -387,6 +699,30 @@
     },
     {
       "key": {
+        "uuid": "84b0a531_044f3dbd",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e111c3f4_3b822b72",
+      "range": {
+        "startLine": 430,
+        "startChar": 14,
+        "endLine": 430,
+        "endChar": 19
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e4d1ef2_b899ae48",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -407,6 +743,30 @@
       "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d204913c_4bc07a29",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e4d1ef2_b899ae48",
+      "range": {
+        "startLine": 439,
+        "startChar": 87,
+        "endLine": 439,
+        "endChar": 95
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -456,6 +816,54 @@
     },
     {
       "key": {
+        "uuid": "8dacc95a_852522cc",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1c3776a_21e0c30f",
+      "range": {
+        "startLine": 452,
+        "startChar": 23,
+        "endLine": 452,
+        "endChar": 26
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "45be2e11_aa411b52",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "I remembered that we talked about the carryover package status when package removed. I don\u0027t think we need to look up remaining package to know whether the uid still has carryover package. It\u0027s to expansive. We can just keep the status because the value will re-compute after device rebooted. So the carryover status (maybe wrong) is temporary. Add some comment here.",
+      "parentUuid": "dfc140bf_49bce4ec",
+      "range": {
+        "startLine": 452,
+        "startChar": 32,
+        "endLine": 452,
+        "endChar": 43
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0c4426d_f39a9add",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -467,6 +875,30 @@
       "writtenOn": "2020-07-23T03:31:30Z",
       "side": 1,
       "message": "The old code was only doing this (this is fairly expensive, look at the implementation of sendPackagePermissionsToNetd) if the permissions have changed. Can we also do this ?\n\nAlso, is this a bugfix ? ISTM that the old code was not calling sendPackagePermissionsToNetd, but it is possible that upon removing this package the UID lost PERMISSION_INTERNET. Your new code will update the permissions accordingly, but the old code did not, I think.\nIf this is correct, then you probably want to mention it in the cover comment.",
+      "range": {
+        "startLine": 453,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 51
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94c88dd8_cbf8468b",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Old code was calling sendPackagePermissionsToNetd at l.463. I have update the design that only do the update when permission has changed indeed.",
+      "parentUuid": "e0c4426d_f39a9add",
       "range": {
         "startLine": 453,
         "startChar": 0,
@@ -502,6 +934,30 @@
     },
     {
       "key": {
+        "uuid": "a5570c87_525b8300",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "As I mentioned in above comment, I don\u0027t think we should do that. It\u0027s expansive to look up all packages for checking carryover package every time.",
+      "parentUuid": "2a5cc5a2_3bb1eeec",
+      "range": {
+        "startLine": 470,
+        "startChar": 50,
+        "endLine": 470,
+        "endChar": 71
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d719dd8e_8af29cc0",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -513,6 +969,30 @@
       "writtenOn": "2020-07-23T03:31:30Z",
       "side": 1,
       "message": "I find the contract of this method obscure. I would want you to write comments describing what it does so that you can realize it does something really strange, but then I will ask you to fix it so that it does not do something strange.\n\nIf I were to write a comment about this here is what I would write :\n\n  // This method fetches the latest PermissionInfo for this uid, will compute the permissions\n  // for it and overwrite the previously computed permission but not the previously computed\n  // legacy bit. It will also store the computed permissions into the state.\n\nAs you can see, it\u0027s a really bizarre contract. It would already be bizarre if mUidsNetdPerms was just a cache for performance, because this code is overwriting part of it. But mUidNetdPerms is state that is essential in this class, which means any call of this getter has observable side effects, and that\u0027s very unexpected from a method called \"get...\".\n\nNote that you\u0027re probably already confused yourself about how this works, because in l.224 you\u0027re calling this and overwriting the legacy bit. So the call of this is equivalent to calling getNetdPermissionMask, only more expensive for no reason.\n\nI suggest simply removing this confusing method. Make the use of the map more explicit :\n• Callers that want to read from the map just call mUidsNetPerms.get.\n• Callers that want to update the map call getNetdPermissionMask as needed, and call mUidsNetPerms.put. They *may* call mUidNetPerms.get if they need to know what was computed before.\n• Remove this method.",
+      "range": {
+        "startLine": 496,
+        "startChar": 31,
+        "endLine": 496,
+        "endChar": 43
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b65afffb_629d77fa",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Remove this method and update the design accordingly.",
+      "parentUuid": "d719dd8e_8af29cc0",
       "range": {
         "startLine": 496,
         "startChar": 31,
@@ -548,6 +1028,30 @@
     },
     {
       "key": {
+        "uuid": "e0852864_052ad1b5",
+        "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca4f3ce_9c68dec3",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 5
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81037c2c_592fd678",
         "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
         "patchSetId": 1
@@ -559,6 +1063,30 @@
       "writtenOn": "2020-07-23T03:31:30Z",
       "side": 1,
       "message": "I think you need to be a little clearer in comments, because uidWithPermissions here will overwrite the settings in l.380. What you are doing here relies on the fact that when SYSTEM_PACKAGE1 is added to SYSTEM_UID the system will now return the union of their permissions, and you mimic this by hand by calling this. You should at least have comments to explain it.",
+      "range": {
+        "startLine": 386,
+        "startChar": 8,
+        "endLine": 387,
+        "endChar": 53
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4929dfe2_769cd7ba",
+        "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "uidWithPermissions has seperated to addPermissions and removeAllPermissions. So update the design and add comment accordingly.",
+      "parentUuid": "81037c2c_592fd678",
       "range": {
         "startLine": 386,
         "startChar": 8,
@@ -594,6 +1122,30 @@
     },
     {
       "key": {
+        "uuid": "414a9cde_92985d4f",
+        "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb89abd8_46fa422b",
+      "range": {
+        "startLine": 399,
+        "startChar": 0,
+        "endLine": 399,
+        "endChar": 90
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13991292_f6bd66cb",
         "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
         "patchSetId": 1
@@ -617,6 +1169,30 @@
     },
     {
       "key": {
+        "uuid": "90f65938_49115304",
+        "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13991292_f6bd66cb",
+      "range": {
+        "startLine": 408,
+        "startChar": 8,
+        "endLine": 408,
+        "endChar": 26
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce5c275c_5ac52287",
         "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
         "patchSetId": 1
@@ -637,6 +1213,30 @@
       "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ec2126c_cb8620e3",
+        "filename": "tests/net/java/com/android/server/connectivity/PermissionMonitorTest.kt",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce5c275c_5ac52287",
+      "range": {
+        "startLine": 418,
+        "startChar": 8,
+        "endLine": 418,
+        "endChar": 26
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

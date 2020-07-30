@@ -22,6 +22,30 @@
       "revId": "2d1deab92a5dfc371dd1a4cecc2d31ada2d2bc67",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62ea89fc_51ee3dd7",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-07-30T11:44:53Z",
+      "side": 0,
+      "message": "Yes, I intend to remove this but I\u0027m not aware the problem you mentioned. I shouldn\u0027t remove this.",
+      "parentUuid": "2edbfb2a_c19c0787",
+      "range": {
+        "startLine": 536,
+        "startChar": 22,
+        "endLine": 536,
+        "endChar": 36
+      },
+      "revId": "2d1deab92a5dfc371dd1a4cecc2d31ada2d2bc67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
