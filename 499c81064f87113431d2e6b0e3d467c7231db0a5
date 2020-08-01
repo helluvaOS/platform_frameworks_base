@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4659e6ff_7ea44a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-01T08:05:55Z",
+      "side": 1,
+      "message": "I don\u0027t understand what we gain from this. Besides it would add a public API without the proper documentation.",
+      "revId": "499c81064f87113431d2e6b0e3d467c7231db0a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
