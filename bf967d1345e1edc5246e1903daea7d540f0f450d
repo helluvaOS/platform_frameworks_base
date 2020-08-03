@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "71734516_ff3a4075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-08-03T22:50:59Z",
+      "side": 1,
+      "message": "I think this resolves my concerns about livelocks. lgtm, any nits of mine at this point are stylistic, and in a codepath we\u0027re already trying to delete 😊",
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "38bb89c9_3a43003c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-08-03T22:50:59Z",
+      "side": 1,
+      "message": "Super-tiny-nit, this can probably be a lower level for filtering, since it\u0027s an expected case?",
+      "range": {
+        "startLine": 340,
+        "startChar": 20,
+        "endLine": 340,
+        "endChar": 21
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4765b2e0_cf406a61",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 2
@@ -94,6 +134,30 @@
     },
     {
       "key": {
+        "uuid": "eb7de509_57254c9b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-08-03T22:50:59Z",
+      "side": 1,
+      "message": "(Asking for my own clarification) Does DnsResolver run in a different process? If so, wouldn\u0027t this run on a binder thread of the callback? or perhaps the DnsResolver\u0027s thread in the case of an in-process call?",
+      "parentUuid": "1a83a391_5e8242d8",
+      "range": {
+        "startLine": 368,
+        "startChar": 48,
+        "endLine": 368,
+        "endChar": 60
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "813f1982_1adbcc4c",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 2
@@ -151,6 +215,30 @@
       "writtenOn": "2020-08-03T12:39:14Z",
       "side": 1,
       "message": "I know this code was already there, but... can it really happen here that endpointAddress is null?",
+      "range": {
+        "startLine": 2905,
+        "startChar": 0,
+        "endLine": 2906,
+        "endChar": 46
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6955203_88b08060",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2906,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-08-03T22:50:59Z",
+      "side": 1,
+      "message": "(Additional note; not a response) I think this is impossible to be null here, given that we check for null in l.2791, and the variable is final.",
+      "parentUuid": "9f0ca31a_89dd971e",
       "range": {
         "startLine": 2905,
         "startChar": 0,
