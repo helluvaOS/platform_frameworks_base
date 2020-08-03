@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4765b2e0_cf406a61",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-03T12:39:14Z",
+      "side": 1,
+      "message": "Pass endPoint to the constructor here?",
+      "range": {
+        "startLine": 355,
+        "startChar": 89,
+        "endLine": 355,
+        "endChar": 91
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ade1e5c7_7518a28a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-03T12:39:14Z",
+      "side": 1,
+      "message": "\",\" prints a full stack trace which does not seem necessary here. Maybe you want \"+\" instead?",
+      "range": {
+        "startLine": 363,
+        "startChar": 69,
+        "endLine": 363,
+        "endChar": 70
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae2fc70a_bc3d49ab",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-03T12:39:14Z",
+      "side": 1,
+      "message": "(endPoint)",
+      "range": {
+        "startLine": 364,
+        "startChar": 85,
+        "endLine": 364,
+        "endChar": 87
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a83a391_5e8242d8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-03T12:39:14Z",
+      "side": 1,
+      "message": "FWIW, this means to run the callback on the application\u0027s main thread. Since the only thing this does it to complete a future (which presumably cannot block), this is probably fine.",
+      "range": {
+        "startLine": 368,
+        "startChar": 48,
+        "endLine": 368,
+        "endChar": 60
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "813f1982_1adbcc4c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-03T12:39:14Z",
+      "side": 1,
+      "message": "This message is incorrect: if the code gets here the method will return null and the connection attempt will fail.\n\nNot being able to look up the server hostname is a pretty likely cause for the VPN connection attempt to fail so the error message should be clear. Maybe something like:\n\n\"Cannot resolve VPN server endpoint: \" + e)",
+      "range": {
+        "startLine": 372,
+        "startChar": 27,
+        "endLine": 372,
+        "endChar": 58
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01afbf16_cbb282d8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-03T12:39:14Z",
+      "side": 1,
+      "message": "Instead of a comment, suggest putting in an assertion that \"racoon\".equals(mArguments[0]) (and a similar one for \"mtpd\"). Maybe an assert statement (if assertions are enabled) or a manual check with an AssertionError or IllegalStateException?\n\nAs another safety check: it must always be true that mArguments[0][1] \u003d\u003d mProfile.server and mArguments[0][2] \u003d\u003d mProfile.server, right? You could assert that as well.",
+      "range": {
+        "startLine": 2801,
+        "startChar": 0,
+        "endLine": 2802,
+        "endChar": 44
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f0ca31a_89dd971e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2906,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-03T12:39:14Z",
+      "side": 1,
+      "message": "I know this code was already there, but... can it really happen here that endpointAddress is null?",
+      "range": {
+        "startLine": 2905,
+        "startChar": 0,
+        "endLine": 2906,
+        "endChar": 46
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
