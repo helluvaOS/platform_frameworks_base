@@ -396,6 +396,30 @@
     },
     {
       "key": {
+        "uuid": "058c741a_696faf9d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-06T12:51:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01afbf16_cbb282d8",
+      "range": {
+        "startLine": 2801,
+        "startChar": 0,
+        "endLine": 2802,
+        "endChar": 44
+      },
+      "revId": "bf967d1345e1edc5246e1903daea7d540f0f450d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f0ca31a_89dd971e",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 2
