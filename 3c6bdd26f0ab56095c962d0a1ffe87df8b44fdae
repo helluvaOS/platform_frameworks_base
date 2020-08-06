@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f85ae81e_346c441a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-06T07:50:26Z",
+      "side": 1,
+      "message": "Mostly LGTM except I think this will crash when using a PPTP VPN, because that doesn\u0027t use racoon? See inline.",
+      "revId": "3c6bdd26f0ab56095c962d0a1ffe87df8b44fdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02d8f3d3_310a13e3",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-06T07:50:26Z",
+      "side": 1,
+      "message": "They also don\u0027t all require racoon - for example, PPTP doesn\u0027t require racoon. In that case, I think this will NPE because mArguments[0] is null. So the line below should probably be:\n\n    || (null !\u003d mArguments[0] \u0026\u0026 !mProfile.server.equals(mArguments[0][1]))\n\nThat said, you could rewrite this code as follows if you want:\n\n    private void checkAndFixupArguments(String endpointAddressString) {\n        if (!\"racoon\".equals(mDaemons[0]) || !\"mtpd\".equals(mDaemons[1])) \n            throw new IllegalStateException(\"Unexpected daemons found\");\n        }\n\n        if (mArguments[0] !\u003d null) {\n            if (!mProfile.server.equals(mArguments[0][1])) {\n                throw new IllegalStateException(\"Invalid server argument for racoon\");\n            }\n            mArguments[0][1] \u003d endpointAddressString;\n        }\n\n        if (mArguments[1] !\u003d null) {\n            if (!mProfile.server.equals(mArguments[1][2])) {\n                throw new IllegalStateException(\"Invalid server argument for mtpd\");\n            }\n            mArguments[1][2] \u003d endpointAddressString;\n        }\n    }",
+      "range": {
+        "startLine": 2808,
+        "startChar": 55,
+        "endLine": 2808,
+        "endChar": 98
+      },
+      "revId": "3c6bdd26f0ab56095c962d0a1ffe87df8b44fdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b59502_47203e59",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-06T07:50:26Z",
+      "side": 1,
+      "message": "Nit: any reason to use \"Vpn.this\" instead of just \"this\"?",
+      "range": {
+        "startLine": 2938,
+        "startChar": 52,
+        "endLine": 2938,
+        "endChar": 60
+      },
+      "revId": "3c6bdd26f0ab56095c962d0a1ffe87df8b44fdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
