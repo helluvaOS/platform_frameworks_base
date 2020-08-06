@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "5ba1eada_ae8a2396",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-06T08:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d8f3d3_310a13e3",
+      "range": {
+        "startLine": 2808,
+        "startChar": 55,
+        "endLine": 2808,
+        "endChar": 98
+      },
+      "revId": "3c6bdd26f0ab56095c962d0a1ffe87df8b44fdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1b59502_47203e59",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 3
@@ -62,6 +86,30 @@
       "revId": "3c6bdd26f0ab56095c962d0a1ffe87df8b44fdae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af390a22_cd54263d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-06T08:33:08Z",
+      "side": 1,
+      "message": "Dependencies#checkInterfacePresent calls jniCheck, so it needs an instance of Vpn (\"this\" is of type LegacyVpnRunner).",
+      "parentUuid": "c1b59502_47203e59",
+      "range": {
+        "startLine": 2938,
+        "startChar": 52,
+        "endLine": 2938,
+        "endChar": 60
+      },
+      "revId": "3c6bdd26f0ab56095c962d0a1ffe87df8b44fdae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
