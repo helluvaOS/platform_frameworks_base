@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e191a8df_9f3829a0",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-08-06T09:46:35Z",
+      "side": 1,
+      "message": "Just to make sure: mProfile.server can never be null, right?",
+      "range": {
+        "startLine": 2803,
+        "startChar": 36,
+        "endLine": 2803,
+        "endChar": 37
+      },
+      "revId": "197b4a7168898d4398f7cb1faba4bb20f4a34168",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
