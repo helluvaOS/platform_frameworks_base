@@ -22,6 +22,30 @@
       "revId": "7db29e4e240bd490293bb961b5bab815ccf31c25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac784d6_d79c7394",
+        "filename": "core/java/android/net/DnsResolver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-08-06T10:48:09Z",
+      "side": 1,
+      "message": "Done, but it seems @TestApi cannot gain enough visibility to framwork/libs.\nThus, change to @SystemApi",
+      "parentUuid": "4c3dab14_93899769",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "7db29e4e240bd490293bb961b5bab815ccf31c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
