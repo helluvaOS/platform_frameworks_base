@@ -22,6 +22,30 @@
       "revId": "197b4a7168898d4398f7cb1faba4bb20f4a34168",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37de7fc2_5fc6632d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-06T10:08:55Z",
+      "side": 1,
+      "message": "We don\u0027t have static guarantee of that and server is publicly writable, so \"never\" is a little bit hard to acertain. But it\u0027s fed only from :\n• Its initialization to \"\" in the class\n• Its unparceling code\n• Its decoding from serialized string, which splits a string on \\0 and makes sure the resulting array is big enough if it will ever return non-null\n• Its conversion from IkeV2Profile where it comes from an @NonNull final member, in turn only fed from a builder where the corresponding member is also @NonNull final with checkNonNull in its constructor\n• Some test code (e.g. sl4a or VpnTest)\n\nHere it is also subject to the memory barrier of starting the legacy runner before it\u0027s read. I think it\u0027s safe. I can replace it with Objects.equals if you\u0027d prefer that, but I really think this is safe.",
+      "parentUuid": "e191a8df_9f3829a0",
+      "range": {
+        "startLine": 2803,
+        "startChar": 36,
+        "endLine": 2803,
+        "endChar": 37
+      },
+      "revId": "197b4a7168898d4398f7cb1faba4bb20f4a34168",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
