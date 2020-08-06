@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c3dab14_93899769",
+        "filename": "core/java/android/net/DnsResolver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2020-08-06T08:52:46Z",
+      "side": 1,
+      "message": "I think @TestApi doen\u0027t need to be put in java doc. Move it out might fix the TH failure.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "7db29e4e240bd490293bb961b5bab815ccf31c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
