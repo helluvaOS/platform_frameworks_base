@@ -80,6 +80,8 @@ public final class DataCallResponse implements Parcelable {
     private final int mMtu;
     private final int mMtuV4;
     private final int mMtuV6;
+    private final Qos mDefaultQos;
+    private final List<QosSession> mQosSessions;
 
     /**
      * @param cause Data call fail cause. {@link DataFailCause#NONE} indicates no error.
@@ -154,6 +156,19 @@ public final class DataCallResponse implements Parcelable {
     }
 
     /** @hide */
+    private DataCallResponse(@DataFailureCause int cause, int suggestedRetryTime, int id,
+            @LinkStatus int linkStatus, @ProtocolType int protocolType,
+            @Nullable String interfaceName, @Nullable List<LinkAddress> addresses,
+            @Nullable List<InetAddress> dnsAddresses, @Nullable List<InetAddress> gatewayAddresses,
+            @Nullable List<InetAddress> pcscfAddresses, int mtu, int mtuV4, int mtuV6,
+            @Nullable Qos defaultQos, @Nullable List<QosSession> qosSessions) {
+        this(cause, suggestedRetryTime, id, linkStatus, protocolType, interfaceName,
+                addresses, dnsAddresses, gatewayAddresses, pcscfAddresses, mtu, mtuV4, mtuV6);
+        mDefaultQos = defaultQos;
+        mQosSessions = qosSessions;
+    }
+
+    /** @hide */
     @VisibleForTesting
     public DataCallResponse(Parcel source) {
         mCause = source.readInt();
@@ -173,6 +188,9 @@ public final class DataCallResponse implements Parcelable {
         mMtu = source.readInt();
         mMtuV4 = source.readInt();
         mMtuV6 = source.readInt();
+        mDefaultQos = source.readParcelable(Qos.class.getClassLoader());
+        mQosSessions = new ArrayList<>();
+        source.readList(mQosSessions, QosSession.class.getClassLoader());
     }
 
     /**
