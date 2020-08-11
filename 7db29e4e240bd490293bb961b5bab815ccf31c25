@@ -70,6 +70,30 @@
       "revId": "7db29e4e240bd490293bb961b5bab815ccf31c25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de7543f0_83f2acee",
+        "filename": "core/java/android/net/DnsResolver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-08-11T03:46:33Z",
+      "side": 1,
+      "message": "Yes, if no @hide it will also be public API, right?",
+      "parentUuid": "e77f3eef_d0bbbb45",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "7db29e4e240bd490293bb961b5bab815ccf31c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
