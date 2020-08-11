@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "050b573b_961ea1ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "Much easier to understand – we\u0027re getting there.",
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6379e4d_df8d3bf0",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "package",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 163,
+        "endChar": 37
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54e6108a_bfff43df",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "s/ or not//",
+      "range": {
+        "startLine": 163,
+        "startChar": 52,
+        "endLine": 163,
+        "endChar": 59
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c3b544d_45299c3f",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "true",
+      "range": {
+        "startLine": 175,
+        "startChar": 19,
+        "endLine": 175,
+        "endChar": 23
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11a649fc_36d62725",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "s/is same UidNetdPermissionInfo object with/has the/",
+      "range": {
+        "startLine": 175,
+        "startChar": 40,
+        "endLine": 175,
+        "endChar": 81
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2d4af0b_de72a47f",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 311,
+        "startChar": 96,
+        "endLine": 311,
+        "endChar": 99
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e67d48fc_a1037fa8",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "final on these two lists while you\u0027re here",
+      "range": {
+        "startLine": 315,
+        "startChar": 8,
+        "endLine": 315,
+        "endChar": 12
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ebec8b7_d7e09031",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "What you have is fine, but it\u0027s a little bit more idiomatic to simply have isCarryoverPackage take @NonNull and say\n\n  carryoverPackage \u003d pkgInfo !\u003d null ? isCarryoverPackage(pkgInfo) : false;",
+      "range": {
+        "startLine": 411,
+        "startChar": 35,
+        "endLine": 411,
+        "endChar": 83
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c99fddf5_98e6f547",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "But it does. If you look at the implementation of update(), it will only remove if you send a useful permission (it would not work if you used PERMISSION_NONE or PERMISSION_UNINSTALLED).\n\nI think you should actually pass PERMISSION_NETWORK|PERMISSION_SYSTEM here, to match the semantic that there are two different lists.",
+      "range": {
+        "startLine": 458,
+        "startChar": 15,
+        "endLine": 459,
+        "endChar": 56
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53624efa_11773a9e",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "The question is not whether the removed package was carryover, the question is whether there are any carryover packages left in this UID. And this is something that we can know. Maybe you want to file a bug and have a followup to address this.",
+      "range": {
+        "startLine": 467,
+        "startChar": 20,
+        "endLine": 467,
+        "endChar": 85
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51f013f3_4ea12d37",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "This is expensive for no good reason. If the UID is in the map, it will still create an object to throw it away. If not, the answers are already known. How about :\n\n  final permInfo \u003d mUidsPermInfo.get(uid);\n  if (null \u003d\u003d permInfo) return false;\n  return permInfo.hasNetdPermissions...",
+      "range": {
+        "startLine": 596,
+        "startChar": 43,
+        "endLine": 596,
+        "endChar": 70
+      },
+      "revId": "2549c71c649a14d6eb4887475d3b6e5a72da3a0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

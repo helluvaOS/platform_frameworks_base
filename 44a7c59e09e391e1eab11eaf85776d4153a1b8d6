@@ -371,6 +371,30 @@
     },
     {
       "key": {
+        "uuid": "4099fc53_d8f3f45f",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "Not completely – you did not write the temporary state in a local and assign at the end, you\u0027re still using the member live.",
+      "parentUuid": "31233565_b717f383",
+      "range": {
+        "startLine": 224,
+        "startChar": 54,
+        "endLine": 224,
+        "endChar": 75
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ff7c170_af1f1e13",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -864,6 +888,30 @@
     },
     {
       "key": {
+        "uuid": "9480519f_7d67cb7d",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "Is it really all that expensive though ? Packages are not added or removed often. Most users only install and remove apps a few dozen times over the many months of the lifetime of a device.",
+      "parentUuid": "45be2e11_aa411b52",
+      "range": {
+        "startLine": 452,
+        "startChar": 32,
+        "endLine": 452,
+        "endChar": 43
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e0c4426d_f39a9add",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -1002,6 +1050,30 @@
       "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e939c268_25f28208",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-08-11T07:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b65afffb_629d77fa",
+      "range": {
+        "startLine": 496,
+        "startChar": 31,
+        "endLine": 496,
+        "endChar": 43
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
