@@ -1783,11 +1783,10 @@ public class LockSettingsService extends ILockSettings.Stub {
         }
         try {
             // Clear all the users credentials could have been installed in for this user.
-            for (int profileId : mUserManager.getProfileIdsWithDisabled(userId)) {
-                for (int uid : SYSTEM_CREDENTIAL_UIDS) {
-                    mKeyStore.clearUid(UserHandle.getUid(profileId, uid));
-                }
+            for (int uid : SYSTEM_CREDENTIAL_UIDS) {
+                mKeyStore.clearUid(UserHandle.getUid(userId, uid));
             }
+
         } finally {
             if (managedUserId != -1 && managedUserDecryptedPassword != null) {
                 if (DEBUG) Slog.v(TAG, "Restore tied profile lock");
