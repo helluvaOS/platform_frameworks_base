@@ -395,6 +395,30 @@
     },
     {
       "key": {
+        "uuid": "a890eb6b_eef06f3c",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-08-17T07:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4099fc53_d8f3f45f",
+      "range": {
+        "startLine": 224,
+        "startChar": 54,
+        "endLine": 224,
+        "endChar": 75
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ff7c170_af1f1e13",
         "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
         "patchSetId": 1
@@ -900,6 +924,30 @@
       "side": 1,
       "message": "Is it really all that expensive though ? Packages are not added or removed often. Most users only install and remove apps a few dozen times over the many months of the lifetime of a device.",
       "parentUuid": "45be2e11_aa411b52",
+      "range": {
+        "startLine": 452,
+        "startChar": 32,
+        "endLine": 452,
+        "endChar": 43
+      },
+      "revId": "44a7c59e09e391e1eab11eaf85776d4153a1b8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f741bf3b_71eb5c46",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-08-17T07:45:27Z",
+      "side": 1,
+      "message": "I think you are right, just add the todo comment and will have followup commit to address it.",
+      "parentUuid": "9480519f_7d67cb7d",
       "range": {
         "startLine": 452,
         "startChar": 32,
