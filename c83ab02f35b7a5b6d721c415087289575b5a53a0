@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36c5adf8_64e4b7d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "just an initial review w/o checking too much logic.",
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7c2cbdb_38f50747",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit: mUidsPermInfos",
+      "range": {
+        "startLine": 97,
+        "startChar": 53,
+        "endLine": 97,
+        "endChar": 66
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d7f19cc_692af58b",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit: Maybe not for this commit. It will be clearer to me with:\n\"Default permission is PERMISSION_NONE. PERMISSION_UNINSTALLED will be set if all packages are removed from the uid.\"\n\nthe \"and\" confuses me that default permission include both of them.",
+      "range": {
+        "startLine": 133,
+        "startChar": 33,
+        "endLine": 134,
+        "endChar": 60
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82aa157_0a47491d",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit: +s.",
+      "range": {
+        "startLine": 158,
+        "startChar": 56,
+        "endLine": 158,
+        "endChar": 57
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e8fb3bc_677b9e63",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit: Not for this commit. I think name it with \"isAllPackagesUninstalled\" will match better to the class description because this will be true if all packages are removed. Maybe also update the doc of this method.",
+      "range": {
+        "startLine": 164,
+        "startChar": 23,
+        "endLine": 164,
+        "endChar": 43
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "609fc03d_27dc837b",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "you should also override hashCode()",
+      "range": {
+        "startLine": 178,
+        "startChar": 23,
+        "endLine": 178,
+        "endChar": 29
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e517cd0_5d4cd7c8",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "@Override",
+      "range": {
+        "startLine": 178,
+        "startChar": 8,
+        "endLine": 178,
+        "endChar": 14
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e944f705_448850ce",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit: will \"hasCarryoverPackage\" be clearer?",
+      "range": {
+        "startLine": 224,
+        "startChar": 26,
+        "endLine": 224,
+        "endChar": 42
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "621f8c46_9bb3cf94",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Optional: It looks simpler to me to have\nfinal boolean carryoverPackage \u003d isCarryoverPackage(app.applicationInfo);\n\nor \nfinal boolean carryoverPackage \u003d isCarryoverPackage(app);\n\nto do the null check inside isCarryoverPackage()",
+      "range": {
+        "startLine": 224,
+        "startChar": 12,
+        "endLine": 225,
+        "endChar": 70
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d3f9705_30887749",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "carried over?",
+      "range": {
+        "startLine": 227,
+        "startChar": 77,
+        "endLine": 227,
+        "endChar": 86
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d232e550_e5b9b021",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit/Opional?: you could just keep it as base patch to use getNetdPermissionMask(uid) since you do not use it in other place. You do not need the variable.",
+      "range": {
+        "startLine": 234,
+        "startChar": 46,
+        "endLine": 234,
+        "endChar": 57
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78ed912d_0662c804",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Permission is a bitmask. You should just do permInfo.hasNetdPermissions(PERMISSION_NETWORK|PERMISSION_SYSTEM).",
+      "range": {
+        "startLine": 299,
+        "startChar": 14,
+        "endLine": 300,
+        "endChar": 65
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2edba0_79351b41",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "similar nit: @NonNull",
+      "range": {
+        "startLine": 315,
+        "startChar": 24,
+        "endLine": 315,
+        "endChar": 25
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd5869c3_98ee2176",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit: @NonNull if you do not handle null uidsPermInfo specifically. Otherwise, it may get npe in l.319.",
+      "range": {
+        "startLine": 315,
+        "startChar": 44,
+        "endLine": 315,
+        "endChar": 45
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af5ed0f8_d60e8aff",
+        "filename": "services/core/java/com/android/server/connectivity/PermissionMonitor.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-08-18T07:10:13Z",
+      "side": 1,
+      "message": "Nit: maybe fast return with\n\nif (newPermInfo.equals(permInfo)) return;\n\nmUidsPermInfo.put(uid, newPermInfo);\n\nfinal SparseArray\u003cUidNetdPermissionInfo\u003e uidsPermInfo \u003d new SparseArray\u003c\u003e();\nuidsPermInfo.put(uid, newPermInfo);\nupdate(mUsers, uidsPermInfo, true);\nsendPackagePermissionsToNetd(uidsPermInfo);",
+      "range": {
+        "startLine": 391,
+        "startChar": 8,
+        "endLine": 398,
+        "endChar": 9
+      },
+      "revId": "c83ab02f35b7a5b6d721c415087289575b5a53a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
