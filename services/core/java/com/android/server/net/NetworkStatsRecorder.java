@@ -72,6 +72,9 @@ public class NetworkStatsRecorder {
     /** Dump before deleting in {@link #recoverFromWtf()}. */
     private static final boolean DUMP_BEFORE_DELETE = true;
 
+    public static final int COMPLETE_HISTORY = 1;
+    public static final int SINCE_BOOT = 2;
+
     private final FileRotator mRotator;
     private final NonMonotonicObserver<String> mObserver;
     private final DropBoxManager mDropBox;
@@ -469,12 +472,24 @@ public class NetworkStatsRecorder {
         }
     }
 
-    public void writeToProtoLocked(ProtoOutputStream proto, long tag) {
+    /**
+     * Write to a protocol buffer output stream.
+     */
+    public void writeToProtoLocked(ProtoOutputStream proto, long tag, int historyType) {
         final long start = proto.start(tag);
         if (mPending != null) {
             proto.write(NetworkStatsRecorderProto.PENDING_TOTAL_BYTES, mPending.getTotalBytes());
         }
-        getOrLoadCompleteLocked().writeToProto(proto, NetworkStatsRecorderProto.COMPLETE_HISTORY);
+
+        switch (historyType) {
+            case COMPLETE_HISTORY:
+                getOrLoadCompleteLocked().writeToProto(proto,
+                        NetworkStatsRecorderProto.COMPLETE_HISTORY);
+                break;
+            case SINCE_BOOT:
+                mSinceBoot.writeToProto(proto, NetworkStatsRecorderProto.SINCE_BOOT);
+        }
+
         proto.end(start);
     }
 
