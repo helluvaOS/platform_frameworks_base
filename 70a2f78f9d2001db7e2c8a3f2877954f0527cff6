@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b860c755_7314dbb3",
+        "filename": "core/java/android/service/autofill/AutofillService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1381966
+      },
+      "writtenOn": "2020-08-19T01:30:43Z",
+      "side": 1,
+      "message": "I think the whitelist is a verb here, but allowlist is a noun. Could you try to find the verb which can replace whitelist verb here? Or try to use the sentence like below.\n\n\"The autofill service could also add well-known browser into a allowlist...\"",
+      "range": {
+        "startLine": 365,
+        "startChar": 51,
+        "endLine": 365,
+        "endChar": 60
+      },
+      "revId": "70a2f78f9d2001db7e2c8a3f2877954f0527cff6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
