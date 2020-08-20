@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "614d60b4_d5b3e2eb",
+        "filename": "core/java/android/service/autofill/AutofillService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1381966
+      },
+      "writtenOn": "2020-08-20T03:54:05Z",
+      "side": 1,
+      "message": "ditto. allowlist is not a verb. Please think how to change it, thanks. :)",
+      "range": {
+        "startLine": 509,
+        "startChar": 73,
+        "endLine": 509,
+        "endChar": 86
+      },
+      "revId": "3f72d759febdff1cdef76cd4d6ce5377c1e5340b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
