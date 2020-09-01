@@ -94,6 +94,30 @@
       "revId": "7db29e4e240bd490293bb961b5bab815ccf31c25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a57e248b_cc98eb7c",
+        "filename": "core/java/android/net/DnsResolver.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2020-09-01T17:14:51Z",
+      "side": 1,
+      "message": "Ok, I think it\u0027s because frameworks/libs/net is compiled against system_current.\nIn this case, I\u0027m not sure would it be better to make it as @TestApi as well even the visibility is not enough. Maybe Jean has more ideas.",
+      "parentUuid": "de7543f0_83f2acee",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "7db29e4e240bd490293bb961b5bab815ccf31c25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
