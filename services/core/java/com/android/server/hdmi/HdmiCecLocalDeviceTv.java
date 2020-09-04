@@ -614,6 +614,12 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
             // which sends <Give Physical Address> to the source for newly detected
             // device.
             if (action.isActionOf(activeSource)) {
+                // If the NewDeviceAction is queued, and TV receives <Report Physical Address>
+                // from the same device again, we should start NewDeviceAction directly
+                if (!action.started()) {
+                    HdmiLogger.debug("Start pending NewDeviceAction");
+                    action.start();
+                }
                 return;
             }
         }
