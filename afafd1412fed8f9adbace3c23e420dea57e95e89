@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af76f10e_50366539",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-09-08T02:59:27Z",
+      "side": 1,
+      "message": "please remove mtk tag.\nAlso applies to other places.",
+      "range": {
+        "startLine": 409,
+        "startChar": 6,
+        "endLine": 409,
+        "endChar": 8
+      },
+      "revId": "afafd1412fed8f9adbace3c23e420dea57e95e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91bfc194_e9fd57a1",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-09-08T02:59:27Z",
+      "side": 1,
+      "message": "1. Similar to mSubscriptionPlans or mSubIdToSubscriberId, is this thread safe?\n\n2. For HashMap that uses int as key, suggest use SparseArray for performance consideration.",
+      "range": {
+        "startLine": 410,
+        "startChar": 12,
+        "endLine": 410,
+        "endChar": 19
+      },
+      "revId": "afafd1412fed8f9adbace3c23e420dea57e95e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d0e6bee_cba1b22c",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-09-08T02:59:27Z",
+      "side": 1,
+      "message": "A control flow expected to continue as usual when cache miss.\nIf so, a binder call to phone should be called if cache miss.\nIf not, maybe rename to something else, e.g. mSubIdToCarrierConfig?",
+      "range": {
+        "startLine": 410,
+        "startChar": 48,
+        "endLine": 410,
+        "endChar": 67
+      },
+      "revId": "afafd1412fed8f9adbace3c23e420dea57e95e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dd4684e_3193d055",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-09-08T02:59:27Z",
+      "side": 1,
+      "message": "I would expect similar design to updateSubscriptions().\nMaybe create it\u0027s own function or refactor updateSubscriptions ?",
+      "range": {
+        "startLine": 1667,
+        "startChar": 11,
+        "endLine": 1668,
+        "endChar": 51
+      },
+      "revId": "afafd1412fed8f9adbace3c23e420dea57e95e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
