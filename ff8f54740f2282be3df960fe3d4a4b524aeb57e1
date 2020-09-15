@@ -16,6 +16,24 @@
       "revId": "ff8f54740f2282be3df960fe3d4a4b524aeb57e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e061dba_50047d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2020-09-15T07:59:06Z",
+      "side": 1,
+      "message": "\u003e Why are there two different ways to open an app on TV?\n\nIt depends on whether the installed app uses a  \"android.intent.category.LEANBACK_LAUNCHER\" intent filter for their launcher activity or not.  In the case it doesn\u0027t, it falls back to the one that uses a \"android.intent.category.LAUNCHER\".",
+      "parentUuid": "321885ed_d422a3cb",
+      "revId": "ff8f54740f2282be3df960fe3d4a4b524aeb57e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
