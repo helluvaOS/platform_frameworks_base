@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321885ed_d422a3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1084818
+      },
+      "writtenOn": "2020-09-15T01:39:32Z",
+      "side": 1,
+      "message": "Why are there two different ways to open an app on TV?",
+      "revId": "ff8f54740f2282be3df960fe3d4a4b524aeb57e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
