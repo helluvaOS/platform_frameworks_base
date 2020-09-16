@@ -827,8 +827,9 @@ public final class LoadedApk {
         final String librarySearchPath = TextUtils.join(File.pathSeparator, libPaths);
 
         if (mActivityThread != null) {
-            final String gpuDebugApp = mActivityThread.getStringCoreSetting(
-                    Settings.Global.GPU_DEBUG_APP, "");
+            Bundle coreSettings = mActivityThread.getCoreSettings();
+            final String gpuDebugApp = coreSettings != null ? coreSettings.getString(
+                    Settings.Global.GPU_DEBUG_APP, "") : "";
             if (!gpuDebugApp.isEmpty() && mPackageName.equals(gpuDebugApp)) {
 
                 // The current application is used to debug, attempt to get the debug layers.
