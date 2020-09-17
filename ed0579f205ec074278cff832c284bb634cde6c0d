@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7bc6a19_6204f421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2020-09-17T20:57:11Z",
+      "side": 1,
+      "message": "\u003cshamecube\u003e I should have caught that.",
+      "revId": "ed0579f205ec074278cff832c284bb634cde6c0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
