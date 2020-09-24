@@ -20,6 +20,9 @@ import static android.net.TetheringManager.TETHERING_BLUETOOTH;
 import static android.net.TetheringManager.TETHERING_WIFI_P2P;
 import static android.net.util.PrefixUtils.asIpPrefix;
 
+import static com.android.net.module.util.Inet4AddressUtils.inet4AddressToIntHTH;
+import static com.android.net.module.util.Inet4AddressUtils.prefixLengthToV4NetmaskIntHTH;
+
 import static java.util.Arrays.asList;
 
 import android.content.Context;
@@ -37,9 +40,12 @@ import androidx.annotation.Nullable;
 import com.android.internal.annotations.VisibleForTesting;
 import com.android.internal.util.IndentingPrintWriter;
 
+import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
@@ -58,10 +64,6 @@ import java.util.Set;
 public class PrivateAddressCoordinator {
     public static final int PREFIX_LENGTH = 24;
 
-    private static final int MAX_UBYTE = 256;
-    private static final int BYTE_MASK = 0xff;
-    private static final byte DEFAULT_ID = (byte) 42;
-
     // Upstream monitor would be stopped when tethering is down. When tethering restart, downstream
     // address may be requested before coordinator get current upstream notification. To ensure
     // coordinator do not select conflict downstream prefix, mUpstreamPrefixMap would not be cleared
@@ -69,13 +71,9 @@ public class PrivateAddressCoordinator {
     // mUpstreamPrefixMap when tethering is starting. See #maybeRemoveDeprecatedUpstreams().
     private final ArrayMap<Network, List<IpPrefix>> mUpstreamPrefixMap;
     private final ArraySet<IpServer> mDownstreams;
-    // IANA has reserved the following three blocks of the IP address space for private intranets:
-    // 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
-    // Tethering use 192.168.0.0/16 that has 256 contiguous class C network numbers.
-    private static final String DEFAULT_TETHERING_PREFIX = "192.168.0.0/16";
     private static final String LEGACY_WIFI_P2P_IFACE_ADDRESS = "192.168.49.1/24";
     private static final String LEGACY_BLUETOOTH_IFACE_ADDRESS = "192.168.44.1/24";
-    private final IpPrefix mTetheringPrefix;
+    private final ArrayList<IpPrefix> mTetheringPrefixes;
     private final ConnectivityManager mConnectivityMgr;
     private final TetheringConfiguration mConfig;
     // keyed by downstream type(TetheringManager.TETHERING_*).
@@ -84,7 +82,6 @@ public class PrivateAddressCoordinator {
     public PrivateAddressCoordinator(Context context, TetheringConfiguration config) {
         mDownstreams = new ArraySet<>();
         mUpstreamPrefixMap = new ArrayMap<>();
-        mTetheringPrefix = new IpPrefix(DEFAULT_TETHERING_PREFIX);
         mConnectivityMgr = (ConnectivityManager) context.getSystemService(
                 Context.CONNECTIVITY_SERVICE);
         mConfig = config;
@@ -92,6 +89,11 @@ public class PrivateAddressCoordinator {
         // Reserved static addresses for bluetooth and wifi p2p.
         mCachedAddresses.put(TETHERING_BLUETOOTH, new LinkAddress(LEGACY_BLUETOOTH_IFACE_ADDRESS));
         mCachedAddresses.put(TETHERING_WIFI_P2P, new LinkAddress(LEGACY_WIFI_P2P_IFACE_ADDRESS));
+
+        mTetheringPrefixes = new ArrayList<>(Arrays.asList(
+                new IpPrefix("192.168.0.0/16"),
+                new IpPrefix("172.16.0.0/12"),
+                new IpPrefix("10.0.0.0/8")));
     }
 
     /**
@@ -179,31 +181,59 @@ public class PrivateAddressCoordinator {
             return cachedAddress;
         }
 
-        // Address would be 192.168.[subAddress]/24.
-        final byte[] bytes = mTetheringPrefix.getRawAddress();
-        final int subAddress = getRandomSubAddr();
-        final int subNet = (subAddress >> 8) & BYTE_MASK;
-        bytes[3] = getSanitizedAddressSuffix(subAddress, (byte) 0, (byte) 1, (byte) 0xff);
-        for (int i = 0; i < MAX_UBYTE; i++) {
-            final int newSubNet = (subNet + i) & BYTE_MASK;
-            bytes[2] = (byte) newSubNet;
+        for (IpPrefix prefixRange : mTetheringPrefixes) {
+            // Check whether given prefixRange has non-conflict prefixes before go through all of
+            // prefixes from prefixRange.
+            if (noValidPrefixSpace(prefixRange)) continue;
 
-            final InetAddress addr;
+            final LinkAddress newAddress = chooseDownstreamAddress(ipServer, prefixRange);
+            if (newAddress != null) {
+                mCachedAddresses.put(ipServer.interfaceType(), newAddress);
+                return newAddress;
+            }
+        }
+
+        // No available address.
+        return null;
+    }
+
+    private boolean noValidPrefixSpace(final IpPrefix prefixRange) {
+        for (int i = 0; i < mUpstreamPrefixMap.size(); i++) {
+            final List<IpPrefix> list = mUpstreamPrefixMap.valueAt(i);
+            for (IpPrefix upstream : list) {
+                if (upstream.getPrefixLength() <= prefixRange.getPrefixLength()
+                        && upstream.contains(prefixRange.getAddress())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private LinkAddress chooseDownstreamAddress(final IpServer ipServer,
+            final IpPrefix prefixRange) {
+        final int suffixMask = ~prefixLengthToV4NetmaskIntHTH(prefixRange.getPrefixLength());
+        final int rootAddress = inet4AddressToIntHTH((Inet4Address) prefixRange.getAddress());
+        final int subAddress = getSanitizedSubAddr(suffixMask);
+        final int num_of_prefixes = 1 << (PREFIX_LENGTH - prefixRange.getPrefixLength());
+        for (int i = 0; i < num_of_prefixes; i++) {
+            final int newSubAddress = subAddress + (i << (32 - PREFIX_LENGTH));
+
+            final int newAddress = rootAddress | (newSubAddress & suffixMask);
+            final byte[] addrBytes = ByteBuffer.allocate(4).putInt(newAddress).array();
+            final InetAddress address;
             try {
-                addr = InetAddress.getByAddress(bytes);
+                address = InetAddress.getByAddress(addrBytes);
             } catch (UnknownHostException e) {
                 throw new IllegalStateException("Invalid address, shouldn't happen.", e);
             }
 
-            if (isConflict(new IpPrefix(addr, PREFIX_LENGTH))) continue;
+            if (isConflict(new IpPrefix(address, PREFIX_LENGTH))) continue;
 
             mDownstreams.add(ipServer);
-            final LinkAddress newAddress = new LinkAddress(addr, PREFIX_LENGTH);
-            mCachedAddresses.put(ipServer.interfaceType(), newAddress);
-            return newAddress;
+            return new LinkAddress(address, PREFIX_LENGTH);
         }
 
-        // No available address.
         return null;
     }
 
@@ -212,19 +242,22 @@ public class PrivateAddressCoordinator {
         return isDownstreamPrefixInUse(prefix) || isConflictWithUpstream(prefix);
     }
 
-    /** Get random sub address value. Return value is in 0 ~ 0xffff. */
+    /** Get random int which could be used to generate random address. */
     @VisibleForTesting
-    public int getRandomSubAddr() {
-        return ((new Random()).nextInt()) & 0xffff; // subNet is in 0 ~ 0xffff.
+    public int getRandomInt() {
+        return (new Random()).nextInt();
     }
 
-    private byte getSanitizedAddressSuffix(final int source, byte... excluded) {
-        final byte subId = (byte) (source & BYTE_MASK);
-        for (byte value : excluded) {
-            if (subId == value) return DEFAULT_ID;
+    private int getSanitizedSubAddr(final int subAddrMask) {
+        final int randomSubAddr = getRandomInt() & subAddrMask;
+        if (PREFIX_LENGTH > 30) return randomSubAddr;
+
+        final int candidate = randomSubAddr & 0xff;
+        if (candidate == 0 || candidate == 1 || candidate == 255) {
+            return (randomSubAddr & 0xfffffffc) + 2;
         }
 
-        return subId;
+        return randomSubAddr;
     }
 
     /** Release downstream record for IpServer. */
