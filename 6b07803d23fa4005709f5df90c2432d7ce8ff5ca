@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "49be2e69_0336a4d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T22:13:00Z",
+      "side": 1,
+      "message": "TH failure is checkExternalStoreSpace on goldfish. Seems unrelated",
+      "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7edf1640_a04494ce",
         "filename": "core/jni/android_os_Parcel.cpp",
         "patchSetId": 1
