@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45a27c67_c126ba63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T23:27:27Z",
+      "side": 1,
+      "message": "this needs to wait on https://android-review.googlesource.com/q/topic:%22hidl-test-java-avoid-local-calls%22+(status:open%20OR%20status:merged) to merge w/o breaking our test, and it might be impossible to merge, if people have existing (silent) failures. However, if they are relying on this, they are silently dropping data from transactions. Still, this is SystemApi.\n\nMichael, any thoughts?",
+      "revId": "028f65fa86f8280677f6e04bd57b895251e5cb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
