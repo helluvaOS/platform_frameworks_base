@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7edf1640_a04494ce",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T19:30:29Z",
+      "side": 1,
+      "message": "also, @art people:\n- do you think it would be useful to move this class into libnativehelper?\n- does GetStringCritical still make sense here?",
+      "range": {
+        "startLine": 650,
+        "startChar": 24,
+        "endLine": 650,
+        "endChar": 41
+      },
+      "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
