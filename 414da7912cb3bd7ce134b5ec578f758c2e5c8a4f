@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "182b722c_0fe1c6a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T19:38:00Z",
+      "side": 1,
+      "message": "now w/ an explicit check:\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1444677",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "414da7912cb3bd7ce134b5ec578f758c2e5c8a4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
