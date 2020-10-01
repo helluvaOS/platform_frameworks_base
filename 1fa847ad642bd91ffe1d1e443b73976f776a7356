@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7ea55600_d43398c6",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T19:38:20Z",
+      "side": 0,
+      "message": "https://android-review.googlesource.com/c/platform/frameworks/base/+/1444678",
+      "parentUuid": "560ed527_39972969",
+      "range": {
+        "startLine": 662,
+        "startChar": 32,
+        "endLine": 662,
+        "endChar": 49
+      },
+      "revId": "1fa847ad642bd91ffe1d1e443b73976f776a7356",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "949f7e4c_7b46eb0f",
         "filename": "core/jni/android_os_Parcel.cpp",
         "patchSetId": 1
