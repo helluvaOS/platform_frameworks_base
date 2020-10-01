@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "560ed527_39972969",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T19:28:07Z",
+      "side": 0,
+      "message": "GetStringCritical assumes name is non-null here and above, will upload a separate CL to mark these APIs as @NonNUll.",
+      "range": {
+        "startLine": 662,
+        "startChar": 32,
+        "endLine": 662,
+        "endChar": 49
+      },
+      "revId": "1fa847ad642bd91ffe1d1e443b73976f776a7356",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949f7e4c_7b46eb0f",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-01T19:28:07Z",
+      "side": 0,
+      "message": "My reading of GetStringCritical is that this is always non-null, so the branch is removed now. Is that right?",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 15
+      },
+      "revId": "1fa847ad642bd91ffe1d1e443b73976f776a7356",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
