@@ -69,6 +69,30 @@
       "revId": "1fa847ad642bd91ffe1d1e443b73976f776a7356",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a070c0a_f6ecc312",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1018108
+      },
+      "writtenOn": "2020-10-02T09:02:27Z",
+      "side": 0,
+      "message": "The specification says that it returns NULL when the operation fails. But our GetStringCritical() implementation would just crash rather than return NULL, so this is OK.\n\nIf you change StackString\u003c\u003e to use explicit allocation and GetStringRegion() instead of GetStringCritical(), you can be more explicit about allocation failure handling instead of relying on GetStringCritical() implementation details.",
+      "parentUuid": "949f7e4c_7b46eb0f",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 15
+      },
+      "revId": "1fa847ad642bd91ffe1d1e443b73976f776a7356",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

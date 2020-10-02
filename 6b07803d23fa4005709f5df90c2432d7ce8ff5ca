@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "ac666655_693ddad6",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1018108
+      },
+      "writtenOn": "2020-10-02T09:02:27Z",
+      "side": 1,
+      "message": "Are you sure you don\u0027t want to use the StackString\u003c\u003e here?",
+      "range": {
+        "startLine": 303,
+        "startChar": 36,
+        "endLine": 303,
+        "endChar": 53
+      },
+      "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7edf1640_a04494ce",
         "filename": "core/jni/android_os_Parcel.cpp",
         "patchSetId": 1
@@ -30,6 +53,30 @@
       "writtenOn": "2020-10-01T19:30:29Z",
       "side": 1,
       "message": "also, @art people:\n- do you think it would be useful to move this class into libnativehelper?\n- does GetStringCritical still make sense here?",
+      "range": {
+        "startLine": 650,
+        "startChar": 24,
+        "endLine": 650,
+        "endChar": 41
+      },
+      "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85581e70_6f447bbb",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1018108
+      },
+      "writtenOn": "2020-10-02T09:02:27Z",
+      "side": 1,
+      "message": "While libnativehelper sounds to me like a good place for this helper class, I think someone more familiar with the libnativehelper should comment on that.\n\nI don\u0027t think it makes much difference for performance but I\u0027d rather see a consistent use of GetStringRegion() with explicit buffer allocation in this helper class.",
+      "parentUuid": "7edf1640_a04494ce",
       "range": {
         "startLine": 650,
         "startChar": 24,
