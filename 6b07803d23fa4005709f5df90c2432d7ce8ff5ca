@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "288529b6_9f84cbd1",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-02T17:15:51Z",
+      "side": 1,
+      "message": "I mean, I could, but this is an arbitrary string, passed through any interface, so we don\u0027t have a good guess of the size. I thought the problem had to do here because interface descriptors are typically static/final, but here, the string could be from anywhere, so GetStringRegion would cause an extra heap-\u003estack copy. Right?",
+      "parentUuid": "ac666655_693ddad6",
+      "range": {
+        "startLine": 303,
+        "startChar": 36,
+        "endLine": 303,
+        "endChar": 53
+      },
+      "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7edf1640_a04494ce",
         "filename": "core/jni/android_os_Parcel.cpp",
         "patchSetId": 1
