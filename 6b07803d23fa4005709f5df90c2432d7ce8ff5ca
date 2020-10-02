@@ -110,6 +110,30 @@
       "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be55eac_4eb8f9b3",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-02T19:50:46Z",
+      "side": 1,
+      "message": "I think that\u0027s an excellent recommendation, since we always expect GetStringCritical to make a copy here, thanks, done!",
+      "parentUuid": "85581e70_6f447bbb",
+      "range": {
+        "startLine": 650,
+        "startChar": 24,
+        "endLine": 650,
+        "endChar": 41
+      },
+      "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

@@ -93,6 +93,30 @@
       "revId": "1fa847ad642bd91ffe1d1e443b73976f776a7356",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83b82650_20178d46",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-02T19:50:46Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "6a070c0a_f6ecc312",
+      "range": {
+        "startLine": 663,
+        "startChar": 12,
+        "endLine": 663,
+        "endChar": 15
+      },
+      "revId": "1fa847ad642bd91ffe1d1e443b73976f776a7356",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
