@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3aaa1433_ae657c73",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1018108
+      },
+      "writtenOn": "2020-10-05T09:19:34Z",
+      "side": 1,
+      "message": "Meybe the native Parcel should be updated to use std::string_view?",
+      "range": {
+        "startLine": 684,
+        "startChar": 36,
+        "endLine": 685,
+        "endChar": 53
+      },
+      "revId": "0631fe1842c9aafa16542fa8ba9c5ae7b1604e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}

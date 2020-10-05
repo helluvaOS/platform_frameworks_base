@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "2893b054_b311ac19",
+        "filename": "core/jni/android_os_Parcel.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1018108
+      },
+      "writtenOn": "2020-10-05T09:19:34Z",
+      "side": 1,
+      "message": "We can submit without this and then collect new prof data to make a decision.\n\nIn particular, I want perf data with https://android-review.googlesource.com/1441274 merged to see if the android::android_os_Parcel_writeString16 -\u003e JNI::GetStringCritical -\u003e Heap::IsMovableObject samples are gone (i.e. we\u0027re not seeing many uncompressed strings), or still present in significant number.\n\nIf you expect longer strings, we can use StackString\u003c256\u003e. But we could submit with StackString\u003c64\u003e and collect new perf data to see if there are many malloc/free calls from the call chain above indicating that the size is insufficient.",
+      "parentUuid": "288529b6_9f84cbd1",
+      "range": {
+        "startLine": 303,
+        "startChar": 36,
+        "endLine": 303,
+        "endChar": 53
+      },
+      "revId": "6b07803d23fa4005709f5df90c2432d7ce8ff5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7edf1640_a04494ce",
         "filename": "core/jni/android_os_Parcel.cpp",
         "patchSetId": 1
