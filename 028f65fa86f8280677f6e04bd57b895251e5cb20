@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "45a27c67_c126ba63",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,25 @@
       "side": 1,
       "message": "this needs to wait on https://android-review.googlesource.com/q/topic:%22hidl-test-java-avoid-local-calls%22+(status:open%20OR%20status:merged) to merge w/o breaking our test, and it might be impossible to merge, if people have existing (silent) failures. However, if they are relying on this, they are silently dropping data from transactions. Still, this is SystemApi.\n\nMichael, any thoughts?",
       "revId": "028f65fa86f8280677f6e04bd57b895251e5cb20",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c1c29c_9e8ff7e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-06T17:07:51Z",
+      "side": 1,
+      "message": "Should be ready now. Just want to get your opinion on if this is okay to merge (silent failure -\u003e actual failure).",
+      "parentUuid": "45a27c67_c126ba63",
+      "revId": "028f65fa86f8280677f6e04bd57b895251e5cb20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
