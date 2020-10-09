@@ -16,6 +16,23 @@
       "message": "This is a cherry-pick from internal.",
       "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3acbd041_ffb67be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2020-10-09T15:38:32Z",
+      "side": 1,
+      "message": "This is a cherry pick from internal.",
+      "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
