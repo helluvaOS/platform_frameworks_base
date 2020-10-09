@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cf0cea_d58a0e43",
+        "filename": "core/java/android/uwb/UwbAddress.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2020-10-09T23:37:50Z",
+      "side": 1,
+      "message": "We should make all API classes final if we don\u0027t plan to extend it. This is to protect base class\u0027 protected methods from being accesses through extension.",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "602b797a798b2b81b910ce127b6cbd21e9c2e94b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
