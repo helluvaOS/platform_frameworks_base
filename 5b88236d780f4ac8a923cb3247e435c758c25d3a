@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa1dc91_b72b328a",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2020-10-12T22:15:06Z",
+      "side": 1,
+      "message": "Thanks for this fix, Taesu, but we think instead of this resolveSubscriptionForOperation() should be called here. And correspondingly the comments for these methods should be updated to match what we have for SMS APIs (sendTextMessage() for example).",
+      "revId": "5b88236d780f4ac8a923cb3247e435c758c25d3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
