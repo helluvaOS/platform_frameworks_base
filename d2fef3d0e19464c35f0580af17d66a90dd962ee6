@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b27f8d_073b7191",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-12T02:44:37Z",
+      "side": 1,
+      "message": "Maybe describe more about what are legacy network agents.\nThe meaning of legacy network agent might be changed in future.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "d2fef3d0e19464c35f0580af17d66a90dd962ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c12bb1e_dddce318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-12T02:44:37Z",
+      "side": 1,
+      "message": "TH is not happy 😞\n\nLog:\nframeworks/opt/net/wifi/tests/wifitests/src/com/android/server/wifi/WifiScoreReportTest.java:130: error: constructor NetworkAgent in class NetworkAgent cannot be applied to given types;\n            super(new TestLooper().getLooper(), context, \"TestNetworkAgent\",\n            ^\n  required: Context,Looper,String,NetworkCapabilities,LinkProperties,int,NetworkAgentConfig,NetworkProvider\n  found: Looper,Context,String,NetworkInfo,NetworkCapabilities,LinkProperties,int\n  reason: actual and formal argument lists differ in length",
+      "revId": "d2fef3d0e19464c35f0580af17d66a90dd962ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725927fc_9e1cfb7f",
+        "filename": "core/java/android/net/NetworkAgent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-12T02:44:37Z",
+      "side": 1,
+      "message": "question: if legacy network agent support is removed,\nwho can to call this?\n 1. If anyone can,( maybe platform or private apps built against P sdk?)\n    Do we still need mIsLegacy flag and prevent new agents from calling this?\n 2. If not, can we just make exception when someone calls into this?\n\nClearly I\u0027m missed something here, please kindly help to point it out.",
+      "range": {
+        "startLine": 679,
+        "startChar": 22,
+        "endLine": 679,
+        "endChar": 37
+      },
+      "revId": "d2fef3d0e19464c35f0580af17d66a90dd962ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
