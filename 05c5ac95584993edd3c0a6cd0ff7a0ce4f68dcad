@@ -33,6 +33,52 @@
       "message": "This is a cherry pick from internal.",
       "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "babdf236_2d6261ca",
+        "filename": "services/core/java/com/android/server/pm/SELinuxMMAC.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2020-10-13T09:29:28Z",
+      "side": 1,
+      "message": "should we just call this SELINUX_S_CHANGES? Otherwise we\u0027re creating extra work for outselves later on?",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d643f3d8_d885f07e",
+        "filename": "services/core/java/com/android/server/pm/SELinuxMMAC.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2020-10-13T09:29:28Z",
+      "side": 1,
+      "message": "should we have a Math.max here too? To make it more future proof?",
+      "range": {
+        "startLine": 367,
+        "startChar": 18,
+        "endLine": 367,
+        "endChar": 52
+      },
+      "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
