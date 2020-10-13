@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7da8e845_2297d396",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-13T08:37:26Z",
+      "side": 1,
+      "message": "become?",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffa5aa0b_cc6a8ca9",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 2
@@ -19,6 +42,29 @@
         "startChar": 16,
         "endLine": 1161,
         "endChar": 71
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12be7b4c_45c21129",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-13T08:37:26Z",
+      "side": 1,
+      "message": "Is this equals with mNotificationManager.notifyAsUser(tag, eventId, notification, UserHandle.ALL)? Base patch takes UserHandle.ALL. It means user id to indicate all users on the device. But current notify() will take the user associated with this context. The behavior does not looks the same.",
+      "range": {
+        "startLine": 284,
+        "startChar": 12,
+        "endLine": 284,
+        "endChar": 68
       },
       "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -73,6 +119,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0313eb13_7d31fc81",
+        "filename": "services/core/java/com/android/server/net/LockdownVpnTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-13T08:37:26Z",
+      "side": 1,
+      "message": "Nit: could fit into one line now.",
+      "range": {
+        "startLine": 270,
+        "startChar": 8,
+        "endLine": 271,
+        "endChar": 33
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8fba0aa_b18cde0a",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 2
@@ -89,6 +158,52 @@
         "startChar": 8,
         "endLine": 451,
         "endChar": 9
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007c2d03_f089eebc",
+        "filename": "tests/net/java/com/android/server/connectivity/NetworkNotificationManagerTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-13T08:37:26Z",
+      "side": 1,
+      "message": "Nit: could fit into one line. Ditto in other place, e.g. l.211-212, etc",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 58
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61dbb637_70a7c2dd",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-13T08:37:26Z",
+      "side": 1,
+      "message": "Nit: could fit into one line.",
+      "range": {
+        "startLine": 579,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 47
       },
       "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
