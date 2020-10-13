@@ -34,6 +34,24 @@
       "parentUuid": "4aa1dc91_b72b328a",
       "revId": "5b88236d780f4ac8a923cb3247e435c758c25d3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b977d71b_37cea571",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2020-10-13T05:45:35Z",
+      "side": 1,
+      "message": "Won\u0027t that be an app issue if on the MT path SmsManager is not created for a specific subscription?",
+      "parentUuid": "68120aaf_53f95ee8",
+      "revId": "5b88236d780f4ac8a923cb3247e435c758c25d3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
