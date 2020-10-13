@@ -70,6 +70,24 @@
       "parentUuid": "b977d71b_37cea571",
       "revId": "5b88236d780f4ac8a923cb3247e435c758c25d3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c41d20_a9cc71a6",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2020-10-13T07:03:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc018566_fda73eb9",
+      "revId": "5b88236d780f4ac8a923cb3247e435c758c25d3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
