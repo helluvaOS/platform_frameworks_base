@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72f8d5d_902e1436",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7da8e845_2297d396",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffa5aa0b_cc6a8ca9",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-13T02:47:34Z",
       "side": 1,
       "message": "Why did you change it?\nThe original design was using public API, right?\nhttps://developer.android.com/reference/android/content/Context#getSystemService(java.lang.Class%3CT%3E)",
+      "range": {
+        "startLine": 1160,
+        "startChar": 16,
+        "endLine": 1161,
+        "endChar": 71
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb17a394_f525aecd",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "As we talked, this is for NetworkNotificationManager to put up notification to all users. You can refer to NetworkNotificationManager change. Add comments to explain this.",
+      "parentUuid": "ffa5aa0b_cc6a8ca9",
       "range": {
         "startLine": 1160,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb0fa9b_dea51b82",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "Looks like you and Lucas are both confused here. The point is that the NotificationManager is passed from ConnectivityService not get it locally, you need to look the CS change together. Maybe we should update the design let NetworkNotificationManager get NotificationManager locally.",
+      "parentUuid": "12be7b4c_45c21129",
+      "range": {
+        "startLine": 284,
+        "startChar": 12,
+        "endLine": 284,
+        "endChar": 68
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63d391b_d8c5eff1",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-10-13T02:47:34Z",
       "side": 1,
       "message": "Not sure why Lint didn\u0027t give the same suggestion as it gave in LockdownVpnTracker, but do you want to fix it?",
+      "range": {
+        "startLine": 1916,
+        "startChar": 20,
+        "endLine": 1917,
+        "endChar": 76
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d54d54_d8818a01",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b63d391b_d8c5eff1",
       "range": {
         "startLine": 1916,
         "startChar": 20,
@@ -117,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0f7790_52e06880",
+        "filename": "services/core/java/com/android/server/net/LockdownVpnTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de9dfff_f8a942fd",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0313eb13_7d31fc81",
@@ -130,6 +250,30 @@
       "writtenOn": "2020-10-13T08:37:26Z",
       "side": 1,
       "message": "Nit: could fit into one line now.",
+      "range": {
+        "startLine": 270,
+        "startChar": 8,
+        "endLine": 271,
+        "endChar": 33
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c291dd_806cb5b5",
+        "filename": "services/core/java/com/android/server/net/LockdownVpnTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0313eb13_7d31fc81",
       "range": {
         "startLine": 270,
         "startChar": 8,
@@ -163,6 +307,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a7aca9_a70b5f46",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "As I comment on ConnectivityService change, this is necessary.",
+      "parentUuid": "b8fba0aa_b18cde0a",
+      "range": {
+        "startLine": 449,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 9
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "007c2d03_f089eebc",
@@ -186,6 +354,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b461c2_44bb17b4",
+        "filename": "tests/net/java/com/android/server/connectivity/NetworkNotificationManagerTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "007c2d03_f089eebc",
+      "range": {
+        "startLine": 209,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 58
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61dbb637_70a7c2dd",
@@ -199,6 +391,30 @@
       "writtenOn": "2020-10-13T08:37:26Z",
       "side": 1,
       "message": "Nit: could fit into one line.",
+      "range": {
+        "startLine": 579,
+        "startChar": 8,
+        "endLine": 580,
+        "endChar": 47
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7877d6_92d3c0ea",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-13T12:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61dbb637_70a7c2dd",
       "range": {
         "startLine": 579,
         "startChar": 8,
