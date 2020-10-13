@@ -16,6 +16,24 @@
       "message": "Thanks for this fix, Taesu, but we think instead of this resolveSubscriptionForOperation() should be called here. And correspondingly the comments for these methods should be updated to match what we have for SMS APIs (sendTextMessage() for example).",
       "revId": "5b88236d780f4ac8a923cb3247e435c758c25d3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68120aaf_53f95ee8",
+        "filename": "telephony/java/android/telephony/SmsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2542,
+      "author": {
+        "id": 1121603
+      },
+      "writtenOn": "2020-10-13T00:42:59Z",
+      "side": 1,
+      "message": "sendMultimediaMessage() is called for M-Send.req, M-NotifyResp.ind and M-Acknowledge.ind. Therefore, a disambiguation dialog will be shown twice for MT MMS. If auto-download off case, the dialog also will be shown for M-NotifyResp.ind even. Is it ok?",
+      "parentUuid": "4aa1dc91_b72b328a",
+      "revId": "5b88236d780f4ac8a923cb3247e435c758c25d3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
