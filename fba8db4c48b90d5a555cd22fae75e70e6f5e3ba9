@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa5aa0b_cc6a8ca9",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2020-10-13T02:47:34Z",
+      "side": 1,
+      "message": "Why did you change it?\nThe original design was using public API, right?\nhttps://developer.android.com/reference/android/content/Context#getSystemService(java.lang.Class%3CT%3E)",
+      "range": {
+        "startLine": 1160,
+        "startChar": 16,
+        "endLine": 1161,
+        "endChar": 71
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63d391b_d8c5eff1",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2020-10-13T02:47:34Z",
+      "side": 1,
+      "message": "Not sure why Lint didn\u0027t give the same suggestion as it gave in LockdownVpnTracker, but do you want to fix it?",
+      "range": {
+        "startLine": 1916,
+        "startChar": 20,
+        "endLine": 1917,
+        "endChar": 76
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de9dfff_f8a942fd",
+        "filename": "services/core/java/com/android/server/net/LockdownVpnTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2020-10-13T02:47:34Z",
+      "side": 1,
+      "message": "\u003e Prefer to use mContext.getSystemService(NotificationManager.class) instead to avoid the cast.\n\nDo you want to fix this?",
+      "parentUuid": "52b6954d_1818ec6d",
+      "range": {
+        "startLine": 98,
+        "startChar": 16,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fba0aa_b18cde0a",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2020-10-13T02:47:34Z",
+      "side": 1,
+      "message": "If https://android-review.googlesource.com/c/platform/frameworks/base/+/1452435/2/services/core/java/com/android/server/ConnectivityService.java is unneeded, then we can remove this.",
+      "range": {
+        "startLine": 449,
+        "startChar": 8,
+        "endLine": 451,
+        "endChar": 9
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
