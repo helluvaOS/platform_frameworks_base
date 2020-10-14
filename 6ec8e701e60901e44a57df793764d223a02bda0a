@@ -18,6 +18,69 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1976d0e3_29cdea45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "I don\u0027t think this actually works. One of the problems is that we have no test coverage for whether these notifications are put up with the correct user, so you don\u0027t have automatic checking that your patch is correct.\n\nCase in point : your changes to the tests prove that we have no coverage, because they return the same context when calling createContextAsUser\n",
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52a1547_1c5aa695",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "obtained",
+      "range": {
+        "startLine": 1160,
+        "startChar": 48,
+        "endLine": 1160,
+        "endChar": 56
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1e27839_87bb6d49",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 1160,
+        "startChar": 24,
+        "endLine": 1160,
+        "endChar": 27
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fb12c81_67a557f1",
@@ -31,6 +94,30 @@
       "writtenOn": "2020-10-14T08:57:03Z",
       "side": 1,
       "message": "Nit: I know update the design in aosp/1459882 but it may be good to add a TODO here says that we would like to create NM in NNM directly, then remove in aosp/145882. But I do not have strong opion here.",
+      "range": {
+        "startLine": 1160,
+        "startChar": 16,
+        "endLine": 1161,
+        "endChar": 85
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb18e05_4dc9131d",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "Frankly I think it\u0027s clearer to merge the changes. But I also don\u0027t have a strong opinion.",
+      "parentUuid": "8fb12c81_67a557f1",
       "range": {
         "startLine": 1160,
         "startChar": 16,
@@ -66,6 +153,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64c7a41e_2c057fb0",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "It looks like you\u0027re getting a PendingIntent for UserHandle.ALL here. This is completely different than before.",
+      "range": {
+        "startLine": 327,
+        "startChar": 69,
+        "endLine": 327,
+        "endChar": 77
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b385a4d9_fe100d36",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "This will possibly get a resource in the wrong language (I don\u0027t know how the language for UserHandle.ALL is decided, but multiple users can have different languages configured, so at least some of them will now get the wrong language)",
+      "range": {
+        "startLine": 337,
+        "startChar": 22,
+        "endLine": 337,
+        "endChar": 55
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09aa5f7_1e912526",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "I don\u0027t think it matters too much here, but have you looked into the performance implications of this ? mContext used to cache the notification manager (see ContextImpl.mServiceCache and CachedServiceFetcher), now this will create it every time.",
+      "range": {
+        "startLine": 1916,
+        "startChar": 29,
+        "endLine": 1916,
+        "endChar": 48
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56984696_1ae5fe3d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "If I\u0027m following this correctly :\n• ContextImpl#createContextAsUser creates a new Context and sets itself as mOuterContext\n• ContextImpl#getSystemService calls SystemServiceRegistry#getSystemService\n• SystemServiceRegistry#getSystemService gets the fetcher\n• The fetcher for NOTIFICATION_SERVICE is a CachedServiceFetcher\n• The override creating the context for notificationManager uses the outer context\n\nI think the user you used here is not actually taken into account.",
+      "range": {
+        "startLine": 1917,
+        "startChar": 29,
+        "endLine": 1917,
+        "endChar": 45
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "769babe4_ec6d7933",
         "filename": "services/core/java/com/android/server/net/LockdownVpnTracker.java",
         "patchSetId": 3
@@ -82,6 +261,29 @@
         "startChar": 36,
         "endLine": 269,
         "endChar": 40
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6939974_986e4024",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-14T11:04:35Z",
+      "side": 1,
+      "message": "This does not let you check that the correct user is used.",
+      "range": {
+        "startLine": 450,
+        "startChar": 19,
+        "endLine": 450,
+        "endChar": 23
       },
       "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
