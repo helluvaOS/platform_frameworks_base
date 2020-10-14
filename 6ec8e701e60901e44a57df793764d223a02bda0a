@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2a7232_36e5c5a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-14T08:57:03Z",
+      "side": 1,
+      "message": "Feel free to ignore nits and optional comments if you do not need to update this commit",
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb12c81_67a557f1",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-14T08:57:03Z",
+      "side": 1,
+      "message": "Nit: I know update the design in aosp/1459882 but it may be good to add a TODO here says that we would like to create NM in NNM directly, then remove in aosp/145882. But I do not have strong opion here.",
+      "range": {
+        "startLine": 1160,
+        "startChar": 16,
+        "endLine": 1161,
+        "endChar": 85
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d87aa7b_9328caf1",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-14T08:57:03Z",
+      "side": 1,
+      "message": "Optional: 0 /* flags */",
+      "range": {
+        "startLine": 1162,
+        "startChar": 83,
+        "endLine": 1162,
+        "endChar": 84
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769babe4_ec6d7933",
+        "filename": "services/core/java/com/android/server/net/LockdownVpnTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-14T08:57:03Z",
+      "side": 1,
+      "message": "optional: null /* tag */",
+      "range": {
+        "startLine": 269,
+        "startChar": 36,
+        "endLine": 269,
+        "endChar": 40
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfec3950_2f8191a8",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-10-14T08:57:03Z",
+      "side": 1,
+      "message": "Nit: eq(Context.NOTIFICATION_SERVICE)",
+      "range": {
+        "startLine": 209,
+        "startChar": 39,
+        "endLine": 209,
+        "endChar": 67
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
