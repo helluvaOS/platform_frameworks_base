@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a64e17_9b9d5ed1",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-14T02:14:31Z",
+      "side": 1,
+      "message": "Follow up commit aosp/1459882",
+      "parentUuid": "ceb0fa9b_dea51b82",
+      "range": {
+        "startLine": 284,
+        "startChar": 12,
+        "endLine": 284,
+        "endChar": 68
+      },
+      "revId": "fba8db4c48b90d5a555cd22fae75e70e6f5e3ba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63d391b_d8c5eff1",
