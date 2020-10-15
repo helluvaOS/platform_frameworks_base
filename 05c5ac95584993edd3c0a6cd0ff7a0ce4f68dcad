@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4278eb_8d6289b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2020-10-15T22:47:01Z",
+      "side": 1,
+      "message": "Thanks!\n",
+      "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "babdf236_2d6261ca",
@@ -58,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61a25ed_5f37eebc",
+        "filename": "services/core/java/com/android/server/pm/SELinuxMMAC.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2020-10-15T22:47:01Z",
+      "side": 1,
+      "message": "This is a cherry pick, so won\u0027t change here; we can discuss offline about how we should juggle the change id\u0027s for this.\n\nI\u0027ve switched the targetsdk to CURR_DEVELOPMENT, so that *should* make it future-proof.",
+      "parentUuid": "babdf236_2d6261ca",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 44
+      },
+      "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d643f3d8_d885f07e",
@@ -71,6 +112,30 @@
       "writtenOn": "2020-10-13T09:29:28Z",
       "side": 1,
       "message": "should we have a Math.max here too? To make it more future proof?",
+      "range": {
+        "startLine": 367,
+        "startChar": 18,
+        "endLine": 367,
+        "endChar": 52
+      },
+      "revId": "05c5ac95584993edd3c0a6cd0ff7a0ce4f68dcad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a97d358_90f29b07",
+        "filename": "services/core/java/com/android/server/pm/SELinuxMMAC.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2020-10-15T22:47:01Z",
+      "side": 1,
+      "message": "Made it use CURR_DEVELOPMENT, which should always be larger than any other release version.",
+      "parentUuid": "d643f3d8_d885f07e",
       "range": {
         "startLine": 367,
         "startChar": 18,
