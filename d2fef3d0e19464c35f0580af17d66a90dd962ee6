@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4c8b1386_0e2b5cc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-16T16:47:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b27f8d_073b7191",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "d2fef3d0e19464c35f0580af17d66a90dd962ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6c12bb1e_dddce318",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-12T02:44:37Z",
       "side": 1,
       "message": "question: if legacy network agent support is removed,\nwho can to call this?\n 1. If anyone can,( maybe platform or private apps built against P sdk?)\n    Do we still need mIsLegacy flag and prevent new agents from calling this?\n 2. If not, can we just make exception when someone calls into this?\n\nClearly I\u0027m missed something here, please kindly help to point it out.",
+      "range": {
+        "startLine": 679,
+        "startChar": 22,
+        "endLine": 679,
+        "endChar": 37
+      },
+      "revId": "d2fef3d0e19464c35f0580af17d66a90dd962ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55adea1_6ac2bb14",
+        "filename": "core/java/android/net/NetworkAgent.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-16T16:47:53Z",
+      "side": 1,
+      "message": "Whoa, good thing you\u0027ve been paying attention :)\n\nYou\u0027re right of course. This method needs to be removed now, to my delight.\n\nAs for @UnsupportedAppUsage, the only way an app can use this is if they have a ref to a NetworkAgent connected to ConnectivityService, which requires privileged permissions. The only other way I could see is if some app somehow runs in the same process as telephony or wifi and gets a ref to one of their agents. In any case, apps have no business calling this, and they have had 2 releases where we made things very difficult for them to do so anyway, so I\u0027m not really concerned if we remove this now.",
+      "parentUuid": "725927fc_9e1cfb7f",
       "range": {
         "startLine": 679,
         "startChar": 22,
