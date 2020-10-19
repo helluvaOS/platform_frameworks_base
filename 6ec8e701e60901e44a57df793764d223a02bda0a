@@ -81,6 +81,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc9d6fd_6290c91a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e52a1547_1c5aa695",
+      "range": {
+        "startLine": 1160,
+        "startChar": 48,
+        "endLine": 1160,
+        "endChar": 56
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dab574d_57b58efe",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e27839_87bb6d49",
+      "range": {
+        "startLine": 1160,
+        "startChar": 24,
+        "endLine": 1160,
+        "endChar": 27
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fb12c81_67a557f1",
@@ -128,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64caf350_1f0d43e4",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1161,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "1. Add TODO done.\n2. I prefer to use seperate commits.",
+      "parentUuid": "4cb18e05_4dc9131d",
+      "range": {
+        "startLine": 1160,
+        "startChar": 16,
+        "endLine": 1161,
+        "endChar": 85
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d87aa7b_9328caf1",
@@ -151,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ee6538_18d65b38",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1162,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d87aa7b_9328caf1",
+      "range": {
+        "startLine": 1162,
+        "startChar": 83,
+        "endLine": 1162,
+        "endChar": 84
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5454d1_cf6f24c2",
@@ -164,6 +260,30 @@
       "writtenOn": "2020-10-19T03:17:57Z",
       "side": 1,
       "message": "I think we need comments here that describe the distinction between the contexts. Something like :\n\n  // The context is for the current user (system server)\n  private final Context mContext;\n  // The notification manager is created from a context for User.ALL, so notifications\n  // will be sent to all users.\n  private final NotificationManager mNotificationManager;",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 59
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e04e5b_65dd516d",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5454d1_cf6f24c2",
       "range": {
         "startLine": 79,
         "startChar": 4,
@@ -314,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb15431b_fa48719c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "I have check the user of this NM, it\u0027s the same user that we expect. I thnik you may misread the mOuterContext part that is the new Context not the original Context.",
+      "parentUuid": "56984696_1ae5fe3d",
+      "range": {
+        "startLine": 1917,
+        "startChar": 29,
+        "endLine": 1917,
+        "endChar": 45
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "769babe4_ec6d7933",
@@ -327,6 +471,30 @@
       "writtenOn": "2020-10-14T08:57:03Z",
       "side": 1,
       "message": "optional: null /* tag */",
+      "range": {
+        "startLine": 269,
+        "startChar": 36,
+        "endLine": 269,
+        "endChar": 40
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63635416_5e90622c",
+        "filename": "services/core/java/com/android/server/net/LockdownVpnTracker.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "769babe4_ec6d7933",
       "range": {
         "startLine": 269,
         "startChar": 36,
@@ -384,6 +552,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa0c610_1acc3e77",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34bd17d_746add80",
+      "range": {
+        "startLine": 450,
+        "startChar": 19,
+        "endLine": 450,
+        "endChar": 23
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfec3950_2f8191a8",
@@ -397,6 +589,30 @@
       "writtenOn": "2020-10-14T08:57:03Z",
       "side": 1,
       "message": "Nit: eq(Context.NOTIFICATION_SERVICE)",
+      "range": {
+        "startLine": 209,
+        "startChar": 39,
+        "endLine": 209,
+        "endChar": 67
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878a99d3_96463ae5",
+        "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-19T09:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfec3950_2f8191a8",
       "range": {
         "startLine": 209,
         "startChar": 39,
