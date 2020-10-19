@@ -153,6 +153,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f5454d1_cf6f24c2",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-19T03:17:57Z",
+      "side": 1,
+      "message": "I think we need comments here that describe the distinction between the contexts. Something like :\n\n  // The context is for the current user (system server)\n  private final Context mContext;\n  // The notification manager is created from a context for User.ALL, so notifications\n  // will be sent to all users.\n  private final NotificationManager mNotificationManager;",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 59
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64c7a41e_2c057fb0",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 3
@@ -164,6 +187,30 @@
       "writtenOn": "2020-10-14T11:04:35Z",
       "side": 1,
       "message": "It looks like you\u0027re getting a PendingIntent for UserHandle.ALL here. This is completely different than before.",
+      "range": {
+        "startLine": 327,
+        "startChar": 69,
+        "endLine": 327,
+        "endChar": 77
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca26b3b_ef4f3f0c",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-19T03:17:57Z",
+      "side": 1,
+      "message": "As we discussed offline, I was confused by the change in context for mNotificationManager. This is the same context as before, so my comment is incorrect.",
+      "parentUuid": "64c7a41e_2c057fb0",
       "range": {
         "startLine": 327,
         "startChar": 69,
@@ -187,6 +234,30 @@
       "writtenOn": "2020-10-14T11:04:35Z",
       "side": 1,
       "message": "This will possibly get a resource in the wrong language (I don\u0027t know how the language for UserHandle.ALL is decided, but multiple users can have different languages configured, so at least some of them will now get the wrong language)",
+      "range": {
+        "startLine": 337,
+        "startChar": 22,
+        "endLine": 337,
+        "endChar": 55
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96fcbe1_e6c58031",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-19T03:17:57Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "b385a4d9_fe100d36",
       "range": {
         "startLine": 337,
         "startChar": 22,
