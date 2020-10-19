@@ -362,6 +362,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b34bd17d_746add80",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-19T03:42:16Z",
+      "side": 1,
+      "message": "Something like this is what you need :\n\n        @Override\n        public Context createContextAsUser(UserHandle user, int flags) {\n            final Context asUser \u003d mock(Context.class, AdditionalAnswers.delegatesTo(this));\n            doReturn(user).when(asUser.getUser());\n            return asUser;\n        }\n\nThis will only mock getUser() to return the passed user, and it will call the original context for everything else. This is probably good enough for the test.",
+      "parentUuid": "b6939974_986e4024",
+      "range": {
+        "startLine": 450,
+        "startChar": 19,
+        "endLine": 450,
+        "endChar": 23
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfec3950_2f8191a8",
         "filename": "tests/net/java/com/android/server/connectivity/VpnTest.java",
         "patchSetId": 3
