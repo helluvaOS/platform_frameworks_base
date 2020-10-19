@@ -22,6 +22,30 @@
       },
       "revId": "5670132a5991d7ddeec440da50587cb3ef83bcae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52249fe6_0568da83",
+        "filename": "core/tests/hdmitests/src/android/hardware/hdmi/HdmiDeviceInfoTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2020-10-19T06:36:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4122912c_bd5d92fd",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "5670132a5991d7ddeec440da50587cb3ef83bcae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
