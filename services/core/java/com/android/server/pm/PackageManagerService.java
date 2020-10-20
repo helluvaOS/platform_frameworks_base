@@ -245,6 +245,7 @@ import android.graphics.Bitmap;
 import android.hardware.display.DisplayManager;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.BatteryManager;
 import android.os.Binder;
 import android.os.Build;
 import android.os.Bundle;
@@ -258,6 +259,7 @@ import android.os.Message;
 import android.os.Parcel;
 import android.os.PatternMatcher;
 import android.os.PersistableBundle;
+import android.os.PowerManager;
 import android.os.Process;
 import android.os.RemoteCallbackList;
 import android.os.RemoteException;
@@ -534,6 +536,10 @@ public class PackageManagerService extends IPackageManager.Stub
     static final int SCAN_AS_ODM = 1 << 22;
     static final int SCAN_AS_APK_IN_APEX = 1 << 23;
 
+    // An integer percentage value used to determine when the device is considered to be on low
+    // power for compilation purposes.
+    private static final int BATTERY_CRITICAL_LEVEL = 35;
+
     @IntDef(flag = true, prefix = { "SCAN_" }, value = {
             SCAN_NO_DEX,
             SCAN_UPDATE_SIGNATURE,
@@ -673,14 +679,21 @@ public class PackageManagerService extends IPackageManager.Stub
     }
 
     // Compilation reasons.
+    // TODO: move to DexoptOptions
     public static final int REASON_UNKNOWN = -1;
     public static final int REASON_FIRST_BOOT = 0;
     public static final int REASON_BOOT = 1;
     public static final int REASON_INSTALL = 2;
-    public static final int REASON_BACKGROUND_DEXOPT = 3;
-    public static final int REASON_AB_OTA = 4;
-    public static final int REASON_INACTIVE_PACKAGE_DOWNGRADE = 5;
-    public static final int REASON_SHARED = 6;
+    public static final int REASON_INSTALL_FAST = 3;
+    public static final int REASON_INSTALL_BULK_CRITICAL = 4;
+    public static final int REASON_INSTALL_BULK_NON_CRITICAL = 5;
+    public static final int REASON_INSTALL_BULK_CRITICAL_DOWNGRADED = 6;
+    public static final int REASON_INSTALL_BULK_NON_CRITICAL_DOWNGRADED = 7;
+    public static final int REASON_INSTALL_BULK_NON_CRITICAL_UPGRADED = 8;
+    public static final int REASON_BACKGROUND_DEXOPT = 9;
+    public static final int REASON_AB_OTA = 10;
+    public static final int REASON_INACTIVE_PACKAGE_DOWNGRADE = 11;
+    public static final int REASON_SHARED = 12;
 
     public static final int REASON_LAST = REASON_SHARED;
 
@@ -852,6 +865,11 @@ public class PackageManagerService extends IPackageManager.Stub
     @GuardedBy("itself")
     final private ArrayList<IPackageChangeObserver> mPackageChangeObservers =
         new ArrayList<>();
+
+    private ActivityManager mAm;
+    private BatteryManager mBm;
+    private DisplayManager mDm;
+    private PowerManager mPm;
 
     /**
      * Unit tests will instantiate, extend and/or mock to mock dependencies / behaviors.
@@ -2815,6 +2833,11 @@ public class PackageManagerService extends IPackageManager.Stub
 
         mResolveComponentName = testParams.resolveComponentName;
         mPackages.putAll(testParams.packages);
+
+        // TODO (chriswailes): Should these be taken as part of the injector of test params?
+        mAm = mContext.getSystemService(ActivityManager.class);
+        mDm = mContext.getSystemService(DisplayManager.class);
+        mPm = mContext.getSystemService(PowerManager.class);
     }
 
     public PackageManagerService(Injector injector, boolean onlyCore, boolean factoryTest) {
@@ -2847,6 +2870,10 @@ public class PackageManagerService extends IPackageManager.Stub
         mOnlyCore = onlyCore;
         mMetrics = new DisplayMetrics();
         mInstaller = injector.getInstaller();
+
+        mAm = mContext.getSystemService(ActivityManager.class);
+        mDm = mContext.getSystemService(DisplayManager.class);
+        mPm = mContext.getSystemService(PowerManager.class);
 
         // Create sub-components that provide services / data. Order here is important.
         t.traceBegin("createSubComponents");
@@ -14842,6 +14869,7 @@ public class PackageManagerService extends IPackageManager.Stub
         final VerificationInfo verificationInfo;
         final PackageParser.SigningDetails signingDetails;
         final int installReason;
+        final int mInstallScenario;
         @Nullable
         MultiPackageInstallParams mParentInstallParams;
         final long requiredInstalledVersionCode;
@@ -14870,6 +14898,7 @@ public class PackageManagerService extends IPackageManager.Stub
             this.autoRevokePermissionsMode = autoRevokePermissionsMode;
             this.signingDetails = signingDetails;
             this.installReason = installReason;
+            this.mInstallScenario = PackageManager.INSTALL_SCENARIO_DEFAULT;
             this.requiredInstalledVersionCode = requiredInstalledVersionCode;
             this.forceQueryableOverride = false;
             this.mDataLoaderType = dataLoaderType;
@@ -14897,6 +14926,7 @@ public class PackageManagerService extends IPackageManager.Stub
                     activeInstallSession.getInstallSource().installerPackageName,
                     activeInstallSession.getInstallerUid(),
                     sessionParams.installReason);
+            mInstallScenario = sessionParams.installScenario;
             observer = activeInstallSession.getObserver();
             installFlags = sessionParams.installFlags;
             installSource = activeInstallSession.getInstallSource();
@@ -15534,6 +15564,7 @@ public class PackageManagerService extends IPackageManager.Stub
         final int traceCookie;
         final PackageParser.SigningDetails signingDetails;
         final int installReason;
+        final int mInstallScenario;
         final boolean forceQueryableOverride;
         @Nullable final MultiPackageInstallParams mMultiPackageInstallParams;
         final int mDataLoaderType;
@@ -15550,7 +15581,7 @@ public class PackageManagerService extends IPackageManager.Stub
                 List<String> whitelistedRestrictedPermissions,
                 int autoRevokePermissionsMode,
                 String traceMethod, int traceCookie, SigningDetails signingDetails,
-                int installReason, boolean forceQueryableOverride,
+                int installReason, int installScenario, boolean forceQueryableOverride,
                 MultiPackageInstallParams multiPackageInstallParams, int dataLoaderType) {
             this.origin = origin;
             this.move = move;
@@ -15568,6 +15599,7 @@ public class PackageManagerService extends IPackageManager.Stub
             this.traceCookie = traceCookie;
             this.signingDetails = signingDetails;
             this.installReason = installReason;
+            this.mInstallScenario = installScenario;
             this.forceQueryableOverride = forceQueryableOverride;
             this.mMultiPackageInstallParams = multiPackageInstallParams;
             this.mDataLoaderType = dataLoaderType;
@@ -15581,7 +15613,7 @@ public class PackageManagerService extends IPackageManager.Stub
                     params.grantedRuntimePermissions, params.whitelistedRestrictedPermissions,
                     params.autoRevokePermissionsMode,
                     params.traceMethod, params.traceCookie, params.signingDetails,
-                    params.installReason, params.forceQueryableOverride,
+                    params.installReason, params.mInstallScenario, params.forceQueryableOverride,
                     params.mParentInstallParams, params.mDataLoaderType);
         }
 
@@ -15673,8 +15705,8 @@ public class PackageManagerService extends IPackageManager.Stub
             super(OriginInfo.fromNothing(), null, null, 0, InstallSource.EMPTY,
                     null, null, instructionSets, null, null, null, MODE_DEFAULT, null, 0,
                     PackageParser.SigningDetails.UNKNOWN,
-                    PackageManager.INSTALL_REASON_UNKNOWN, false, null /* parent */,
-                    DataLoaderType.NONE);
+                    PackageManager.INSTALL_REASON_UNKNOWN, PackageManager.INSTALL_SCENARIO_DEFAULT,
+                    false, null /* parent */, DataLoaderType.NONE);
             this.codeFile = (codePath != null) ? new File(codePath) : null;
             this.resourceFile = (resourcePath != null) ? new File(resourcePath) : null;
         }
@@ -16982,6 +17014,24 @@ public class PackageManagerService extends IPackageManager.Stub
                     resolveUserIds(reconciledPkg.installArgs.user.getIdentifier()),
                     /* updateReferenceProfileContent= */ true);
 
+            // Compute the compilation reason from the installation scenario.
+            int compilationReason = getCompilationReasonForInstallScenario(
+                    reconciledPkg.installArgs.mInstallScenario);
+
+            // Construct the DexoptOptions early to see if we should skip running dexopt.
+            //
+            // Do not run PackageDexOptimizer through the local performDexOpt
+            // method because `pkg` may not be in `mPackages` yet.
+            //
+            // Also, don't fail application installs if the dexopt step fails.
+            int flags = DexoptOptions.DEXOPT_BOOT_COMPLETE
+                    | DexoptOptions.DEXOPT_INSTALL_WITH_DEX_METADATA_FILE;
+            if (reconciledPkg.installArgs.installReason == INSTALL_REASON_DEVICE_RESTORE
+                    || reconciledPkg.installArgs.installReason == INSTALL_REASON_DEVICE_SETUP) {
+                flags |= DexoptOptions.DEXOPT_FOR_RESTORE;
+            }
+            DexoptOptions dexoptOptions = new DexoptOptions(packageName, compilationReason, flags);
+
             // Check whether we need to dexopt the app.
             //
             // NOTE: it is IMPORTANT to call dexopt:
@@ -17002,11 +17052,15 @@ public class PackageManagerService extends IPackageManager.Stub
             // continuous progress to the useur instead of mysteriously blocking somewhere in the
             // middle of running an instant app. The default behaviour can be overridden
             // via gservices.
+            //
+            // Furthermore, dexopt may be skipped, depending on the install scenario and current
+            // state of the device.
             final boolean performDexopt =
                     (!instantApp || Global.getInt(mContext.getContentResolver(),
                     Global.INSTANT_APP_DEXOPT_ENABLED, 0) != 0)
                     && !pkg.isDebuggable()
-                    && (!onIncremental);
+                    && (!onIncremental)
+                    && !dexoptOptions.getCompilerFilter().equals("skip");
 
             if (performDexopt) {
                 // Compile the layout resources.
@@ -17017,19 +17071,6 @@ public class PackageManagerService extends IPackageManager.Stub
                 }
 
                 Trace.traceBegin(TRACE_TAG_PACKAGE_MANAGER, "dexopt");
-                // Do not run PackageDexOptimizer through the local performDexOpt
-                // method because `pkg` may not be in `mPackages` yet.
-                //
-                // Also, don't fail application installs if the dexopt step fails.
-                int flags = DexoptOptions.DEXOPT_BOOT_COMPLETE
-                        | DexoptOptions.DEXOPT_INSTALL_WITH_DEX_METADATA_FILE;
-                if (reconciledPkg.installArgs.installReason == INSTALL_REASON_DEVICE_RESTORE
-                        || reconciledPkg.installArgs.installReason == INSTALL_REASON_DEVICE_SETUP) {
-                    flags |= DexoptOptions.DEXOPT_FOR_RESTORE;
-                }
-                DexoptOptions dexoptOptions = new DexoptOptions(packageName,
-                        REASON_INSTALL,
-                        flags);
                 ScanResult result = reconciledPkg.scanResult;
 
                 // This mirrors logic from commitReconciledScanResultLocked, where the library files
@@ -17067,6 +17108,87 @@ public class PackageManagerService extends IPackageManager.Stub
             notifyPackageChangeObserversOnUpdate(reconciledPkg);
         }
         NativeLibraryHelper.waitForNativeBinariesExtraction(incrementalStorages);
+    }
+
+    private int getCompilationReasonForInstallScenario(int installScenario) {
+        // Compute the compilation reason from the installation scenario.
+
+        boolean deviceIsActive = isDeviceActive();
+        boolean resourcesAreCritical = areBatteryThermalOrMemoryCritical();
+        switch (installScenario) {
+            case PackageManager.INSTALL_SCENARIO_BULK_CRITICAL: {
+                if (resourcesAreCritical || deviceIsActive) {
+                    return REASON_INSTALL_BULK_CRITICAL_DOWNGRADED;
+                } else {
+                    return REASON_INSTALL_BULK_CRITICAL;
+                }
+            }
+            case PackageManager.INSTALL_SCENARIO_BULK_NON_CRITICAL: {
+                if (resourcesAreCritical) {
+                    return REASON_INSTALL_BULK_NON_CRITICAL_DOWNGRADED;
+                } else if (deviceIsActive) {
+                    return REASON_INSTALL_BULK_NON_CRITICAL;
+                } else /* if (!deviceIsActive) */ {
+                    return REASON_INSTALL_BULK_NON_CRITICAL_UPGRADED;
+                }
+            }
+            default: {
+                return REASON_INSTALL + installScenario;
+            }
+        }
+    }
+
+    /**
+     * Fetches the battery manager object and caches it if it hasn't been fetched already.
+     */
+    private BatteryManager getBatteryManager() {
+        if (mBm == null) {
+            mBm = mContext.getSystemService(BatteryManager.class);
+        }
+
+        return mBm;
+    }
+
+    /**
+     * Returns true if the battery level, device temperature, or memory usage are considered to be
+     * in a critical state.
+     */
+    private boolean areBatteryThermalOrMemoryCritical() {
+        BatteryManager batteryManager = getBatteryManager();
+        if ((batteryManager != null
+                && batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_STATUS)
+                    == BatteryManager.BATTERY_STATUS_DISCHARGING
+                && batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+                    <= BATTERY_CRITICAL_LEVEL)
+                || (mPm != null
+                && mPm.getCurrentThermalStatus() >= PowerManager.THERMAL_STATUS_SEVERE)) {
+
+            return true;
+        } else if (mAm != null) {
+            ActivityManager.MemoryInfo memoryInfo = new ActivityManager.MemoryInfo();
+            mAm.getMemoryInfo(memoryInfo);
+
+            return memoryInfo.lowMemory;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * Returns true if any of the screens on the device are on but not in doze mode.
+     */
+    private boolean isDeviceActive() {
+        for (Display display : mDm.getDisplays()) {
+            int displayState = display.getState();
+
+            if (displayState == Display.STATE_ON
+                    || displayState == Display.STATE_ON_SUSPEND
+                    || displayState == Display.STATE_VR) {
+
+                return true;
+            }
+        }
+        return false;
     }
 
     private void notifyPackageChangeObserversOnUpdate(ReconciledPackage reconciledPkg) {
