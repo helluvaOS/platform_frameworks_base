@@ -89,7 +89,7 @@ public final class DexoptOptions {
 
     public DexoptOptions(String packageName, int compilationReason, int flags) {
         this(packageName, compilationReason, getCompilerFilterForReason(compilationReason),
-                /*splitName*/ null, flags);
+        /*splitName*/ null, flags);
     }
 
     public DexoptOptions(String packageName, int compilationReason, String compilerFilter,

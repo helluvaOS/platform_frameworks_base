@@ -26,7 +26,19 @@ import dalvik.system.DexFile;
 public class PackageManagerServiceCompilerMapping {
     // Names for compilation reasons.
     public static final String REASON_STRINGS[] = {
-            "first-boot", "boot", "install", "bg-dexopt", "ab-ota", "inactive", "shared"
+        "first-boot",
+        "boot",
+        "install",
+        "install-fast",
+        "install-bulk-critical",
+        "install-bulk-non-critical",
+        "install-bulk-critical-downgraded",
+        "install-bulk-non-critical-downgraded",
+        "install-bulk-non-critical-upgraded",
+        "bg-dexopt",
+        "ab-ota",
+        "inactive",
+        "shared"
     };
 
     static final int REASON_SHARED_INDEX = 6;
