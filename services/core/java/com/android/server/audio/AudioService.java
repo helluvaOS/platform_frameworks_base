@@ -3234,7 +3234,9 @@ public class AudioService extends IAudioService.Stub
     public int getLastAudibleStreamVolume(int streamType) {
         ensureValidStreamType(streamType);
         int device = getDeviceForStream(streamType);
-        return (mStreamStates[streamType].getIndex(device) + 5) / 10;
+        synchronized (VolumeStreamState.class){
+            return (mStreamStates[streamType].getIndex(device) + 5) / 10;
+        }
     }
 
     /** @see AudioManager#getUiSoundsStreamType()  */
