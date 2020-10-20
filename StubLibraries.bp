@@ -75,7 +75,6 @@ stubs_defaults {
     ],
     installable: false,
     annotations_enabled: true,
-    previous_api: ":android.api.public.latest",
     merge_annotations_dirs: [
         "metalava-manual",
     ],
