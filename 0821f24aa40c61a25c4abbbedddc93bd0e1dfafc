@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38eab61_ff6487d0",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-21T03:18:58Z",
+      "side": 1,
+      "message": "1. IIUC this is guarded by mNetworkPoliciesSecondLock?\n2. maybe move to ~l.555?\n3. final",
+      "range": {
+        "startLine": 410,
+        "startChar": 43,
+        "endLine": 410,
+        "endChar": 64
+      },
+      "revId": "0821f24aa40c61a25c4abbbedddc93bd0e1dfafc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8826287_34870524",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-21T03:18:58Z",
+      "side": 1,
+      "message": "maybe also replace this.",
+      "range": {
+        "startLine": 1830,
+        "startChar": 70,
+        "endLine": 1830,
+        "endChar": 93
+      },
+      "revId": "0821f24aa40c61a25c4abbbedddc93bd0e1dfafc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bedb3a17_50d67adb",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2141,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-21T03:18:58Z",
+      "side": 1,
+      "message": "IIUC one of the caller is setSubscriptionPlans().\nBut there is no updateSubscriptions before calling into this function.\nIf so, l.2175 might get null if no one ever calls updateSubscriptions.\nIs that a problem?",
+      "range": {
+        "startLine": 2141,
+        "startChar": 20,
+        "endLine": 2141,
+        "endChar": 47
+      },
+      "revId": "0821f24aa40c61a25c4abbbedddc93bd0e1dfafc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
