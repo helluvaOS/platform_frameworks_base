@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "ac5472c0_8e2b72bf",
         "filename": "/PATCHSET_LEVEL",
@@ -14,8 +15,25 @@
       "side": 1,
       "message": "Please add unit tests for the new Validators.",
       "revId": "5e6789f79e0d540038033b0d504964b39d8e0393",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fa9b3a_4fc3cdcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2020-10-21T15:51:21Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "ac5472c0_8e2b72bf",
+      "revId": "5e6789f79e0d540038033b0d504964b39d8e0393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
