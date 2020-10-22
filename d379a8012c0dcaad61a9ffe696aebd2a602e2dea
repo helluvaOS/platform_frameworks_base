@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "7d64b289_94c66479",
         "filename": "services/core/java/com/android/server/om/OverlayManagerService.java",
@@ -20,10 +21,10 @@
         "endChar": 29
       },
       "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "84a51471_0233714d",
         "filename": "services/core/java/com/android/server/om/OverlayManagerService.java",
@@ -44,10 +45,10 @@
         "endChar": 29
       },
       "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7912f04a_dc9ac6f3",
         "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
@@ -67,10 +68,10 @@
         "endChar": 61
       },
       "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "695656d4_c0c044a1",
         "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
@@ -91,10 +92,10 @@
         "endChar": 61
       },
       "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "cb4a420d_179f54ab",
         "filename": "services/core/java/com/android/server/om/Result.java",
@@ -114,10 +115,10 @@
         "endChar": 33
       },
       "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "b273a680_d4d1fc7f",
         "filename": "services/core/java/com/android/server/om/Result.java",
@@ -138,8 +139,31 @@
         "endChar": 33
       },
       "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8628254_137f498f",
+        "filename": "services/core/java/com/android/server/om/Result.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-10-22T11:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b273a680_d4d1fc7f",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
