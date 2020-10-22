@@ -9079,7 +9079,10 @@ public class DevicePolicyManagerService extends BaseIDevicePolicyManager {
         mOwners.writeProfileOwner(userId);
         deleteTransferOwnershipBundleLocked(userId);
         toggleBackupServiceActive(userId, true);
+<<<<<<< HEAD   (f18982 Merge "Only play sound effects if stream is not muted.")
         applyManagedProfileRestrictionIfDeviceOwnerLocked();
+=======
+>>>>>>> CHANGE (7bcd79 fix Backup disabled by admin after run CtsAdminTestCases)
     }
 
     @Override
