@@ -1,0 +1,133 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005682641",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1469444?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "2e17dd5a_0f627bcf",
+          "description": "Change to \"tools/hiddenapi/generate_hiddenapi_lists.py\"",
+          "replacements": [
+            {
+              "path": "tools/hiddenapi/generate_hiddenapi_lists.py",
+              "range": {
+                "startLine": 122,
+                "startChar": 16,
+                "endLine": 122,
+                "endChar": 26
+              },
+              "replacement": "preceding"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "86c8b329_3ca9367a",
+        "filename": "tools/hiddenapi/generate_hiddenapi_lists.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-22T14:25:01Z",
+      "side": 1,
+      "message": "Common typo found: \"preceeding\" -- should it be \"preceding\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 122,
+        "startChar": 16,
+        "endLine": 122,
+        "endChar": 26
+      },
+      "revId": "198d2daf67c796ae959c1079303715852bcc461f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005682641",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1469444?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "a28d6e00_12e371f5",
+          "description": "Change to \"tools/hiddenapi/generate_hiddenapi_lists.py\"",
+          "replacements": [
+            {
+              "path": "tools/hiddenapi/generate_hiddenapi_lists.py",
+              "range": {
+                "startLine": 126,
+                "startChar": 58,
+                "endLine": 126,
+                "endChar": 68
+              },
+              "replacement": "preceding"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "10adf748_e8ed3cee",
+        "filename": "tools/hiddenapi/generate_hiddenapi_lists.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-22T14:25:01Z",
+      "side": 1,
+      "message": "Common typo found: \"preceeding\" -- should it be \"preceding\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 126,
+        "startChar": 58,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "198d2daf67c796ae959c1079303715852bcc461f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005682641",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1469444?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "88fea406_be5d2ecf",
+          "description": "Change to \"tools/hiddenapi/generate_hiddenapi_lists.py\"",
+          "replacements": [
+            {
+              "path": "tools/hiddenapi/generate_hiddenapi_lists.py",
+              "range": {
+                "startLine": 129,
+                "startChar": 58,
+                "endLine": 129,
+                "endChar": 68
+              },
+              "replacement": "preceding"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1d30ba0f_a43be1e4",
+        "filename": "tools/hiddenapi/generate_hiddenapi_lists.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-22T14:25:01Z",
+      "side": 1,
+      "message": "Common typo found: \"preceeding\" -- should it be \"preceding\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 129,
+        "startChar": 58,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "198d2daf67c796ae959c1079303715852bcc461f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
