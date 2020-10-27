@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ec9d15_bca27054",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-27T03:52:12Z",
+      "side": 1,
+      "message": "LGTM but this is about deadlock.\nI\u0027ll prefer someone else knows more about it also takes a look.",
+      "revId": "ec889a3009d291005ceac23c769519ac3974a5fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
