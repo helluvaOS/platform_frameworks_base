@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990a9d6e_67f4cd4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2020-10-27T18:18:05Z",
+      "side": 1,
+      "message": "ping... This is blocking aosp/1476517",
+      "revId": "33057f4c9c0f797c2a1ef1daeaf3f99c57c046f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
