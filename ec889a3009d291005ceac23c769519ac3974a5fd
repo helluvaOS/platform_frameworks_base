@@ -16,6 +16,23 @@
       "message": "LGTM but this is about deadlock.\nI\u0027ll prefer someone else knows more about it also takes a look.",
       "revId": "ec889a3009d291005ceac23c769519ac3974a5fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17655020_94ada25c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319385
+      },
+      "writtenOn": "2020-10-27T04:24:04Z",
+      "side": 1,
+      "message": "@Sudheer, this addresses same issue as \nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1382136\ncan you have a look?",
+      "revId": "ec889a3009d291005ceac23c769519ac3974a5fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
