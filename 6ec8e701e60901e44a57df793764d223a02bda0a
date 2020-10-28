@@ -437,6 +437,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7539789_2a6614bc",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-10-28T06:33:10Z",
+      "side": 1,
+      "message": "I create mUserIdContext to avoid duplication. And it\u0027s useful because lots of unchanged @hide API on this file can be replaced to another system API with this context.",
+      "parentUuid": "5a3b15d6_b3dd9712",
+      "range": {
+        "startLine": 1916,
+        "startChar": 29,
+        "endLine": 1916,
+        "endChar": 48
+      },
+      "revId": "6ec8e701e60901e44a57df793764d223a02bda0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56984696_1ae5fe3d",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 3
