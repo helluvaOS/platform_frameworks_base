@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e792cf7_6268cdf0",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecMessageValidator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2020-10-29T00:09:18Z",
+      "side": 1,
+      "message": "disregard.",
+      "parentUuid": "a052859c_5c94bfd0",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "e8543c290e1907699b659e5488c535ac0493e020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eeedbd0_1f2e7ab4",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-29T00:06:49Z",
       "side": 1,
       "message": "static",
+      "range": {
+        "startLine": 593,
+        "startChar": 4,
+        "endLine": 593,
+        "endChar": 18
+      },
+      "revId": "e8543c290e1907699b659e5488c535ac0493e020",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d78475_ff8441d6",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecMessageValidator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2020-10-29T00:09:18Z",
+      "side": 1,
+      "message": "Separate CL is fine",
+      "parentUuid": "0eeedbd0_1f2e7ab4",
       "range": {
         "startLine": 593,
         "startChar": 4,
