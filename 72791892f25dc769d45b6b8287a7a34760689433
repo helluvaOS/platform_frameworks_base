@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4795db0e_8465c25f",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6392,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T01:49:23Z",
+      "side": 1,
+      "message": "No, your instinct was absolutely right and I agree with your sentiment. Let\u0027s only support the preferences for which we know have viable use-cases for due to exactly the reasons you mentioned above. I\u0027ve pushed a new patch with that in mind so we should be good.",
+      "parentUuid": "f44f953a_0f108102",
+      "range": {
+        "startLine": 6389,
+        "startChar": 0,
+        "endLine": 6392,
+        "endChar": 85
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d361299_96d38120",
@@ -102,6 +126,30 @@
       "writtenOn": "2020-10-29T06:14:21Z",
       "side": 1,
       "message": "Let\u0027s make this private. We have a getter that clones, and we certainly don\u0027t want to let (even internal) users of the class mutate the SparseArray after the object has been built.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 10
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4599d0_b8e9a014",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T01:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d361299_96d38120",
       "range": {
         "startLine": 61,
         "startChar": 4,
@@ -135,6 +183,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1331f490_b45439cf",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T01:49:23Z",
+      "side": 1,
+      "message": "I changed the builder to use an unmodifiable copy so we should be good on this one.",
+      "parentUuid": "15ec7f20_cdf18ed3",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6109bce5_ddeac816",
@@ -148,6 +220,30 @@
       "writtenOn": "2020-10-29T06:14:21Z",
       "side": 1,
       "message": "looks like there is a missing word",
+      "range": {
+        "startLine": 75,
+        "startChar": 54,
+        "endLine": 75,
+        "endChar": 56
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384f9563_370eb1e2",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T01:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6109bce5_ddeac816",
       "range": {
         "startLine": 75,
         "startChar": 54,
@@ -181,6 +277,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3c928e_84b18553",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T01:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2638cf9c_09dcd165",
+      "range": {
+        "startLine": 75,
+        "startChar": 93,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6cc4a53_ee09689a",
@@ -194,6 +314,30 @@
       "writtenOn": "2020-10-29T06:14:21Z",
       "side": 1,
       "message": "So here you probably need to both make a copy (to avoid the caller mutating your list after they gave it to you) and make it immutable with Collections.immutableList as the values will be stored in the SparseArray after the object is built and we need to protect them from being mutated by clients downstream.",
+      "range": {
+        "startLine": 99,
+        "startChar": 45,
+        "endLine": 99,
+        "endChar": 53
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86a4bbc_abce5b20",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T01:49:23Z",
+      "side": 1,
+      "message": "Done but with Collections.unmodifiableList.",
+      "parentUuid": "e6cc4a53_ee09689a",
       "range": {
         "startLine": 99,
         "startChar": 45,
