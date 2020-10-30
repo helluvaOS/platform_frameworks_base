@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81996fa5_5867127d",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2020-10-30T19:24:18Z",
+      "side": 1,
+      "message": "Did you verify SparseArray\u003c\u003e and List\u003c\u003e does toString() printing the contents and not the pointer/reference ID of the object?",
+      "range": {
+        "startLine": 74,
+        "startChar": 64,
+        "endLine": 74,
+        "endChar": 80
+      },
+      "revId": "3fd908524864b61f8216f0d47d7046bb5c65d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
