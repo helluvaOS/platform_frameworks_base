@@ -22,6 +22,30 @@
       },
       "revId": "3fd908524864b61f8216f0d47d7046bb5c65d2b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aa8ecf_84cae078",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T22:14:29Z",
+      "side": 1,
+      "message": "Yeah, I took a look beforehand and was happy to see this in place for SparseArray:\nhttps://cs.corp.google.com/android/frameworks/base/core/java/android/util/SparseArray.java?q\u003dsparsearray.j+package:%5Eandroid$\u0026g\u003d0\u0026l\u003d476\n\nWhen I looked at the above, it looks like we should be fine with the SparseArray considering we are using it with a List\u003cString\u003e. Feel free to reopen if you think it\u0027ll be an issue. Thanks!",
+      "parentUuid": "81996fa5_5867127d",
+      "range": {
+        "startLine": 74,
+        "startChar": 64,
+        "endLine": 74,
+        "endChar": 80
+      },
+      "revId": "3fd908524864b61f8216f0d47d7046bb5c65d2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
