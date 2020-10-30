@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3295b8cc_b11eaddd",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6392,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-10-30T00:14:19Z",
+      "side": 1,
+      "message": "I followed up with Ryan to discuss and your inclination is right on both fronts. I\u0027m going to remove one of the OEM_PRIVATE preferences and add one for OEM_PAID that doesn\u0027t have a fallback. Thanks for the follow-up.",
+      "parentUuid": "4a9ca019_f655f9ea",
+      "range": {
+        "startLine": 6389,
+        "startChar": 0,
+        "endLine": 6392,
+        "endChar": 85
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d361299_96d38120",
         "filename": "core/java/android/net/OemNetworkPreferences.java",
         "patchSetId": 2
