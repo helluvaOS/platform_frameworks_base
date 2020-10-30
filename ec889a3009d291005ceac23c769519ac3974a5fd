@@ -33,6 +33,29 @@
       "message": "@Sudheer, this addresses same issue as \nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1382136\ncan you have a look?",
       "revId": "ec889a3009d291005ceac23c769519ac3974a5fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c521f2_c4d37f6c",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2020-10-30T06:34:11Z",
+      "side": 1,
+      "message": "config could be null if there was an error. Could you log it as an error or wtf when that happens?",
+      "range": {
+        "startLine": 1853,
+        "startChar": 36,
+        "endLine": 1853,
+        "endChar": 42
+      },
+      "revId": "ec889a3009d291005ceac23c769519ac3974a5fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
