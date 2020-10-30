@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44f953a_0f108102",
+        "filename": "api/system-current.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6392,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-10-30T01:31:56Z",
+      "side": 1,
+      "message": "I mean, to be clear I don\u0027t oppose having all four if they are all useful. My only concern is that each of them will have an implementation that will need to be kept working forever, so this is about ongoing maintenance costs. Hopefully the incremental difference is very small (each of them will only map to a list of requests), but still, let\u0027s not offer schemes our clients don\u0027t need.",
+      "parentUuid": "3295b8cc_b11eaddd",
+      "range": {
+        "startLine": 6389,
+        "startChar": 0,
+        "endLine": 6392,
+        "endChar": 85
+      },
+      "revId": "72791892f25dc769d45b6b8287a7a34760689433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d361299_96d38120",
