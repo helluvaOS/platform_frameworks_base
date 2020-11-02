@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155443c8_51f9e4c1",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-11-02T02:09:34Z",
+      "side": 1,
+      "message": "Nit/Optional: maybe add NOTIFICATION_ prefix to better understand what these definitions represent.",
+      "range": {
+        "startLine": 76,
+        "startChar": 31,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "5ec95152ea22cc35c6a0abe9820b24e8ec8e0f85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a12f0f3_35a3c999",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1304263
+      },
+      "writtenOn": "2020-11-02T02:09:34Z",
+      "side": 1,
+      "message": "Nit: This looks align with what other modules did currently but I think it\u0027s potentially may lead to different definitions located in many places. Ideal way may have an unifying place since most of these definitions users are moved to mainline. The definition inside internal framework seems useless now.\n\nor we may need to add comment to say it should be aligned with SystemNotificationChannels.",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "5ec95152ea22cc35c6a0abe9820b24e8ec8e0f85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
