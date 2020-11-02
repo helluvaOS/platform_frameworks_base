@@ -16,6 +16,24 @@
       "message": "Did you check that CS still can SystemNotificationChannels after becoming a mainline module? Only system uid can use SystemNotificationChannels, otherwise you will meet SecurityExecption because the creating channel uid and posting notification uid should be same. If CS can not use SystemNotificationChannels, you need to create a channel for it like TetheringNotificationUpdater.\n\n",
       "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2515582f_a31ca250",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2020-11-02T10:18:00Z",
+      "side": 1,
+      "message": "I think the uid of CS mainline module should be system uid in the future.\nCan you point out where has such verification?",
+      "parentUuid": "ff0ef3cb_b50bb924",
+      "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
