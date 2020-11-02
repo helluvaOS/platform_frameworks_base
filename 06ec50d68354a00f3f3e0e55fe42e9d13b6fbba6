@@ -16,6 +16,23 @@
       "message": "Still LGTM",
       "revId": "06ec50d68354a00f3f3e0e55fe42e9d13b6fbba6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b4a985_223daa2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2020-11-02T20:40:52Z",
+      "side": 1,
+      "message": "Please comment on the CL when previous comments have been addressed.",
+      "revId": "06ec50d68354a00f3f3e0e55fe42e9d13b6fbba6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
