@@ -34,6 +34,47 @@
       "parentUuid": "ff0ef3cb_b50bb924",
       "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7260e793_0bc2d4c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-11-02T12:03:48Z",
+      "side": 1,
+      "message": "Just look into the design again, it should not meet SecurityExecption but it will not find the channel if the package uid is different(see PreferencesHelper#getConversationNotificationChannel()). If CS mainline is still using system uid, I think it should be fine to keep using SystemNotificationChannels.",
+      "parentUuid": "2515582f_a31ca250",
+      "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92bccc1b_39b8a6e2",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-11-02T12:03:48Z",
+      "side": 1,
+      "message": "Optional: NetworkNotificationManager is not using this, should we put this to VPN.java?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
