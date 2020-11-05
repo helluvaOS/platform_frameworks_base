@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a672d11_88862fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-11-05T23:40:14Z",
+      "side": 1,
+      "message": "\u003e You\u0027re also getting TH errors:\n\u003e \n\u003e error: Stale generated dataclass(es) detected. Run the following command(s) to update them:\n\u003e   codegen /mnt/disks/build-disk/src/googleplex-android/master/frameworks/base/core/java/android/net/OemNetworkPreferences.java\n\u003e \n\nI think it has something to do with the @DataClass annotations. I removed this and kicked off another presubmit. Thanks for pointing that out.",
+      "parentUuid": "fbf7a76c_19adc636",
+      "revId": "c091cca403e28436eecfd05b0d5b4d00df5c88da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c217514f_02f5a7e7",
