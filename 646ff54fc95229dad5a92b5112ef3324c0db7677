@@ -99,6 +99,30 @@
       },
       "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d4e4cc_babe95af",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2020-11-05T08:17:53Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "8d100e06_6c7bdfc1",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 56
+      },
+      "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
