@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf7a76c_19adc636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2020-11-05T16:37:12Z",
+      "side": 1,
+      "message": "You\u0027re also getting TH errors:\n\nerror: Stale generated dataclass(es) detected. Run the following command(s) to update them:\n  codegen /mnt/disks/build-disk/src/googleplex-android/master/frameworks/base/core/java/android/net/OemNetworkPreferences.java\n",
+      "revId": "c091cca403e28436eecfd05b0d5b4d00df5c88da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c217514f_02f5a7e7",
