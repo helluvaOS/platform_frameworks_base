@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb40fe3b_d39e6e8b",
+        "filename": "telephony/java/com/android/internal/telephony/cdma/SmsMessage.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2020-11-06T03:31:42Z",
+      "side": 1,
+      "message": "Is there any issue in always adding the message id?",
+      "revId": "b6ddc216c78d7e10a5bde1d0b0741dd64fdbf88f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
