@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cf9d9f_a60e2697",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-06T04:27:39Z",
+      "side": 1,
+      "message": "As we discussed today, this still looks very much like generated code. I have no objections to generated code looking different from usual code as long as the tools maintain it. But I think without the comments, codegen won\u0027t maintain this for you. Similarly, supressing warnings makes sense when the code is generated as the warnings are targetted at humans, but here there is no unchecked cast, and the redundant cast should just be removed if we\u0027re going to maintain this by hand.\n\nIf codegen won\u0027t maintain this for you, then I believe we should adopt the same style as everywhere else, where it\u0027s easier for humans to read. Something like :\n\n  private OemNetworkPreferences(@NonNull final Parcel in) {\n    mNetworkMappings \u003d in.readSparseArray(null /* classLoader */);\n  }\n\n...or you can also remove the constructor completely in favor of :\n\n  ...CREATOR \u003d ...\n    public OemNetworkPreferences createFromParcel(@NonNull android.os.Parcel in) {\n      return new OemNetworkPreferences(in.readSparseArray(null /* classLoader */));\n    }\n\n...which is nicely terse.\n\nThe check implemented in AnnotationValidations.validate is just throwing NPE if the argument is null, and the constructor of your new object is already validating that.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "b0a42c9e4523932b1892a094f39d4d97121aabe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f36bf8c_25ad4e71",
+        "filename": "tests/net/common/java/android/net/OemNetworkPreferencesTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-06T04:27:39Z",
+      "side": 1,
+      "message": "As we discussed offline, let\u0027s add the small check that ensures any developer adding a field doesn\u0027t forget to update the test. Something like :\n\n  import com.android.testutils.ParcelUtils.assertParcelSane;\n\n  @Test\n  public void testOemNetworkPreferencesParcelable() {\n    final OemNetworkPreferences prefs \u003d mBuilder.build();\n    assertParcelSane(prefs, 1 /* fieldCount */);\n  }\n\nYou can look at examples in CaptivePortalDataTest.kt:testParcelUnparcel or TelephonyNetworkSpecifierTest.java:testParcel.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "b0a42c9e4523932b1892a094f39d4d97121aabe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
