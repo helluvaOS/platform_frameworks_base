@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cadc541_d3ceca12",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-11-06T07:50:04Z",
+      "side": 1,
+      "message": "I agree on the more succinct approach you listed so I went with that. Thanks for the detailed write-up!",
+      "parentUuid": "70cf9d9f_a60e2697",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "b0a42c9e4523932b1892a094f39d4d97121aabe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f36bf8c_25ad4e71",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-06T04:27:39Z",
       "side": 1,
       "message": "As we discussed offline, let\u0027s add the small check that ensures any developer adding a field doesn\u0027t forget to update the test. Something like :\n\n  import com.android.testutils.ParcelUtils.assertParcelSane;\n\n  @Test\n  public void testOemNetworkPreferencesParcelable() {\n    final OemNetworkPreferences prefs \u003d mBuilder.build();\n    assertParcelSane(prefs, 1 /* fieldCount */);\n  }\n\nYou can look at examples in CaptivePortalDataTest.kt:testParcelUnparcel or TelephonyNetworkSpecifierTest.java:testParcel.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 5
+      },
+      "revId": "b0a42c9e4523932b1892a094f39d4d97121aabe3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a8f1aa_d9dd2057",
+        "filename": "tests/net/common/java/android/net/OemNetworkPreferencesTest.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-11-06T07:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f36bf8c_25ad4e71",
       "range": {
         "startLine": 93,
         "startChar": 4,
