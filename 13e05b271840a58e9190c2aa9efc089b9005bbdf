@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce56f5d_40cbd814",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-06T07:57:59Z",
+      "side": 1,
+      "message": "I think you do need that clone() call. Otherwise a caller can mutate this sparse array by calling addNetworkPreference on the Builder they used to build it.",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "13e05b271840a58e9190c2aa9efc089b9005bbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05461374_64b5f74d",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-06T07:57:59Z",
+      "side": 1,
+      "message": "While this code is correct, this is the default implementation when you pass null\n\n(no strong opinion)",
+      "range": {
+        "startLine": 186,
+        "startChar": 47,
+        "endLine": 186,
+        "endChar": 74
+      },
+      "revId": "13e05b271840a58e9190c2aa9efc089b9005bbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
