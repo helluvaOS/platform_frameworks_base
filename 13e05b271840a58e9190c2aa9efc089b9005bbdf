@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3d32ba3b_16c40afe",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-11-06T08:10:10Z",
+      "side": 1,
+      "message": "Thanks for catching this. I am not sure why that was removed.",
+      "parentUuid": "1ce56f5d_40cbd814",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 42
+      },
+      "revId": "13e05b271840a58e9190c2aa9efc089b9005bbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "05461374_64b5f74d",
         "filename": "core/java/android/net/OemNetworkPreferences.java",
         "patchSetId": 9
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-06T07:57:59Z",
       "side": 1,
       "message": "While this code is correct, this is the default implementation when you pass null\n\n(no strong opinion)",
+      "range": {
+        "startLine": 186,
+        "startChar": 47,
+        "endLine": 186,
+        "endChar": 74
+      },
+      "revId": "13e05b271840a58e9190c2aa9efc089b9005bbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260dce4f_92243a7e",
+        "filename": "core/java/android/net/OemNetworkPreferences.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2020-11-06T08:10:10Z",
+      "side": 1,
+      "message": "Ok cool. To give context, I got this warning which was why I added it:\nhttps://cs.corp.google.com/android/tools/base/lint/libs/lint-checks/src/main/java/com/android/tools/lint/checks/ReadParcelableDetector.java?type\u003dcs\u0026q\u003d%22will+not+work+if+you+are+restoring+your+own+classes%22+package:%5Eandroid$\u0026g\u003d0\u0026l\u003d99\n\n\"Passing null here (to use the default class loader) will not work if you are restoring your own classes. Consider using for example `getClass().getClassLoader()` instead.\"",
+      "parentUuid": "05461374_64b5f74d",
       "range": {
         "startLine": 186,
         "startChar": 47,
