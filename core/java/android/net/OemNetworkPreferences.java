@@ -36,12 +36,16 @@ public final class OemNetworkPreferences implements Parcelable {
     public static final int OEM_NETWORK_PREFERENCE_DEFAULT = 0;
 
     /**
-     * Prefer networks in order: NET_CAPABILITY_NOT_METERED, NET_CAPABILITY_OEM_PAID, default.
+     * Prefer the highest scored network from:
+     * NET_CAPABILITY_NOT_METERED, NET_CAPABILITY_OEM_PAID, default.
+     * NOTE: The NetworkService scoring algorithm prefers the networks in order as stated above.
      */
     public static final int OEM_NETWORK_PREFERENCE_OEM_PAID = 1;
 
     /**
-     * Prefer networks in order: NET_CAPABILITY_NOT_METERED, NET_CAPABILITY_OEM_PAID.
+     * Prefer the highest scored network from:
+     * NET_CAPABILITY_NOT_METERED, NET_CAPABILITY_OEM_PAID.
+     * NOTE: The NetworkService scoring algorithm prefers the networks in order as stated above.
      */
     public static final int OEM_NETWORK_PREFERENCE_OEM_PAID_NO_FALLBACK = 2;
 
