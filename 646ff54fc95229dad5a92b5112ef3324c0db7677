@@ -56,6 +56,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25ffbedb_da8f88de",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-10T05:24:05Z",
+      "side": 1,
+      "message": "...so the channels are the same as the ones used as the system server.",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb07a85c_6a2ba6f5",
+        "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-10T05:24:05Z",
+      "side": 1,
+      "message": "Suggest NOTIFICATION_CHANNEL_xxx",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "646ff54fc95229dad5a92b5112ef3324c0db7677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92bccc1b_39b8a6e2",
         "filename": "services/core/java/com/android/server/connectivity/NetworkNotificationManager.java",
         "patchSetId": 2
