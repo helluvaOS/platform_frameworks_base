@@ -67,6 +67,12 @@ public class Nat464Xlat extends BaseNetworkObserver {
         NetworkInfo.State.SUSPENDED,
     };
 
+    /**
+    * Used to determine if Android XLAT is required or not
+    * which defaults to false
+    */
+    private static final String ANDROID_XLAT_REQUIRED = "persist.vendor.net.doxlat";
+
     private final IDnsResolver mDnsResolver;
     private final INetd mNetd;
     private final INetworkManagementService mNMService;
@@ -130,7 +136,14 @@ public class Nat464Xlat extends BaseNetworkObserver {
         final boolean skip464xlat = (nai.netAgentConfig() != null)
                 && nai.netAgentConfig().skip464xlat;
 
-        return supported && connected && isIpv6OnlyNetwork && !skip464xlat;
+        final int netType = nai.networkInfo.getType();
+        final boolean doXlat = SystemProperties.getBoolean(ANDROID_XLAT_REQUIRED, true);
+        if(!doXlat) {
+            Slog.i(TAG, "Android Xlat is disabled");
+        }
+
+        return supported && connected && isIpv6OnlyNetwork && !skip464xlat
+                && ((netType == ConnectivityManager.TYPE_MOBILE) ? doXlat : true);
     }
 
     /**
