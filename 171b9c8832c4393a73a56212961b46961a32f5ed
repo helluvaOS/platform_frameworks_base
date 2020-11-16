@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "bc1ba370_1b78370e",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Hi Jindong,\nDo you add permission for your test ?\nthe presubmit test report denial error to access /sys/class/extcon/.",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "b61a90b4_73c457d8",
         "filename": "/PATCHSET_LEVEL",
@@ -32,10 +33,10 @@
       "message": "Hi Henry,\nYes, I added some selinux rules about sysfs_extcon as below:\nsepolicy/genfs_contexts:8:genfscon sysfs /devices/platform/sound/extcon                     u:object_r:sysfs_extcon:s0\nsepolicy/genfs_contexts:9:genfscon sysfs /devices/platform/sound-wm8960/extcon              u:object_r:sysfs_extcon:s0\nsepolicy/genfs_contexts:10:genfscon sysfs /devices/platform/bus@56260000/56268000.hdmi/extcon      u:object_r:sysfs_extcon:s0\nsepolicy/system_server.te:31:allow system_server sysfs_extcon:file { getattr open read };",
       "parentUuid": "bc1ba370_1b78370e",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "21f4e730_2b2c3754",
         "filename": "/PATCHSET_LEVEL",
@@ -50,10 +51,10 @@
       "message": "Hi Jindong,\n\nCan you upload sepolicy patch for crosshatch_hwasan-userdebug ?\nthen we put the Cl together and run presubmit test.",
       "parentUuid": "b61a90b4_73c457d8",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "8639a0ac_0643ba35",
         "filename": "/PATCHSET_LEVEL",
@@ -68,10 +69,10 @@
       "message": "Hi Henry,\nMy selinux rule is platform specific, such as node: /devices/platform/bus@56260000/56268000.hdmi/extcon.\nI don\u0027t know how to add such rules for crosshatch.",
       "parentUuid": "21f4e730_2b2c3754",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "7f01d25f_5616d823",
         "filename": "/PATCHSET_LEVEL",
@@ -86,10 +87,10 @@
       "message": "Hi Henry, could you give me some help/guide to upload such selinux patch for crosshatch? Thanks.",
       "parentUuid": "8639a0ac_0643ba35",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "9f08f2b4_6b4f217d",
         "filename": "/PATCHSET_LEVEL",
@@ -104,10 +105,10 @@
       "message": "The presubmit message below indicate that system_server need permission to sysfs  \"\n07-15 17:36:01.705  1593  1593 I auditd  : type\u003d1400 audit(0.0:5): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon3\" dev\u003d\"sysfs\" ino\u003d59053 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n....\n\"\n\nsystem/sepolicy/public/system_server.te  may be a place.",
       "parentUuid": "7f01d25f_5616d823",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "c5996f17_f5d18cb4",
         "filename": "/PATCHSET_LEVEL",
@@ -122,10 +123,10 @@
       "message": "Hi Henry,\nI met selinux neverallow compile error after add below rules.\n+allow system_server sysfs:dir { read };\n+allow system_server sysfs:file { read };\nError log:\nlibsepol.report_failure: neverallow on line 97 of system/sepolicy/private/coredomain.te (or line 36470 of policy.conf) violated by allow system_server sysfs:\nfile { read };\nlibsepol.check_assertions: 1 neverallow failures occurred\n\nAt line 97 of system/sepolicy/private/coredomain.te:\n  # /sys\n  neverallow {\n    coredomain\n    -init\n    -ueventd\n    -vold\n  } sysfs:file no_rw_file_perms;\n\nPer my understanding, we should not allow system_server to touch sysfs type file. Instead, we should apply \"sysfs_extcon\" label to extcon device, then let system_server to access \"sysfs_extcon\" files.\nActually, we already did this by below selinux rules in our code:\n+genfscon sysfs /devices/platform/sound-wm8960/extcon              u:object_r:sysfs_extcon:s0\n+genfscon sysfs /devices/platform/bus@56260000/56268000.hdmi/extcon      u:object_r:sysfs_extcon:s0\n+allow system_server sysfs_extcon:file { getattr open read };\n\nNow the problem is that, I need a specific /sys/devices path(like /devices/platform/bus@56260000/56268000.hdmi/extcon) to mark crosshatch extcon device as \"sysfs_extcon\", but I don\u0027t know this info.\nPlease correct me if I understand wrong. Thanks.\nAnd below are my extcon device selinux context:\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0  0 2020-07-22 18:23 /sys/class/extcon/\n130|console:/sys/class/extcon/extcon1 # ls -lZ\ntotal 0\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0     0 2020-07-22 18:23 cable.0\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0     0 2020-07-22 18:23 cable.1\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:24 consumers\nlrwxrwxrwx 1 root root u:object_r:sysfs:s0            0 2020-07-22 18:23 device -\u003e ../../../sound-wm8960\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:24 name\ndrwxr-xr-x 2 root root u:object_r:sysfs_extcon:s0     0 2020-07-22 18:23 power\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:23 state\nlrwxrwxrwx 1 root root u:object_r:sysfs:s0            0 2020-07-22 18:24 subsystem -\u003e ../../../../../class/extcon\n-r--r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:24 suppliers\n-rw-r--r-- 1 root root u:object_r:sysfs_extcon:s0  4096 2020-07-22 18:23 uevent",
       "parentUuid": "9f08f2b4_6b4f217d",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "2798694e_d493a0fc",
         "filename": "/PATCHSET_LEVEL",
@@ -140,10 +141,10 @@
       "message": "\"genfscon sysfs /class/extcon                      u:object_r:sysfs_extcon:s0\" is in sepolicy/private/genfs_contexts\n\nI added se policy in https://android-review.googlesource.com/c/platform/frameworks/base/+/1123579\n\nStill report error below.\nLikely \"read sys/class/extcon\" is fine. ( we did it before this CL),\nhowever, meet issue when read subdir extcon#\n\n07-22 04:43:33.493  1623  1623 I auditd  : type\u003d1400 audit(0.0:4): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon4\" dev\u003d\"sysfs\" ino\u003d76034 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n07-22 04:43:33.497  1623  1623 I auditd  : type\u003d1400 audit(0.0:5): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon2\" dev\u003d\"sysfs\" ino\u003d59270 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n07-22 04:43:33.497  1623  1623 I auditd  : type\u003d1400 audit(0.0:6): avc: denied { read } for comm\u003d\"android.ui\" name\u003d\"extcon0\" dev\u003d\"sysfs\" ino\u003d52337 scontext\u003du:r:system_server:s0 tcontext\u003du:object_r:sysfs:s0 tclass\u003ddir permissive\u003d0\n07-22 04:43:33.497  1623  1623 I",
       "parentUuid": "c5996f17_f5d18cb4",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7f79c0f3_2e7d9e73",
         "filename": "/PATCHSET_LEVEL",
@@ -158,10 +159,10 @@
       "message": "Yes, the selinux label of subdir(sys/class/extcon/extcon0) is still \"sysfs\", not \"sysfs_extcon\".",
       "parentUuid": "2798694e_d493a0fc",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a3119259_e88a55d0",
         "filename": "/PATCHSET_LEVEL",
@@ -176,10 +177,10 @@
       "message": "then how do you handle it in your platform ?\nlisting all subdirs sounds not good to me.",
       "parentUuid": "7f79c0f3_2e7d9e73",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e5742fd1_ece457ff",
         "filename": "/PATCHSET_LEVEL",
@@ -194,10 +195,10 @@
       "message": "We added below selinux rules in our code(listing all subdirs..):\n+genfscon sysfs /devices/platform/sound-wm8960/extcon              u:object_r:sysfs_extcon:s0\n+genfscon sysfs /devices/platform/bus@56260000/56268000.hdmi/extcon      u:object_r:sysfs_extcon:s0\n+allow system_server sysfs_extcon:file { getattr open read };",
       "parentUuid": "a3119259_e88a55d0",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "8806a661_7d4bf385",
         "filename": "/PATCHSET_LEVEL",
@@ -212,10 +213,10 @@
       "message": "Your log show that extcon0/1/.. and cable.0/1.  (subdirs),\nhowever, your modification doesn\u0027t include all these subdirs.\nHow do you handle these subdirs ?",
       "parentUuid": "e5742fd1_ece457ff",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "10edb949_1c341b25",
         "filename": "/PATCHSET_LEVEL",
@@ -230,8 +231,76 @@
       "message": "No other code to handle subdirs.\nOnly this one is enough:\n+genfscon sysfs /devices/platform/sound-wm8960/extcon              u:object_r:sysfs_extcon:s0",
       "parentUuid": "8806a661_7d4bf385",
       "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07107ab_f8ac0148",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2020-11-16T23:39:51Z",
+      "side": 1,
+      "message": "Annotate this with @GuaredBy",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 175,
+        "endChar": 49
+      },
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4996e95_31722a21",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2020-11-16T23:39:51Z",
+      "side": 1,
+      "message": "Don\u0027t sync on a class, instead us a private final lock Object.",
+      "range": {
+        "startLine": 177,
+        "startChar": 23,
+        "endLine": 177,
+        "endChar": 35
+      },
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b45d3c4_3d9b6f7c",
+        "filename": "services/core/java/com/android/server/ExtconUEventObserver.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1060286
+      },
+      "writtenOn": "2020-11-16T23:39:51Z",
+      "side": 1,
+      "message": "fix this.",
+      "range": {
+        "startLine": 245,
+        "startChar": 48,
+        "endLine": 245,
+        "endChar": 52
+      },
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
