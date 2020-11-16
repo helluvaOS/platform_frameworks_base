@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765973ab_cae6ebbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-11-16T18:38:37Z",
+      "side": 1,
+      "message": "This is just my opinion since I have had people say the same thing to me about creating Result classes and I agreed with them and have been trying to avoid creating more result classes.",
+      "revId": "f7185c54a403ecd6aeb5d5b951a970f1db994f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1f0138_ee981299",
+        "filename": "services/core/java/com/android/server/om/Result.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-11-16T18:38:37Z",
+      "side": 1,
+      "message": "I really rather not have another Result class. It is easy to forget to check if the Result is an error and then you have to switch on the error type to know what fields are available. Rather than creating our own Result class, we should use exceptions/optional/other standard APIs. \n\nWDYT about these two alternative approaches? Both ideas require that rather than returning an error result, throw a checked exception that should be handled by the OMS. This way the caller knows to handle the error case.\n\n1) Create a private startTransaction/endTransaction/cancelTransaction methods on OverlayChangeListener that are only callable from the OMS (not OMSIMpl). Queue up the changes that should be propagated in some a pending update list. When endTransaction is called, then update PMS atomically with all the changes. If an exception is thrown from the OMSImpl method, catch it and call cancelTransaction. cancelTransaction just clears the list of pending changes.\n\n2) Or create an UpdateTargetPaths class (name not important) that holds the package name and userId of the target package that needs to have its paths updated. Then the OMSImpl functions should return Optional\u003cUpdateTargetPaths\u003e. Optional#absent indicates that noting should be updated. The downsidse of this is that we have to remember to call handleOptional, but the solution less state-full then 1).",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "f7185c54a403ecd6aeb5d5b951a970f1db994f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708b17ef_70b366c7",
+        "filename": "services/core/java/com/android/server/om/Result.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-11-16T18:38:37Z",
+      "side": 1,
+      "message": "TYPE_OKAY_WITH_TARGET?",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "f7185c54a403ecd6aeb5d5b951a970f1db994f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
