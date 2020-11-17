@@ -33,6 +33,23 @@
       "message": "yboyar@ does this make sense, if so, do we want to also land it in androidx (this is a fork in platform)",
       "revId": "9db33d9c1c1e92926d32eadf34a65cb3f38f619b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78136909_937423e3",
+        "filename": "core/java/com/android/internal/widget/RecyclerView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1060337
+      },
+      "writtenOn": "2020-11-17T17:00:09Z",
+      "side": 1,
+      "message": "i\u0027m not expert on these events (Shep or Adam would know better)\nfrom reading the code, it seems to make sense and should be in AndroidX instead.",
+      "revId": "9db33d9c1c1e92926d32eadf34a65cb3f38f619b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
