@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e716b440_29e9e39d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1086749
+      },
+      "writtenOn": "2020-11-17T18:00:01Z",
+      "side": 1,
+      "message": "Please also make an equivallent change to https://cs.android.com/androidx/platform/frameworks/support/+/androidx-master-dev:recyclerview/recyclerview/src/main/java/androidx/recyclerview/widget/RecyclerView.java;drc\u003df3dbf318fc72bb539a863686c15991c9443732d9;l\u003d3359",
+      "revId": "9db33d9c1c1e92926d32eadf34a65cb3f38f619b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78136909_937423e3",
@@ -48,6 +65,24 @@
       "writtenOn": "2020-11-17T17:00:09Z",
       "side": 1,
       "message": "i\u0027m not expert on these events (Shep or Adam would know better)\nfrom reading the code, it seems to make sense and should be in AndroidX instead.",
+      "revId": "9db33d9c1c1e92926d32eadf34a65cb3f38f619b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d67c97_e09fa74b",
+        "filename": "core/java/com/android/internal/widget/RecyclerView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2802,
+      "author": {
+        "id": 1086749
+      },
+      "writtenOn": "2020-11-17T18:00:01Z",
+      "side": 1,
+      "message": "It will have to be in both. This is a fork.",
+      "parentUuid": "78136909_937423e3",
       "revId": "9db33d9c1c1e92926d32eadf34a65cb3f38f619b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
