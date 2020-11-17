@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7cb707_63acd065",
+        "filename": "core/java/android/net/vcn/VcnTunnelConfig.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-17T22:36:51Z",
+      "side": 1,
+      "message": "As per offline discussion, renamed it to VcnGatewayConnectionConfig",
+      "parentUuid": "0d49f54d_f4be9b3d",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c651574d_429a54f9",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-17T02:45:01Z",
       "side": 1,
       "message": "why not Objects.requireNonNull here?",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc815790_a25ec25f",
+        "filename": "services/core/java/com/android/server/vcn/UnderlyingNetworkTracker.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-17T22:36:51Z",
+      "side": 1,
+      "message": "Already technically done in line above. Since that has to be done before getting the looper, and the call to the super constructor must be the first line, we had to do it there.\n\nI can also add another here if you\u0027d like for consistency.",
+      "parentUuid": "c651574d_429a54f9",
       "range": {
         "startLine": 58,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b374e0_7b766085",
+        "filename": "services/core/java/com/android/server/vcn/UnderlyingNetworkTracker.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-17T22:36:51Z",
+      "side": 1,
+      "message": "Done; added here.",
+      "parentUuid": "e81808a4_9ccbab25",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fdb7f94_51cb6eb3",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-11-17T02:45:01Z",
       "side": 1,
       "message": "nit .",
+      "range": {
+        "startLine": 31,
+        "startChar": 67,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacd7764_37bd0a7d",
+        "filename": "services/core/java/com/android/server/vcn/VcnTunnel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-17T22:36:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fdb7f94_51cb6eb3",
       "range": {
         "startLine": 31,
         "startChar": 67,
