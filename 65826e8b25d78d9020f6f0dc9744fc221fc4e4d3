@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d49f54d_f4be9b3d",
+        "filename": "core/java/android/net/vcn/VcnTunnelConfig.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-11-17T02:45:01Z",
+      "side": 1,
+      "message": "Is this actually going to configure the Tunnel or is this going to be for the Network level behavior? I\u0027m basically asking whether the fact that there will be a tunnel(s) underneath is an implementation detail for this object or whether it\u0027s the \"point\"?",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c651574d_429a54f9",
+        "filename": "services/core/java/com/android/server/vcn/UnderlyingNetworkTracker.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-11-17T02:45:01Z",
+      "side": 1,
+      "message": "why not Objects.requireNonNull here?",
+      "range": {
+        "startLine": 58,
+        "startChar": 22,
+        "endLine": 58,
+        "endChar": 32
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e81808a4_9ccbab25",
+        "filename": "services/core/java/com/android/server/vcn/UnderlyingNetworkTracker.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-11-17T02:45:01Z",
+      "side": 1,
+      "message": "There\u0027s of course no need for nullness checks if everything is \"internal\" to the package and you can make guarantees. Just wondering why this doesn\u0027t have them and the UnderlyingNetworkTracker does... are we self-consistent here?",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 24
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdb7f94_51cb6eb3",
+        "filename": "services/core/java/com/android/server/vcn/VcnTunnel.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2020-11-17T02:45:01Z",
+      "side": 1,
+      "message": "nit .",
+      "range": {
+        "startLine": 31,
+        "startChar": 67,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "65826e8b25d78d9020f6f0dc9744fc221fc4e4d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
