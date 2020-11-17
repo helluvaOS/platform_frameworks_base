@@ -1458,6 +1458,7 @@ public class ConnectivityServiceTest {
                     inv.getArgument(0), inv.getArgument(1), inv.getArgument(2));
             return mPolicyTracker;
         }).when(deps).makeMultinetworkPolicyTracker(any(), any(), any());
+        doReturn(true).when(mDependencies).getCellular464XlatEnabled();
 
         return deps;
     }
@@ -9345,5 +9346,19 @@ public class ConnectivityServiceTest {
             }
         }
         fail("TOO_MANY_REQUESTS never thrown");
+    }
+
+    @Test
+    public testWith464XlatDisable() {
+        doReturn(false).when(mDependencies).getCellular464XlatEnabled();
+
+        // Bring up validated cell.
+        mCellNetworkAgent = new TestNetworkAgentWrapper(TRANSPORT_CELLULAR);
+        mCellNetworkAgent.connect(true);
+        cellNetworkCallback.expectAvailableThenValidatedCallbacks(mCellNetworkAgent);
+        defaultCallback.expectAvailableThenValidatedCallbacks(mCellNetworkAgent);
+
+        Nat464Xlat clat = getNat464Xlat(mCellNetworkAgent);
+        assertTrue("Nat464Xlat was not IDLE", !clat.isStarted());
     }
 }

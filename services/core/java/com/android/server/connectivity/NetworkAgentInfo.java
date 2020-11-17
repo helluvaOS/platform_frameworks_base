@@ -356,7 +356,8 @@ public class NetworkAgentInfo implements Comparable<NetworkAgentInfo> {
         linkProperties = lp;
         networkCapabilities = nc;
         mScore = score;
-        clatd = new Nat464Xlat(this, netd, dnsResolver, nms);
+        clatd = new Nat464Xlat(this, netd, dnsResolver, nms,
+            new ConnectivityService.Dependencies());
         mConnService = connService;
         mContext = context;
         mHandler = handler;
