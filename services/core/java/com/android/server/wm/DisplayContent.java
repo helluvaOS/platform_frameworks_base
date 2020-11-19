@@ -5308,7 +5308,7 @@ class DisplayContent extends WindowContainer<DisplayContent.DisplayChildWindowCo
                 // the ATMS lock held.
                 final Message msg = PooledLambda.obtainMessage(
                         ActivityManagerInternal::killAllBackgroundProcessesExcept,
-                        mAtmService.mAmInternal, N,
+                        mAtmService.mAmInternal, R,
                         ActivityManager.PROCESS_STATE_IMPORTANT_FOREGROUND);
                 mAtmService.mH.sendMessage(msg);
             }
