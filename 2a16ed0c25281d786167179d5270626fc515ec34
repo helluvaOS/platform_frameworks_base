@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bad4cd54_6bd70863",
+        "filename": "core/java/android/net/vcn/VcnGatewayConnectionConfig.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-19T08:14:33Z",
+      "side": 1,
+      "message": "Added more; PTAL?",
+      "parentUuid": "d8a5030d_66283a06",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "2a16ed0c25281d786167179d5270626fc515ec34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17a2f2ee_60d63c6c",
         "filename": "services/core/java/com/android/server/vcn/UnderlyingNetworkTracker.java",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-17T23:36:27Z",
       "side": 1,
       "message": "update plz.",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "2a16ed0c25281d786167179d5270626fc515ec34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd7fec0_a7e738a8",
+        "filename": "services/core/java/com/android/server/vcn/UnderlyingNetworkTracker.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-19T08:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a2f2ee_60d63c6c",
       "range": {
         "startLine": 30,
         "startChar": 47,
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-17T23:36:27Z",
       "side": 1,
       "message": "Is this a tunnel or is this one GatewayConnection?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "2a16ed0c25281d786167179d5270626fc515ec34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d44320_e2f2e64a",
+        "filename": "services/core/java/com/android/server/vcn/VcnTunnel.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-19T08:14:33Z",
+      "side": 1,
+      "message": "Renamed; I don\u0027t have a strong preference. VcnGatewayConnection is more consistent with the API, but VcnTunnel is more consistent with the fact that it represents a class that handles the security for a single IpSecTunnelInterface.",
+      "parentUuid": "d192dd55_413e180c",
       "range": {
         "startLine": 37,
         "startChar": 13,
