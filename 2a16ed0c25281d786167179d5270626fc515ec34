@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc31b311_f816b3f4",
+        "filename": "core/java/android/net/vcn/VcnGatewayConnectionConfig.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2020-11-19T22:01:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bad4cd54_6bd70863",
+      "range": {
+        "startLine": 23,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "2a16ed0c25281d786167179d5270626fc515ec34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17a2f2ee_60d63c6c",
