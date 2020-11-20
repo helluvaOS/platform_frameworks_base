@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a617de_9141de42",
+        "filename": "services/core/java/com/android/server/om/Result.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-11-20T15:56:23Z",
+      "side": 1,
+      "message": "Good points. Let\u0027s go with the Optional\u003c...\u003e version, and have OMSImpl throw exceptions on failure.",
+      "parentUuid": "0e1f0138_ee981299",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "f7185c54a403ecd6aeb5d5b951a970f1db994f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "708b17ef_70b366c7",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-16T18:38:37Z",
       "side": 1,
       "message": "TYPE_OKAY_WITH_TARGET?",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "f7185c54a403ecd6aeb5d5b951a970f1db994f77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c41e126_81a4c11d",
+        "filename": "services/core/java/com/android/server/om/Result.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-11-20T15:56:23Z",
+      "side": 1,
+      "message": "Obsolete as Result is now removed.",
+      "parentUuid": "708b17ef_70b366c7",
       "range": {
         "startLine": 26,
         "startChar": 28,
