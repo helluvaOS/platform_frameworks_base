@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0bb6b9_c9b85c17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-11-20T23:02:54Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "e77944964311e62b0ed1aef12f7f852c61f3d266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67905b47_b132c8d9",
+        "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 828,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-11-20T23:02:54Z",
+      "side": 1,
+      "message": "nit: @NonNull?",
+      "range": {
+        "startLine": 828,
+        "startChar": 64,
+        "endLine": 828,
+        "endChar": 73
+      },
+      "revId": "e77944964311e62b0ed1aef12f7f852c61f3d266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4917ea0_c17e492b",
+        "filename": "services/core/java/com/android/server/om/PackageAndUser.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-11-20T23:02:54Z",
+      "side": 1,
+      "message": "This not really a problem, but is there a reason you did this over using instanceof?\n\nAlso a null check is not needed before instanceof, so you could probably consolidate the null check and this line with instanceof.",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "e77944964311e62b0ed1aef12f7f852c61f3d266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5849876d_26865f72",
+        "filename": "services/tests/servicestests/src/com/android/server/om/OverlayManagerServiceImplTestsBase.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2020-11-20T23:02:54Z",
+      "side": 1,
+      "message": "neat!",
+      "range": {
+        "startLine": 177,
+        "startChar": 7,
+        "endLine": 178,
+        "endChar": 6
+      },
+      "revId": "e77944964311e62b0ed1aef12f7f852c61f3d266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
