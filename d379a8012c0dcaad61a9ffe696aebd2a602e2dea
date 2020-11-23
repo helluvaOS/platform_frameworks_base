@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6598c16c_e44ed065",
+        "filename": "services/core/java/com/android/server/om/OverlayManagerServiceImpl.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1632623
+      },
+      "writtenOn": "2020-11-23T13:04:13Z",
+      "side": 1,
+      "message": "Later patch sets of this CL will actually throw an error here, after all...",
+      "parentUuid": "695656d4_c0c044a1",
+      "range": {
+        "startLine": 383,
+        "startChar": 12,
+        "endLine": 383,
+        "endChar": 61
+      },
+      "revId": "d379a8012c0dcaad61a9ffe696aebd2a602e2dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb4a420d_179f54ab",
