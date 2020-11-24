@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006351917",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1508897?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "bd023348_02286f51",
+          "description": "Change to \"keystore/java/android/security/AndroidProtectedConfirmation.java\"",
+          "replacements": [
+            {
+              "path": "keystore/java/android/security/AndroidProtectedConfirmation.java",
+              "range": {
+                "startLine": 68,
+                "startChar": 44,
+                "endLine": 68,
+                "endChar": 52
+              },
+              "replacement": "language"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3fd363e2_6c52f0b8",
+        "filename": "keystore/java/android/security/AndroidProtectedConfirmation.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-24T06:09:10Z",
+      "side": 1,
+      "message": "Common typo found: \"langauge\" -- should it be \"language\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 68,
+        "startChar": 44,
+        "endLine": 68,
+        "endChar": 52
+      },
+      "revId": "d86a2d0ef0e88fcb9a71a8eecbf138cb0ce46671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
