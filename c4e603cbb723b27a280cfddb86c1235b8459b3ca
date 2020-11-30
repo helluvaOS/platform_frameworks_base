@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea87f26a_63edcc99",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6359,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-30T10:46:42Z",
+      "side": 1,
+      "message": "package-private is enough I think",
+      "range": {
+        "startLine": 6359,
+        "startChar": 4,
+        "endLine": 6359,
+        "endChar": 13
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe77febd_46ed4676",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-30T10:46:42Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 6372,
+        "startChar": 16,
+        "endLine": 6372,
+        "endChar": 32
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07bd1dbc_c218f973",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 19
@@ -95,6 +141,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd9f573f_41a13a64",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5428,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-30T10:46:42Z",
+      "side": 1,
+      "message": "Do you want to keep the /* isAlwaysMetered */ comment ?",
+      "range": {
+        "startLine": 5428,
+        "startChar": 75,
+        "endLine": 5428,
+        "endChar": 80
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bc98328_83f37a06",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 19
@@ -134,6 +203,29 @@
         "startChar": 79,
         "endLine": 5465,
         "endChar": 83
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee8650d_61730331",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5491,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-11-30T10:46:42Z",
+      "side": 1,
+      "message": "...and ideally we\u0027d add a test with a null first argument. Hopefully wifi is the default network.",
+      "range": {
+        "startLine": 5491,
+        "startChar": 4,
+        "endLine": 5491,
+        "endChar": 5
       },
       "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
