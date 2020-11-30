@@ -486,6 +486,30 @@
       },
       "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfb8b1e_7b4c58c4",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5491,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T16:19:27Z",
+      "side": 1,
+      "message": "Done in aosp/1512888.",
+      "parentUuid": "7041d33b_8f5e717d",
+      "range": {
+        "startLine": 5491,
+        "startChar": 4,
+        "endLine": 5491,
+        "endChar": 5
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
