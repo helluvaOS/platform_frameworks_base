@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b17d8b_872d7e16",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6359,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea87f26a_63edcc99",
+      "range": {
+        "startLine": 6359,
+        "startChar": 4,
+        "endLine": 6359,
+        "endChar": 13
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe77febd_46ed4676",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-30T10:46:42Z",
       "side": 1,
       "message": "final",
+      "range": {
+        "startLine": 6372,
+        "startChar": 16,
+        "endLine": 6372,
+        "endChar": 32
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc271d6_567bd062",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6372,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe77febd_46ed4676",
       "range": {
         "startLine": 6372,
         "startChar": 16,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd7882e_04f84875",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6404,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "This used to say \"sane defaults\" and was changed to \"safer defaults\" in the inclusive language fixit. Changed to \"reasonable defaults\".",
+      "parentUuid": "07bd1dbc_c218f973",
+      "range": {
+        "startLine": 6404,
+        "startChar": 12,
+        "endLine": 6404,
+        "endChar": 27
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f40e4ba_f5fe0bc9",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-11-30T10:43:07Z",
       "side": 1,
       "message": "nit: Maybe align the naming with the caller?\nI don\u0027t think the network in the naming is necessary here since we all know it in this file.\nno strong opinion, feel free to ignore.",
+      "range": {
+        "startLine": 6426,
+        "startChar": 23,
+        "endLine": 6426,
+        "endChar": 30
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f557d5_4b050f0a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6426,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f40e4ba_f5fe0bc9",
       "range": {
         "startLine": 6426,
         "startChar": 23,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68015842_8c7a527f",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5403,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df3f89d_34938edf",
+      "range": {
+        "startLine": 5403,
+        "startChar": 38,
+        "endLine": 5403,
+        "endChar": 39
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b27e49_6998cd55",
@@ -146,6 +266,30 @@
       "writtenOn": "2020-11-30T10:43:07Z",
       "side": 1,
       "message": "nit: ditto\nno strong opinion since it might be too long.",
+      "range": {
+        "startLine": 5419,
+        "startChar": 61,
+        "endLine": 5419,
+        "endChar": 62
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313d324a_a3519739",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5419,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b27e49_6998cd55",
       "range": {
         "startLine": 5419,
         "startChar": 61,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d30b032_4f49f39d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5428,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd9f573f_41a13a64",
+      "range": {
+        "startLine": 5428,
+        "startChar": 75,
+        "endLine": 5428,
+        "endChar": 80
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bc98328_83f37a06",
@@ -192,6 +360,30 @@
       "writtenOn": "2020-11-30T10:43:07Z",
       "side": 1,
       "message": "nit: Can these be refactored by comparing with wifi cap?\nIs satisfiedByNetCapabilities helpful here?\nIf so, for tests below, maybe we can copy and alter wifiNc to make an expected NC, and assetEeuals between them?\n\nNo strong opinion. Ignore if it is not worthy to do.",
+      "range": {
+        "startLine": 5457,
+        "startChar": 8,
+        "endLine": 5463,
+        "endChar": 69
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa32312a_88d1870c",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5463,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Actually, I think that while the current code is verbose, it\u0027s easy to read and very easy to understand. I don\u0027t want to change it in this CL. I\u0027ve taken a crack at refactoring it in aosp/1512888 , see what you think.",
+      "parentUuid": "2bc98328_83f37a06",
       "range": {
         "startLine": 5457,
         "startChar": 8,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3299020c_fdbd8aa7",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "Used a local variable. Better?",
+      "parentUuid": "a4ee8f56_c15d98ca",
+      "range": {
+        "startLine": 5465,
+        "startChar": 79,
+        "endLine": 5465,
+        "endChar": 83
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ee8650d_61730331",
@@ -238,6 +454,30 @@
       "writtenOn": "2020-11-30T10:46:42Z",
       "side": 1,
       "message": "...and ideally we\u0027d add a test with a null first argument. Hopefully wifi is the default network.",
+      "range": {
+        "startLine": 5491,
+        "startChar": 4,
+        "endLine": 5491,
+        "endChar": 5
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7041d33b_8f5e717d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5491,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-11-30T15:56:40Z",
+      "side": 1,
+      "message": "That won\u0027t work as is because applyUnderlyingCapabilities is a straight move of the code in Vpn.java and thus treats \"null\" as \"no underlying networks\". I don\u0027t want to change that in this CL. But we could move the code currently in mixInUnderlyingCapabilities into applyUnderlyingCapabilities and the merged method would work as you expect it to.",
+      "parentUuid": "0ee8650d_61730331",
       "range": {
         "startLine": 5491,
         "startChar": 4,
