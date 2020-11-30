@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb826bd3_3dc3d9ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T10:46:50Z",
+      "side": 1,
+      "message": "LGTM but some nits for readability.\nFeel free to carry-foward +2 when fixed/answered.",
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea87f26a_63edcc99",
