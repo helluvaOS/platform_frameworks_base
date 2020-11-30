@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bd1dbc_c218f973",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6404,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T10:43:07Z",
+      "side": 1,
+      "message": "nit: \nquestion:\n is it possible for a VPN without underlying network but it is already working?\nMaybe not for this change.\nNot sure why this is a \"safer default\" since it might not be good if the network is actually \nroaming but we think it is not.\nBut put ROAMING as default also looks strange to me.\nConsider that it might not be a real problem.\nMaybe just remove the wording \"safer\" if you think it is better.",
+      "range": {
+        "startLine": 6404,
+        "startChar": 12,
+        "endLine": 6404,
+        "endChar": 27
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f40e4ba_f5fe0bc9",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 6426,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T10:43:07Z",
+      "side": 1,
+      "message": "nit: Maybe align the naming with the caller?\nI don\u0027t think the network in the naming is necessary here since we all know it in this file.\nno strong opinion, feel free to ignore.",
+      "range": {
+        "startLine": 6426,
+        "startChar": 23,
+        "endLine": 6426,
+        "endChar": 30
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df3f89d_34938edf",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5403,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T10:43:07Z",
+      "side": 1,
+      "message": "nit: maybe /*validated*/\nno strong opinion.",
+      "range": {
+        "startLine": 5403,
+        "startChar": 38,
+        "endLine": 5403,
+        "endChar": 39
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b27e49_6998cd55",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5419,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T10:43:07Z",
+      "side": 1,
+      "message": "nit: ditto\nno strong opinion since it might be too long.",
+      "range": {
+        "startLine": 5419,
+        "startChar": 61,
+        "endLine": 5419,
+        "endChar": 62
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc98328_83f37a06",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5463,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T10:43:07Z",
+      "side": 1,
+      "message": "nit: Can these be refactored by comparing with wifi cap?\nIs satisfiedByNetCapabilities helpful here?\nIf so, for tests below, maybe we can copy and alter wifiNc to make an expected NC, and assetEeuals between them?\n\nNo strong opinion. Ignore if it is not worthy to do.",
+      "range": {
+        "startLine": 5457,
+        "startChar": 8,
+        "endLine": 5463,
+        "endChar": 69
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ee8f56_c15d98ca",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-11-30T10:43:07Z",
+      "side": 1,
+      "message": "nit:\nIs it better if we say what is expected? or /*isAlwaysMetered*/\nThere are so many similar lines, \nso I missed the boolean and assertFalse and no idea why there are duplicated tests, until I looked closely.\nMaybe a comment for each section that straight to the point would be helpful for readability.",
+      "range": {
+        "startLine": 5465,
+        "startChar": 79,
+        "endLine": 5465,
+        "endChar": 83
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
