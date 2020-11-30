@@ -34,7 +34,9 @@ import static android.net.ConnectivityManager.TYPE_ETHERNET;
 import static android.net.ConnectivityManager.TYPE_NONE;
 import static android.net.ConnectivityManager.TYPE_VPN;
 import static android.net.ConnectivityManager.getNetworkTypeName;
+import static android.net.ConnectivityManager.isNetworkTypeMobile;
 import static android.net.ConnectivityManager.isNetworkTypeValid;
+import static android.net.ConnectivityManager.isNetworkTypeWifi;
 import static android.net.INetworkMonitor.NETWORK_VALIDATION_PROBE_PRIVDNS;
 import static android.net.INetworkMonitor.NETWORK_VALIDATION_RESULT_PARTIAL;
 import static android.net.INetworkMonitor.NETWORK_VALIDATION_RESULT_VALID;
@@ -48,9 +50,12 @@ import static android.net.NetworkCapabilities.NET_CAPABILITY_NOT_SUSPENDED;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_NOT_VPN;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_PARTIAL_CONNECTIVITY;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED;
+import static android.net.NetworkCapabilities.TRANSPORT_BLUETOOTH;
 import static android.net.NetworkCapabilities.TRANSPORT_CELLULAR;
+import static android.net.NetworkCapabilities.TRANSPORT_ETHERNET;
 import static android.net.NetworkCapabilities.TRANSPORT_TEST;
 import static android.net.NetworkCapabilities.TRANSPORT_VPN;
+import static android.net.NetworkCapabilities.TRANSPORT_WIFI;
 import static android.net.NetworkPolicyManager.RULE_NONE;
 import static android.net.NetworkPolicyManager.uidRulesToString;
 import static android.net.shared.NetworkMonitorUtils.isPrivateDnsValidationRequired;
@@ -6120,7 +6125,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
 
     private void updateInterfaces(final @Nullable LinkProperties newLp,
             final @Nullable LinkProperties oldLp, final int netId,
-            final @Nullable NetworkCapabilities caps, final int legacyType) {
+            final @NonNull NetworkCapabilities caps, final int legacyType) {
         final CompareResult<String> interfaceDiff = new CompareResult<>(
                 oldLp != null ? oldLp.getAllInterfaceNames() : null,
                 newLp != null ? newLp.getAllInterfaceNames() : null);
@@ -6131,7 +6136,8 @@ public class ConnectivityService extends IConnectivityManager.Stub
                     if (DBG) log("Adding iface " + iface + " to network " + netId);
                     mNetd.networkAddInterface(netId, iface);
                     wakeupModifyInterface(iface, caps, true);
-                    bs.noteNetworkInterfaceType(iface, legacyType);
+                    bs.noteNetworkInterfaceTransport(
+                            iface, getBatteryAccountingTransportType(legacyType));
                 } catch (Exception e) {
                     loge("Exception adding interface: " + e);
                 }
@@ -6145,6 +6151,32 @@ public class ConnectivityService extends IConnectivityManager.Stub
             } catch (Exception e) {
                 loge("Exception removing interface: " + e);
             }
+        }
+    }
+
+    /**
+     * Get the {@link NetworkCapabilities.Transport} that should be used for battery accounting
+     * purposes for a given network type.
+     *
+     * While networks may have multiple transports, for battery accounting purposes they need to be
+     * classified in one transport to have a simple view of the hardware component (often radio)
+     * responsible for the battery usage.
+     * @return The transport, or -1 if no transport applies.
+     */
+    private int getBatteryAccountingTransportType(int legacyType) {
+        if (isNetworkTypeMobile(legacyType)) {
+            return TRANSPORT_CELLULAR;
+        }
+        if (isNetworkTypeWifi(legacyType)) {
+            return TRANSPORT_WIFI;
+        }
+        switch (legacyType) {
+            case ConnectivityManager.TYPE_ETHERNET:
+                return TRANSPORT_ETHERNET;
+            case ConnectivityManager.TYPE_BLUETOOTH:
+                return TRANSPORT_BLUETOOTH;
+            default:
+                return -1;
         }
     }
 
