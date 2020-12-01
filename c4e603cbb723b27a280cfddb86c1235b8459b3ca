@@ -465,6 +465,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d45a428_3698c08f",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2020-12-01T16:21:03Z",
+      "side": 1,
+      "message": "Used two variables instead.",
+      "parentUuid": "a92db1ae_d739de92",
+      "range": {
+        "startLine": 5465,
+        "startChar": 79,
+        "endLine": 5465,
+        "endChar": 83
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ee8650d_61730331",
