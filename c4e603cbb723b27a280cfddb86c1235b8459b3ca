@@ -443,6 +443,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a92db1ae_d739de92",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 5465,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-12-01T02:49:05Z",
+      "side": 1,
+      "message": "nit:\n Hmmmmm, No. Since it turns this test to be stateful and increases the possibility to misuse it.\nI like /*isAlwaysMetered*/ more.\nBut no strong opinion.",
+      "parentUuid": "3299020c_fdbd8aa7",
+      "range": {
+        "startLine": 5465,
+        "startChar": 79,
+        "endLine": 5465,
+        "endChar": 83
+      },
+      "revId": "c4e603cbb723b27a280cfddb86c1235b8459b3ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ee8650d_61730331",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 19
