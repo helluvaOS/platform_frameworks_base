@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006553651",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1517743?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "72777ee7_999b1d8e",
+        "filename": "services/core/java/com/android/server/wm/TaskSnapshotController.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-04T12:48:49Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 460,
+        "endChar": 119
+      },
+      "revId": "02008e7b0d628952e6cde98f40bf8bc704c954a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
