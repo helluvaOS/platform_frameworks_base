@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67134f0_c84a6c96",
+        "filename": "media/java/android/mtp/MtpStorageManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1330244
+      },
+      "writtenOn": "2020-12-04T06:53:50Z",
+      "side": 1,
+      "message": "Updated from http://aosp/1382416",
+      "revId": "2e0cc3b310a99b7e5642806eae1c7a40ec0e9d62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
