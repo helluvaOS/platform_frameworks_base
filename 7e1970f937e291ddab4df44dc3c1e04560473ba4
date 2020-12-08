@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441ebfa1_15ed5f02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1038443
+      },
+      "writtenOn": "2020-12-08T09:55:01Z",
+      "side": 1,
+      "message": "I need to move this to internal, the code in this file has changed.",
+      "revId": "7e1970f937e291ddab4df44dc3c1e04560473ba4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
