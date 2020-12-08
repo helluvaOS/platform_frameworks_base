@@ -179,6 +179,16 @@ public class Network implements Parcelable {
     }
 
     /**
+     * Get the unique id of the network.
+     *
+     * @hide
+     */
+    @SystemApi
+    public void setNetId(int netId) {
+        this.netId = netId;
+    }
+
+    /**
      * Returns a netid marked with the Private DNS bypass flag.
      *
      * This flag must be kept in sync with the NETID_USE_LOCAL_NAMESERVERS flag

@@ -6156,6 +6156,7 @@ package android.net {
     ctor public Network(@NonNull android.net.Network);
     method public int getNetId();
     method @NonNull public android.net.Network getPrivateDnsBypassingCopy();
+    method public void setNetId(int);
   }
 
   public abstract class NetworkAgent {
