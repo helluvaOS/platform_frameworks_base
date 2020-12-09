@@ -3271,7 +3271,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
 
     private void handleCaptivePortalDataUpdate(@NonNull final NetworkAgentInfo nai,
             @Nullable final CaptivePortalData data) {
-        nai.captivePortalData = data;
+        nai.capportApiData = data;
         // CaptivePortalData will be merged into LinkProperties from NetworkAgentInfo
         handleUpdateLinkProperties(nai, new LinkProperties(nai.linkProperties));
     }
@@ -6052,6 +6052,7 @@ public class ConnectivityService extends IConnectivityManager.Stub
     private void processLinkPropertiesFromAgent(NetworkAgentInfo nai, LinkProperties lp) {
         lp.ensureDirectlyConnectedRoutes();
         nai.clatd.setNat64PrefixFromRa(lp.getNat64Prefix());
+        nai.networkAgentPortalData = lp.getCaptivePortalData();
     }
 
     private void updateLinkProperties(NetworkAgentInfo networkAgent, LinkProperties newLp,
@@ -6096,8 +6097,28 @@ public class ConnectivityService extends IConnectivityManager.Stub
         updateWakeOnLan(newLp);
 
         // Captive portal data is obtained from NetworkMonitor and stored in NetworkAgentInfo,
-        // it is not contained in LinkProperties sent from NetworkAgents so needs to be merged here.
-        newLp.setCaptivePortalData(networkAgent.captivePortalData);
+        // it is not contained in LinkProperties sent from NetworkAgents, unless the source is
+        // from a Passpoint network. Needs to be merged here.
+        CaptivePortalData.Builder captivePortalBuilder = new CaptivePortalData.Builder();
+
+        if (networkAgent.capportApiData != null) {
+            captivePortalBuilder.setUserPortalUrl(networkAgent.capportApiData.getUserPortalUrl())
+                    .setCaptive(networkAgent.capportApiData.isCaptive())
+                    .setBytesRemaining(networkAgent.capportApiData.getByteLimit())
+                    .setExpiryTime(networkAgent.capportApiData.getExpiryTimeMillis())
+                    .setSessionExtendable(networkAgent.capportApiData.isSessionExtendable())
+                    .setRefreshTime(networkAgent.capportApiData.getRefreshTimeMillis())
+                    .setVenueInfoUrl(networkAgent.capportApiData.getVenueInfoUrl())
+                    .setUserPortalUrl(networkAgent.capportApiData.getUserPortalUrl());
+        }
+
+        if (networkAgent.networkAgentPortalData != null) {
+            captivePortalBuilder.setVenueFriendlyName(networkAgent.networkAgentPortalData
+                    .getVenueFriendlyName()).setVenueInfoUrl(networkAgent.networkAgentPortalData
+                    .getVenueInfoUrl());
+        }
+
+        newLp.setCaptivePortalData(captivePortalBuilder.build());
 
         // TODO - move this check to cover the whole function
         if (!Objects.equals(newLp, oldLp)) {
