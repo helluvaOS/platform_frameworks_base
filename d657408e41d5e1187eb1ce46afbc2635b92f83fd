@@ -16,6 +16,23 @@
       "message": "Hi googlder, could you help to review this CL? Thanks.",
       "revId": "d657408e41d5e1187eb1ce46afbc2635b92f83fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b618cf2a_24db03a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1670415
+      },
+      "writtenOn": "2020-12-09T15:58:17Z",
+      "side": 1,
+      "message": "Hi googler, could you help to paste failed tests info? I want to run and fix those tests locally. Thanks.",
+      "revId": "d657408e41d5e1187eb1ce46afbc2635b92f83fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
