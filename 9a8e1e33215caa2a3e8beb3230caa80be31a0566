@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd425351_20f2475c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-12-14T23:29:41Z",
+      "side": 1,
+      "message": "Add Rubin as he knows the most of resume on reboot codes.",
+      "revId": "9a8e1e33215caa2a3e8beb3230caa80be31a0566",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
