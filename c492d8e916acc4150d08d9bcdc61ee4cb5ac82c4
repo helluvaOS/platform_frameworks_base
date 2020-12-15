@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5eae351_4343f2fc",
+        "filename": "core/java/android/net/NetworkCapabilities.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2020-12-15T02:36:02Z",
+      "side": 1,
+      "message": "Let\u0027s call this infer",
+      "range": {
+        "startLine": 660,
+        "startChar": 19,
+        "endLine": 660,
+        "endChar": 28
+      },
+      "revId": "c492d8e916acc4150d08d9bcdc61ee4cb5ac82c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
