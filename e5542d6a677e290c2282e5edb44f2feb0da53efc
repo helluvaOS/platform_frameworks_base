@@ -16,6 +16,52 @@
       "message": "address the comment by Nikita on the previous cl.",
       "revId": "e5542d6a677e290c2282e5edb44f2feb0da53efc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be913980_7d334eba",
+        "filename": "core/java/android/os/RecoverySystem.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2020-12-17T19:01:01Z",
+      "side": 1,
+      "message": "nit: on devices running Android 11 :)",
+      "range": {
+        "startLine": 691,
+        "startChar": 58,
+        "endLine": 691,
+        "endChar": 66
+      },
+      "revId": "e5542d6a677e290c2282e5edb44f2feb0da53efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30166538_2a3033c7",
+        "filename": "core/java/android/os/RecoverySystem.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2020-12-17T19:01:01Z",
+      "side": 1,
+      "message": "This annotation is used for documentation purposes only. You need to also change the actual permissions checking logic in RecoverySystemService.",
+      "range": {
+        "startLine": 705,
+        "startChar": 4,
+        "endLine": 705,
+        "endChar": 61
+      },
+      "revId": "e5542d6a677e290c2282e5edb44f2feb0da53efc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
