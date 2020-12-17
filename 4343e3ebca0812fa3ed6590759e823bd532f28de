@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ce3338_cd1b9b77",
+        "filename": "core/java/android/os/RecoverySystem.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2020-12-17T21:16:22Z",
+      "side": 1,
+      "message": "Just FYI, feel free to keep everything as it is.\n\nI think the usual pattern is to throw RemoteException.rethrowFromSystemServer(). Looking at the code around, it seems that general pattern here is to throw an IOException, so I think local consistency wins here.\n\nSee: https://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/os/RemoteException.java.",
+      "range": {
+        "startLine": 1401,
+        "startChar": 12,
+        "endLine": 1401,
+        "endChar": 65
+      },
+      "revId": "4343e3ebca0812fa3ed6590759e823bd532f28de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
