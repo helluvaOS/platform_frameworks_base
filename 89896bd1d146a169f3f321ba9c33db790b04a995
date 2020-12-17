@@ -22,6 +22,30 @@
       },
       "revId": "89896bd1d146a169f3f321ba9c33db790b04a995",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066f8701_a3548046",
+        "filename": "packages/Shell/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1198173
+      },
+      "writtenOn": "2020-12-17T18:09:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "589d16b3_c276aa5a",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 66
+      },
+      "revId": "89896bd1d146a169f3f321ba9c33db790b04a995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
