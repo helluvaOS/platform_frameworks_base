@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf4ba0a_725777c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2020-12-17T17:22:03Z",
+      "side": 1,
+      "message": "Looks great as long as Paul doesn\u0027t see any issues.",
+      "revId": "bf8542e2d48195f020cb0d507ec8a963049aed9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
