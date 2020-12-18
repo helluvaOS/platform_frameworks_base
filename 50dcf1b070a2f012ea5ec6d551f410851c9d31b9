@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7c845f_2f7e976f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-12-18T19:11:00Z",
+      "side": 1,
+      "message": "verified this cl has fixed the boot problem;\n\nthanks Colin!",
+      "revId": "50dcf1b070a2f012ea5ec6d551f410851c9d31b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
