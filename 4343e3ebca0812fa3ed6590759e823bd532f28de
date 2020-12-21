@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "846dfefd_a11465c1",
+        "filename": "core/java/android/os/IRecoverySystem.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-12-21T18:42:03Z",
+      "side": 1,
+      "message": "I used that name in a previous patch set, and find it awkward. So I deliberately rename the 2nd with...",
+      "parentUuid": "dad043f5_a253e853",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "4343e3ebca0812fa3ed6590759e823bd532f28de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "13ce3338_cd1b9b77",
