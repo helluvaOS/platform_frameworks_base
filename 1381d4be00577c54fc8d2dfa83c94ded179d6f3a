@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c348f67_ca89d909",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2020-12-30T10:29:27Z",
+      "side": 1,
+      "message": "The use of streams are prohibited in the system server (sorry, we should document this clearer and add a lint check)",
+      "range": {
+        "startLine": 429,
+        "startChar": 8,
+        "endLine": 429,
+        "endChar": 84
+      },
+      "revId": "1381d4be00577c54fc8d2dfa83c94ded179d6f3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
