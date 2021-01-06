@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01a071cd_836e0beb",
+        "filename": "core/tests/overlaytests/device/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1414465
+      },
+      "writtenOn": "2021-01-06T22:34:05Z",
+      "side": 1,
+      "message": "I\u0027m not 100% sure, but adb stop start should still be broken: b/160159215\n\nYou\u0027ll have to do a full reboot, unfortunately.\n\nAlso, is it possible to just use SystemPreparer for this? Although I guess doing it in the config is cleaner.",
+      "revId": "093d0b1c77357746c10c7f62aa514286adbac8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f0ffea_7b682de0",
+        "filename": "core/tests/overlaytests/device/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1414465
+      },
+      "writtenOn": "2021-01-06T22:34:05Z",
+      "side": 1,
+      "message": "Same about stop start.",
+      "revId": "093d0b1c77357746c10c7f62aa514286adbac8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
