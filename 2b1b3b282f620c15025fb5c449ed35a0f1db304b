@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a368d860_0727249b",
+        "filename": "core/tests/overlaytests/device/AndroidTest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1414465
+      },
+      "writtenOn": "2021-01-06T22:45:07Z",
+      "side": 1,
+      "message": "Is order enforced here? I\u0027m not sure it\u0027s guaranteed that the FilePusher runs before Reboot, so we may end up rebooting the device before the new APK gets pushed.",
+      "revId": "2b1b3b282f620c15025fb5c449ed35a0f1db304b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
