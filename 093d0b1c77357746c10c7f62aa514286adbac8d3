@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3154727e_69f40093",
+        "filename": "core/tests/overlaytests/device/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2021-01-06T22:43:04Z",
+      "side": 1,
+      "message": "Changed it to use RebootTargetPreparer.",
+      "parentUuid": "01a071cd_836e0beb",
+      "revId": "093d0b1c77357746c10c7f62aa514286adbac8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7f0ffea_7b682de0",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-01-06T22:34:05Z",
       "side": 1,
       "message": "Same about stop start.",
+      "revId": "093d0b1c77357746c10c7f62aa514286adbac8d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08c4706_7818614c",
+        "filename": "core/tests/overlaytests/device/AndroidTest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1339996
+      },
+      "writtenOn": "2021-01-06T22:43:04Z",
+      "side": 1,
+      "message": "Changed it to use RebootTargetPreparer.",
+      "parentUuid": "f7f0ffea_7b682de0",
       "revId": "093d0b1c77357746c10c7f62aa514286adbac8d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
