@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319f77b7_bab2aef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1330244
+      },
+      "writtenOn": "2021-01-07T15:17:38Z",
+      "side": 1,
+      "message": "As http://aosp/1382416 abandoned, follow up the landing of MTP part.\n",
+      "revId": "bbf55a3fcdf2cc10b266f30a89c154e3a53bf8de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
