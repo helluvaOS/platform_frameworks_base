@@ -16,6 +16,23 @@
       "message": "We just merged aosp/1542246 so lorenzo@ can help get OWNERS+1 once you have CR+2  😊",
       "revId": "86a4035283d21b1e05a435d2dec2bd51001856e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f8158f_e2f11711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-01-08T16:42:52Z",
+      "side": 1,
+      "message": "Identical to aosp/1532910 which already LGTM and was also +2d by Jeff for top-level framework OWNERS.",
+      "revId": "86a4035283d21b1e05a435d2dec2bd51001856e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
