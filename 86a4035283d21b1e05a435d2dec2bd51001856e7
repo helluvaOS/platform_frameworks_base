@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36518a0f_71834e16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-01-08T15:26:18Z",
+      "side": 1,
+      "message": "We just merged aosp/1542246 so lorenzo@ can help get OWNERS+1 once you have CR+2  😊",
+      "revId": "86a4035283d21b1e05a435d2dec2bd51001856e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
