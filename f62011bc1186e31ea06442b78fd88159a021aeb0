@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a52bc2_0b9dc6f9",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3420,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-01-12T10:22:19Z",
+      "side": 1,
+      "message": "FWIW: right now, this call must happen after \"mNetworkForNetId.remove(nai.network.getNetId())\" and before \"mDefaultNetworkNai \u003d null\"\n\nIf we think this isn\u0027t safe to have in this position, we might be able to have propagateUnderlyingNetworkCapabilities also take the default network NAI as an argument. That would allow us to put it where it was before, around line 3432.",
+      "range": {
+        "startLine": 3420,
+        "startChar": 8,
+        "endLine": 3420,
+        "endChar": 46
+      },
+      "revId": "f62011bc1186e31ea06442b78fd88159a021aeb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
