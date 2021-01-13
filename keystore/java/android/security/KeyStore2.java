@@ -23,6 +23,7 @@ import android.os.Build;
 import android.os.RemoteException;
 import android.os.ServiceManager;
 import android.os.ServiceSpecificException;
+import android.system.keystore2.Domain;
 import android.system.keystore2.IKeystoreService;
 import android.system.keystore2.KeyDescriptor;
 import android.system.keystore2.KeyEntryResponse;
@@ -251,6 +252,17 @@ public class KeyStore2 {
             service.deleteKey(descriptor);
             return 0;
         });
+    }
+
+    /**
+     * Creates a {@link KeyDescriptor} in app domain with the specified alias.
+     */
+    public static KeyDescriptor createKeyDescriptor(String alias) {
+        KeyDescriptor key = new KeyDescriptor();
+        key.domain = Domain.APP;
+        key.nspace = 0;
+        key.alias = alias;
+        return key;
     }
 
     protected static void interruptedPreservingSleep(long millis) {
