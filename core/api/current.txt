@@ -26069,6 +26069,16 @@ package android.net.sip {
 
 }
 
+package android.net.vcn {
+
+  public abstract class TesVcnGatewayConnectionConfig {
+    ctor public TesVcnGatewayConnectionConfig();
+    method @NonNull public static android.net.vcn.TesVcnGatewayConnectionConfig buildFromPersistableBundle(@NonNull android.os.PersistableBundle);
+    method @NonNull public abstract android.os.PersistableBundle toPersistableBundle();
+  }
+
+}
+
 package android.nfc {
 
   public class FormatException extends java.lang.Exception {
