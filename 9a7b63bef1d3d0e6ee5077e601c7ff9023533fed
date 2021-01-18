@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7213c7_06ce9b7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2021-01-18T10:25:47Z",
+      "side": 1,
+      "message": "...of course, looking for suitable reviewers, I found https://android-review.googlesource.com/c/platform/frameworks/base/+/1550596 which fixes the same issue (but doesn\u0027t keep the ability to disable filtering) uploaded on Thursday. :)\n\nEither one is fine with me.",
+      "revId": "9a7b63bef1d3d0e6ee5077e601c7ff9023533fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f26790c_f3a3b020",
