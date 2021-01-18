@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e841e001_62aa7e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2021-01-18T09:56:03Z",
+      "side": 1,
+      "message": "Compiles successfully for redfin on top of most recent aosp.\nCompiles and runs on my Sony device with our latest internal code.\n\nTest apk+src and comparison screenshots shared in the bug comments.",
+      "revId": "9a7b63bef1d3d0e6ee5077e601c7ff9023533fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f26790c_f3a3b020",
+        "filename": "libs/hwui/pipeline/skia/SkiaRecordingCanvas.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1041495
+      },
+      "writtenOn": "2021-01-18T09:56:03Z",
+      "side": 1,
+      "message": "It was already 106 chars, so it\u0027s *technically* not my fault. :)\n\nI can split the line if desired. Humans, what say you?",
+      "parentUuid": "0b63f7eb_cf25563f",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 123
+      },
+      "revId": "9a7b63bef1d3d0e6ee5077e601c7ff9023533fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
