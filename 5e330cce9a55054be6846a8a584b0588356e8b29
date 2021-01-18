@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b182497_1babb07d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-01-18T09:37:24Z",
+      "side": 1,
+      "message": "+2 because I think this is a strictly positive change, but do take a look at the comments ; if I\u0027m right, we can simplify the code right there in such a way that this kind of bug can never happen again.",
+      "revId": "5e330cce9a55054be6846a8a584b0588356e8b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95a47d6_a53adc43",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-01-18T09:37:24Z",
+      "side": 1,
+      "message": "(read the two comments below first)\nThis entire for loop could also I think be removed in fact, were it not for this statement. This statement could however be moved pretty much wherever we want, and hopefully ends up removed by some changes I\u0027m working on.",
+      "range": {
+        "startLine": 3473,
+        "startChar": 16,
+        "endLine": 3473,
+        "endChar": 43
+      },
+      "revId": "5e330cce9a55054be6846a8a584b0588356e8b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0707bf4_c531c5e5",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-01-18T09:37:24Z",
+      "side": 1,
+      "message": "Considering a rematch is being run immediately in l.3484, I think this code is now completely useless. The rematch will necessarily find the new default network, and run the correct sequence of events to update the state ; in particular this may result in a duplicate call to notifyLockdownVpn which I think might be the cause of the duplicate callback in l.5979 of ConnectivityServiceTest.java.",
+      "range": {
+        "startLine": 3477,
+        "startChar": 0,
+        "endLine": 3482,
+        "endChar": 9
+      },
+      "revId": "5e330cce9a55054be6846a8a584b0588356e8b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500586f9_e0188c76",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 3483,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-01-18T09:37:24Z",
+      "side": 1,
+      "message": "In fact, the same goes for this, which is called at the end of the rematch, just before sending onLost callbacks.",
+      "range": {
+        "startLine": 3483,
+        "startChar": 0,
+        "endLine": 3483,
+        "endChar": 51
+      },
+      "revId": "5e330cce9a55054be6846a8a584b0588356e8b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
