@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "468b0388_89342b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1012974
+      },
+      "writtenOn": "2021-01-19T17:08:29Z",
+      "side": 1,
+      "message": "To restore the original behavior, we should go with the other CL. Thanks for the thorough investigation!",
+      "parentUuid": "cb7213c7_06ce9b7a",
+      "revId": "9a7b63bef1d3d0e6ee5077e601c7ff9023533fed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f26790c_f3a3b020",
