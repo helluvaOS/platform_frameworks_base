@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df01917_4f1e461b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2021-01-19T15:58:28Z",
+      "side": 1,
+      "message": "Hey Janis,\n\nThis CL is just in case we want to prevent NPEs from occurring when Keystore is not available during key generation. Feel free to abandon this if throwing an NPE is WAI.",
+      "revId": "4d1da0a5cda1691f0f3fd0a10261bb6c3030a5ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
