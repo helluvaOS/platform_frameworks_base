@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75a40b3_51d0baa4",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 3482,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-01-19T01:33:07Z",
+      "side": 1,
+      "message": "A quick attempt to simply delete this code (including the mLegacyTypeTracker.remove) breaks 11 tests. A quick look at the failures suggests the following changes in behaviour if this code is deleted:\n\n- Calling getActiveNetwork() after default network disconnects no longer returns null\n- Disconnecting the default network does not result in a CONNECTIVITY_ACTION broadcast\n\nAdded a TODO to aosp/1553958 to re-examine this.",
+      "parentUuid": "a0707bf4_c531c5e5",
+      "range": {
+        "startLine": 3477,
+        "startChar": 0,
+        "endLine": 3482,
+        "endChar": 9
+      },
+      "revId": "5e330cce9a55054be6846a8a584b0588356e8b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "500586f9_e0188c76",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-01-18T09:37:24Z",
       "side": 1,
       "message": "In fact, the same goes for this, which is called at the end of the rematch, just before sending onLost callbacks.",
+      "range": {
+        "startLine": 3483,
+        "startChar": 0,
+        "endLine": 3483,
+        "endChar": 51
+      },
+      "revId": "5e330cce9a55054be6846a8a584b0588356e8b29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c04fb0_84dcba63",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 3483,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-01-19T01:33:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "500586f9_e0188c76",
       "range": {
         "startLine": 3483,
         "startChar": 0,
