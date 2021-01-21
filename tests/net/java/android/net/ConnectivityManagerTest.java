@@ -17,6 +17,7 @@
 package android.net;
 
 import static android.net.ConnectivityManager.TYPE_NONE;
+import static android.net.ConnectivityManager.ValidationCallback;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_CBS;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_DUN;
 import static android.net.NetworkCapabilities.NET_CAPABILITY_FOTA;
@@ -45,6 +46,7 @@ import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.anyBoolean;
 import static org.mockito.Mockito.anyInt;
+import static org.mockito.Mockito.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
@@ -63,9 +65,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.Message;
 import android.os.Messenger;
+import android.os.ResultReceiver;
 
 import androidx.test.filters.SmallTest;
 import androidx.test.runner.AndroidJUnit4;
+
+import java.util.concurrent.Executor;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -414,5 +419,21 @@ public class ConnectivityManagerTest {
 
         manager.getPrivateDnsProviders();
         verify(mService, times(1)).getPrivateDnsProviders();
+    }
+
+    @Test
+    public void testValidatePrivateDnsSetting() throws Exception {
+        final ConnectivityManager manager = new ConnectivityManager(mCtx, mService);
+        final String t = "test";
+        final Executor executor = (Runnable r) -> r.run();
+        ValidationCallback callback = mock(ConnectivityManager.ValidationCallback.class);
+        manager.validatePrivateDnsSetting(t, executor, callback);
+        final ArgumentCaptor<ResultReceiver> receiverCaptor =
+                ArgumentCaptor.forClass(ResultReceiver.class);
+        verify(mService, times(1)).validatePrivateDnsSetting(eq(t), receiverCaptor.capture());
+        final ResultReceiver result = receiverCaptor.getValue();
+        final int resultCode = 1;
+        result.send(resultCode, null);
+        verify(callback, times(1)).onResult(eq(resultCode));
     }
 }

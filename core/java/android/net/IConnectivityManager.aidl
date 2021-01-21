@@ -242,4 +242,6 @@ interface IConnectivityManager
     boolean isDefaultNetworkActive();
 
     List<PrivateDnsProvider> getPrivateDnsProviders();
+
+    void validatePrivateDnsSetting(String specifier, in ResultReceiver receiver);
 }

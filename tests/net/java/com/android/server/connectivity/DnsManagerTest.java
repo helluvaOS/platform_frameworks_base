@@ -35,9 +35,12 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -55,10 +58,13 @@ import android.net.PrivateDnsProvider;
 import android.net.ResolverOptionsParcel;
 import android.net.ResolverParamsParcel;
 import android.net.RouteInfo;
+import android.net.resolv.aidl.IIntResultListener;
 import android.net.resolv.aidl.PrivateDnsProviderParamsParcel;
 import android.net.resolv.aidl.PrivateDnsProviderParcel;
+import android.net.resolv.aidl.PrivateDnsSettingParcel;
 import android.net.shared.PrivateDnsConfig;
 import android.os.RemoteException;
+import android.os.ResultReceiver;
 import android.os.ServiceSpecificException;
 import android.provider.Settings;
 import android.test.mock.MockContentResolver;
@@ -468,5 +474,24 @@ public class DnsManagerTest {
                 .when(mMockDnsResolver).getPrivateDnsProviders(any());
         result = mDnsManager.getPrivateDnsProviders();
         assertEquals(result.size(), 0);
+    }
+
+    @Test
+    public void validatePrivateDnsSetting() throws Exception {
+        final String testSpecifier = "dns.google";
+        ResultReceiver receiver = mock(ResultReceiver.class);
+        mDnsManager.validatePrivateDnsSetting(testSpecifier, receiver);
+        final ArgumentCaptor<PrivateDnsSettingParcel> settingCaptor =
+                ArgumentCaptor.forClass(PrivateDnsSettingParcel.class);
+        final ArgumentCaptor<IIntResultListener> listenerCaptor =
+                ArgumentCaptor.forClass(IIntResultListener.class);
+        verify(mMockDnsResolver, times(1)).validatePrivateDnsSetting(settingCaptor.capture(),
+                listenerCaptor.capture());
+        final IIntResultListener listener = listenerCaptor.getValue();
+        final PrivateDnsSettingParcel setting = settingCaptor.getValue();
+        assertEquals(testSpecifier, setting.hostname);
+        final int resultCode = 1;
+        listener.onResult(resultCode);
+        verify(receiver, times(1)).send(eq(resultCode), isNull());
     }
 }

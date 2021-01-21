@@ -4962,4 +4962,69 @@ public class ConnectivityManager {
             throw e.rethrowFromSystemServer();
         }
     }
+
+    /**
+     * @hide
+     */
+    @SystemApi
+    public static final int PRIVATE_DNS_VALIDATION_RESULT_FAIL = 0;
+    /**
+     * @hide
+     */
+    @SystemApi
+    public static final int PRIVATE_DNS_VALIDATION_RESULT_SUCCESS = 1;
+
+    /** @hide */
+    @Retention(RetentionPolicy.SOURCE)
+    @IntDef(value = {
+        PRIVATE_DNS_VALIDATION_RESULT_FAIL,
+        PRIVATE_DNS_VALIDATION_RESULT_SUCCESS,
+    })
+    public @interface PrivateDnsValidationResult {
+    }
+
+    /**
+     * ValidationCallback used in {@link #validatePrivateDnsSetting()}
+     *
+     * @hide
+     */
+    @SystemApi
+    public interface ValidationCallback {
+        /**
+         * Called to report the validation result.
+         *
+         * @param resultCode The result code.
+         */
+        void onResult(@PrivateDnsValidationResult int resultCode);
+    }
+
+    /**
+     * Validate the private DNS setting.
+     *
+     * @param privateDnsSetting
+     * @param executor
+     * @param callback
+     * @hide
+     */
+    @RequiresPermission(android.Manifest.permission.NETWORK_SETTINGS)
+    @SystemApi
+    public void validatePrivateDnsSetting(
+            @NonNull String specifier,
+            @NonNull @CallbackExecutor Executor executor,
+            @NonNull ValidationCallback callback) {
+        ResultReceiver wrappedListener = new ResultReceiver(null) {
+            @Override
+            protected void onReceiveResult(int resultCode, Bundle resultData) {
+                Binder.withCleanCallingIdentity(() ->
+                            executor.execute(() -> {
+                                callback.onResult(resultCode);
+                            }));
+            }
+        };
+        try {
+            mService.validatePrivateDnsSetting(specifier, wrappedListener);
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
+        }
+    }
 }

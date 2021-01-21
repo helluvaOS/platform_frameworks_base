@@ -155,6 +155,7 @@ import android.os.PersistableBundle;
 import android.os.PowerManager;
 import android.os.Process;
 import android.os.RemoteException;
+import android.os.ResultReceiver;
 import android.os.ServiceSpecificException;
 import android.os.SystemClock;
 import android.os.SystemProperties;
@@ -8669,5 +8670,11 @@ public class ConnectivityService extends IConnectivityManager.Stub
     @Override
     public List<PrivateDnsProvider> getPrivateDnsProviders() {
         return mDnsManager.getPrivateDnsProviders();
+    }
+
+    @Override
+    public void validatePrivateDnsSetting(
+            @NonNull String specifier, @NonNull ResultReceiver receiver) {
+        mDnsManager.validatePrivateDnsSetting(specifier, receiver);
     }
 }

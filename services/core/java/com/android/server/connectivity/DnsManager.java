@@ -19,6 +19,7 @@ package com.android.server.connectivity;
 import static android.net.ConnectivityManager.PRIVATE_DNS_DEFAULT_MODE_FALLBACK;
 import static android.net.ConnectivityManager.PRIVATE_DNS_MODE_OFF;
 import static android.net.ConnectivityManager.PRIVATE_DNS_MODE_PROVIDER_HOSTNAME;
+import static android.net.ConnectivityManager.PRIVATE_DNS_VALIDATION_RESULT_FAIL;
 import static android.provider.Settings.Global.DNS_RESOLVER_MAX_SAMPLES;
 import static android.provider.Settings.Global.DNS_RESOLVER_MIN_SAMPLES;
 import static android.provider.Settings.Global.DNS_RESOLVER_SAMPLE_VALIDITY_SECONDS;
@@ -38,11 +39,14 @@ import android.net.PrivateDnsProvider;
 import android.net.ResolverOptionsParcel;
 import android.net.ResolverParamsParcel;
 import android.net.Uri;
+import android.net.resolv.aidl.IIntResultListener;
 import android.net.resolv.aidl.PrivateDnsProviderParamsParcel;
 import android.net.resolv.aidl.PrivateDnsProviderParcel;
+import android.net.resolv.aidl.PrivateDnsSettingParcel;
 import android.net.shared.PrivateDnsConfig;
 import android.os.Binder;
 import android.os.RemoteException;
+import android.os.ResultReceiver;
 import android.os.ServiceSpecificException;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -454,6 +458,38 @@ public class DnsManager {
                         new PrivateDnsProvider(privateDnsProvider.providerName));
             }
             return new ArrayList<PrivateDnsProvider>(mPrivateDnsProviderList);
+        }
+    }
+
+    /**
+     * Validate the private DNS setting.
+     */
+    public void validatePrivateDnsSetting(
+            @NonNull String specifier, @NonNull ResultReceiver receiver) {
+        final PrivateDnsConfig config = new PrivateDnsConfig(specifier, null);
+        final PrivateDnsSettingParcel setting = new PrivateDnsSettingParcel();
+        setting.hostname = config.hostname;
+        setting.url = config.url;
+        final IIntResultListener r = new IIntResultListener.Stub() {
+            @Override
+            public void onResult(final int resultCode) {
+                receiver.send(resultCode, null);
+            }
+            @Override
+            public int getInterfaceVersion() {
+                return IIntResultListener.VERSION;
+            }
+            @Override
+            public String getInterfaceHash() {
+                return IIntResultListener.HASH;
+            }
+        };
+
+        try {
+            mDnsResolver.validatePrivateDnsSetting(setting, r);
+        } catch (RemoteException | ServiceSpecificException e) {
+            Log.e(TAG, "Error validate private DNS setting" + e.getMessage());
+            receiver.send(PRIVATE_DNS_VALIDATION_RESULT_FAIL, null);
         }
     }
 
