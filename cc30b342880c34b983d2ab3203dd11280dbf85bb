@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ac4645_6619f23f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2021-01-22T17:22:18Z",
+      "side": 1,
+      "message": "Just recalled that we have compat_framework.cc, do we need to update it as well?",
+      "revId": "cc30b342880c34b983d2ab3203dd11280dbf85bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
