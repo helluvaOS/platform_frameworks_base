@@ -34,6 +34,23 @@
       "parentUuid": "49ac4645_6619f23f",
       "revId": "cc30b342880c34b983d2ab3203dd11280dbf85bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e66c521_8d23eba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2021-01-25T15:05:41Z",
+      "side": 1,
+      "message": "Looks good. Lets wait for a response from compat-team@ before submitting",
+      "revId": "cc30b342880c34b983d2ab3203dd11280dbf85bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
