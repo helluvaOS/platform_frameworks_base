@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40021973_6258f031",
+        "filename": "services/core/java/com/android/server/compat/CompatChange.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-01-25T15:02:46Z",
+      "side": 1,
+      "message": "SDK_INT for preview builds is CUR_DEV, which currently is higher than any other possible SDK_INT (though I suppose that could change).",
+      "parentUuid": "591d1dba_bc30eebf",
+      "range": {
+        "startLine": 156,
+        "startChar": 60,
+        "endLine": 156,
+        "endChar": 81
+      },
+      "revId": "69fc42f5e2c88f50f7b381780c1f816c52f8e5ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7fb177e_033dd880",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-12-17T14:34:03Z",
       "side": 1,
       "message": "Perhaps we should test more scenarios here? E.g. target \u003d\u003d os version; maybe target \u003c os version although I assume this is already implicit in other tests...\n\nMainly to make sure future changes don\u0027t break these rules",
+      "revId": "69fc42f5e2c88f50f7b381780c1f816c52f8e5ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab94cdbc_8bf5f4c3",
+        "filename": "services/tests/servicestests/src/com/android/server/compat/OverrideValidatorImplTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-01-25T15:02:46Z",
+      "side": 1,
+      "message": "Thanks! Added tests.",
+      "parentUuid": "f7fb177e_033dd880",
       "revId": "69fc42f5e2c88f50f7b381780c1f816c52f8e5ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
