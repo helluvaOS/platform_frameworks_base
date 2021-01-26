@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74921e70_cf761046",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreKeyPairGeneratorSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-01-26T03:12:07Z",
+      "side": 1,
+      "message": "I think we need equivalent code in the Keystore 1 SPI. Otherwise, we break KeyChain before we enable Keystore 2.0",
+      "range": {
+        "startLine": 537,
+        "startChar": 11,
+        "endLine": 593,
+        "endChar": 13
+      },
+      "revId": "8cbd4efe7f7ef198a0d17ca816b90f32cdf378d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
