@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007656438",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1559096?revision\u003d5",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5d5da83c_203c40f1",
+        "filename": "telephony/java/com/android/internal/telephony/ITelephony.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-27T13:30:59Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2389,
+        "startChar": 0,
+        "endLine": 2389,
+        "endChar": 4
+      },
+      "revId": "47a326826e25dfe5f12cd28bf0e080b08d6fbef4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007656438",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1559096?revision\u003d5",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c5470c82_eee1146a",
+        "filename": "telephony/java/com/android/internal/telephony/ITelephony.aidl",
+        "patchSetId": 5
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-27T13:30:59Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 2407,
+        "startChar": 0,
+        "endLine": 2407,
+        "endChar": 12
+      },
+      "revId": "47a326826e25dfe5f12cd28bf0e080b08d6fbef4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
