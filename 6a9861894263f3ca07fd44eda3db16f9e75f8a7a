@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3598bdfa_865dbbc3",
+        "filename": "core/java/android/net/util/IoUtilsWrapper.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-01-28T05:06:52Z",
+      "side": 1,
+      "message": "I don\u0027t think we should expose these as system API.\n\nThe underlying methods for closeQuietly don\u0027t do anything special. Instead of exposing them, let\u0027s have methods in a static lib implementing them on top of what is already CorePlatformApi.\n\nCan you look into setBlocking ? I can\u0027t tell immediately if the same thing applies to it. If it\u0027s impossible, we may accept setBlocking as an exposed API, but then I\u0027ll object to the IoUtilsWrapper name.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "6a9861894263f3ca07fd44eda3db16f9e75f8a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
