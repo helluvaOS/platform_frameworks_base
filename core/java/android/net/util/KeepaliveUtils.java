@@ -58,7 +58,7 @@ public final class KeepaliveUtils {
         }
         if (res == null) throw new KeepaliveDeviceConfigurationException("invalid resource");
 
-        final int[] ret = new int[NetworkCapabilities.MAX_TRANSPORT + 1];
+        final int[] ret = new int[NetworkCapabilities.getMaxTransport() + 1];
         for (final String row : res) {
             if (TextUtils.isEmpty(row)) {
                 throw new KeepaliveDeviceConfigurationException("Empty string");
