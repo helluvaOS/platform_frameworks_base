@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998330a8_063a563b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-01-29T21:15:35Z",
+      "side": 1,
+      "message": "Hm, this idea of \"pre-created users\" is not something I\u0027m familiar with; has the larger multi-user team been involved with its design?\n\nThe Settings UI should already have logic that ensures that all CE keys are provided and unlocked before a move can be initiated.",
+      "revId": "970d3873c49589b81ba15196270ebb9ab5bf64de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
