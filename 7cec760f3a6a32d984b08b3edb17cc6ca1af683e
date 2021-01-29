@@ -16,6 +16,24 @@
       "message": "Note that this CL is a rather workaround than a proper fix. The better solution is: https://android-review.googlesource.com/c/platform/frameworks/base/+/1563679 .",
       "revId": "7cec760f3a6a32d984b08b3edb17cc6ca1af683e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124aa913_7acf5f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182749
+      },
+      "writtenOn": "2021-01-29T10:36:28Z",
+      "side": 1,
+      "message": "Solution with the fix moved in: https://android-review.googlesource.com/c/platform/frameworks/base/+/1566094 .",
+      "parentUuid": "2fbc5803_483274ae",
+      "revId": "7cec760f3a6a32d984b08b3edb17cc6ca1af683e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
