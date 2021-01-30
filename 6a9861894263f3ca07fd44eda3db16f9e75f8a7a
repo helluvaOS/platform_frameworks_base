@@ -22,6 +22,30 @@
       },
       "revId": "6a9861894263f3ca07fd44eda3db16f9e75f8a7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab00840_99f8d48b",
+        "filename": "core/java/android/net/util/IoUtilsWrapper.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1403265
+      },
+      "writtenOn": "2021-01-30T23:45:00Z",
+      "side": 1,
+      "message": "I changed implementation 3 times before I got to this one.\n\nThere is alternative methods that kinda do similar things as closeQuietly, but the main issue I faced is setBlocking.\n\nsetBlocking calls into native Libcore APIs, which I can\u0027t access from anything other than core framework. Thus I was not able to simply implement it somewhere else (compared to closeQuietly).\n\nIn the end I end up creating this wrapper class just to expose setBlocking method. Then I thought - why not add other methods from the same class?\n\nI can still move closeQuietly to somewhere else or use similar method from existing APIs (such as closeSocket). But then the naming does not really fit into original code which calls into closeQuietly.\n\nPlease advise more.",
+      "parentUuid": "3598bdfa_865dbbc3",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "6a9861894263f3ca07fd44eda3db16f9e75f8a7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
