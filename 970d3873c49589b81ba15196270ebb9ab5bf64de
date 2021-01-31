@@ -16,6 +16,47 @@
       "message": "Hm, this idea of \"pre-created users\" is not something I\u0027m familiar with; has the larger multi-user team been involved with its design?\n\nThe Settings UI should already have logic that ensures that all CE keys are provided and unlocked before a move can be initiated.",
       "revId": "970d3873c49589b81ba15196270ebb9ab5bf64de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cb77e5_4cd1dff3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2021-01-31T19:49:38Z",
+      "side": 1,
+      "message": "User pre-creation was introduced on Q to improve the time that takes to switch to the user right after it\u0027s created (as on automotive it\u0027s common to use guest users).\n\nThe overall idea is that the expensive operations (like setting the permission) is done at pre-creation (on boot, in a background thread), then when the user is effectively created, it\u0027s \"converted\" from pre-created to a regular user.\n\nThis change seems fine for me (that method is used in others places), but then that opeation (setPrimaryStorageUuid) must be done later, either when the user is created/converted or started - is it?",
+      "parentUuid": "998330a8_063a563b",
+      "revId": "970d3873c49589b81ba15196270ebb9ab5bf64de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0eef1f1_088e6035",
+        "filename": "services/core/java/com/android/server/StorageManagerService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2021-01-31T19:49:38Z",
+      "side": 1,
+      "message": "nit: use the \"/* var\u003d */ value\" syntax, and for the 3 arguments (not just the latest), i.e. /*excludePartial\u003d */ true, /* excludeDying\u003d */ true, /* excludePreCreated\u003d */ false",
+      "range": {
+        "startLine": 2749,
+        "startChar": 95,
+        "endLine": 2750,
+        "endChar": 58
+      },
+      "revId": "970d3873c49589b81ba15196270ebb9ab5bf64de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
