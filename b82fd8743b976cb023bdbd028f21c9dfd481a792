@@ -22,6 +22,30 @@
       },
       "revId": "b82fd8743b976cb023bdbd028f21c9dfd481a792",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8713a7_9d14f90a",
+        "filename": "telephony/java/android/telephony/ims/ProvisioningManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1733820
+      },
+      "writtenOn": "2021-02-01T16:43:43Z",
+      "side": 1,
+      "message": "updated new patch, thanks.",
+      "parentUuid": "81c54c7b_c3ab5e55",
+      "range": {
+        "startLine": 1464,
+        "startChar": 45,
+        "endLine": 1464,
+        "endChar": 67
+      },
+      "revId": "b82fd8743b976cb023bdbd028f21c9dfd481a792",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
