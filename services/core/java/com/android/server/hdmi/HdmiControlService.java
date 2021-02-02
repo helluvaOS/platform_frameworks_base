@@ -399,6 +399,8 @@ public class HdmiControlService extends SystemService {
     // Set to true if the logical address allocation is completed.
     private boolean mAddressAllocated = false;
 
+    private HdmiCecActiveness mActiveness;
+
     // Buffer for processing the incoming cec messages while allocating logical addresses.
     private final class CecMessageBuffer {
         private List<HdmiCecMessage> mBuffer = new ArrayList<>();
@@ -481,6 +483,9 @@ public class HdmiControlService extends SystemService {
         }
         mLocalDevices = deviceTypes;
         mSettingsObserver = new SettingsObserver(mHandler);
+        if (isPlaybackDevice()) {
+            mActiveness = new HdmiCecActiveness(context);
+        }
     }
 
     protected static List<Integer> getIntList(String string) {
@@ -518,6 +523,7 @@ public class HdmiControlService extends SystemService {
                 initializeCec(INITIATED_BY_BOOT_UP);
             } else {
                 mCecController.setOption(OptionKey.ENABLE_CEC, false);
+                setActiveness(HdmiCecActiveness.CEC_DISABLED);
             }
         } else {
             Slog.i(TAG, "Device does not support HDMI-CEC.");
@@ -786,6 +792,12 @@ public class HdmiControlService extends SystemService {
         mCecController.setOption(OptionKey.SYSTEM_CEC_CONTROL, true);
         mCecController.setLanguage(mMenuLanguage);
         initializeLocalDevices(initiatedBy);
+    }
+
+    void setActiveness(String state) {
+        if (mActiveness != null) {
+            mActiveness.setState(state);
+        }
     }
 
     @ServiceThreadOnly
@@ -2859,6 +2871,8 @@ public class HdmiControlService extends SystemService {
         if (!canGoToStandby()) {
             return;
         }
+        HdmiLogger.debug("Hdmi cec standby!");
+        setActiveness(HdmiCecActiveness.CEC_INACTIVE);
         mStandbyMessageReceived = true;
         mPowerManager.goToSleep(SystemClock.uptimeMillis(), PowerManager.GO_TO_SLEEP_REASON_HDMI, 0);
         // PowerManger will send the broadcast Intent.ACTION_SCREEN_OFF and after this gets
@@ -2896,6 +2910,7 @@ public class HdmiControlService extends SystemService {
     @VisibleForTesting
     protected void onStandby(final int standbyAction) {
         assertRunOnServiceThread();
+        setActiveness(HdmiCecActiveness.CEC_INACTIVE);
         mPowerStatus = HdmiControlManager.POWER_STATUS_TRANSIENT_TO_STANDBY;
         invokeVendorCommandListenersOnControlStateChanged(false,
                 HdmiControlManager.CONTROL_STATE_CHANGED_REASON_STANDBY);
@@ -3202,6 +3217,8 @@ public class HdmiControlService extends SystemService {
                         mCecController.setOption(OptionKey.SYSTEM_CEC_CONTROL, false);
                         mMhlController.setOption(OPTION_MHL_ENABLE, DISABLED);
                         clearLocalDevices();
+
+                        setActiveness(HdmiCecActiveness.CEC_DISABLED);
                     }
                 });
             }
@@ -3252,11 +3269,11 @@ public class HdmiControlService extends SystemService {
     // method but only one of them will be the Active Source.
     protected void setAndBroadcastActiveSource(
             int physicalAddress, int deviceType, int source) {
+        setActiveSource(source, physicalAddress);
         // If the device has both playback and audio system logical addresses,
         // playback will claim active source. Otherwise audio system will.
         if (deviceType == HdmiDeviceInfo.DEVICE_PLAYBACK) {
             HdmiCecLocalDevicePlayback playback = playback();
-            playback.setIsActiveSource(true);
             playback.wakeUpIfActiveSource();
             playback.maySendActiveSource(source);
             setActiveSource(playback.mAddress, physicalAddress);
@@ -3264,14 +3281,8 @@ public class HdmiControlService extends SystemService {
 
         if (deviceType == HdmiDeviceInfo.DEVICE_AUDIO_SYSTEM) {
             HdmiCecLocalDeviceAudioSystem audioSystem = audioSystem();
-            if (playback() != null) {
-                audioSystem.setIsActiveSource(false);
-            } else {
-                audioSystem.setIsActiveSource(true);
-                audioSystem.wakeUpIfActiveSource();
-                audioSystem.maySendActiveSource(source);
-                setActiveSource(audioSystem.mAddress, physicalAddress);
-            }
+            audioSystem.wakeUpIfActiveSource();
+            audioSystem.maySendActiveSource(source);
         }
     }
 
@@ -3282,21 +3293,16 @@ public class HdmiControlService extends SystemService {
     // Physical Address.
     protected void setAndBroadcastActiveSourceFromOneDeviceType(
             int sourceAddress, int physicalAddress) {
+        setActiveSource(sourceAddress, physicalAddress);
         // If the device has both playback and audio system logical addresses,
         // playback will claim active source. Otherwise audio system will.
         HdmiCecLocalDevicePlayback playback = playback();
         HdmiCecLocalDeviceAudioSystem audioSystem = audioSystem();
         if (playback != null) {
-            playback.setIsActiveSource(true);
             playback.wakeUpIfActiveSource();
             playback.maySendActiveSource(sourceAddress);
-            if (audioSystem != null) {
-                audioSystem.setIsActiveSource(false);
-            }
-            setActiveSource(playback.mAddress, physicalAddress);
         } else {
             if (audioSystem != null) {
-                audioSystem.setIsActiveSource(true);
                 audioSystem.wakeUpIfActiveSource();
                 audioSystem.maySendActiveSource(sourceAddress);
                 setActiveSource(audioSystem.mAddress, physicalAddress);
