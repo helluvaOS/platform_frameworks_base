@@ -36,6 +36,7 @@ import android.util.proto.WireTypeMismatchException;
 import com.android.internal.util.ArrayUtils;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.PrintWriter;
@@ -154,6 +155,13 @@ public final class ApplicationExitInfo implements Parcelable {
      * finished updates; {@link #getDescription} will specify the cause given by the system.
      */
     public static final int REASON_OTHER = 13;
+
+    /**
+     * Application process died because of a native code crash, with a structured tombstone.
+     * The attached trace is protobuf-formatted, with the definition available
+     * <a href="https://android.googlesource.com/platform/system/core/+/refs/heads/master/debuggerd/proto/tombstone.proto">here</a>.
+     */
+    public static final int REASON_CRASH_NATIVE_STRUCTURED = 14;
 
     /**
      * Application process kills subreason is unknown.
@@ -428,6 +436,13 @@ public final class ApplicationExitInfo implements Parcelable {
      */
     private IAppTraceRetriever mAppTraceRetriever;
 
+    /**
+     * ParcelFileDescriptor pointing to a native tombstone.
+     *
+     * @see #getTraceInputStream
+     */
+    private ParcelFileDescriptor mNativeTombstonePfd;
+
     /** @hide */
     @IntDef(prefix = { "REASON_" }, value = {
         REASON_UNKNOWN,
@@ -609,9 +624,14 @@ public final class ApplicationExitInfo implements Parcelable {
      *         prior to the death of the process.
      */
     public @Nullable InputStream getTraceInputStream() throws IOException {
-        if (mAppTraceRetriever == null) {
+        if (mNativeTombstonePfd != null) {
+            return new FileInputStream(mNativeTombstonePfd.getFileDescriptor());
+        }
+
+        if (mAppTraceRetriever == null && mNativeTombstonePfd == null) {
             return null;
         }
+
         try {
             final ParcelFileDescriptor fd = mAppTraceRetriever.getTraceFileDescriptor(
                     mPackageName, mPackageUid, mPid);
@@ -849,6 +869,15 @@ public final class ApplicationExitInfo implements Parcelable {
         mAppTraceRetriever = retriever;
     }
 
+    /**
+     * @see mNativeTombstonePfd
+     *
+     * @hide
+     */
+    public void setNativeTombstonePfd(final ParcelFileDescriptor pfd) {
+        mNativeTombstonePfd = pfd;
+    }
+
     @Override
     public int describeContents() {
         return 0;
@@ -875,6 +904,12 @@ public final class ApplicationExitInfo implements Parcelable {
         if (mAppTraceRetriever != null) {
             dest.writeInt(1);
             dest.writeStrongBinder(mAppTraceRetriever.asBinder());
+        } else {
+            dest.writeInt(0);
+        }
+        if (mNativeTombstonePfd != null) {
+            dest.writeInt(1);
+            mNativeTombstonePfd.writeToParcel(dest, flags);
         } else {
             dest.writeInt(0);
         }
@@ -906,6 +941,7 @@ public final class ApplicationExitInfo implements Parcelable {
         mState = other.mState;
         mTraceFile = other.mTraceFile;
         mAppTraceRetriever = other.mAppTraceRetriever;
+        mNativeTombstonePfd = other.mNativeTombstonePfd;
     }
 
     private ApplicationExitInfo(@NonNull Parcel in) {
@@ -927,6 +963,9 @@ public final class ApplicationExitInfo implements Parcelable {
         mState = in.createByteArray();
         if (in.readInt() == 1) {
             mAppTraceRetriever = IAppTraceRetriever.Stub.asInterface(in.readStrongBinder());
+        }
+        if (in.readInt() == 1) {
+            mNativeTombstonePfd = ParcelFileDescriptor.CREATOR.createFromParcel(in);
         }
     }
 
@@ -963,6 +1002,8 @@ public final class ApplicationExitInfo implements Parcelable {
         pw.println(prefix + "  state=" + (ArrayUtils.isEmpty(mState)
                 ? "empty" : Integer.toString(mState.length) + " bytes"));
         pw.println(prefix + "  trace=" + mTraceFile);
+        pw.println(prefix + "  nativeTombstone=" + (mNativeTombstonePfd != null
+                ? "fd " + mNativeTombstonePfd.getFd() : "null"));
     }
 
     @Override
@@ -986,6 +1027,9 @@ public final class ApplicationExitInfo implements Parcelable {
         sb.append(" state=").append(ArrayUtils.isEmpty(mState)
                 ? "empty" : Integer.toString(mState.length) + " bytes");
         sb.append(" trace=").append(mTraceFile);
+        sb.append(" nativeTombstone=" + (mNativeTombstonePfd != null
+                ? "fd " + mNativeTombstonePfd.getFd() : "null"));
+
         return sb.toString();
     }
 
@@ -1176,7 +1220,8 @@ public final class ApplicationExitInfo implements Parcelable {
                 && mStatus == o.mStatus && mTimestamp == o.mTimestamp
                 && mPss == o.mPss && mRss == o.mRss
                 && TextUtils.equals(mProcessName, o.mProcessName)
-                && TextUtils.equals(mDescription, o.mDescription);
+                && TextUtils.equals(mDescription, o.mDescription)
+                && mNativeTombstonePfd == o.mNativeTombstonePfd;
     }
 
     @Override
@@ -1195,6 +1240,7 @@ public final class ApplicationExitInfo implements Parcelable {
         result = 31 * result + Long.hashCode(mTimestamp);
         result = 31 * result + Objects.hashCode(mProcessName);
         result = 31 * result + Objects.hashCode(mDescription);
+        result = 31 * result + Objects.hashCode(mNativeTombstonePfd);
         return result;
     }
 }
