@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a6b682_637ccdc0",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 12765,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-02-03T02:06:21Z",
+      "side": 1,
+      "message": "nit: can be removed",
+      "range": {
+        "startLine": 12765,
+        "startChar": 8,
+        "endLine": 12765,
+        "endChar": 14
+      },
+      "revId": "120a8ae63c9f8df42185e6518ba489f2681498f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
