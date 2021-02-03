@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007847133",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "62c59612_27c8c586",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T09:19:38Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 7,
+        "startChar": 19,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "90f0f5abb8082d4ed05d5139eceb5d7dd20dd1f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007847133",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9df071b4_d8397c4a",
+        "filename": "wifi/java/android/net/wifi/IWifiManager.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T09:19:38Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 279,
+        "startChar": 12,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "90f0f5abb8082d4ed05d5139eceb5d7dd20dd1f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007847133",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cfe2cc46_6db387cd",
+        "filename": "wifi/java/android/net/wifi/WifiManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3457,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T09:19:38Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 3457,
+        "startChar": 19,
+        "endLine": 3457,
+        "endChar": 28
+      },
+      "revId": "90f0f5abb8082d4ed05d5139eceb5d7dd20dd1f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007847133",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bd20c061_ddd1a0a9",
+        "filename": "wifi/java/android/net/wifi/WifiManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T09:19:38Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 3459,
+        "startChar": 28,
+        "endLine": 3459,
+        "endChar": 37
+      },
+      "revId": "90f0f5abb8082d4ed05d5139eceb5d7dd20dd1f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
