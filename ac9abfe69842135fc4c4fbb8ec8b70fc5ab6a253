@@ -1,0 +1,134 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007842678",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6d1528ac_86132f52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T06:22:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 7,
+        "startChar": 61,
+        "endLine": 7,
+        "endChar": 70
+      },
+      "revId": "ac9abfe69842135fc4c4fbb8ec8b70fc5ab6a253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007842678",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7d721de7_1a2ee9c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T06:22:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "ac9abfe69842135fc4c4fbb8ec8b70fc5ab6a253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007842678",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "aba3287c_9c30cb5d",
+        "filename": "wifi/java/android/net/wifi/IWifiManager.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T06:22:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 279,
+        "startChar": 12,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "ac9abfe69842135fc4c4fbb8ec8b70fc5ab6a253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007842678",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "83313ab1_907b6cc3",
+        "filename": "wifi/java/android/net/wifi/WifiManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3457,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T06:22:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 3457,
+        "startChar": 19,
+        "endLine": 3457,
+        "endChar": 28
+      },
+      "revId": "ac9abfe69842135fc4c4fbb8ec8b70fc5ab6a253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007842678",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1571641?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ee115db3_20b4cee3",
+        "filename": "wifi/java/android/net/wifi/WifiManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3459,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-03T06:22:30Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 3459,
+        "startChar": 28,
+        "endLine": 3459,
+        "endChar": 37
+      },
+      "revId": "ac9abfe69842135fc4c4fbb8ec8b70fc5ab6a253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
