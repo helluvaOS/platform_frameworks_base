@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c61f0224_4abd1cd5",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 5959,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-02-04T19:31:20Z",
+      "side": 1,
+      "message": "Suggest adding comments to all of the usages of this construct as to why it\u0027s needed, otherwise this is going to get blindly copied around and used unnecessarily.",
+      "range": {
+        "startLine": 5959,
+        "startChar": 24,
+        "endLine": 5959,
+        "endChar": 40
+      },
+      "revId": "120a8ae63c9f8df42185e6518ba489f2681498f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91a6b682_637ccdc0",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 3
