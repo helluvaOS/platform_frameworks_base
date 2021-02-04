@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a453aed_e3515deb",
+        "filename": "services/core/java/com/android/server/vcn/VcnGatewayConnection.java",
+        "patchSetId": 31
+      },
+      "lineNbr": 1207,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-02-04T18:07:18Z",
+      "side": 1,
+      "message": "nit suggest getNextRetryTimeoutMillis()",
+      "range": {
+        "startLine": 1207,
+        "startChar": 21,
+        "endLine": 1207,
+        "endChar": 39
+      },
+      "revId": "ec05c5869e40c041c3d8447f4f2577fec11a0ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
