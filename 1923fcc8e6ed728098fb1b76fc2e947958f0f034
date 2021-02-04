@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a3d5e8_4c360d32",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-02-04T04:35:34Z",
+      "side": 1,
+      "message": "Can the constant move here in Vpn ? Can be in a change on top.\nI don\u0027t see it used by any module class.",
+      "range": {
+        "startLine": 1223,
+        "startChar": 16,
+        "endLine": 1223,
+        "endChar": 69
+      },
+      "revId": "1923fcc8e6ed728098fb1b76fc2e947958f0f034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
