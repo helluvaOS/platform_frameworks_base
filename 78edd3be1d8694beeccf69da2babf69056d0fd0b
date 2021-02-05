@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531d90ee_a72c833b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2021-02-05T18:37:21Z",
+      "side": 1,
+      "message": "Can you explain why you need the range? Are you going to set some firewall/vpn rules for a range of uids automatically?\n\nYou can potentially do this with getUid(UserHandle, 0) - getUid(UserHandle, Process.LAST_APPLICATION_UID).\n\nDo you need to know the range of CACHE_UID, ISOLATED_UID, etc? Do those UIDs ever get network access?",
+      "revId": "78edd3be1d8694beeccf69da2babf69056d0fd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
