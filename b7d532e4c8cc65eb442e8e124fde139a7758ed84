@@ -22,6 +22,30 @@
       },
       "revId": "b7d532e4c8cc65eb442e8e124fde139a7758ed84",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac47c10_b86445ea",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2021-02-05T17:28:59Z",
+      "side": 1,
+      "message": "yeah, maybe, but it isn\u0027t really actionable atm (nor harmful if it stays)",
+      "parentUuid": "fede9dec_947f803f",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "b7d532e4c8cc65eb442e8e124fde139a7758ed84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
