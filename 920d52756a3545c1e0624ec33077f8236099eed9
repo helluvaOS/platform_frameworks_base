@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f4ab06_906a5e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2021-02-05T02:24:35Z",
+      "side": 1,
+      "message": "Why do you need to know the UID range of a user? What are you actually doing with this information?",
+      "revId": "920d52756a3545c1e0624ec33077f8236099eed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
