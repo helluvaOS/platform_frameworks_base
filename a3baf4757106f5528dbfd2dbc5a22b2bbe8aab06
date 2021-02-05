@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d076094a_514396ac",
+        "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2021-02-05T13:36:17Z",
+      "side": 1,
+      "message": "Why this delay when A2DP use is allowed in audio service?\nAlso define a constant for 2000 and indicate units in constant name",
+      "range": {
+        "startLine": 140,
+        "startChar": 28,
+        "endLine": 140,
+        "endChar": 68
+      },
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddbf2ba_d1b4c285",
+        "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2021-02-05T13:36:17Z",
+      "side": 1,
+      "message": "do not use AudioSystem APIs her. Use audio manager instead.\nexplain why this change is needed. If it is there must be a bug somewhere",
+      "range": {
+        "startLine": 892,
+        "startChar": 0,
+        "endLine": 892,
+        "endChar": 97
+      },
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c26bf8_ee0b1b66",
+        "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2021-02-05T13:36:17Z",
+      "side": 1,
+      "message": "Do not use hidden AudioSystem APIs.\nUse AudioManager APIs instead.",
+      "range": {
+        "startLine": 998,
+        "startChar": 27,
+        "endLine": 998,
+        "endChar": 38
+      },
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5910f9_c10bc00e",
+        "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2021-02-05T13:36:17Z",
+      "side": 1,
+      "message": "maxGainDb and minGainDb should be cached as class members",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1006,
+        "endChar": 68
+      },
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e62c5a3_21fd6e6b",
+        "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2021-02-05T13:36:17Z",
+      "side": 1,
+      "message": "add {}",
+      "range": {
+        "startLine": 1043,
+        "startChar": 0,
+        "endLine": 1043,
+        "endChar": 36
+      },
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1e873c_799e7f82",
+        "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2021-02-05T13:36:17Z",
+      "side": 1,
+      "message": "mediaVolumeGainMb",
+      "range": {
+        "startLine": 1112,
+        "startChar": 24,
+        "endLine": 1112,
+        "endChar": 35
+      },
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
