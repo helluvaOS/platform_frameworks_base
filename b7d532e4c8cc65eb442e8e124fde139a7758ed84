@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fede9dec_947f803f",
+        "filename": "StubLibraries.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2021-02-05T16:45:54Z",
+      "side": 1,
+      "message": "nit: sounds more like a TODO?",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "b7d532e4c8cc65eb442e8e124fde139a7758ed84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
