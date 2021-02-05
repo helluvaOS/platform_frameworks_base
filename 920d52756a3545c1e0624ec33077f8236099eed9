@@ -16,6 +16,24 @@
       "message": "Why do you need to know the UID range of a user? What are you actually doing with this information?",
       "revId": "920d52756a3545c1e0624ec33077f8236099eed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bca2111_5c964d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2021-02-05T03:16:36Z",
+      "side": 1,
+      "message": "Netd uses uid to control the VPN usage, so VPN needs to know the uid range for a specific user and excludes the disallowed uids from it, then provides a list to netd.",
+      "parentUuid": "c4f4ab06_906a5e3e",
+      "revId": "920d52756a3545c1e0624ec33077f8236099eed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
