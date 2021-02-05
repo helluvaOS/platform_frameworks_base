@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06fb15b1_5c0b0321",
+        "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-02-05T19:14:18Z",
+      "side": 1,
+      "message": "I think this needs to incorporate mCurrentMinIndex in some manner\n\nthis seems to be an inverse of the new volumeToMediaIndex() function at line 990,\nso it would make sense that it needs to consider both mCurrentMaxIndex and mCurrentMinIndex.",
+      "range": {
+        "startLine": 623,
+        "startChar": 13,
+        "endLine": 624,
+        "endChar": 5
+      },
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ddbf2ba_d1b4c285",
         "filename": "services/core/java/com/android/server/tv/TvInputHardwareManager.java",
         "patchSetId": 4
