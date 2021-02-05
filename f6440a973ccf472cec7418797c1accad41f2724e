@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40313740_d2f98b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182749
+      },
+      "writtenOn": "2021-02-05T08:20:51Z",
+      "side": 1,
+      "message": "Just realized that `excludeDying` has to be false by default.\n\nframeworks/base/core/java/android/os/UserManager.java\n```                                                                                                                                     \n    public List\u003cUserInfo\u003e getUsers() {                                                                                                                                                                      \n        return getUsers(/*excludePartial\u003d */ true, /* excludeDying\u003d */ false,                                                                                                                               \n                /* excludePreCreated\u003d */ true);                                                                                                                                                             \n    }\n```",
+      "revId": "f6440a973ccf472cec7418797c1accad41f2724e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
