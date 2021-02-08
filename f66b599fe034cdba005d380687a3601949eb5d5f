@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2824ef9b_c5bcf3b6",
+        "filename": "services/java/com/android/server/SystemServer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1014443
+      },
+      "writtenOn": "2021-02-08T10:14:43Z",
+      "side": 1,
+      "message": "Slog.e(\"System\", \"Failed...\", ex); is neater.\n\nAlso printStackTrace prints to stderr, which may not be wired up correctly. (can\u0027t remember the current state)",
+      "range": {
+        "startLine": 477,
+        "startChar": 12,
+        "endLine": 478,
+        "endChar": 33
+      },
+      "revId": "f66b599fe034cdba005d380687a3601949eb5d5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
