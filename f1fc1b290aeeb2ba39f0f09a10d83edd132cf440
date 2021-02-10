@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2760f3_4b466fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-02-10T08:20:39Z",
+      "side": 1,
+      "message": "Moving to PermissionUtils could be done separately",
+      "revId": "f1fc1b290aeeb2ba39f0f09a10d83edd132cf440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c70a5d8_597a0d62",
+        "filename": "services/core/java/com/android/server/VpnManagerService.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-02-10T08:20:39Z",
+      "side": 1,
+      "message": "Can you use com.android.net.module.util.PermissionUtils.checkAnyPermissionOf ?\nIt should be in the bootclasspath (net-utils-framework-common) so accessible here",
+      "range": {
+        "startLine": 144,
+        "startChar": 20,
+        "endLine": 144,
+        "endChar": 40
+      },
+      "revId": "f1fc1b290aeeb2ba39f0f09a10d83edd132cf440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10d738c_c548bb5a",
+        "filename": "services/core/java/com/android/server/VpnManagerService.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-02-10T08:20:39Z",
+      "side": 1,
+      "message": "Same as PermissionUtils.enforceAnyPermissionOf",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 153,
+        "endChar": 39
+      },
+      "revId": "f1fc1b290aeeb2ba39f0f09a10d83edd132cf440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
