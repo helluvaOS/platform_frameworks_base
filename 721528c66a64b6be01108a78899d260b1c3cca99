@@ -22,6 +22,30 @@
       },
       "revId": "721528c66a64b6be01108a78899d260b1c3cca99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff704177_a4e851e8",
+        "filename": "services/core/java/com/android/server/locksettings/RebootEscrowProviderServerBasedImpl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-02-10T00:31:07Z",
+      "side": 1,
+      "message": "No, decryptionKey is needed to decrypt the server blob. So we fail early here. Note the null check for decryptionKey is removed in the callsite.",
+      "parentUuid": "eb31ac5e_df6e3dbd",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 0
+      },
+      "revId": "721528c66a64b6be01108a78899d260b1c3cca99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
