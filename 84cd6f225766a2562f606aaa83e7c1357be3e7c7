@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4f59a9_17fc0d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-02-10T16:07:29Z",
+      "side": 1,
+      "message": "Could you help connect this work to a feature approved for SC?  The linked bug doesn\u0027t appear to be on any relevant SC hotlists, or marked as blocking an SC feature.  😞",
+      "revId": "84cd6f225766a2562f606aaa83e7c1357be3e7c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
