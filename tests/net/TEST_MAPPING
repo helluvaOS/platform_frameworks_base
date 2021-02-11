@@ -9,6 +9,16 @@
       "name": "FrameworksNetDeflakeTest"
     }
   ],
+  "carnetwork-presubmit": [
+    {
+      "name": "FrameworksNetIntegrationTests"
+    }
+  ],
+  "carnetwork-postsubmit": [
+    {
+      "name": "FrameworksNetDeflakeTest"
+    }
+  ],
   "imports": [
     {
       "path": "cts/tests/tests/net"
