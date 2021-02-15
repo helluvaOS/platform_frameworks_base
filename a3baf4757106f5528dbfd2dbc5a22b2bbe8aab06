@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9daf5ea3_a59d4da6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1580654
+      },
+      "writtenOn": "2021-02-15T09:21:13Z",
+      "side": 1,
+      "message": "This is actually Nick\u0027s domain.",
+      "revId": "a3baf4757106f5528dbfd2dbc5a22b2bbe8aab06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d076094a_514396ac",
