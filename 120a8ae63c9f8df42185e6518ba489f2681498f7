@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f6131bd_a8a31277",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 5959,
+      "author": {
+        "id": 1087703
+      },
+      "writtenOn": "2021-02-16T20:19:31Z",
+      "side": 1,
+      "message": "+1, it might also work to split it out into a method e.g.:\nExecutor wrapInBackgroundThread(Executor e) {\nreturn runnable -\u003e {\n  if (BackgroundThread.getHandler() !\u003d null) {\n    BackgroundThread.getHandler().post(() -\u003e e.execute(runnable));\n  }\n}",
+      "parentUuid": "c61f0224_4abd1cd5",
+      "range": {
+        "startLine": 5959,
+        "startChar": 24,
+        "endLine": 5959,
+        "endChar": 40
+      },
+      "revId": "120a8ae63c9f8df42185e6518ba489f2681498f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91a6b682_637ccdc0",
         "filename": "telephony/java/android/telephony/TelephonyManager.java",
         "patchSetId": 3
