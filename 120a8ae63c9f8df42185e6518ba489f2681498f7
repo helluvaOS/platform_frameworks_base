@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a78830_1aa50700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-02-16T19:46:32Z",
+      "side": 1,
+      "message": "Some context here:\nhttps://buganizer.corp.google.com/issues/150006590#comment37",
+      "revId": "120a8ae63c9f8df42185e6518ba489f2681498f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c61f0224_4abd1cd5",
