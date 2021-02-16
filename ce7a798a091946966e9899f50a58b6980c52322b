@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c0ae83_3d28c75f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-02-16T11:42:48Z",
+      "side": 1,
+      "message": "LGTM. It\u0027s unfortunate that there is no explicit code that ensures that the values are the same as the ones in TetheringManager, but given that the stability of these integers is enforced by API tracking mechanisms, there\u0027s no risk that we\u0027ll change them by mistake.",
+      "revId": "ce7a798a091946966e9899f50a58b6980c52322b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
