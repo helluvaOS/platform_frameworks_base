@@ -16,6 +16,23 @@
       "message": "Can you explain why you need the range? Are you going to set some firewall/vpn rules for a range of uids automatically?\n\nYou can potentially do this with getUid(UserHandle, 0) - getUid(UserHandle, Process.LAST_APPLICATION_UID).\n\nDo you need to know the range of CACHE_UID, ISOLATED_UID, etc? Do those UIDs ever get network access?",
       "revId": "78edd3be1d8694beeccf69da2babf69056d0fd0b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489f9b25_168ca8c9",
+        "filename": "core/java/android/os/UserHandle.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1001986
+      },
+      "writtenOn": "2021-02-17T01:52:59Z",
+      "side": 1,
+      "message": "Make it non-static getUidRange()",
+      "revId": "78edd3be1d8694beeccf69da2babf69056d0fd0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
