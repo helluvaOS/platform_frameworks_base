@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b627f3a_4c6da723",
+        "filename": "services/core/java/com/android/server/DynamicSystemService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-02-19T06:31:25Z",
+      "side": 1,
+      "message": "nit: why not just use sd_internal?\nnit: Can L102 \u0026 L104 be merged? (reduce log clutter), for example: Slog.i(TAG, sd_internal.getPath() + \" has insufficient space: \" + mega + \" \u003c \" + MINIMUM_SD_MB + \" MiB\");",
+      "range": {
+        "startLine": 102,
+        "startChar": 28,
+        "endLine": 102,
+        "endChar": 44
+      },
+      "revId": "5a276985c27862441a9ddc3a2b06e8a53f47f059",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
