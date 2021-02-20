@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008328814",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1560476?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7fa3496b_cabd26cc",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-20T08:25:19Z",
+      "side": 1,
+      "message": "Wrong casing for \"enforceChangePermission\". static final variables should be ALL_UPPERCASE.",
+      "range": {
+        "startLine": 2320,
+        "startChar": 11,
+        "endLine": 2320,
+        "endChar": 52
+      },
+      "revId": "0dc115f85f7cbbb7c02ec8295357ceff9c0805b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
