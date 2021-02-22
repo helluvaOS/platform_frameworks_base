@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0942e84_cea01013",
+        "filename": "services/core/java/com/android/server/input/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1149384
+      },
+      "writtenOn": "2021-02-22T23:00:29Z",
+      "side": 1,
+      "message": "nit: alphabetical order?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 15
+      },
+      "revId": "e33a02ecfb27f5d3e3b8e358d3304a9a10315184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
