@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be226fe3_41c3ad8e",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 5959,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-02-23T02:01:19Z",
+      "side": 1,
+      "message": "Split into a method and commented on the method.",
+      "parentUuid": "1f6131bd_a8a31277",
+      "range": {
+        "startLine": 5959,
+        "startChar": 24,
+        "endLine": 5959,
+        "endChar": 40
+      },
+      "revId": "120a8ae63c9f8df42185e6518ba489f2681498f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a6b682_637ccdc0",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-02-03T02:06:21Z",
       "side": 1,
       "message": "nit: can be removed",
+      "range": {
+        "startLine": 12765,
+        "startChar": 8,
+        "endLine": 12765,
+        "endChar": 14
+      },
+      "revId": "120a8ae63c9f8df42185e6518ba489f2681498f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0610f8_e7080621",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 12765,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-02-23T02:01:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a6b682_637ccdc0",
       "range": {
         "startLine": 12765,
         "startChar": 8,
