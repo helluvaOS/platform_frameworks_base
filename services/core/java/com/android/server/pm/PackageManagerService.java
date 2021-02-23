@@ -285,12 +285,14 @@ import android.provider.ContactsContract;
 import android.provider.DeviceConfig;
 import android.provider.Settings.Global;
 import android.provider.Settings.Secure;
+import android.security.AndroidKeyStoreMaintenance;
 import android.security.KeyStore;
 import android.security.SystemKeyStore;
 import android.service.pm.PackageServiceDumpProto;
 import android.stats.storage.StorageEnums;
 import android.system.ErrnoException;
 import android.system.Os;
+import android.system.keystore2.Domain;
 import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.util.ArrayMap;
@@ -19549,9 +19551,13 @@ public class PackageManagerService extends IPackageManager.Stub
         if (keyStore != null) {
             if (userId == UserHandle.USER_ALL) {
                 for (final int individual : um.getUserIds()) {
+                    AndroidKeyStoreMaintenance.clearNamespace(
+                            Domain.APP, UserHandle.getUid(individual, appId));
                     keyStore.clearUid(UserHandle.getUid(individual, appId));
                 }
             } else {
+                AndroidKeyStoreMaintenance.clearNamespace(
+                        Domain.APP, UserHandle.getUid(userId, appId));
                 keyStore.clearUid(UserHandle.getUid(userId, appId));
             }
         } else {
