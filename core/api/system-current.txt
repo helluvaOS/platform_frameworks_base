@@ -6176,6 +6176,19 @@ package android.net {
     field public static final int TAG_SYSTEM_IMPERSONATION_RANGE_START = -256; // 0xffffff00
   }
 
+<<<<<<< HEAD
+=======
+  public interface TransportInfo {
+    method public default long getRequiredRedactions();
+    method @NonNull public default android.net.TransportInfo makeCopy(long);
+    field public static final long REDACTION_ACCESS_FINE_LOCATION = 1L; // 0x1L
+    field public static final long REDACTION_ALL = -1L; // 0xffffffffffffffffL
+    field public static final long REDACTION_LOCAL_MAC_ADDRESS = 2L; // 0x2L
+    field public static final long REDACTION_NETWORK_SETTINGS = 4L; // 0x4L
+    field public static final long REDACTION_NONE = 0L; // 0x0L
+  }
+
+>>>>>>> 3611f7c0c350 (TransportInfo: Add a generic redaction mechanism)
   public abstract class Uri implements java.lang.Comparable<android.net.Uri> android.os.Parcelable {
     method @NonNull public String toSafeString();
   }
