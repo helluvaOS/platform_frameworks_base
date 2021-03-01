@@ -76,6 +76,9 @@ public class RolesPersistenceImpl implements RolesPersistence {
             return null;
         } catch (XmlPullParserException | IOException e) {
             throw new IllegalStateException("Failed to read roles.xml: " + file , e);
+        } catch(IllegalStateException e){
+            Log.i(LOG_TAG, "IllegalStateException");
+            return null;
         }
     }
 
