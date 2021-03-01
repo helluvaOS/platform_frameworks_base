@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9678c049_97a50a24",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9020,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2021-03-01T23:51:18Z",
+      "side": 1,
+      "message": "I ended up also including these changes in handleSetOemNetworkPreference in a CL I am working on due to it affecting some code I am writing. I suppose whoever merges first can then back out these particular changes.",
+      "revId": "12bde1db65e1835bac299ece71f04f7357c3129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
