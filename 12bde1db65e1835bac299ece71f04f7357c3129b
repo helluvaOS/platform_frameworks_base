@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "96606f56_c8c0e4d4",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4470,
+      "author": {
+        "id": 1470463
+      },
+      "writtenOn": "2021-03-01T23:58:02Z",
+      "side": 1,
+      "message": "nit; Wondering if we need this and the closing one?",
+      "range": {
+        "startLine": 4470,
+        "startChar": 55,
+        "endLine": 4470,
+        "endChar": 56
+      },
+      "revId": "12bde1db65e1835bac299ece71f04f7357c3129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9678c049_97a50a24",
