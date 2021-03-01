@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098b9bf1_7241e7b7",
+        "filename": "core/java/android/util/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1006166
+      },
+      "writtenOn": "2021-03-01T23:38:50Z",
+      "side": 1,
+      "message": "Could you adjust this to be a new OWNERS file within that \"apk\" directory?  (That opens the door to better attribution with \"Bug Component\" stanzas in the future.)",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 58
+      },
+      "revId": "9dd81cb255bf9365ea52f06b1e007c3d54799896",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
