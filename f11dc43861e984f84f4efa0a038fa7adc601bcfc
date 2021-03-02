@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58246caa_6b693233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1146013
+      },
+      "writtenOn": "2021-03-02T01:09:50Z",
+      "side": 1,
+      "message": "Would like to move ServiceWatcher into it\u0027s own directory so that it can more easily be decomposed and expanded. This is the proposed first step, which would be followed by moving ServiceWatcher to the new dir on an internal branch, and then removing the old OWNERS entry in AOSP.",
+      "revId": "f11dc43861e984f84f4efa0a038fa7adc601bcfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
