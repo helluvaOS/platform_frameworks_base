@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a3e2a8_07a6059a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2021-03-03T20:06:52Z",
+      "side": 1,
+      "message": "APEX?",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a719d287_15f58de7",
+        "filename": "core/java/com/android/internal/compat/AndroidBuildClassifier.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2021-03-03T20:06:52Z",
+      "side": 1,
+      "message": "Should we not use SDK_INT here?\n\nHard coding S here just means future maintenance and inevitable bugs when that is not done in lockstep with changing SDK_INT",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcedcad_0d417e67",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2021-03-03T20:06:52Z",
+      "side": 1,
+      "message": "why is this Q?",
+      "range": {
+        "startLine": 395,
+        "startChar": 75,
+        "endLine": 395,
+        "endChar": 76
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2263653f_19b20f8d",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2021-03-03T20:06:52Z",
+      "side": 1,
+      "message": "should we use the build classifier here?",
+      "range": {
+        "startLine": 396,
+        "startChar": 69,
+        "endLine": 396,
+        "endChar": 76
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
