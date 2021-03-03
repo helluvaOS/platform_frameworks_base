@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1dfbb72b_30d9b7f5",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 4470,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-03T05:23:17Z",
+      "side": 1,
+      "message": "Immediately it\u0027s not \"necessary\", but as it\u0027s declaring a var with a very generic name I think it\u0027s better if that var is scoped down to where it can be used.\n\nOf course concretely I had noticed this because a followup patch will add a new case with exactly the same structure and the same var name. But it\u0027s still cleaner to limit the scope and lifetime of this local to where it belongs.",
+      "parentUuid": "96606f56_c8c0e4d4",
+      "range": {
+        "startLine": 4470,
+        "startChar": 55,
+        "endLine": 4470,
+        "endChar": 56
+      },
+      "revId": "12bde1db65e1835bac299ece71f04f7357c3129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9678c049_97a50a24",
         "filename": "services/core/java/com/android/server/ConnectivityService.java",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2021-03-01T23:51:18Z",
       "side": 1,
       "message": "I ended up also including these changes in handleSetOemNetworkPreference in a CL I am working on due to it affecting some code I am writing. I suppose whoever merges first can then back out these particular changes.",
+      "revId": "12bde1db65e1835bac299ece71f04f7357c3129b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c5a9c4_2b762808",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 9020,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-03T05:23:17Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "9678c049_97a50a24",
       "revId": "12bde1db65e1835bac299ece71f04f7357c3129b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
