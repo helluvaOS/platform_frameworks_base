@@ -87,6 +87,30 @@
       },
       "revId": "583301637df1f4f2b9de7f70b31e672b494ecdd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516e40b3_17d98654",
+        "filename": "services/core/java/com/android/server/compat/CompatChange.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-03-04T16:52:46Z",
+      "side": 1,
+      "message": "But it still means that change id won\u0027t be enabled/toggleable for release builds",
+      "parentUuid": "2fdcac09_4d75f7ad",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "583301637df1f4f2b9de7f70b31e672b494ecdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
