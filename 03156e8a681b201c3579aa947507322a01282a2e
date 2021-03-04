@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67a63837_ff19fbce",
+        "filename": "core/java/com/android/internal/compat/AndroidBuildClassifier.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2021-03-04T14:13:41Z",
+      "side": 1,
+      "message": "Ok. Looking at this:\nhttps://source.corp.google.com/android/frameworks/libs/modules-utils/build/src/com/android/modules/utils/build/SdkLevel.java\n\nand the docs for Build.VERSION.CODENAME:\nhttp://cs/android/frameworks/base/core/java/android/os/Build.java?l\u003d380\u0026rcl\u003d5139c2dce295ef5aee92690d86a077c695b4d319\n\nWhat we should probably do is:\n\nif Build.VERSION.CODENAME is \"REL\"\n  return Build.VERSION.SDK_INT\nelse\n  return Build.VERSION.CUR_DEVELOPMENT\n\nThat will ensure that for unreleased builds, we\u0027ll always get 10000 (or whatever CUR_DEVELOPMENT is) and this shouldn\u0027t need any future maintenance?\n\n(Would it also avoid the need to know whether or not a change comes from an APEX? Since CUR_DEVELOPMENT will always be greater than whatever values have been put in @EnabledSince)?",
+      "parentUuid": "88bf2631_ae41ccbd",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dcedcad_0d417e67",
         "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
         "patchSetId": 9
