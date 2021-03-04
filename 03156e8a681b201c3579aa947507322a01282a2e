@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4325914_aae08dbc",
+        "filename": "core/java/com/android/internal/compat/AndroidBuildClassifier.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-03-04T15:27:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67a63837_ff19fbce",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dcedcad_0d417e67",
