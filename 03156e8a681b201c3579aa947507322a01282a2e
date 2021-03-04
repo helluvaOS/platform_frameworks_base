@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec76998d_e747bed9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-03-04T13:41:01Z",
+      "side": 1,
+      "message": "Whoops.",
+      "parentUuid": "98a3e2a8_07a6059a",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a719d287_15f58de7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-03T20:06:52Z",
       "side": 1,
       "message": "Should we not use SDK_INT here?\n\nHard coding S here just means future maintenance and inevitable bugs when that is not done in lockstep with changing SDK_INT",
+      "range": {
+        "startLine": 39,
+        "startChar": 35,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bf2631_ae41ccbd",
+        "filename": "core/java/com/android/internal/compat/AndroidBuildClassifier.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-03-04T13:41:01Z",
+      "side": 1,
+      "message": "That won\u0027t work, because SDK_INT is locked at 30 until the next SDK is finalised.",
+      "parentUuid": "a719d287_15f58de7",
       "range": {
         "startLine": 39,
         "startChar": 35,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db33bb9_c3d5928d",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-03-04T13:41:01Z",
+      "side": 1,
+      "message": "There was a back-and-forth about this; we want to keep the list of changes in the UI short and sweet whenever possible.",
+      "parentUuid": "2dcedcad_0d417e67",
+      "range": {
+        "startLine": 395,
+        "startChar": 75,
+        "endLine": 395,
+        "endChar": 76
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2263653f_19b20f8d",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-03-03T20:06:52Z",
       "side": 1,
       "message": "should we use the build classifier here?",
+      "range": {
+        "startLine": 396,
+        "startChar": 69,
+        "endLine": 396,
+        "endChar": 76
+      },
+      "revId": "03156e8a681b201c3579aa947507322a01282a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13da2c9f_65f3a3ee",
+        "filename": "services/core/java/com/android/server/compat/PlatformCompat.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2021-03-04T13:41:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2263653f_19b20f8d",
       "range": {
         "startLine": 396,
         "startChar": 69,
