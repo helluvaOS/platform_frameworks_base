@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008665788",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/787959?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "fbe5ee7d_a821ad0d",
+          "description": "Change to \"telephony/java/android/provider/Telephony.java\"",
+          "replacements": [
+            {
+              "path": "telephony/java/android/provider/Telephony.java",
+              "range": {
+                "startLine": 437,
+                "startChar": 30,
+                "endLine": 437,
+                "endChar": 36
+              },
+              "replacement": "pseudo"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6b5dc6f6_e63fdf02",
+        "filename": "telephony/java/android/provider/Telephony.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-04T13:28:11Z",
+      "side": 1,
+      "message": "Common typo found: \"psuedo\" -- should it be \"pseudo\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 437,
+        "startChar": 30,
+        "endLine": 437,
+        "endChar": 36
+      },
+      "revId": "68aedbc29aabc4444a8c4c0da8c4a8b16d5f007e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
