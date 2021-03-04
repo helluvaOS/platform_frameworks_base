@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7092ab2_f67603b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1862610
+      },
+      "writtenOn": "2021-03-04T03:43:00Z",
+      "side": 1,
+      "message": "Hello, I\u0027d like to invite you to do a code review!",
+      "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
