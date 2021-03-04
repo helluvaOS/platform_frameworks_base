@@ -16,6 +16,23 @@
       "message": "Hello, I\u0027d like to invite you to do a code review!",
       "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65156197_1c53ec2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010211
+      },
+      "writtenOn": "2021-03-04T04:46:34Z",
+      "side": 1,
+      "message": "Hi Yunyi,\n\nCan you provide a little more information about how you are seeing the exception?",
+      "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
