@@ -33,6 +33,24 @@
       "message": "Hi Yunyi,\n\nCan you provide a little more information about how you are seeing the exception?",
       "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea9ebbc_4b9442da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1862610
+      },
+      "writtenOn": "2021-03-04T09:27:11Z",
+      "side": 1,
+      "message": "hi Winson Chung,\n\nThe exception stack info is the following:\n\njava.lang.IndexOutOfBoundsException: Index: 1, Size: 1\nat java.util.ArrayList.remove(ArrayList.java:503)\nat com.android.server.wm.RemoteAnimationController.onAnimationFinished(RemoteAnimationController.java:244)\nat com.android.server.wm.RemoteAnimationController.cancelAnimation(RemoteAnimationController.java:159)\nat com.android.server.wm.RemoteAnimationController.lambda$new$0$RemoteAnimationController(RemoteAnimationController.java:69)\nat com.android.server.wm.-$$Lambda$RemoteAnimationController$uQS8vaPKQ-E3x_9G8NCxPQmw1fw.run(Unknown Source:2)\nat android.os.Handler.handleCallback(Handler.java:938)\nat android.os.Handler.dispatchMessage(Handler.java:99)\nat android.os.Looper.loop(Looper.java:236)\nat android.os.HandlerThread.run(HandlerThread.java:67)\nat com.android.server.ServiceThread.run(ServiceThread.java:45)\n\nit seems that more than one thread is removing the child of mPendingAnimation, mPendingAnimations doesn\u0027t have a lock to protect, and it\u0027s add and removal happens in 3 places:line 96,line 196,line 238.",
+      "parentUuid": "65156197_1c53ec2f",
+      "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
