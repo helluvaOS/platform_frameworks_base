@@ -180,10 +180,17 @@ public final class RouteInfo implements Parcelable {
 
         if (destination == null) {
             if (gateway != null) {
-                if (gateway instanceof Inet4Address) {
-                    destination = new IpPrefix(Inet4Address.ANY, 0);
-                } else {
-                    destination = new IpPrefix(Inet6Address.ANY, 0);
+                try {
+                    if (gateway instanceof Inet4Address) {
+                        destination = new IpPrefix(InetAddress.getByAddress(new byte[]{0, 0, 0, 0}),
+                                0 /* prefixLength */);
+                    } else {
+                        destination = new IpPrefix(Inet6Address.getByAddress("::" /* host */,
+                                new byte[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+                                0 /* scope_id */), 0 /* prefixLength */);
+                    }
+                } catch (UnknownHostException e) {
+                    throw new IllegalArgumentException("Invalid InetAddress");
                 }
             } else {
                 // no destination, no gateway. invalid.
@@ -195,10 +202,16 @@ public final class RouteInfo implements Parcelable {
         // matches the documented behaviour. Before we can do this we need to fix all callers (e.g.,
         // ConnectivityService) to stop doing things like r.getGateway().equals(), ... .
         if (gateway == null) {
-            if (destination.getAddress() instanceof Inet4Address) {
-                gateway = Inet4Address.ANY;
-            } else {
-                gateway = Inet6Address.ANY;
+            try {
+                if (destination.getAddress() instanceof Inet4Address) {
+                    gateway = InetAddress.getByAddress(new byte[]{0, 0, 0, 0});
+                } else {
+                    gateway = Inet6Address.getByAddress("::" /* host */,
+                            new byte[] {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+                            0 /* scope_id */);
+                }
+            } catch (UnknownHostException e) {
+                throw new IllegalArgumentException("Invalid InetAddress");
             }
         }
         mHasGateway = (!gateway.isAnyLocalAddress());
