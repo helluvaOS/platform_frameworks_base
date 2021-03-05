@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008692064",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1614180?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1e5790bb_acffd179",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-05T03:06:27Z",
+      "side": 1,
+      "message": "Unrecognized finding :\nwaive\n",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "96ab2672c186834273ce9fff1a7475e2d1b74bff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
