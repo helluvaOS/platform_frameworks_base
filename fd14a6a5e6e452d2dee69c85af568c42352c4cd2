@@ -51,6 +51,24 @@
       "parentUuid": "65156197_1c53ec2f",
       "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "571c1361_ad09c7d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010211
+      },
+      "writtenOn": "2021-03-05T19:08:22Z",
+      "side": 1,
+      "message": "Thanks, I think the caller is supposed to be holding the wm global lock whenever it modifies the pending animations -- can you verify which path isn\u0027t actually holding that lock?",
+      "parentUuid": "fea9ebbc_4b9442da",
+      "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
