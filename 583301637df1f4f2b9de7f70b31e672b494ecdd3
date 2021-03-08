@@ -111,6 +111,30 @@
       },
       "revId": "583301637df1f4f2b9de7f70b31e672b494ecdd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa519549_9da07dd4",
+        "filename": "services/core/java/com/android/server/compat/CompatChange.java",
+        "patchSetId": 15
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1010681
+      },
+      "writtenOn": "2021-03-08T09:34:23Z",
+      "side": 1,
+      "message": "Sure. Is that WAI? Did you contact the owners of the change to see what they intended by putting a future SDK version in there? Maybe the correct fix is just to change that.",
+      "parentUuid": "516e40b3_17d98654",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "583301637df1f4f2b9de7f70b31e672b494ecdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
