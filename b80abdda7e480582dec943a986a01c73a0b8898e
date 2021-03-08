@@ -16,6 +16,23 @@
       "message": "PTAL at the owners addition for assets of DPM tests. Thanks!",
       "revId": "b80abdda7e480582dec943a986a01c73a0b8898e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e295164_e1b31427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2021-03-08T16:28:45Z",
+      "side": 1,
+      "message": "An alternative would be use per-file (with wild card such as per-file DevicePolicy* \u003d file://.../OWNERS) at services/tests/servicestests/assets/OWNERS",
+      "revId": "b80abdda7e480582dec943a986a01c73a0b8898e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
