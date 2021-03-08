@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cf21ef_e7a3c10f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1651020
+      },
+      "writtenOn": "2021-03-08T12:57:34Z",
+      "side": 1,
+      "message": "This and the change before have been merged internally. Can you add \"Merged-In\" lines to both changes?",
+      "revId": "40094e3e0556524df11f446fe83cde92494bc9c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
