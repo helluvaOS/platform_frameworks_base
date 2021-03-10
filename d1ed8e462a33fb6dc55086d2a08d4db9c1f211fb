@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0069e5f1_3b476553",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 4998,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-10T12:50:38Z",
+      "side": 1,
+      "message": "Maybe while you\u0027re here you want to fix the grammar of the comment",
+      "range": {
+        "startLine": 4997,
+        "startChar": 49,
+        "endLine": 4998,
+        "endChar": 94
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8cb17f_87984a87",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 5021,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-10T12:50:38Z",
+      "side": 1,
+      "message": "I suggest explaining this a little bit with comments since this is not one of the most obvious tenets of the code. Something like :\n\n  // The state of NetworkInfos is set to CONNECTING when a lockdown VPN is\n  // enabled, but not connected. When not connected, the lockdown NAI is null.",
+      "range": {
+        "startLine": 5021,
+        "startChar": 8,
+        "endLine": 5021,
+        "endChar": 45
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da6c68a_defca50a",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7897,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-10T12:50:38Z",
+      "side": 1,
+      "message": "IIUC this will null out the extra info whenever the network is blocked by legacy lockdown.\n\nSo before this, legacy lockdown is on and mobile connects when no other network is up, and this sends BLOCKED for TYPE_MOBILE through LegacyTypeTracker#add with the original ExtraInfo, which apps may use.\n\nAlso, this is called in LegacyTypeTracker#add, which will call getLegacyLockdownState, but also by LegacyTypeTracker#update and LegacyTypeTracker#remove which will not. So if I\u0027m reading this correctly, before aosp/1553463 when the default mobile network disconnects while lockdown is on but the VPN is not connected, we\u0027d send a broadcast with DISCONNECTED and now this will send it with BLOCKED. I think this may disrupt some legacy apps.\n\nIn fact I think this was a blind spot in testLegacyLockdownVpn. It doesn\u0027t try disconnecting or suspending the mobile network while it\u0027s the default and the VPN is not up.",
+      "range": {
+        "startLine": 7897,
+        "startChar": 8,
+        "endLine": 7897,
+        "endChar": 31
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2609a5_21595023",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-10T12:50:38Z",
+      "side": 1,
+      "message": "Is it that obvious ?\n\nFor a blocked network I don\u0027t think it\u0027s obvious that the extraInfo needs to be null. In fact I suspect that it\u0027s only true because of a similar mistake that caused this bug, rather than an actual will to null it out. For example, if you have the right permissions, you can still get the SSID of a blocked network through other means.\nIn fact I\u0027m not even sure this was true before this patch (or in R). In particular, it doesn\u0027t look to me like anybody was nulling out the extra info in the broadcast ; the synchronous methods would call the filtering, but the broadcasts would directly read from the NAI and keep the ExtraInfo.\n\nLikewise, I don\u0027t think this is obvious for a disconnected network. Legacy lockdown aside, the legacy broadcast when a mobile network disconnects will, I think, contain the APN name in the extra info. And some legacy apps may in fact depend on this. sendLegacyNetworkBroadcast() even has specific code to preserve the extraInfo when sending the DISCONNECTED broadcast.\n\nSo while this is only used in tests where this is true, I think this comment is pretty misleading. I believe we can find call sites where we could add a call to expectConnectivityAction where it would pass before, but will now fail although the behavior is \"correct\" (in that it preserves the legacy behavior) ; in fact I am surprised testNetworkFeature passes – from my reading, with the patch below this adding extraInfo to CELLULAR-typed networks, I would expect it to send DISCONNECTED with a non-null extraInfo. It\u0027s the only place that\u0027s supposed to provide coverage that I could find... but if it passes it argues for my reading being wrong, so, not sure what\u0027s happening here.",
+      "range": {
+        "startLine": 1747,
+        "startChar": 78,
+        "endLine": 1747,
+        "endChar": 87
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93b4ceb_56e741aa",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7335,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-10T12:50:38Z",
+      "side": 1,
+      "message": "Should also be null when CONNECTING, right ?",
+      "range": {
+        "startLine": 7335,
+        "startChar": 69,
+        "endLine": 7335,
+        "endChar": 81
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad1bea1_9e006021",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7354,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-10T12:50:38Z",
+      "side": 1,
+      "message": "Suggest naming this in a way that clarifies it will compare to what is returned by the synchronous methods of CM. E.g. assertExtraInfoFromCM",
+      "range": {
+        "startLine": 7354,
+        "startChar": 17,
+        "endLine": 7354,
+        "endChar": 32
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
