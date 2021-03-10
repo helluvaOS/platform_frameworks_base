@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e14353_d70e91a5",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 5021,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "Done. Added some history here so we don\u0027t forget how it used to work.",
+      "parentUuid": "ee8cb17f_87984a87",
+      "range": {
+        "startLine": 5021,
+        "startChar": 8,
+        "endLine": 5021,
+        "endChar": 45
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4da6c68a_defca50a",
@@ -60,6 +84,30 @@
       "writtenOn": "2021-03-10T12:50:38Z",
       "side": 1,
       "message": "IIUC this will null out the extra info whenever the network is blocked by legacy lockdown.\n\nSo before this, legacy lockdown is on and mobile connects when no other network is up, and this sends BLOCKED for TYPE_MOBILE through LegacyTypeTracker#add with the original ExtraInfo, which apps may use.\n\nAlso, this is called in LegacyTypeTracker#add, which will call getLegacyLockdownState, but also by LegacyTypeTracker#update and LegacyTypeTracker#remove which will not. So if I\u0027m reading this correctly, before aosp/1553463 when the default mobile network disconnects while lockdown is on but the VPN is not connected, we\u0027d send a broadcast with DISCONNECTED and now this will send it with BLOCKED. I think this may disrupt some legacy apps.\n\nIn fact I think this was a blind spot in testLegacyLockdownVpn. It doesn\u0027t try disconnecting or suspending the mobile network while it\u0027s the default and the VPN is not up.",
+      "range": {
+        "startLine": 7897,
+        "startChar": 8,
+        "endLine": 7897,
+        "endChar": 31
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6bb4e3_5878daa4",
+        "filename": "services/core/java/com/android/server/ConnectivityService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7897,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "Perhaps I\u0027m misunderstanding your comment, but what I\u0027m trying to do in this CL is to reimplementing the behaviour that the lockdown VPN has had for years (before aosp/1553463 a month or two ago broke it).\n\nIf you look at Q, you\u0027ll see that LockdownVpnTracker always replaced every CONNECTED NetworkInfo with the state of its VPN, and always set extra to null:\n\nhttps://source.corp.google.com/aosp-android11/frameworks/base/services/core/java/com/android/server/net/LockdownVpnTracker.java;l\u003d254\n\naugmentNetworkInfo was called pretty much any time a NetworkInfo was passed to an app, either via broadcast (via makeGeneralIntent):\n\nhttps://source.corp.google.com/aosp-android11/frameworks/base/services/core/java/com/android/server/ConnectivityService.java;l\u003d2220\n\nor in filterNetworkStateForUid:\n\nhttps://source.corp.google.com/aosp-android11/frameworks/base/services/core/java/com/android/server/ConnectivityService.java;l\u003d1396\n\nIn this CL, filterForLegacyLockdown never sets anything to BLOCKED, and I think the legacy lockdown VPN has never done that. It only replaces CONNECTED with CONNECTING if the VPN is supposed to be up but is not yet up.\n\nAs it happens, testLegacyLockdownVpn does test the case when the default mobile network disconnects while lockdown is on but the VPN is not connected. The broadcast is sent with state DISCONNECTED:\n\n        // Disconnect, then try again with a network that supports IPv4 at connection time.\n        // Expect lockdown VPN to come up.\n        ExpectedBroadcast b1 \u003d expectConnectivityAction(TYPE_MOBILE, DetailedState.DISCONNECTED);\n        mCellNetworkAgent.disconnect();\n        callback.expectCallback(CallbackEntry.LOST, mCellNetworkAgent);\n        defaultCallback.expectCallback(CallbackEntry.LOST, mCellNetworkAgent);\n        systemDefaultCallback.expectCallback(CallbackEntry.LOST, mCellNetworkAgent);\n        b1.expectBroadcast();",
+      "parentUuid": "4da6c68a_defca50a",
       "range": {
         "startLine": 7897,
         "startChar": 8,
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3b5d0d_aacb9f11",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "I don\u0027t think I can have \"is\" in the name because it\u0027s a verb but the function name already has a verb (\"has\").",
+      "parentUuid": "3008a6e6_bfa30872",
+      "range": {
+        "startLine": 1745,
+        "startChar": 20,
+        "endLine": 1745,
+        "endChar": 48
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed2609a5_21595023",
@@ -106,6 +178,30 @@
       "writtenOn": "2021-03-10T12:50:38Z",
       "side": 1,
       "message": "Is it that obvious ?\n\nFor a blocked network I don\u0027t think it\u0027s obvious that the extraInfo needs to be null. In fact I suspect that it\u0027s only true because of a similar mistake that caused this bug, rather than an actual will to null it out. For example, if you have the right permissions, you can still get the SSID of a blocked network through other means.\nIn fact I\u0027m not even sure this was true before this patch (or in R). In particular, it doesn\u0027t look to me like anybody was nulling out the extra info in the broadcast ; the synchronous methods would call the filtering, but the broadcasts would directly read from the NAI and keep the ExtraInfo.\n\nLikewise, I don\u0027t think this is obvious for a disconnected network. Legacy lockdown aside, the legacy broadcast when a mobile network disconnects will, I think, contain the APN name in the extra info. And some legacy apps may in fact depend on this. sendLegacyNetworkBroadcast() even has specific code to preserve the extraInfo when sending the DISCONNECTED broadcast.\n\nSo while this is only used in tests where this is true, I think this comment is pretty misleading. I believe we can find call sites where we could add a call to expectConnectivityAction where it would pass before, but will now fail although the behavior is \"correct\" (in that it preserves the legacy behavior) ; in fact I am surprised testNetworkFeature passes – from my reading, with the patch below this adding extraInfo to CELLULAR-typed networks, I would expect it to send DISCONNECTED with a non-null extraInfo. It\u0027s the only place that\u0027s supposed to provide coverage that I could find... but if it passes it argues for my reading being wrong, so, not sure what\u0027s happening here.",
+      "range": {
+        "startLine": 1747,
+        "startChar": 78,
+        "endLine": 1747,
+        "endChar": 87
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ac5dfa_63892a7c",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "You\u0027re right. The extraInfo is null only when the NetworkInfo is being set to CONNECTING because the legacy VPN is required but not connected. The reason that the test passes is because ConnectivityService just never sends a broadcast with state BLOCKED. It would not make sense to do so, because BLOCKED is per UID.\n\nAs for DISCONNECTED: sometimes DISCONNECTED reports extra info, and sometimes not. Looking at the code, I think that\u0027s a bug. One problem is that disconnectAndDestroyNetwork does:\n\n        if (nai.networkInfo.isConnected()) {\n            nai.networkInfo.setDetailedState(NetworkInfo.DetailedState.DISCONNECTED,\n                    null, null);\n        }\n\nso if the DISCONNECTED broadcast is due to a connected network actually disconnecting, then extraInfo would be null. But if the DISCONNECTED broadcast is just simulated by LegacyTypeTracker due to a network switch, then extraInfo would be populated.\n\nIf we changed this now there\u0027s no telling what would break, so I\u0027ve just added a comment.",
+      "parentUuid": "ed2609a5_21595023",
       "range": {
         "startLine": 1747,
         "startChar": 78,
@@ -163,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "760d13d1_09b57aa3",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7335,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "In practice this doesn\u0027t happen. If this code ever encountered a network in CONNECTING, it would fail, because the else clause will assert that the info will not be null.\n\nI don\u0027t want to enumerate all the cases here because that would be too verbose. Changed to require non-null for CONNECTED/SUSPENDED and null for everything else.",
+      "parentUuid": "3496ba9e_258fef07",
+      "range": {
+        "startLine": 7335,
+        "startChar": 69,
+        "endLine": 7335,
+        "endChar": 81
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d24a5c_faf4322e",
@@ -186,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af7bc1d_1cb6685b",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7339,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "No, because the behaviour is different. Here, DISCONNECTED guarantees that extraInfo is null, but in a broadcast, it may or may not be null. Renamed that method to extraInfoInBroadcastHasExpectedNullness.",
+      "parentUuid": "e5d24a5c_faf4322e",
+      "range": {
+        "startLine": 7335,
+        "startChar": 8,
+        "endLine": 7339,
+        "endChar": 9
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fa0dd48_1505020c",
@@ -199,6 +343,30 @@
       "writtenOn": "2021-03-10T14:13:26Z",
       "side": 1,
       "message": "maybe assertExtraInfoFromCmEquals?",
+      "range": {
+        "startLine": 7349,
+        "startChar": 17,
+        "endLine": 7349,
+        "endChar": 32
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f5e9c4_491976b0",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7349,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "9fa0dd48_1505020c",
       "range": {
         "startLine": 7349,
         "startChar": 17,
@@ -256,6 +424,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50e39a7_36db8bc1",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7354,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2e0385_707a7330",
+      "range": {
+        "startLine": 7354,
+        "startChar": 17,
+        "endLine": 7354,
+        "endChar": 32
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99d8faa9_c1f22703",
@@ -279,6 +471,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4156edaf_c982260d",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7366,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "Why not? It gets passed to assertExtraInfo which, removing the if statements, does:\n\n        final NetworkInfo niForNetwork \u003d mCm.getNetworkInfo(network.getNetwork());\n        final NetworkInfo niForType \u003d mCm.getNetworkInfo(network.getLegacyType());\n        assertNull(niForNetwork.getExtraInfo());\n        assertNull(niForType.getExtraInfo());",
+      "parentUuid": "99d8faa9_c1f22703",
+      "range": {
+        "startLine": 7366,
+        "startChar": 17,
+        "endLine": 7366,
+        "endChar": 39
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44239d9e_c6b530a9",
@@ -292,6 +508,30 @@
       "writtenOn": "2021-03-10T14:13:26Z",
       "side": 1,
       "message": "The definition of correct is kind of ambiguous to me.\nMaybe assertExtraInfoPresent?",
+      "range": {
+        "startLine": 7717,
+        "startChar": 23,
+        "endLine": 7717,
+        "endChar": 30
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3230550_3bb7f3a1",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7717,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-10T15:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44239d9e_c6b530a9",
       "range": {
         "startLine": 7717,
         "startChar": 23,
