@@ -2167,6 +2167,18 @@ public abstract class PackageManager {
 
     /**
      * Feature for {@link #getSystemAvailableFeatures} and
+     * {@link #hasSystemFeature(String, int)}: If this feature is supported, the device implements
+     * the <a href="https://source.android.com/security/keystore/">Hardware-Backed Keystore</a>
+     * using the KeyMint HAL at the given version.
+     * <p>
+     * If this feature is not supported the device may still implement Hardware-Backed Keystore,
+     * it's just not implemented using the KeyMint HAL.
+     */
+    @SdkConstant(SdkConstantType.FEATURE)
+    public static final String FEATURE_KEYMINT = "android.hardware.security.keymint";
+
+    /**
+     * Feature for {@link #getSystemAvailableFeatures} and
      * {@link #hasSystemFeature}: The device supports one or more methods of
      * reporting current location.
      */
