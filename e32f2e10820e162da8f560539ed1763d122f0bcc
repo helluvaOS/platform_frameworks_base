@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d9f091_aef5b247",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 7200,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "Is this better be part of a different version of assertNetworkInfo?\ne.g. private void assertNetworkInfo(int type, DetailedState state, String extraInfo)",
+      "range": {
+        "startLine": 7200,
+        "startChar": 8,
+        "endLine": 7200,
+        "endChar": 23
+      },
+      "revId": "e32f2e10820e162da8f560539ed1763d122f0bcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

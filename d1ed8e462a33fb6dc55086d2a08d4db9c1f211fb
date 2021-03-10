@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3008a6e6_bfa30872",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "nit: maybe isExtraInfoHasExpectedNullness?",
+      "range": {
+        "startLine": 1745,
+        "startChar": 20,
+        "endLine": 1745,
+        "endChar": 48
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed2609a5_21595023",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 4
@@ -118,6 +141,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3496ba9e_258fef07",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7335,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "b93b4ceb_56e741aa",
+      "range": {
+        "startLine": 7335,
+        "startChar": 69,
+        "endLine": 7335,
+        "endChar": 81
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d24a5c_faf4322e",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7339,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "Can these be replaced by assertTrue(extraInfoHasExpectedNullness(ni))?",
+      "range": {
+        "startLine": 7335,
+        "startChar": 8,
+        "endLine": 7339,
+        "endChar": 9
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fa0dd48_1505020c",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7349,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "maybe assertExtraInfoFromCmEquals?",
+      "range": {
+        "startLine": 7349,
+        "startChar": 17,
+        "endLine": 7349,
+        "endChar": 32
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ad1bea1_9e006021",
         "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
         "patchSetId": 4
@@ -134,6 +227,76 @@
         "startChar": 17,
         "endLine": 7354,
         "endChar": 32
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2e0385_707a7330",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7354,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "+1, also for the 3 methods above.",
+      "parentUuid": "3ad1bea1_9e006021",
+      "range": {
+        "startLine": 7354,
+        "startChar": 17,
+        "endLine": 7354,
+        "endChar": 32
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d8faa9_c1f22703",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7366,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "IIUC this does not actually need the network parameter?",
+      "range": {
+        "startLine": 7366,
+        "startChar": 17,
+        "endLine": 7366,
+        "endChar": 39
+      },
+      "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44239d9e_c6b530a9",
+        "filename": "tests/net/java/com/android/server/ConnectivityServiceTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 7717,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-10T14:13:26Z",
+      "side": 1,
+      "message": "The definition of correct is kind of ambiguous to me.\nMaybe assertExtraInfoPresent?",
+      "range": {
+        "startLine": 7717,
+        "startChar": 23,
+        "endLine": 7717,
+        "endChar": 30
       },
       "revId": "d1ed8e462a33fb6dc55086d2a08d4db9c1f211fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
