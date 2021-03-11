@@ -16,6 +16,23 @@
       "message": "LGTM assuming Jean is happy about this.",
       "revId": "8a7bb857ac5870903adda22d1d61cad10e605610",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7197e207_999dd7fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-11T07:12:05Z",
+      "side": 1,
+      "message": "Failure is an infra error and is unrelated:\n\ncom.android.tradefed.targetprep.TargetSetupError[ACLOUD_UNDETERMINED|505001|DEPENDENCY_ISSUE]: acloud errors: \u003cHttpError 403 when requesting https://compute.googleapis.com/compute/v1/projects/android-treehugger/global/images/cuttlefish-google-vsoc-0-9-16-30g?alt\u003djson returned \"Quota exceeded for quota group \u0027ReadGroup\u0027 and limit \u0027Read requests per 100 seconds\u0027 of service \u0027compute.googleapis.com\u0027 for consumer \u0027project_number:626793519073\u0027.\"\u003e",
+      "revId": "8a7bb857ac5870903adda22d1d61cad10e605610",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
