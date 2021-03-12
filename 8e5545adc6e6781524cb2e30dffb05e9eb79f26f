@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f910d7_75bbe0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-03-12T06:27:36Z",
+      "side": 1,
+      "message": "Filed b/182533736 to track renaming internal references alongside this API change",
+      "revId": "8e5545adc6e6781524cb2e30dffb05e9eb79f26f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
