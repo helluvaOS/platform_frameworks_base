@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008919466",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1620871?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "00c42756_49a93d09",
+        "filename": "packages/Connectivity/service/ServiceConnectivityResources/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-12T03:10:17Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 101
+      },
+      "revId": "542b351a4d770fb305089b0789b8867e3310043f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008919466",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1620871?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b39448c7_c398c20d",
+        "filename": "packages/Connectivity/service/ServiceConnectivityResources/AndroidManifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-12T03:10:17Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 122
+      },
+      "revId": "542b351a4d770fb305089b0789b8867e3310043f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
