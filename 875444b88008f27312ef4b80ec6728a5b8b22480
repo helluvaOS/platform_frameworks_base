@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d600c6_2a393356",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-03-16T20:32:09Z",
+      "side": 1,
+      "message": "Although requested in https://docs.google.com/spreadsheets/d/1p8yNbU7fNVHVIKnnEG14INLNddGT-WzurJ91ovByECs/edit?ts\u003d604bf1d0#gid\u003d0, it is not 100% sure we have to expose SS#dataRegState.\n\nBut we prepared this CL to manifest what additional API may need to expose and what the patch may looks like (CTS will cover in separate CLs).",
+      "revId": "875444b88008f27312ef4b80ec6728a5b8b22480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
