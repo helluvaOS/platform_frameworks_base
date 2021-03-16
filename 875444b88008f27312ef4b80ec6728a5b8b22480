@@ -33,6 +33,29 @@
       "message": "I\u0027m automatically opposed to adding more top-level fields in ServiceState.",
       "revId": "875444b88008f27312ef4b80ec6728a5b8b22480",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22fa6c8_a022eded",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-03-16T20:37:50Z",
+      "side": 1,
+      "message": "FYI. We have both #getDataRegState and #getDataRegistrationState (which was a system api introduced in aosp/1197842).\n\nThey return the same value. but getDataRegistrationState correctly marked with @RegState which has been public and no @UnsupportedAppUsage.",
+      "range": {
+        "startLine": 567,
+        "startChar": 15,
+        "endLine": 567,
+        "endChar": 30
+      },
+      "revId": "875444b88008f27312ef4b80ec6728a5b8b22480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
