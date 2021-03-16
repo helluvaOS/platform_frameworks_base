@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e366d3d6_1e113748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-03-16T20:40:47Z",
+      "side": 1,
+      "message": "Got it. That makes things easier. We have a strong reason to say no :-)",
+      "parentUuid": "e11d3d2c_e4e983bc",
+      "revId": "875444b88008f27312ef4b80ec6728a5b8b22480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a22fa6c8_a022eded",
         "filename": "telephony/java/android/telephony/ServiceState.java",
         "patchSetId": 3
