@@ -16,6 +16,23 @@
       "message": "Just realized that `excludeDying` has to be false by default.\n\nframeworks/base/core/java/android/os/UserManager.java\n```                                                                                                                                     \n    public List\u003cUserInfo\u003e getUsers() {                                                                                                                                                                      \n        return getUsers(/*excludePartial\u003d */ true, /* excludeDying\u003d */ false,                                                                                                                               \n                /* excludePreCreated\u003d */ true);                                                                                                                                                             \n    }\n```",
       "revId": "f6440a973ccf472cec7418797c1accad41f2724e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47220dc5_d5702be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2021-03-16T16:39:19Z",
+      "side": 1,
+      "message": "Sorry if I asked before, but what\u0027s the relationship between this CL and https://android-review.googlesource.com/c/platform/frameworks/base/+/1566094 ?",
+      "revId": "f6440a973ccf472cec7418797c1accad41f2724e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
