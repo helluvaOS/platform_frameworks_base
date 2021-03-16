@@ -33,6 +33,24 @@
       "message": "Sorry if I asked before, but what\u0027s the relationship between this CL and https://android-review.googlesource.com/c/platform/frameworks/base/+/1566094 ?",
       "revId": "f6440a973ccf472cec7418797c1accad41f2724e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ef0524_c96fc973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1182749
+      },
+      "writtenOn": "2021-03-16T17:57:47Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure that the https://android-review.googlesource.com/c/platform/frameworks/base/+/1566094 would be accepted, so I prepared this CL as an alternative.\n\nIf the https://android-review.googlesource.com/c/platform/frameworks/base/+/1566094 is accepted this CL will become useless and may be abandoned.\n\nAnyway, this is not a fix but a workaround. The main purpose is to move an error closer to the caller (from the native layer to the framework). In my opinion, it may help to debug easier in the future.",
+      "parentUuid": "47220dc5_d5702be0",
+      "revId": "f6440a973ccf472cec7418797c1accad41f2724e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
