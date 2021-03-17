@@ -16,9 +16,6 @@
 
 package android.net.util;
 
-import static android.provider.Settings.Global.NETWORK_AVOID_BAD_WIFI;
-import static android.provider.Settings.Global.NETWORK_METERED_MULTIPATH_PREFERENCE;
-
 import android.annotation.NonNull;
 import android.content.BroadcastReceiver;
 import android.content.ContentResolver;
@@ -27,9 +24,9 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.Resources;
 import android.database.ContentObserver;
+import android.net.ConnectivitySettingsManager;
 import android.net.Uri;
 import android.os.Handler;
-import android.provider.Settings;
 import android.telephony.SubscriptionManager;
 import android.telephony.TelephonyCallback;
 import android.telephony.TelephonyManager;
@@ -110,8 +107,8 @@ public class MultinetworkPolicyTracker {
         mHandler = handler;
         mAvoidBadWifiCallback = avoidBadWifiCallback;
         mSettingsUris = Arrays.asList(
-            Settings.Global.getUriFor(NETWORK_AVOID_BAD_WIFI),
-            Settings.Global.getUriFor(NETWORK_METERED_MULTIPATH_PREFERENCE));
+                ConnectivitySettingsManager.getNetworkAvoidBadWifiUri(),
+                ConnectivitySettingsManager.getNetworkMeteredMultipathPreferenceUri());
         mResolver = mContext.getContentResolver();
         mSettingObserver = new SettingObserver();
         mBroadcastReceiver = new BroadcastReceiver() {
@@ -172,11 +169,8 @@ public class MultinetworkPolicyTracker {
      * Whether we should display a notification when wifi becomes unvalidated.
      */
     public boolean shouldNotifyWifiUnvalidated() {
-        return configRestrictsAvoidBadWifi() && getAvoidBadWifiSetting() == null;
-    }
-
-    public String getAvoidBadWifiSetting() {
-        return Settings.Global.getString(mResolver, NETWORK_AVOID_BAD_WIFI);
+        return configRestrictsAvoidBadWifi()
+                && ConnectivitySettingsManager.getNetworkAvoidBadWifi(mContext) == null;
     }
 
     @VisibleForTesting
@@ -195,7 +189,8 @@ public class MultinetworkPolicyTracker {
     }
 
     public boolean updateAvoidBadWifi() {
-        final boolean settingAvoidBadWifi = "1".equals(getAvoidBadWifiSetting());
+        final boolean settingAvoidBadWifi =
+                "1".equals(ConnectivitySettingsManager.getNetworkAvoidBadWifi(mContext));
         final boolean prev = mAvoidBadWifi;
         mAvoidBadWifi = settingAvoidBadWifi || !configRestrictsAvoidBadWifi();
         return mAvoidBadWifi != prev;
@@ -210,7 +205,7 @@ public class MultinetworkPolicyTracker {
     }
 
     public void updateMeteredMultipathPreference() {
-        String setting = Settings.Global.getString(mResolver, NETWORK_METERED_MULTIPATH_PREFERENCE);
+        String setting = ConnectivitySettingsManager.getNetworkMeteredMultipathPreference(mContext);
         try {
             mMeteredMultipathPreference = Integer.parseInt(setting);
         } catch (NumberFormatException e) {
