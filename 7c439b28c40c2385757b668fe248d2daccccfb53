@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd762012_adc021ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294047
+      },
+      "writtenOn": "2021-03-17T11:36:15Z",
+      "side": 1,
+      "message": "Hi,\nMay I know how often to merge and update from android-11-test-dev to android 11-gsi? Lots of devices need this CL to fix CTS-ON-GSI fails caused by kernel updates, could you please merge this CL or merge \nthe update from android-11-test-dev?",
+      "revId": "7c439b28c40c2385757b668fe248d2daccccfb53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
