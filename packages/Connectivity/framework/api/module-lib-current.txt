@@ -18,10 +18,51 @@ package android.net {
   }
 
   public class ConnectivitySettingsManager {
+    method @Nullable public static String getCaptivePortalHttpUrl(@NonNull android.content.Context);
+    method public static int getCaptivePortalMode(@NonNull android.content.Context, int);
+    method public static int getConnectivityReleasePendingIntentDelay(@NonNull android.content.Context, int);
+    method public static int getDnsResolverMaximumSamples(@NonNull android.content.Context, int);
+    method public static int getDnsResolverMinimumSamples(@NonNull android.content.Context, int);
+    method public static int getDnsResolverSampleValidityTime(@NonNull android.content.Context, int);
+    method public static int getDnsResolverSuccessThresholdPercent(@NonNull android.content.Context, int);
+    method @Nullable public static String getGlobalHttpProxyExclusionList(@NonNull android.content.Context);
+    method @Nullable public static String getGlobalHttpProxyHost(@NonNull android.content.Context);
+    method @Nullable public static String getGlobalHttpProxyPac(@NonNull android.content.Context);
+    method public static int getGlobalHttpProxyPort(@NonNull android.content.Context, int);
+    method public static int getMobileDataActivityTimeout(@NonNull android.content.Context, int);
+    method public static int getMobileDataAlwaysOn(@NonNull android.content.Context, int);
     method @Nullable public static String getNetworkAvoidBadWifi(@NonNull android.content.Context);
     method @Nullable public static String getNetworkMeteredMultipathPreference(@NonNull android.content.Context);
+    method public static int getNetworkSwitchNotificationDailyLimit(@NonNull android.content.Context, int);
+    method public static int getNetworkSwitchNotificationRateLimit(@NonNull android.content.Context, int);
+    method @Nullable public static String getPrivateDnsDefaultMode(@NonNull android.content.Context);
+    method @Nullable public static String getPrivateDnsSpecifier(@NonNull android.content.Context);
+    method public static int getWifiAlwaysRequested(@NonNull android.content.Context, int);
+    method public static int getWifiDataActivityTimeout(@NonNull android.content.Context, int);
+    method public static void setCaptivePortalHttpUrl(@NonNull android.content.Context, @Nullable String);
+    method public static void setCaptivePortalMode(@NonNull android.content.Context, int);
+    method public static void setConnectivityReleasePendingIntentDelay(@NonNull android.content.Context, int);
+    method public static void setDnsResolverMaximumSamples(@NonNull android.content.Context, int);
+    method public static void setDnsResolverMinimumSamples(@NonNull android.content.Context, int);
+    method public static void setDnsResolverSampleValidityTime(@NonNull android.content.Context, int);
+    method public static void setDnsResolverSuccessThresholdPercent(@NonNull android.content.Context, int);
+    method public static void setGlobalHttpProxyExclusionList(@NonNull android.content.Context, @Nullable String);
+    method public static void setGlobalHttpProxyHost(@NonNull android.content.Context, @Nullable String);
+    method public static void setGlobalHttpProxyPac(@NonNull android.content.Context, @Nullable String);
+    method public static void setGlobalHttpProxyPort(@NonNull android.content.Context, int);
+    method public static void setMobileDataActivityTimeout(@NonNull android.content.Context, int);
+    method public static void setMobileDataAlwaysOn(@NonNull android.content.Context, int);
     method public static void setNetworkAvoidBadWifi(@NonNull android.content.Context, @Nullable String);
     method public static void setNetworkMeteredMultipathPreference(@NonNull android.content.Context, @Nullable String);
+    method public static void setNetworkSwitchNotificationDailyLimit(@NonNull android.content.Context, int);
+    method public static void setNetworkSwitchNotificationRateLimit(@NonNull android.content.Context, int);
+    method public static void setPrivateDnsDefaultMode(@NonNull android.content.Context, @Nullable String);
+    method public static void setPrivateDnsSpecifier(@NonNull android.content.Context, @Nullable String);
+    method public static void setWifiAlwaysRequested(@NonNull android.content.Context, int);
+    method public static void setWifiDataActivityTimeout(@NonNull android.content.Context, int);
+    field public static final int CAPTIVE_PORTAL_MODE_AVOID = 2; // 0x2
+    field public static final int CAPTIVE_PORTAL_MODE_IGNORE = 0; // 0x0
+    field public static final int CAPTIVE_PORTAL_MODE_PROMPT = 1; // 0x1
   }
 
   public final class NetworkAgentConfig implements android.os.Parcelable {
