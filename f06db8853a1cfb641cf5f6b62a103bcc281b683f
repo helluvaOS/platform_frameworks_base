@@ -16,6 +16,24 @@
       "message": "In addition to the unit test, may I ask for a CTS test plz?",
       "revId": "f06db8853a1cfb641cf5f6b62a103bcc281b683f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fcb85c_2c97dd1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-03-18T00:18:50Z",
+      "side": 1,
+      "message": "Yes, all fields will be covered by CTS cases. Will send to you guys soon.",
+      "parentUuid": "21b9e778_baf012f5",
+      "revId": "f06db8853a1cfb641cf5f6b62a103bcc281b683f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
