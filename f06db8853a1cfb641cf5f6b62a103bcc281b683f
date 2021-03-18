@@ -34,6 +34,23 @@
       "parentUuid": "21b9e778_baf012f5",
       "revId": "f06db8853a1cfb641cf5f6b62a103bcc281b683f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d0d8868_7140f8eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-03-18T00:50:45Z",
+      "side": 1,
+      "message": "+1 to the change, but the general rule-of-thumb is that these should be submitted with CTS tests at the same time. It\u0027s better if we ask now than have tgunn@ ask when you send him the CLs. :-)",
+      "revId": "f06db8853a1cfb641cf5f6b62a103bcc281b683f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
