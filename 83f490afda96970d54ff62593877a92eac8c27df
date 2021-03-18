@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a62652f_ae54923f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-18T04:33:39Z",
+      "side": 1,
+      "message": "Why is no current.txt updated ? Did you forget to build the API ?",
+      "revId": "83f490afda96970d54ff62593877a92eac8c27df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedbb13e_43dc33fe",
+        "filename": "core/java/android/net/VpnManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-18T04:33:39Z",
+      "side": 1,
+      "message": "This probably addresses our immediate concern but I can imagine OEMs may have multiple different types of VPNs. If we know of a more specific use case, I think it would be nice to name this a bit more specifically (e.g. VPN_TYPE_OEM_IKEV2 or something) so that we can have VPN_TYPE_OEM_SOMEOTHERTYPE when some other type comes up.",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "83f490afda96970d54ff62593877a92eac8c27df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222b460c_d7b07a9c",
+        "filename": "core/java/android/net/VpnManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-18T04:33:39Z",
+      "side": 1,
+      "message": "Need to add it here too",
+      "range": {
+        "startLine": 102,
+        "startChar": 88,
+        "endLine": 102,
+        "endChar": 89
+      },
+      "revId": "83f490afda96970d54ff62593877a92eac8c27df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
