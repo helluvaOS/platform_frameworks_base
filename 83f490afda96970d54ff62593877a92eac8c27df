@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3700400b_af6d5e9d",
+        "filename": "core/java/android/net/VpnManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-18T05:34:15Z",
+      "side": 1,
+      "message": "I agree we may need more info here, but I don\u0027t think the type is the place to put it.\n\nRationale: AOSP cannot really know anything about a VPN that is not defined in AOSP. Even if we do define, say VPN_TYPE_OEM_IKEV2, AOSP cannot know what to do when faced with a VPN_TYPE_OEM_IKEV2, because different OEMs might implement those two very differently. The outcome is that those constants will not be very meaningful, and because the code won\u0027t behave any differently, there would be no guarantee that they\u0027d even be configured \"correctly\" by the OEM (whatever \"correctly\" might even mean).\n\nIf we want to distinguish between different types, we can always add another field (e.g., vpnOemType) to VpnTransportSpecifier. That field would be meaningful only within the context of a given OEM\u0027s code.\n\nNot sure whether we want to add that in this CL. Given that there is no current use case for it, perhaps not. But I can definitely add a \"public final int oemType\" to VpnTransportInfo in this CL if you think that\u0027s better.",
+      "parentUuid": "fedbb13e_43dc33fe",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "83f490afda96970d54ff62593877a92eac8c27df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "222b460c_d7b07a9c",
         "filename": "core/java/android/net/VpnManager.java",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-18T04:33:39Z",
       "side": 1,
       "message": "Need to add it here too",
+      "range": {
+        "startLine": 102,
+        "startChar": 88,
+        "endLine": 102,
+        "endChar": 89
+      },
+      "revId": "83f490afda96970d54ff62593877a92eac8c27df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4940f422_dbfa71cc",
+        "filename": "core/java/android/net/VpnManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-03-18T05:34:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "222b460c_d7b07a9c",
       "range": {
         "startLine": 102,
         "startChar": 88,
