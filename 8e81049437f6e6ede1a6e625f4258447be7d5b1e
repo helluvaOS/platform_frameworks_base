@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e041ba7_3e13b6b7",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/controllers/ConnectivityController.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-19T05:35:41Z",
+      "side": 1,
+      "message": "Suggestion :\n\n   private static NetworkCapabilities capsWithNotMetered(@NonNull final NetworkRequest request, boolean hasNotMetered) {\n      final NetworkCapabilities.Builder builder \u003d new NetworkCapabilities.Builder();\n        for (int transport : request.getTransportTypes()) builder.addTransportType(transport);\n        for (int capability : request.getCapabilities()) builder.addCapability(capability);\n        if (hasNotMetered) {\n            builder.addCapability(NET_CAPABILITY_NOT_METERED);\n        } else {\n            builder.removeCapability(NET_CAPABILITY_NOT_METERED);\n        }\n        return builder.build;\n    }",
+      "range": {
+        "startLine": 376,
+        "startChar": 4,
+        "endLine": 382,
+        "endChar": 0
+      },
+      "revId": "8e81049437f6e6ede1a6e625f4258447be7d5b1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
