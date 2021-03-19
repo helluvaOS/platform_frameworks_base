@@ -33,6 +33,24 @@
       "message": "Why is this change required? NetworkRequest.getCapabilities is being added in https://android-review.googlesource.com/c/platform/frameworks/base/+/1628361/14/packages/Connectivity/framework/api/current.txt",
       "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55921e87_ae8f5125",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-03-19T16:52:45Z",
+      "side": 1,
+      "message": "NetworkRequest.networkCapabilities  \u0026 NetworkRequest.getCapabilities are different.\n\nNetworkRequest.networkCapabilities  \u003d\u003e return the whole NetworkCapabilities object.\n\u003d\u003ehttps://source.corp.google.com/aosp-master/frameworks/base/packages/Connectivity/framework/src/android/net/NetworkRequest.java;l\u003d78?q\u003dNetworkRequest.java\u0026sq\u003dpackage:aosp-master\n\n\nNetworkRequest.getCapabilities \u003d\u003e only return int array of network capabilities  set(only one part of info in NetworkCapabilities) from NetworkCapabilities\n\u003d\u003e https://source.corp.google.com/aosp-master/frameworks/base/packages/Connectivity/framework/src/android/net/NetworkCapabilities.java;l\u003d613?q\u003dNetworkCapabilities\u0026sq\u003dpackage:aosp-master",
+      "parentUuid": "bd55c6a7_b23b377f",
+      "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
