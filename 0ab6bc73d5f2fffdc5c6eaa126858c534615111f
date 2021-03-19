@@ -16,6 +16,23 @@
       "message": "Why do you need this in a topic ? It looks to me this can be submitted independently.",
       "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd55c6a7_b23b377f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-03-19T15:28:31Z",
+      "side": 1,
+      "message": "Why is this change required? NetworkRequest.getCapabilities is being added in https://android-review.googlesource.com/c/platform/frameworks/base/+/1628361/14/packages/Connectivity/framework/api/current.txt",
+      "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
