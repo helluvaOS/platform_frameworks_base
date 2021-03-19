@@ -51,6 +51,24 @@
       "parentUuid": "bd55c6a7_b23b377f",
       "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408863ca_dc71bd84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-03-19T17:07:35Z",
+      "side": 1,
+      "message": "Why are we returning an int array of the capabilities instead of the capabilities object itself? That seems limiting in terms of future functionality. What benefit does the array have over the capabilities?",
+      "parentUuid": "55921e87_ae8f5125",
+      "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
