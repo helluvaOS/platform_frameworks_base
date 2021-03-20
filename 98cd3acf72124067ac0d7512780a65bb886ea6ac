@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6eeeb7_5098e64c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2021-03-20T00:13:22Z",
+      "side": 1,
+      "message": "This is not a right change, we shouldn\u0027t put netflix spec into our code.",
+      "revId": "98cd3acf72124067ac0d7512780a65bb886ea6ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
