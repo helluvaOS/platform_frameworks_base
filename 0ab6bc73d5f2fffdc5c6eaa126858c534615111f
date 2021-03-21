@@ -69,6 +69,24 @@
       "parentUuid": "55921e87_ae8f5125",
       "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ce1199_dfe3676a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-03-21T12:14:16Z",
+      "side": 1,
+      "message": "CS will be the mainline module, so in order to reduce dependency problems, we must expose as few APIs as possible. And only publish useful and meaningful APIs. This will make our modules easier to control and keep healthy. Sharing all objects as an API will not be different from our goal of reducing dependencies, which will make it difficult for our modules to move forward.\n\nHi, jchalard@ \nIf my answer is incorrect, please help correct it.",
+      "parentUuid": "408863ca_dc71bd84",
+      "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
