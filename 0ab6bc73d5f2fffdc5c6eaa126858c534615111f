@@ -105,6 +105,24 @@
       "parentUuid": "88ce1199_dfe3676a",
       "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6a36a0_6baec44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-03-22T08:32:35Z",
+      "side": 1,
+      "message": "Importantly, the NetworkCapabilities object has never been serializable (nor can it made to be considering some of the abstract classes it contains). This is probably why it was implemented like this in the first place (and I suspect it was done without consulting our team) – we\u0027re trying to keep backward compatibility of this code.",
+      "parentUuid": "753f9bb0_51388a6b",
+      "revId": "0ab6bc73d5f2fffdc5c6eaa126858c534615111f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
