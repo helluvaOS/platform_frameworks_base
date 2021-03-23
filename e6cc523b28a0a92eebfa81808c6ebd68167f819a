@@ -33,6 +33,23 @@
       "message": "Added check to allow batteryless device for system update/install.\nPlease review.",
       "revId": "e6cc523b28a0a92eebfa81808c6ebd68167f819a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8159bed0_84955bd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1399318
+      },
+      "writtenOn": "2021-03-23T17:40:35Z",
+      "side": 1,
+      "message": "Hey, I was in this team on an internship 2018, sorry I don\u0027t have enough context anymore to review it :) ",
+      "revId": "e6cc523b28a0a92eebfa81808c6ebd68167f819a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
