@@ -22,6 +22,30 @@
       },
       "revId": "63d620f8ec085d311d5035416bbc537fd217bfdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e89d3d5_b83d84b7",
+        "filename": "telephony/java/android/telephony/ServiceState.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-03-23T16:06:12Z",
+      "side": 1,
+      "message": "Yes. They are quite equivalent. Only need to set one for CTS coverage.\nThanks",
+      "parentUuid": "cb123ce3_e94e631f",
+      "range": {
+        "startLine": 567,
+        "startChar": 3,
+        "endLine": 567,
+        "endChar": 12
+      },
+      "revId": "63d620f8ec085d311d5035416bbc537fd217bfdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
