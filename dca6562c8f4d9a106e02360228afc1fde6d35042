@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f9a0e4_b88dbcdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-23T09:38:26Z",
+      "side": 1,
+      "message": "nit: How do we know 10sec is not too short too? Do we have numbers about how long they can take in practice?\nIf yes, maybe document that here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 14,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "dca6562c8f4d9a106e02360228afc1fde6d35042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d39f9a6d_ddd573ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-03-23T09:38:26Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "dca6562c8f4d9a106e02360228afc1fde6d35042",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
