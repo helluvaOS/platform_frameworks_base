@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b260f3d_d109fb4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T07:21:27Z",
+      "side": 1,
+      "message": "Is the profile role controller? We could consider to have the naming include role, such as BluetoothVCPController. I think it will be more clear, and android may support another role in the future.",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309bfddb_f47c9436",
