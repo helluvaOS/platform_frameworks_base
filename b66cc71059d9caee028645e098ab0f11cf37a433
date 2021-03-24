@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89336563_58b33de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2021-03-24T09:30:17Z",
+      "side": 1,
+      "message": "I am afraid this will create some confusion with volume APIs in AudioManager.\nWhat is the purpose of exposing volume controls directly for a bluetooth device? I mean as opposed to for other devices like USB or Wired headsets?\n\nIf we want to expose per device volume (as opposed to per use case volume (media, call...)) as we have now, this should be better exposed by AudioManager.\n",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309bfddb_f47c9436",
