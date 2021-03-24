@@ -16,6 +16,29 @@
       "message": "Hi Michael,\nCould you help to take a look?",
       "revId": "fe37b9c8933a045451b38d0d9d1c781a71d2cfc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffc9351_f4f1d198",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2021-03-24T13:10:49Z",
+      "side": 1,
+      "message": "If this is specific to always on states, why not make the permission name targeted to that? Similar to what was done with NFC_PREFERRED_PAYMENT_INFO.\n\nI\u0027d be a little worried about bucketing it all under a single permission since down the road you might want multiple apps able to do some subset of privileged operations but restrict things like setting the always on states to a single app (like your CTS test is enforcing). Having the things that only a single app can do seems better to be a targeted permission.",
+      "range": {
+        "startLine": 1885,
+        "startChar": 20,
+        "endLine": 1885,
+        "endChar": 72
+      },
+      "revId": "fe37b9c8933a045451b38d0d9d1c781a71d2cfc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
