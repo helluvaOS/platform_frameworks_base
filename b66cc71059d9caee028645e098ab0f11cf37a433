@@ -35,6 +35,59 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0ee250_fe5a53bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-24T10:23:14Z",
+      "side": 1,
+      "message": "thanks for the review. Couple of comments from my side.",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495693f9_5e6a5cac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-24T10:23:14Z",
+      "side": 1,
+      "message": "I\u0027m not aware how this is done for USB and WIred headset.\n\nAnyway, VolumeControl will talk to AudioManager and there is function which should do that in VolumeControlService when volume will change on the remote side: https://android-review.googlesource.com/c/platform/packages/apps/Bluetooth/+/1564638/3/src/com/android/bluetooth/vc/VolumeControlService.java#404\n\nFor the opposite way it will be LeAudioService having method setVolume(int volume) which will be talking to VolumeControlService and set volume per active audio group.\n\nThe above is a simple scenario we are looking for now. For that we can probably @hide all the APIs\n\nHowever, VolumeControlProfile has much more fancy things to control - like volume offset of different outputs on the remote side, or gain on audio inputs (microphones, hdmi, analog etc) - we believe that there might vendors wanted to build its vendor specific applications to control their audio systems - that is why it is done per BluetoothDevice. Not sure if this is good candidate for AudioManager.\n\nAnyway - those fancy things are not in AOSP yet and this can be handled later on.",
+      "parentUuid": "89336563_58b33de1",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17632728_d384aa6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-24T10:23:14Z",
+      "side": 1,
+      "message": "The other role is VolumeRenderer so maybe when we came to that place we could call it BluetoothVolumeRenderer. Maybe this would be also clear? :) What do you think?",
+      "parentUuid": "5b260f3d_d109fb4a",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309bfddb_f47c9436",
@@ -48,6 +101,30 @@
       "writtenOn": "2021-03-24T05:57:41Z",
       "side": 1,
       "message": "How about to default enable \"DBG\" and keep to default disable \"VDBG\"?",
+      "range": {
+        "startLine": 48,
+        "startChar": 33,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de40f228_98ca4b0c",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-24T10:23:14Z",
+      "side": 1,
+      "message": "Ok",
+      "parentUuid": "309bfddb_f47c9436",
       "range": {
         "startLine": 48,
         "startChar": 33,
@@ -140,6 +217,30 @@
       "writtenOn": "2021-03-24T05:57:41Z",
       "side": 1,
       "message": "For the connect/disconnect function, is it possible to connect the volume control profile without the other LE audio profile? The same question is also on the intent for ACTION_VC_CONNECTION_STATE_CHANGED and ACTION_VC_DEVICE_AVAILABLE. Can the applications can get the volume device available and choose the device to connect no matter whether the LE audio profile is connected or not?",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f685df_ea81b150",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-24T10:23:14Z",
+      "side": 1,
+      "message": "Profile connection means, open GATT Client and read Service characteristics. So, we you can connect to other Le Audio profile and do not connect to VC as this is separate profile. Moreover, you might have Volume Control Service on the remote device but no other LeAudio profiles like PACS or ASCS.\n\nDevice available is useful when loading device from storage.",
+      "parentUuid": "566c77bb_a1aa7a0a",
       "range": {
         "startLine": 150,
         "startChar": 19,
@@ -246,6 +347,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1854c802_065e6df1",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-24T10:23:14Z",
+      "side": 1,
+      "message": "So the idea is that LeAudio will have its own setVolume() method and under the hood will talk to VolumeControl service. \n\nTHis is required as LeAudio has knowledge about group which is streaming and can provide group id to the Volume control.",
+      "parentUuid": "3229a0f2_e575bc30",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b3b1f97_7947b364",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
@@ -327,6 +452,30 @@
       "writtenOn": "2021-03-24T05:57:41Z",
       "side": 1,
       "message": "Do we need to expose the connection policy setter/getter for this profile? I have no idea for the scenario to change the policy to CONNECTION_POLICY_FORBIDDEN. It could go with LE audio profile.",
+      "range": {
+        "startLine": 319,
+        "startChar": 19,
+        "endLine": 319,
+        "endChar": 38
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc56fb8d_86d2e9a8",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-24T10:23:14Z",
+      "side": 1,
+      "message": "This is just done like in all other profiles. So we follow the rules.",
+      "parentUuid": "5185d45c_b787bbc5",
       "range": {
         "startLine": 319,
         "startChar": 19,
