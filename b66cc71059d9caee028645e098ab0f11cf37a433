@@ -1,0 +1,306 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309bfddb_f47c9436",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "How about to default enable \"DBG\" and keep to default disable \"VDBG\"?",
+      "range": {
+        "startLine": 48,
+        "startChar": 33,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a927e18d_1ee3ea71",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "Please modify the java doc to match this intent.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bba4511_9ca5dcae",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "nit: Suggest to add the log here.         \nif (DBG) log(TAG, \"Create BluetoothVolumeControl proxy object\");",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca04620b_c55bc89a",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "Please add the java doc for this function.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 7
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566c77bb_a1aa7a0a",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "For the connect/disconnect function, is it possible to connect the volume control profile without the other LE audio profile? The same question is also on the intent for ACTION_VC_CONNECTION_STATE_CHANGED and ACTION_VC_DEVICE_AVAILABLE. Can the applications can get the volume device available and choose the device to connect no matter whether the LE audio profile is connected or not?",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ceafaff_1bc58ddd",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "\u003e Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.\n\nPlease fix.",
+      "parentUuid": "62a7d11c_44b3ac0c",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 101
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5673b725_2ea58d8c",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "nit: public @BluetoothProfile.BtProfileState int getConnectionState(",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 11
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfaef497_4cd76248",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"Minumum\" -- should it be \"Minimum\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "2f3a4ea0_e7f30784",
+      "range": {
+        "startLine": 262,
+        "startChar": 21,
+        "endLine": 262,
+        "endChar": 28
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3229a0f2_e575bc30",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "The same question as above. Is volume control profile independent with LE audio profile? If no, how about to control volume via the interface of LE audio profile.",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3b1f97_7947b364",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "nit: please use the log function.",
+      "range": {
+        "startLine": 268,
+        "startChar": 17,
+        "endLine": 268,
+        "endChar": 22
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8344aa4_101767c5",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"Minumum\" -- should it be \"Minimum\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "f412be3d_81f8fafe",
+      "range": {
+        "startLine": 285,
+        "startChar": 21,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99c20e3_60796934",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "nit: please use the log function.",
+      "range": {
+        "startLine": 291,
+        "startChar": 17,
+        "endLine": 291,
+        "endChar": 22
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5185d45c_b787bbc5",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-24T05:57:41Z",
+      "side": 1,
+      "message": "Do we need to expose the connection policy setter/getter for this profile? I have no idea for the scenario to change the policy to CONNECTION_POLICY_FORBIDDEN. It could go with LE audio profile.",
+      "range": {
+        "startLine": 319,
+        "startChar": 19,
+        "endLine": 319,
+        "endChar": 38
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
