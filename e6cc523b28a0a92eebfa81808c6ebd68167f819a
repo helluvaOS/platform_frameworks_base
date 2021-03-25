@@ -50,6 +50,47 @@
       "message": "Hey, I was in this team on an internship 2018, sorry I don\u0027t have enough context anymore to review it :) ",
       "revId": "e6cc523b28a0a92eebfa81808c6ebd68167f819a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e048b8_5ecc35c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388071
+      },
+      "writtenOn": "2021-03-25T12:26:19Z",
+      "side": 1,
+      "message": "Is there a corresponding waiver request bug?",
+      "revId": "e6cc523b28a0a92eebfa81808c6ebd68167f819a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b27116c_aae831f6",
+        "filename": "services/devicepolicy/java/com/android/server/devicepolicy/UpdateInstaller.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1388071
+      },
+      "writtenOn": "2021-03-25T12:26:19Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"deivce\" -- should it be \"device\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "15db23e9_28d25811",
+      "range": {
+        "startLine": 104,
+        "startChar": 42,
+        "endLine": 104,
+        "endChar": 48
+      },
+      "revId": "e6cc523b28a0a92eebfa81808c6ebd68167f819a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
