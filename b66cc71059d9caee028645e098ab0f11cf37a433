@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42451725_9400a9f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-25T07:51:04Z",
+      "side": 1,
+      "message": "Sounds good. BlueVolumeControlRenderer is also ok to me, such as BluetoothA2dp and BluetoothA2dpSink.",
+      "parentUuid": "17632728_d384aa6b",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309bfddb_f47c9436",
@@ -253,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2706dde_73aa7073",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-25T07:51:04Z",
+      "side": 1,
+      "message": "Does it mean the Volume Control Profile can be a standalone profile that just control the volume related property via GATT, not only for Bluetooth audio and so we don\u0027t need to bundle it with the other LE audio profiles? If yes, I think the this function and intent for connection state make sense.\n\nFor device available intent, I am not clear for the scenario. How does it helpful for the loading device from storage? If the device is a bonded device, it will be loaded it in CachedBluetooth class. Why does it need to broadcast the available intent?",
+      "parentUuid": "17f685df_ea81b150",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ceafaff_1bc58ddd",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
@@ -371,6 +413,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db889477_7f3f562d",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-25T07:51:04Z",
+      "side": 1,
+      "message": "For the volume control profile, I think it may not has the group concept, and I\u0027m also afraid that too many setVolume function is a little confused the developer about how to use it to control the volume.\n\nAnother idea from mine is to keep the group concept in LeAudioService and set volume via VolumeControlService, and that audio framework can control the group volume via the Le audio interface. Something like the setAvrcpAbsoluteVolume function in BluetoothA2dp class. Leave the other functions that do not need to hook with the other LE audio profiles in it. What do you think?",
+      "parentUuid": "1854c802_065e6df1",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b3b1f97_7947b364",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
@@ -476,6 +542,30 @@
       "side": 1,
       "message": "This is just done like in all other profiles. So we follow the rules.",
       "parentUuid": "5185d45c_b787bbc5",
+      "range": {
+        "startLine": 319,
+        "startChar": 19,
+        "endLine": 319,
+        "endChar": 38
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ecf2382_3441a704",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-25T07:51:04Z",
+      "side": 1,
+      "message": "As I knew, this function can be used for setting to enable/disable this profile. I\u0027m not sure if it needs for the volume control profile.",
+      "parentUuid": "bc56fb8d_86d2e9a8",
       "range": {
         "startLine": 319,
         "startChar": 19,
