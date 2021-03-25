@@ -295,6 +295,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab954304_1c70c9e7",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-25T08:54:15Z",
+      "side": 1,
+      "message": "Yes, VolumeControl can be standalone. So the Android device can be used as a remote contoller.\n\nWhen it comes to device available. Reason for that is maybe more in the future. I mentioned before about possiblity to control many audio outputs and inputs.\nSo in the next step this intent will also contains information about number of available outputs and inputs.",
+      "parentUuid": "c2706dde_73aa7073",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ceafaff_1bc58ddd",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
@@ -437,6 +461,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "773d2fda_f84ed08f",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-25T08:54:15Z",
+      "side": 1,
+      "message": "If we ever expose any of VCP API to application I believe it should be only API per BluetoothDevice and not groups.\nGroups API is designed for internal services to use and actually for now it is only LeAudioService. Audio Framework should talk to LeAudioService and not VolumeControlProfile as you described. \n\nThe reason us providing groups to the VC is that we need it in Native code so sending GATT messages to all the devices in the group is as fast as possible.",
+      "parentUuid": "db889477_7f3f562d",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b3b1f97_7947b364",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
@@ -566,6 +614,30 @@
       "side": 1,
       "message": "As I knew, this function can be used for setting to enable/disable this profile. I\u0027m not sure if it needs for the volume control profile.",
       "parentUuid": "bc56fb8d_86d2e9a8",
+      "range": {
+        "startLine": 319,
+        "startChar": 19,
+        "endLine": 319,
+        "endChar": 38
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01dacd3b_9736512e",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-25T08:54:15Z",
+      "side": 1,
+      "message": "I have feeling that any Profile Connection rely on that, therefore we should have it.",
+      "parentUuid": "9ecf2382_3441a704",
       "range": {
         "startLine": 319,
         "startChar": 19,
