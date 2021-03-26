@@ -715,6 +715,8 @@ public class ConnectivityServiceTest {
         private int mProbesSucceeded;
         private String mNmValidationRedirectUrl = null;
         private boolean mNmProvNotificationRequested = false;
+        private Runnable mUnwantedCallback;
+        private Runnable mDisconnectedCallback;
 
         private final ConditionVariable mNetworkStatusReceived = new ConditionVariable();
         // Contains the redirectUrl from networkStatus(). Before reading, wait for
@@ -969,6 +971,23 @@ public class ConnectivityServiceTest {
             p.detectionMethod = DATA_STALL_DETECTION_METHOD;
             p.timestampMillis = DATA_STALL_TIMESTAMP;
             mNmCallbacks.notifyDataStallSuspected(p);
+        }
+
+        public void setUnwantedCallback(Runnable r) {
+            mUnwantedCallback = r;
+        }
+
+        void onNetworkUnwanted() {
+            if (mUnwantedCallback != null) mUnwantedCallback.run();
+
+        }
+
+        public void setDisconnectedCallback(Runnable r) {
+            mDisconnectedCallback = r;
+        }
+
+        void onNetworkDisconnected() {
+            if (mDisconnectedCallback != null) mDisconnectedCallback.run();
         }
     }
 
@@ -2796,6 +2815,40 @@ public class ConnectivityServiceTest {
         // Clean up.
         mCm.unregisterNetworkCallback(defaultCallback);
         mCm.unregisterNetworkCallback(callback);
+    }
+
+    @Test
+    public void testTeardownDelay() throws Exception {
+        final TestNetworkCallback callback = new TestNetworkCallback();
+        mWiFiNetworkAgent = new TestNetworkAgentWrapper(TRANSPORT_WIFI);
+        mWiFiNetworkAgent.connect(false);
+        mCm.registerDefaultNetworkCallback(callback);
+
+        callback.expectAvailableCallbacksUnvalidated(mWiFiNetworkAgent);
+
+        // Attempt to verify that when the network disconnects, first unNetworkUnwanted is called,
+        // then some time passes, then onNetworkDisconnected is called.
+        final LinkedBlockingQueue<String> eventOrder = new LinkedBlockingQueue(4);
+
+        mWiFiNetworkAgent.setUnwantedCallback(() -> eventOrder.offer("onNetworkUnwanted"));
+        mWiFiNetworkAgent.setDisconnectedCallback(() -> eventOrder.offer("onNetworkDisconnected"));
+
+        // 1. Set teardown delay and make sure CS has processed it.
+        mWiFiNetworkAgent.getNetworkAgent().setTeardownDelayMs(100);
+        waitForIdle();
+
+        // 2. Set a timekeeping event to fire 50ms in the future.
+        final Handler h = new Handler(mCsHandlerThread.getLooper());
+        h.postDelayed(() -> {
+            eventOrder.offer("timePasses");
+        }, 50);
+
+        // 3. Disconnect the network.
+        mWiFiNetworkAgent.disconnect();
+
+        assertEquals("onNetworkUnwanted", eventOrder.poll(TIMEOUT_MS, TimeUnit.MILLISECONDS));
+        assertEquals("timePasses", eventOrder.poll(TIMEOUT_MS, TimeUnit.MILLISECONDS));
+        assertEquals("onNetworkDisconnected", eventOrder.poll(TIMEOUT_MS, TimeUnit.MILLISECONDS));
     }
 
     @Test
