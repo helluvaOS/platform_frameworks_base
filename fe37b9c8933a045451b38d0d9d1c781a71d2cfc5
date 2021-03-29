@@ -39,6 +39,30 @@
       },
       "revId": "fe37b9c8933a045451b38d0d9d1c781a71d2cfc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e78c1d_e12faa1e",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2021-03-29T06:21:38Z",
+      "side": 1,
+      "message": "Update to android.permission.NFC_SET_CONTROLLER_ALWAYS_ON.",
+      "parentUuid": "bffc9351_f4f1d198",
+      "range": {
+        "startLine": 1885,
+        "startChar": 20,
+        "endLine": 1885,
+        "endChar": 72
+      },
+      "revId": "fe37b9c8933a045451b38d0d9d1c781a71d2cfc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
