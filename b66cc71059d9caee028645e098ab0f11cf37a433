@@ -176,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5dbed1b_7b4be88c",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a927e18d_1ee3ea71",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 44
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bba4511_9ca5dcae",
@@ -199,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14af76bd_96c975bd",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1bba4511_9ca5dcae",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca04620b_c55bc89a",
@@ -212,6 +260,30 @@
       "writtenOn": "2021-03-24T05:57:41Z",
       "side": 1,
       "message": "Please add the java doc for this function.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 7
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d79f6b8_13f103e0",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "actually this is some standard function",
+      "parentUuid": "ca04620b_c55bc89a",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -317,6 +389,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea34dab_b34624ca",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab954304_1c70c9e7",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ceafaff_1bc58ddd",
@@ -331,6 +427,30 @@
       "side": 1,
       "message": "\u003e Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.\n\nPlease fix.",
       "parentUuid": "62a7d11c_44b3ac0c",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 101
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf9474c_2435ece3",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ceafaff_1bc58ddd",
       "range": {
         "startLine": 225,
         "startChar": 0,
@@ -364,6 +484,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd7f798_9151e5ce",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5673b725_2ea58d8c",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 11
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfaef497_4cd76248",
@@ -378,6 +522,30 @@
       "side": 1,
       "message": "\u003e Common typo found: \"Minumum\" -- should it be \"Minimum\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
       "parentUuid": "2f3a4ea0_e7f30784",
+      "range": {
+        "startLine": 262,
+        "startChar": 21,
+        "endLine": 262,
+        "endChar": 28
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37e044ea_3eceab4d",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cfaef497_4cd76248",
       "range": {
         "startLine": 262,
         "startChar": 21,
@@ -483,6 +651,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf1c040_ec8ed888",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "773d2fda_f84ed08f",
+      "range": {
+        "startLine": 267,
+        "startChar": 16,
+        "endLine": 267,
+        "endChar": 25
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b3b1f97_7947b364",
@@ -496,6 +688,30 @@
       "writtenOn": "2021-03-24T05:57:41Z",
       "side": 1,
       "message": "nit: please use the log function.",
+      "range": {
+        "startLine": 268,
+        "startChar": 17,
+        "endLine": 268,
+        "endChar": 22
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694ba8ac_9e1de1a7",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b3b1f97_7947b364",
       "range": {
         "startLine": 268,
         "startChar": 17,
@@ -532,6 +748,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e8f8ba5_047fe304",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "This method will be removed, as agreed.",
+      "parentUuid": "b8344aa4_101767c5",
+      "range": {
+        "startLine": 285,
+        "startChar": 21,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a99c20e3_60796934",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
@@ -543,6 +783,30 @@
       "writtenOn": "2021-03-24T05:57:41Z",
       "side": 1,
       "message": "nit: please use the log function.",
+      "range": {
+        "startLine": 291,
+        "startChar": 17,
+        "endLine": 291,
+        "endChar": 22
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d16f0b8_2b144038",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a99c20e3_60796934",
       "range": {
         "startLine": 291,
         "startChar": 17,
@@ -638,6 +902,30 @@
       "side": 1,
       "message": "I have feeling that any Profile Connection rely on that, therefore we should have it.",
       "parentUuid": "9ecf2382_3441a704",
+      "range": {
+        "startLine": 319,
+        "startChar": 19,
+        "endLine": 319,
+        "endChar": 38
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151aa3b4_b139d0e1",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-03-30T21:54:52Z",
+      "side": 1,
+      "message": "agreed offline - we need it.",
+      "parentUuid": "01dacd3b_9736512e",
       "range": {
         "startLine": 319,
         "startChar": 19,
