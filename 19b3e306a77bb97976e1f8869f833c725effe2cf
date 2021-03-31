@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7b5176_cbfca0f3",
+        "filename": "tests/net/java/android/net/EncryptedTunnelParamsUtilsTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-03-31T23:42:25Z",
+      "side": 1,
+      "message": "Nit: ToFromPersistableBundle\n\nBut only if you have to rev with other changes.",
+      "range": {
+        "startLine": 76,
+        "startChar": 35,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "19b3e306a77bb97976e1f8869f833c725effe2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
