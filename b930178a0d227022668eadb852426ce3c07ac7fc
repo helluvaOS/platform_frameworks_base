@@ -16,6 +16,23 @@
       "message": "Update Test field in commit message. Please review.",
       "revId": "b930178a0d227022668eadb852426ce3c07ac7fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61bc1de_1964953a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388071
+      },
+      "writtenOn": "2021-03-31T10:27:51Z",
+      "side": 1,
+      "message": "Please assign the bug to me once you have clarification from Nish on the bug that we should proceed! Cheers",
+      "revId": "b930178a0d227022668eadb852426ce3c07ac7fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
