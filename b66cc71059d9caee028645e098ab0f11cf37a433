@@ -463,6 +463,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed1d3640_2fdf7309",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-03-31T14:35:36Z",
+      "side": 1,
+      "message": "After looking into the device available event used in the hearing aid profile, it\u0027s a stack event to bring the information to Bluetooth.apk, including the HiSyncId and the capability. Setting can use this information from storage to group the device without connected. \n\nI\u0027m not sure the volume control profile need to broadcast this intent as the device is not connected. If the device get connected, we could get the input and output information by API.",
+      "parentUuid": "bea34dab_b34624ca",
+      "range": {
+        "startLine": 150,
+        "startChar": 19,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ceafaff_1bc58ddd",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
