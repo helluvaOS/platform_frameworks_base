@@ -22,6 +22,30 @@
       },
       "revId": "19b3e306a77bb97976e1f8869f833c725effe2cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c93e19c_22050f94",
+        "filename": "tests/net/java/android/net/EncryptedTunnelParamsUtilsTest.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2021-04-01T18:18:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7b5176_cbfca0f3",
+      "range": {
+        "startLine": 76,
+        "startChar": 35,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "19b3e306a77bb97976e1f8869f833c725effe2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
