@@ -44,3 +44,8 @@ package {
 platform_bootclasspath {
     name: "platform-bootclasspath",
 }
+
+systemserver_classpath_fragment {
+    name: "platform-systemserverclasspath",
+    exclude_apexes: ["com.android.art"],
+}
