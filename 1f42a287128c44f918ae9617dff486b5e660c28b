@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f76fa7_d366ed50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-04-01T00:35:28Z",
+      "side": 1,
+      "message": "and of course the reason it is added here is because this is where it is added internally. If those patches need to be copied here - it will be obvious how to fix the merge conflict.\n\n(just need OWNERS review!)",
+      "revId": "1f42a287128c44f918ae9617dff486b5e660c28b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
