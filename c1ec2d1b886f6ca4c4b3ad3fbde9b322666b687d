@@ -16,6 +16,24 @@
       "message": "Are there no tests for this case?",
       "revId": "c1ec2d1b886f6ca4c4b3ad3fbde9b322666b687d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb00ebc9_056aaf7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2021-04-05T19:08:17Z",
+      "side": 1,
+      "message": "CTS tests are not feasible for this case and there are no unit tests. Connectivity team said they are going to add them but they are not available yet. I should just add them myself.",
+      "parentUuid": "9b5f5cc0_3ee58e4f",
+      "revId": "c1ec2d1b886f6ca4c4b3ad3fbde9b322666b687d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
