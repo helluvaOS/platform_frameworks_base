@@ -16,6 +16,29 @@
       "message": "@Kweku: Could you take another look? Thanks!",
       "revId": "724ae0a211c1317242e6641bc27ea08ca7a492f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fac6ead_0eb19745",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 5878,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-04-06T23:32:04Z",
+      "side": 1,
+      "message": "This may conflict with the CL I just submitted.",
+      "range": {
+        "startLine": 5878,
+        "startChar": 12,
+        "endLine": 5878,
+        "endChar": 57
+      },
+      "revId": "724ae0a211c1317242e6641bc27ea08ca7a492f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
