@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782f5c3b_f57fa5a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2021-04-07T19:32:02Z",
+      "side": 1,
+      "message": "Doesn\u0027t \"P\" in \"VCP\" stands for \u0027profile\u0027 ?",
+      "range": {
+        "startLine": 9,
+        "startChar": 56,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "fde6e5b8451ec02109847c9e0231613cad9345f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cdc7018_95ea3bf2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2021-04-07T19:32:02Z",
+      "side": 1,
+      "message": "makes it possible",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "fde6e5b8451ec02109847c9e0231613cad9345f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc961f20_888a28d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2021-04-07T19:32:02Z",
+      "side": 1,
+      "message": "Did you by any chance ran the PTS tests you mentioned in 1) ? If yes then please add note.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "fde6e5b8451ec02109847c9e0231613cad9345f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dde6f7a_6c09cbea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1087037
+      },
+      "writtenOn": "2021-04-07T19:32:02Z",
+      "side": 1,
+      "message": "No newline before \"Change-Id\"",
+      "revId": "fde6e5b8451ec02109847c9e0231613cad9345f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
