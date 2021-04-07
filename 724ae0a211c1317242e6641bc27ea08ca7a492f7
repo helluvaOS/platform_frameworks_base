@@ -39,6 +39,30 @@
       },
       "revId": "724ae0a211c1317242e6641bc27ea08ca7a492f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f5603c_477d8152",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 5878,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2021-04-07T05:12:55Z",
+      "side": 1,
+      "message": "Yes, indeed. Created http://ag/14109980 to handle this. Thanks for the heads-up!",
+      "parentUuid": "4fac6ead_0eb19745",
+      "range": {
+        "startLine": 5878,
+        "startChar": 12,
+        "endLine": 5878,
+        "endChar": 57
+      },
+      "revId": "724ae0a211c1317242e6641bc27ea08ca7a492f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
