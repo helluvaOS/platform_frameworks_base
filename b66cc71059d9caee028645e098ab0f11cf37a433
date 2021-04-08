@@ -108,6 +108,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6828b7de_ef9d5d91",
+        "filename": "core/api/current.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 9123,
+      "author": {
+        "id": 1546552
+      },
+      "writtenOn": "2021-04-08T00:29:07Z",
+      "side": 1,
+      "message": "Generally speaking, any API that requires BLUETOOTH_PRIVILEGED permission should be a SystemApi (the permission cannot be given to non-privileged apps). We should make the BluetoothVolumeControl class @SystemApi unless there are APIs we want third party apps to use.",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "309bfddb_f47c9436",
         "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
         "patchSetId": 5
@@ -173,6 +190,23 @@
         "endLine": 48,
         "endChar": 45
       },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33d7ab8_75a69efb",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1546552
+      },
+      "writtenOn": "2021-04-08T00:29:07Z",
+      "side": 1,
+      "message": "Please remove all permission requirements from the javadoc and instead use the annotation @RequiresPermission.",
       "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -529,6 +563,23 @@
         "endLine": 150,
         "endChar": 26
       },
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50da9488_2385426d",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1546552
+      },
+      "writtenOn": "2021-04-08T00:29:07Z",
+      "side": 1,
+      "message": "We should remove the connect and disconnect APIs. Developers should use setConnectionPolicy to connect/disconnect the profile. We cannot apply this retroactively for other profiles because the connect/disconnect APIs have been around for a while.",
       "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
