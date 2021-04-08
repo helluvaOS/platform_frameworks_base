@@ -123,6 +123,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe955aa_0ae21c1a",
+        "filename": "core/api/current.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 9123,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-04-08T12:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6828b7de_ef9d5d91",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "309bfddb_f47c9436",
@@ -207,6 +225,24 @@
       "writtenOn": "2021-04-08T00:29:07Z",
       "side": 1,
       "message": "Please remove all permission requirements from the javadoc and instead use the annotation @RequiresPermission.",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4339320_08a5d6f1",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-04-08T12:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b33d7ab8_75a69efb",
       "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -580,6 +616,24 @@
       "writtenOn": "2021-04-08T00:29:07Z",
       "side": 1,
       "message": "We should remove the connect and disconnect APIs. Developers should use setConnectionPolicy to connect/disconnect the profile. We cannot apply this retroactively for other profiles because the connect/disconnect APIs have been around for a while.",
+      "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe456736_5e1bf0a9",
+        "filename": "core/java/android/bluetooth/BluetoothVolumeControl.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1085519
+      },
+      "writtenOn": "2021-04-08T12:45:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50da9488_2385426d",
       "revId": "b66cc71059d9caee028645e098ab0f11cf37a433",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
