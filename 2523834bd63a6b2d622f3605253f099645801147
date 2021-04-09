@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aaca97d_dd65d50c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-04-09T00:05:55Z",
+      "side": 1,
+      "message": "A few questions. Please consider and lmk your thoughts.",
+      "revId": "2523834bd63a6b2d622f3605253f099645801147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4355ecb4_b6ef6302",
+        "filename": "core/java/android/net/vcn/persistablebundleutils/TunnelConnectionParamsUtils.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-04-09T00:05:55Z",
+      "side": 1,
+      "message": "Should we have a version key so that we can detect errors early?",
+      "revId": "2523834bd63a6b2d622f3605253f099645801147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261ace5b_c223439a",
+        "filename": "core/java/android/net/vcn/persistablebundleutils/TunnelConnectionParamsUtils.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-04-09T00:05:55Z",
+      "side": 1,
+      "message": "Does it make sense to validate that the bundle has a valid format in the form of:\n1) PARAMS_TYPE_KEY\n2) PARAMS_KEY\n3) No other keys?",
+      "range": {
+        "startLine": 57,
+        "startChar": 41,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "2523834bd63a6b2d622f3605253f099645801147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
