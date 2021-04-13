@@ -114,7 +114,8 @@ public class TestHarnessModeService extends SystemService {
         // wizard.
         setDeviceProvisioned();
         disableLockScreen();
-        SystemProperties.set(TEST_HARNESS_MODE_PROPERTY, "1");
+        // Disable TestHarnessMode as per the CTS. 
+        SystemProperties.set(TEST_HARNESS_MODE_PROPERTY, "0");
     }
 
     private void disableLockScreen() {
@@ -286,6 +287,9 @@ public class TestHarnessModeService extends SystemService {
     private class TestHarnessModeShellCommand extends ShellCommand {
         @Override
         public int onCommand(String cmd) {
+            if (cmd == null) {
+                return handleDefaultCommands(cmd);
+            }
             switch (cmd) {
                 case "enable":
                 case "restore":
