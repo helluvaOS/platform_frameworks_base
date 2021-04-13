@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f19d677_24dba878",
+        "filename": "core/java/android/net/vcn/persistablebundleutils/TunnelConnectionParamsUtils.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2021-04-13T23:36:31Z",
+      "side": 1,
+      "message": "Switched to use the subclass type as the key so we do not need to store another \u003cPARAMS_TYPE_KEY, PARAMS_TYPE_IKE\u003e pair and make the code more straightforward.\n\nAlso added a check in fromPersistableBundle to require to have exact one element in the PersistableBundle",
+      "parentUuid": "4355ecb4_b6ef6302",
+      "revId": "2523834bd63a6b2d622f3605253f099645801147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "261ace5b_c223439a",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-04-09T00:05:55Z",
       "side": 1,
       "message": "Does it make sense to validate that the bundle has a valid format in the form of:\n1) PARAMS_TYPE_KEY\n2) PARAMS_KEY\n3) No other keys?",
+      "range": {
+        "startLine": 57,
+        "startChar": 41,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "2523834bd63a6b2d622f3605253f099645801147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e1ad5e_978ecd34",
+        "filename": "core/java/android/net/vcn/persistablebundleutils/TunnelConnectionParamsUtils.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2021-04-13T23:36:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261ace5b_c223439a",
       "range": {
         "startLine": 57,
         "startChar": 41,
