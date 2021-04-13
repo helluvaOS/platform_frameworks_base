@@ -16,6 +16,46 @@
       "message": "adb shell cmd testharness\n\nException occurred while executing \u0027null\u0027:\njava.lang.NullPointerException: Attempt to invoke virtual method \u0027int java.lang.String.hashCode()\u0027 on a null object reference\n        at com.android.server.testharness.TestHarnessModeService$TestHarnessModeShellCommand.onCommand(TestHarnessModeService.java:289)\n        at android.os.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:98)\n        at android.os.ShellCommand.exec(ShellCommand.java:44)\n        at com.android.server.testharness.TestHarnessModeService$1.onShellCommand(TestHarnessModeService.java:282)\n        at android.os.Binder.shellCommand(Binder.java:929)\n        at android.os.Binder.onTransact(Binder.java:813)\n        at android.os.Binder.execTransactInternal(Binder.java:1159)\n        at android.os.Binder.execTransact(Binder.java:1123)",
       "revId": "d6d73fb8cc70dc8b00b9ee5ae46ffb9e44fc2596",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92984d7_5b27b8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2021-04-13T18:22:32Z",
+      "side": 1,
+      "message": "I\u0027m fine with the NPE fix, but we should not be disabling Test Harness Mode from the testharness service. It should only be disabled from a factory reset.",
+      "revId": "d6d73fb8cc70dc8b00b9ee5ae46ffb9e44fc2596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e308022_b1d4b9ad",
+        "filename": "services/core/java/com/android/server/testharness/TestHarnessModeService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1156333
+      },
+      "writtenOn": "2021-04-13T18:22:32Z",
+      "side": 1,
+      "message": "This should certainly *not* be what we are doing here. This is part of the flow for enabling Test Harness Mode.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 118,
+        "endChar": 62
+      },
+      "revId": "d6d73fb8cc70dc8b00b9ee5ae46ffb9e44fc2596",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
