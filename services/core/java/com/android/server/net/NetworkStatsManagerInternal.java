@@ -37,9 +37,8 @@ public abstract class NetworkStatsManagerInternal {
     public abstract void forceUpdate();
 
     /**
-     * Set the warning and limit to all registered custom network stats providers.
+     * Set the quota limit to all registered custom network stats providers.
      * Note that invocation of any interface will be sent to all providers.
      */
-    public abstract void setStatsProviderWarningAndLimitAsync(@NonNull String iface, long warning,
-            long limit);
+    public abstract void setStatsProviderLimitAsync(@NonNull String iface, long quota);
 }
