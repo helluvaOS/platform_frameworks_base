@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1db840_8b1e806d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2021-04-16T17:46:25Z",
+      "side": 1,
+      "message": "Well, it seems like there will be a merge conflict in DPMS in internal branch, so I need to cherry-pick this commit into internal branch first.",
+      "revId": "3816ab43eb361888db4b892e214fe26451038eda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
