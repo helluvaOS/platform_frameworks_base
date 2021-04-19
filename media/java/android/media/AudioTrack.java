@@ -919,8 +919,8 @@ public class AudioTrack extends PlayerBase
      */
     @SystemApi
     public static class TunerConfiguration {
-        private final int mContentId;
-        private final int mSyncId;
+        private final long mContentId;
+        private final long mSyncId;
 
         /**
          * A special content id for {@link #TunerConfiguration(int, int)}
@@ -959,10 +959,47 @@ public class AudioTrack extends PlayerBase
         }
 
         /**
+         * Constructs a TunerConfiguration instance for use in {@link AudioTrack.Builder}
+         *
+         * @param contentId selects the audio stream to use.
+         *     The contentId may be obtained from
+         *     {@link android.media.tv.tuner.filter.Filter#getId()},
+         *     such obtained id is always a positive number.
+         *     If audio is to be delivered through an {@code AudioTrack} write
+         *     then {@code CONTENT_ID_NONE} may be used.
+         * @param syncId selects the clock to use for synchronization
+         *     of audio with other streams such as video.
+         *     The syncId may be obtained from
+         *     {@link android.media.tv.tuner.Tuner#getAvSyncHwId()}.
+         *     This is always a positive number.
+         */
+        @RequiresPermission(android.Manifest.permission.MODIFY_AUDIO_ROUTING)
+        public TunerConfiguration(
+                @IntRange(from = 0) long contentId, @IntRange(from = 1) long syncId) {
+            if (contentId < 0) {
+                throw new IllegalArgumentException(
+                        "contentId " + contentId + " must be positive or CONTENT_ID_NONE");
+            }
+            if (syncId < 1) {
+                throw new IllegalArgumentException("syncId " + syncId + " must be positive");
+            }
+            mContentId = contentId;
+            mSyncId = syncId;
+        }
+
+        /**
          * Returns the contentId.
          */
         @RequiresPermission(android.Manifest.permission.MODIFY_AUDIO_ROUTING)
         public @IntRange(from = 1) int getContentId() {
+            return (int) mContentId; // The Builder ensures this is > 0.
+        }
+
+        /**
+         * Returns the contentId.
+         */
+        @RequiresPermission(android.Manifest.permission.MODIFY_AUDIO_ROUTING)
+        public @IntRange(from = 1) long getContentIdLong() {
             return mContentId; // The Builder ensures this is > 0.
         }
 
@@ -971,6 +1008,14 @@ public class AudioTrack extends PlayerBase
          */
         @RequiresPermission(android.Manifest.permission.MODIFY_AUDIO_ROUTING)
         public @IntRange(from = 1) int getSyncId() {
+            return (int) mSyncId;  // The Builder ensures this is > 0.
+        }
+
+        /**
+         * Returns the syncId.
+         */
+        @RequiresPermission(android.Manifest.permission.MODIFY_AUDIO_ROUTING)
+        public @IntRange(from = 1) long getSyncIdLong() {
             return mSyncId;  // The Builder ensures this is > 0.
         }
     }

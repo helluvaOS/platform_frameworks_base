@@ -101,8 +101,8 @@ class TunerConfigurationHelper {
     struct Ids {
         Ids(JNIEnv *env)
               : mClass(FindClassOrDie(env, "android/media/AudioTrack$TunerConfiguration")),
-                mContentId(GetFieldIDOrDie(env, mClass, "mContentId", "I")),
-                mSyncId(GetFieldIDOrDie(env, mClass, "mSyncId", "I")) {}
+                mContentId(GetFieldIDOrDie(env, mClass, "mContentId", "J")),
+                mSyncId(GetFieldIDOrDie(env, mClass, "mSyncId", "J")) {}
         const jclass mClass;
         const jfieldID mContentId;
         const jfieldID mSyncId;
@@ -119,16 +119,16 @@ public:
     TunerConfigurationHelper(JNIEnv *env, jobject tunerConfiguration)
           : mEnv(env), mTunerConfiguration(tunerConfiguration) {}
 
-    int32_t getContentId() const {
+    int64_t getContentId() const {
         if (mEnv == nullptr || mTunerConfiguration == nullptr) return 0;
         const Ids &ids = getIds(mEnv);
-        return (int32_t)mEnv->GetIntField(mTunerConfiguration, ids.mContentId);
+        return (int64_t)mEnv->GetLongField(mTunerConfiguration, ids.mContentId);
     }
 
-    int32_t getSyncId() const {
+    int64_t getSyncId() const {
         if (mEnv == nullptr || mTunerConfiguration == nullptr) return 0;
         const Ids &ids = getIds(mEnv);
-        return (int32_t)mEnv->GetIntField(mTunerConfiguration, ids.mSyncId);
+        return (int64_t)mEnv->GetLongField(mTunerConfiguration, ids.mSyncId);
     }
 
     // optional check to confirm class and field ids can be found.
