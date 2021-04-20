@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010061580",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1679496?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "cb1115d2_1268686f",
+          "description": "Change to \"core/jni/android_media_AudioSystem.cpp\"",
+          "replacements": [
+            {
+              "path": "core/jni/android_media_AudioSystem.cpp",
+              "range": {
+                "startLine": 1875,
+                "startChar": 60,
+                "endLine": 1875,
+                "endChar": 71
+              },
+              "replacement": "successful"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "bae8fd2d_893b7602",
+        "filename": "core/jni/android_media_AudioSystem.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 1875,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-20T14:17:53Z",
+      "side": 1,
+      "message": "Common typo found: \"successfull\" -- should it be \"successful\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 1875,
+        "startChar": 60,
+        "endLine": 1875,
+        "endChar": 71
+      },
+      "revId": "5a69f6d877c384d33306bfea3ca7179d2ee1688b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
