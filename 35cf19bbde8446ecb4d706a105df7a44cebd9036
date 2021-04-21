@@ -1,0 +1,418 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee851f7a_ab3cc30e",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Maybe \"values\" ? The cover comment says explicitly that we don\u0027t want to rely on the bits having different values.",
+      "range": {
+        "startLine": 536,
+        "startChar": 45,
+        "endLine": 536,
+        "endChar": 49
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0569bdf0_29163908",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Why public ? Shouldn\u0027t this be private static ?",
+      "range": {
+        "startLine": 536,
+        "startChar": 8,
+        "endLine": 536,
+        "endChar": 14
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb46e2b4_e9b09e8a",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Please use a StringJoiner object.\n\nWhat you wrote will create a new StringBuilder at l.539 for every single run of the loop, and call toString() on it. It\u0027s very wasteful.\n\nAlso removing the last comma is not very legible. StringJoiner is here to help you.",
+      "range": {
+        "startLine": 537,
+        "startChar": 12,
+        "endLine": 537,
+        "endChar": 18
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848fa36a_db573224",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Style : double space",
+      "range": {
+        "startLine": 539,
+        "startChar": 22,
+        "endLine": 539,
+        "endChar": 24
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12daf0f6_f59c2b71",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Any reason you want to enclose in [] ? This is machine-readable and in an XML tag, I don\u0027t see the point of adding []",
+      "range": {
+        "startLine": 541,
+        "startChar": 56,
+        "endLine": 541,
+        "endChar": 59
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f4d173_52443927",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Please update this. This patch is implementing a good part of the todo here ; if there are items left describe what they are, otherwise just remove the todo.",
+      "range": {
+        "startLine": 555,
+        "startChar": 41,
+        "endLine": 556,
+        "endChar": 40
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ccd01c_69cc2070",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Your own cover comment says you don\u0027t want to rely on bits being different. Why still write the old format ?\n\nLikewise below.",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 71
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d735decf_327e28df",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Why this ? I think the node should always be there, even if there are no capabilities.\n\nLikewise below.",
+      "range": {
+        "startLine": 559,
+        "startChar": 16,
+        "endLine": 559,
+        "endChar": 59
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc294bb_566648f3",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "private static\n\nAlso and more importantly... you\u0027re not even using this method. Please remove it.",
+      "range": {
+        "startLine": 990,
+        "startChar": 8,
+        "endLine": 990,
+        "endChar": 14
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d98712eb_e6d43612",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "If you\u0027re going to write a function doing bit arithmetic like that you at least need to have some short documentation on it. Figuring out what it does from the code takes time.",
+      "range": {
+        "startLine": 990,
+        "startChar": 21,
+        "endLine": 990,
+        "endChar": 27
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecac6e9d_73b88f2b",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Please get into the habit of making all your locals final. It\u0027s easier to understand and to review.",
+      "range": {
+        "startLine": 991,
+        "startChar": 12,
+        "endLine": 991,
+        "endChar": 15
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cd7e9c_096ca2e2",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "The framework team forbids usage of the stream API in framework code. Sorry, you\u0027ll have to write the loop by hand.",
+      "range": {
+        "startLine": 1005,
+        "startChar": 32,
+        "endLine": 1005,
+        "endChar": 38
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e19c68_ff4c54c2",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "Your own cover comment says you should only do this if the new tag is not found. Likewise below",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1016,
+        "endChar": 46
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693d9c18_f78e959c",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "I don\u0027t think this is useful for debugging.\n• You don\u0027t print essential information that would let a reader know what request this is about.\n• You only print information about the capabilities. Job constraints cover a lot more than this.\n• You print both the deprecated and the new tag contents, and you should only ever have either of them.\n\nI think you should just remove this code.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 13
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d2c6f8_936fdb7c",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "capability\n\nAlso let\u0027s make this a private final static int at the top of this fire.",
+      "range": {
+        "startLine": 1039,
+        "startChar": 26,
+        "endLine": 1039,
+        "endChar": 43
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9403405a_41cc43fa",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "I think you will need to clarify this with comments. People reading this code in the future will have no idea what R has to do with this.\n\nI suggest you write a comment above the method explaining that in S, there has been a change in format to make the code more robust and more maintainable. Describe the format in R- and the format in S+ to highlight the differences. Explain that for backward compatibility, when reading old XML the old format is still supported in reading, but that to avoid issues with OEM-defined flags, the accepted capabilities are limited to that defined in R.",
+      "range": {
+        "startLine": 1040,
+        "startChar": 38,
+        "endLine": 1040,
+        "endChar": 41
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5a8dbe_613c03a5",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "I don\u0027t think this is ever expected. Either the job has a connectivity constraint, and then all the caps tags should be there, or the job doesn\u0027t have a constraint and none of them should be.\n\nTherefore, this should log a wtf, regardless of the DEBUG flag.\n\nLikewise below.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 20,
+        "endLine": 1056,
+        "endChar": 32
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e946f389_a359e5f5",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:29:05Z",
+      "side": 1,
+      "message": "available",
+      "range": {
+        "startLine": 1057,
+        "startChar": 64,
+        "endLine": 1057,
+        "endChar": 71
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
