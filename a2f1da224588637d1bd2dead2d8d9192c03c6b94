@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aafadd29_9df8e848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:39:04Z",
+      "side": 1,
+      "message": "I can\u0027t see where this patch is doing this.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "a2f1da224588637d1bd2dead2d8d9192c03c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a412bf_1573a796",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-21T06:39:04Z",
+      "side": 1,
+      "message": "Does this build ? The caller doesn\u0027t declare or catch either of these.",
+      "range": {
+        "startLine": 1011,
+        "startChar": 16,
+        "endLine": 1011,
+        "endChar": 58
+      },
+      "revId": "a2f1da224588637d1bd2dead2d8d9192c03c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
