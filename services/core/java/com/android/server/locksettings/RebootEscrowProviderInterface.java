@@ -43,6 +43,18 @@ public interface RebootEscrowProviderInterface {
     int TYPE_SERVER_BASED = 1;
 
     /**
+     * The class wraps the result of loading escrow key.
+     */
+    class GetEscrowKeyResult {
+        final RebootEscrowKey mKey;
+        final int mErrorCode;
+        GetEscrowKeyResult(RebootEscrowKey key, int errorCode) {
+            mKey = key;
+            mErrorCode = errorCode;
+        }
+    }
+
+    /**
      * Returns the reboot escrow provider type.
      */
     @RebootEscrowProviderType int getType();
@@ -54,10 +66,10 @@ public interface RebootEscrowProviderInterface {
 
     /**
      * Returns the stored RebootEscrowKey, and clears the storage. If the stored key is encrypted,
-     * use the input key to decrypt the RebootEscrowKey. Returns null on failure. Throws an
-     * IOException if the failure is non-fatal, and a retry may succeed.
+     * use the input key to decrypt the RebootEscrowKey. Returns null and the error code on failure.
+     * Throws an IOException if the failure is non-fatal, and a retry may succeed.
      */
-    RebootEscrowKey getAndClearRebootEscrowKey(SecretKey decryptionKey) throws IOException;
+    GetEscrowKeyResult getAndClearRebootEscrowKey(SecretKey decryptionKey) throws IOException;
 
     /**
      * Clears the stored RebootEscrowKey.

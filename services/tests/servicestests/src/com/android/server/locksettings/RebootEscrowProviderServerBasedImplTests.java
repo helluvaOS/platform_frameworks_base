@@ -16,11 +16,10 @@
 
 package com.android.server.locksettings;
 
-import static org.hamcrest.CoreMatchers.is;
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -43,6 +42,7 @@ import org.junit.runner.RunWith;
 import org.mockito.stubbing.Answer;
 
 import java.io.File;
+import java.util.Arrays;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
@@ -97,9 +97,9 @@ public class RebootEscrowProviderServerBasedImplTests {
         assertTrue(mStorage.hasRebootEscrowServerBlob());
 
 
-        RebootEscrowKey ks = mRebootEscrowProvider.getAndClearRebootEscrowKey(
-                mKeyStoreEncryptionKey);
-        assertThat(ks.getKeyBytes(), is(mRebootEscrowKey.getKeyBytes()));
+        RebootEscrowProviderInterface.GetEscrowKeyResult result =
+                mRebootEscrowProvider.getAndClearRebootEscrowKey(mKeyStoreEncryptionKey);
+        assertArrayEquals(mRebootEscrowKey.getKeyBytes(), result.mKey.getKeyBytes());
         assertFalse(mStorage.hasRebootEscrowServerBlob());
     }
 
@@ -121,9 +121,9 @@ public class RebootEscrowProviderServerBasedImplTests {
         assertTrue(mStorage.hasRebootEscrowServerBlob());
 
         // Expect to get wrong key bytes
-        RebootEscrowKey ks = mRebootEscrowProvider.getAndClearRebootEscrowKey(
-                mKeyStoreEncryptionKey);
-        assertNotEquals(ks.getKeyBytes(), mRebootEscrowKey.getKeyBytes());
+        RebootEscrowProviderInterface.GetEscrowKeyResult result =
+                mRebootEscrowProvider.getAndClearRebootEscrowKey(mKeyStoreEncryptionKey);
+        assertFalse(Arrays.equals(mRebootEscrowKey.getKeyBytes(), result.mKey.getKeyBytes()));
         assertFalse(mStorage.hasRebootEscrowServerBlob());
     }
 
@@ -137,9 +137,10 @@ public class RebootEscrowProviderServerBasedImplTests {
         assertTrue(mStorage.hasRebootEscrowServerBlob());
 
         // Expect to get null key bytes when the server service fails to unwrap the blob.
-        RebootEscrowKey ks = mRebootEscrowProvider.getAndClearRebootEscrowKey(
-                mKeyStoreEncryptionKey);
-        assertNull(ks);
+        RebootEscrowProviderInterface.GetEscrowKeyResult result =
+                mRebootEscrowProvider.getAndClearRebootEscrowKey(mKeyStoreEncryptionKey);
+        assertNull(result.mKey);
+        assertEquals(RebootEscrowManager.ERROR_LOAD_ESCROW_KEY_REMOTE_EXCEPTION, result.mErrorCode);
         assertFalse(mStorage.hasRebootEscrowServerBlob());
     }
 }

@@ -120,11 +120,19 @@ class RebootEscrowManager {
             ERROR_NONE,
             ERROR_UNKNOWN,
             ERROR_NO_PROVIDER,
-            ERROR_LOAD_ESCROW_KEY,
+            ERROR_LOAD_ESCROW_KEY_UNSPECIFIED,
             ERROR_RETRY_COUNT_EXHAUSTED,
             ERROR_UNLOCK_ALL_USERS,
             ERROR_PROVIDER_MISMATCH,
             ERROR_KEYSTORE_FAILURE,
+            ERROR_NO_ESCROW_DATA,
+            ERROR_DECRYPT_ESCROW_DATA,
+            ERROR_HAL_RETRIEVE_ESCROW_KEY,
+            ERROR_INVALID_ESCROW_KEY,
+            ERROR_LOAD_ESCROW_KEY_REMOTE_EXCEPTION,
+            ERROR_LOAD_ESCROW_KEY_TIME_OUT_EXCEPTION,
+            ERROR_LOAD_ESCROW_KEY_SERVICE_SPECIFIC_EXCEPTION,
+            ERROR_LOAD_ESCROW_KEY_NO_SERVER_BLOB,
     })
     @Retention(RetentionPolicy.SOURCE)
     @interface RebootEscrowErrorCode {
@@ -133,11 +141,19 @@ class RebootEscrowManager {
     static final int ERROR_NONE = 0;
     static final int ERROR_UNKNOWN = 1;
     static final int ERROR_NO_PROVIDER = 2;
-    static final int ERROR_LOAD_ESCROW_KEY = 3;
+    static final int ERROR_LOAD_ESCROW_KEY_UNSPECIFIED = 3;
     static final int ERROR_RETRY_COUNT_EXHAUSTED = 4;
     static final int ERROR_UNLOCK_ALL_USERS = 5;
     static final int ERROR_PROVIDER_MISMATCH = 6;
     static final int ERROR_KEYSTORE_FAILURE = 7;
+    static final int ERROR_NO_ESCROW_DATA = 8;
+    static final int ERROR_DECRYPT_ESCROW_DATA = 9;
+    static final int ERROR_HAL_RETRIEVE_ESCROW_KEY = 10;
+    static final int ERROR_INVALID_ESCROW_KEY = 11;
+    static final int ERROR_LOAD_ESCROW_KEY_REMOTE_EXCEPTION = 12;
+    static final int ERROR_LOAD_ESCROW_KEY_TIME_OUT_EXCEPTION = 13;
+    static final int ERROR_LOAD_ESCROW_KEY_SERVICE_SPECIFIC_EXCEPTION = 14;
+    static final int ERROR_LOAD_ESCROW_KEY_NO_SERVER_BLOB = 15;
 
     private @RebootEscrowErrorCode int mLoadEscrowDataErrorCode = ERROR_NONE;
 
@@ -380,16 +396,14 @@ class RebootEscrowManager {
         }
 
         if (escrowKey == null) {
-            if (mLoadEscrowDataErrorCode == ERROR_NONE) {
-                // Specifically check if the RoR provider has changed after reboot.
-                int providerType = mInjector.serverBasedResumeOnReboot()
-                        ? RebootEscrowProviderInterface.TYPE_SERVER_BASED
-                        : RebootEscrowProviderInterface.TYPE_HAL;
-                if (providerType != mStorage.getInt(REBOOT_ESCROW_KEY_PROVIDER, -1, USER_SYSTEM)) {
-                    mLoadEscrowDataErrorCode = ERROR_PROVIDER_MISMATCH;
-                } else {
-                    mLoadEscrowDataErrorCode = ERROR_LOAD_ESCROW_KEY;
-                }
+            // Specifically check if the RoR provider has changed after reboot.
+            int providerType = mInjector.serverBasedResumeOnReboot()
+                    ? RebootEscrowProviderInterface.TYPE_SERVER_BASED
+                    : RebootEscrowProviderInterface.TYPE_HAL;
+            if (providerType != mStorage.getInt(REBOOT_ESCROW_KEY_PROVIDER, -1, USER_SYSTEM)) {
+                mLoadEscrowDataErrorCode = ERROR_PROVIDER_MISMATCH;
+            } else if (mLoadEscrowDataErrorCode == ERROR_NONE) {
+                mLoadEscrowDataErrorCode = ERROR_LOAD_ESCROW_KEY_UNSPECIFIED;
             }
             onGetRebootEscrowKeyFailed(users, attemptNumber + 1);
             return;
@@ -503,16 +517,22 @@ class RebootEscrowManager {
         }
 
         // The K_s blob maybe encrypted by K_k as well.
-        RebootEscrowKey key = rebootEscrowProvider.getAndClearRebootEscrowKey(kk);
+        RebootEscrowProviderInterface.GetEscrowKeyResult result =
+                rebootEscrowProvider.getAndClearRebootEscrowKey(kk);
+        RebootEscrowKey key = result.mKey;
         if (key != null) {
             mEventLog.addEntry(RebootEscrowEvent.RETRIEVED_STORED_KEK);
+        } else {
+            mLoadEscrowDataErrorCode = result.mErrorCode;
         }
+
         return key;
     }
 
     private boolean restoreRebootEscrowForUser(@UserIdInt int userId, RebootEscrowKey ks,
             SecretKey kk) {
         if (!mStorage.hasRebootEscrow(userId)) {
+            mLoadEscrowDataErrorCode = ERROR_NO_ESCROW_DATA;
             return false;
         }
 
@@ -529,6 +549,7 @@ class RebootEscrowManager {
             return true;
         } catch (IOException e) {
             Slog.w(TAG, "Could not load reboot escrow data for user " + userId, e);
+            mLoadEscrowDataErrorCode = ERROR_DECRYPT_ESCROW_DATA;
             return false;
         }
     }

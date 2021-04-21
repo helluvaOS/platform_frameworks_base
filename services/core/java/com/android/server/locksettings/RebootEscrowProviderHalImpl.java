@@ -70,22 +70,24 @@ class RebootEscrowProviderHalImpl implements RebootEscrowProviderInterface {
     }
 
     @Override
-    public RebootEscrowKey getAndClearRebootEscrowKey(SecretKey decryptionKey) {
+    public GetEscrowKeyResult getAndClearRebootEscrowKey(SecretKey decryptionKey) {
         IRebootEscrow rebootEscrow = mInjector.getRebootEscrow();
         if (rebootEscrow == null) {
             Slog.w(TAG, "Had reboot escrow data for users, but RebootEscrow HAL is unavailable");
-            return null;
+            return new GetEscrowKeyResult(null, RebootEscrowManager.ERROR_NO_PROVIDER);
         }
 
         try {
             byte[] escrowKeyBytes = rebootEscrow.retrieveKey();
             if (escrowKeyBytes == null) {
                 Slog.w(TAG, "Had reboot escrow data for users, but could not retrieve key");
-                return null;
+                return new GetEscrowKeyResult(null,
+                        RebootEscrowManager.ERROR_HAL_RETRIEVE_ESCROW_KEY);
             } else if (escrowKeyBytes.length != 32) {
                 Slog.e(TAG, "IRebootEscrow returned key of incorrect size "
                         + escrowKeyBytes.length);
-                return null;
+                return new GetEscrowKeyResult(null,
+                        RebootEscrowManager.ERROR_INVALID_ESCROW_KEY);
             }
 
             // Make sure we didn't get the null key.
@@ -95,19 +97,23 @@ class RebootEscrowProviderHalImpl implements RebootEscrowProviderInterface {
             }
             if (zero == 0) {
                 Slog.w(TAG, "IRebootEscrow returned an all-zeroes key");
-                return null;
+                return new GetEscrowKeyResult(null,
+                        RebootEscrowManager.ERROR_INVALID_ESCROW_KEY);
             }
 
             // Overwrite the existing key with the null key
             rebootEscrow.storeKey(new byte[32]);
 
-            return RebootEscrowKey.fromKeyBytes(escrowKeyBytes);
+            RebootEscrowKey escrowKey = RebootEscrowKey.fromKeyBytes(escrowKeyBytes);
+            return new GetEscrowKeyResult(escrowKey, RebootEscrowManager.ERROR_NONE);
         } catch (RemoteException e) {
             Slog.w(TAG, "Could not retrieve escrow data");
-            return null;
+            return new GetEscrowKeyResult(null,
+                    RebootEscrowManager.ERROR_LOAD_ESCROW_KEY_REMOTE_EXCEPTION);
         } catch (ServiceSpecificException e) {
             Slog.w(TAG, "Got service-specific exception: " + e.errorCode);
-            return null;
+            return new GetEscrowKeyResult(null,
+                    RebootEscrowManager.ERROR_LOAD_ESCROW_KEY_SERVICE_SPECIFIC_EXCEPTION);
         }
     }
 

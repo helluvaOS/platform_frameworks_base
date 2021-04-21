@@ -131,7 +131,8 @@ class RebootEscrowProviderServerBasedImpl implements RebootEscrowProviderInterfa
     }
 
     @Override
-    public RebootEscrowKey getAndClearRebootEscrowKey(SecretKey decryptionKey) throws IOException {
+    public GetEscrowKeyResult getAndClearRebootEscrowKey(SecretKey decryptionKey)
+            throws IOException {
         if (mServerBlob == null) {
             mServerBlob = mStorage.readRebootEscrowServerBlob();
         }
@@ -139,12 +140,14 @@ class RebootEscrowProviderServerBasedImpl implements RebootEscrowProviderInterfa
         mStorage.removeRebootEscrowServerBlob();
         if (mServerBlob == null) {
             Slog.w(TAG, "Failed to read reboot escrow server blob from storage");
-            return null;
+            return new GetEscrowKeyResult(null,
+                    RebootEscrowManager.ERROR_LOAD_ESCROW_KEY_NO_SERVER_BLOB);
         }
         if (decryptionKey == null) {
             Slog.w(TAG, "Failed to decrypt the escrow key; decryption key from keystore is"
                     + " null.");
-            return null;
+            return new GetEscrowKeyResult(null,
+                    RebootEscrowManager.ERROR_KEYSTORE_FAILURE);
         }
 
         Slog.i(TAG, "Loaded reboot escrow server blob from storage");
@@ -152,17 +155,25 @@ class RebootEscrowProviderServerBasedImpl implements RebootEscrowProviderInterfa
             byte[] escrowKeyBytes = unwrapServerBlob(mServerBlob, decryptionKey);
             if (escrowKeyBytes == null) {
                 Slog.w(TAG, "Decrypted reboot escrow key bytes should not be null");
-                return null;
+                return new GetEscrowKeyResult(null,
+                        RebootEscrowManager.ERROR_INVALID_ESCROW_KEY);
             } else if (escrowKeyBytes.length != 32) {
                 Slog.e(TAG, "Decrypted reboot escrow key has incorrect size "
                         + escrowKeyBytes.length);
-                return null;
+                return new GetEscrowKeyResult(null,
+                        RebootEscrowManager.ERROR_INVALID_ESCROW_KEY);
             }
 
-            return RebootEscrowKey.fromKeyBytes(escrowKeyBytes);
-        } catch (TimeoutException | RemoteException e) {
+            RebootEscrowKey escrowKey = RebootEscrowKey.fromKeyBytes(escrowKeyBytes);
+            return new GetEscrowKeyResult(escrowKey, RebootEscrowManager.ERROR_NONE);
+        } catch (TimeoutException e) {
             Slog.w(TAG, "Failed to decrypt the server blob ", e);
-            return null;
+            return new GetEscrowKeyResult(null,
+                    RebootEscrowManager.ERROR_LOAD_ESCROW_KEY_TIME_OUT_EXCEPTION);
+        } catch (RemoteException e) {
+            Slog.w(TAG, "Failed to decrypt the server blob ", e);
+            return new GetEscrowKeyResult(null,
+                    RebootEscrowManager.ERROR_LOAD_ESCROW_KEY_REMOTE_EXCEPTION);
         }
     }
 
