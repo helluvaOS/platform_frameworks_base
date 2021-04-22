@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928afe7c_67f8d71e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2021-04-22T19:21:39Z",
+      "side": 1,
+      "message": "Will you also update this on google3?",
+      "revId": "175342f35050c7e7f762577f06e5144bb2defe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf50e01e_853acd9b",
+        "filename": "core/res/res/xml/sms_short_codes.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2021-04-22T19:21:39Z",
+      "side": 1,
+      "message": "nit: based on the rest of the file it seems this should be 4 spaces",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 6
+      },
+      "revId": "175342f35050c7e7f762577f06e5144bb2defe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e71155_b1c1302e",
+        "filename": "core/res/res/xml/sms_short_codes.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1054648
+      },
+      "writtenOn": "2021-04-22T19:21:39Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 7
+      },
+      "revId": "175342f35050c7e7f762577f06e5144bb2defe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
