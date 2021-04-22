@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86789c50_0dffa428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2021-04-22T03:46:42Z",
+      "side": 1,
+      "message": "Patchset14 is identical to patchset 10",
+      "revId": "6382b000d6a45c1ee36f503965abea15c3db7b33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
