@@ -22,7 +22,7 @@ import android.os.Build;
 import com.android.internal.util.ArrayUtils;
 import com.android.internal.util.GrowingArrayUtils;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.lang.reflect.Array;
 

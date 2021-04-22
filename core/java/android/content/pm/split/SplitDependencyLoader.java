@@ -21,7 +21,7 @@ import android.content.pm.PackageParser;
 import android.util.IntArray;
 import android.util.SparseArray;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.util.Arrays;
 import java.util.BitSet;

@@ -18,7 +18,7 @@ package com.android.server.hdmi;
 
 import android.view.KeyEvent;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.util.Arrays;
 

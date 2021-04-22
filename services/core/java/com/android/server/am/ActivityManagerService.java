@@ -385,7 +385,7 @@ import com.android.server.wm.WindowProcessController;
 
 import dalvik.system.VMRuntime;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.io.File;
 import java.io.FileDescriptor;

@@ -22,7 +22,7 @@ import android.security.KeyStoreOperation;
 import android.security.keymaster.KeymasterDefs;
 import android.security.keystore.ArrayUtils;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 /**
  * Helper for streaming a crypto operation's input and output via {@link KeyStoreOperation}

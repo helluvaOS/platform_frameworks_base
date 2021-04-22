@@ -21,7 +21,7 @@ import android.compat.annotation.UnsupportedAppUsage;
 import com.android.internal.util.ArrayUtils;
 import com.android.internal.util.GrowingArrayUtils;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 /**
  * SparseBooleanArrays map integers to booleans.

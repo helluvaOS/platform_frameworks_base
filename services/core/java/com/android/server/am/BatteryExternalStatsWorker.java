@@ -40,7 +40,7 @@ import com.android.internal.os.BatteryStatsImpl;
 import com.android.internal.util.FrameworkStatsLog;
 import com.android.internal.util.function.pooled.PooledLambda;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;

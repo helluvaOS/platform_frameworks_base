@@ -54,7 +54,7 @@ import android.os.UserHandle;
 
 import com.android.internal.util.ArrayUtils;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.io.File;
 import java.util.Collections;

@@ -52,7 +52,7 @@ import android.telephony.TelephonyManager;
 import android.util.ArraySet;
 import android.util.Log;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;

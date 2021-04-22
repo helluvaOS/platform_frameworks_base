@@ -163,7 +163,7 @@ import com.android.server.SystemServiceManager;
 import com.android.server.pm.PackageList;
 import com.android.server.pm.parsing.pkg.AndroidPackage;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import org.json.JSONException;
 import org.json.JSONObject;

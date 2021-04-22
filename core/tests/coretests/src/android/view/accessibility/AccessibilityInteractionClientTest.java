@@ -26,7 +26,7 @@ import android.os.RemoteException;
 import androidx.test.filters.LargeTest;
 import androidx.test.runner.AndroidJUnit4;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import org.junit.Before;
 import org.junit.Test;

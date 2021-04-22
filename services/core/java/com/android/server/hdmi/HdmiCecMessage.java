@@ -18,7 +18,7 @@ package com.android.server.hdmi;
 
 import android.annotation.Nullable;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.util.Arrays;
 import java.util.Objects;

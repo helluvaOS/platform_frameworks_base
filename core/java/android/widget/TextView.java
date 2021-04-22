@@ -194,7 +194,7 @@ import com.android.internal.util.FastMath;
 import com.android.internal.util.Preconditions;
 import com.android.internal.widget.EditableInputConnection;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import org.xmlpull.v1.XmlPullParserException;
 

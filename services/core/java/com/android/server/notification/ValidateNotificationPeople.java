@@ -42,7 +42,7 @@ import android.util.Slog;
 
 import com.android.internal.annotations.VisibleForTesting;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.util.ArrayList;
 import java.util.Arrays;

@@ -32,7 +32,7 @@ import android.util.Log;
 
 import com.android.internal.util.ArrayUtils;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.util.Arrays;
 import java.util.Collection;

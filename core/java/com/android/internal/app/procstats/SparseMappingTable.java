@@ -20,10 +20,9 @@ import android.os.Build;
 import android.os.Parcel;
 import android.util.EventLog;
 import android.util.Slog;
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import com.android.internal.util.GrowingArrayUtils;
 

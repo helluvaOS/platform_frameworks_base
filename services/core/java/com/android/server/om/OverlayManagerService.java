@@ -75,7 +75,7 @@ import com.android.server.SystemConfig;
 import com.android.server.SystemService;
 import com.android.server.pm.UserManagerService;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import org.xmlpull.v1.XmlPullParserException;
 

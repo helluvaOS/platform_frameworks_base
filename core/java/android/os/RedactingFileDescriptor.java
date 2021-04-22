@@ -25,7 +25,7 @@ import android.util.Slog;
 import com.android.internal.annotations.VisibleForTesting;
 
 import libcore.io.IoUtils;
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.io.File;
 import java.io.FileDescriptor;

@@ -24,7 +24,7 @@ import android.security.keymaster.KeymasterDefs;
 import android.security.keystore.KeyProperties;
 import android.system.keystore2.Authorization;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 import java.io.ByteArrayOutputStream;
 import java.security.InvalidKeyException;

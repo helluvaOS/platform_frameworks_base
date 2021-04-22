@@ -21,7 +21,7 @@ import android.annotation.SystemApi;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import libcore.util.EmptyArray;
+import com.android.internal.util.EmptyArray;
 
 /**
  * Describes an instance of a nanoapp, used by the internal state managed by ContextHubService.
