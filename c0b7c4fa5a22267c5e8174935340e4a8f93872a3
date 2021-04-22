@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef6b8f0_0631100c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2021-04-22T08:37:48Z",
+      "side": 1,
+      "message": "All the 3 failed tests are irrelevant to CLs under the topic. Failed tests are:\n\n- com.android.server.net.integrationtests.ConnectivityServiceIntegrationTest#testCapportApi\n- com.android.server.net.integrationtests.ConnectivityServiceIntegrationTest#testValidation\n- android.net.cts.ConnectivityManagerTest#testKeepaliveWifiUnsupported",
+      "revId": "c0b7c4fa5a22267c5e8174935340e4a8f93872a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
