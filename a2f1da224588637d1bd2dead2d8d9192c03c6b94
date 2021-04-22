@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01cddc0a_df5a74df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Actually, I still don\u0027t know how to do it well.\nUpdate it tomorrow.",
+      "parentUuid": "aafadd29_9df8e848",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "a2f1da224588637d1bd2dead2d8d9192c03c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72a412bf_1573a796",
         "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-21T06:39:04Z",
       "side": 1,
       "message": "Does this build ? The caller doesn\u0027t declare or catch either of these.",
+      "range": {
+        "startLine": 1011,
+        "startChar": 16,
+        "endLine": 1011,
+        "endChar": 58
+      },
+      "revId": "a2f1da224588637d1bd2dead2d8d9192c03c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bab9917_fc3e3c61",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1011,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Yes, it doesn\u0027t work, remove it.",
+      "parentUuid": "72a412bf_1573a796",
       "range": {
         "startLine": 1011,
         "startChar": 16,

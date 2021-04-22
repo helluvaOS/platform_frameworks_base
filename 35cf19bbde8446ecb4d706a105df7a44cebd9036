@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ea744c_ce927709",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee851f7a_ab3cc30e",
+      "range": {
+        "startLine": 536,
+        "startChar": 45,
+        "endLine": 536,
+        "endChar": 49
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958e5fd5_d4c17000",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0569bdf0_29163908",
+      "range": {
+        "startLine": 536,
+        "startChar": 8,
+        "endLine": 536,
+        "endChar": 14
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb46e2b4_e9b09e8a",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-21T06:29:05Z",
       "side": 1,
       "message": "Please use a StringJoiner object.\n\nWhat you wrote will create a new StringBuilder at l.539 for every single run of the loop, and call toString() on it. It\u0027s very wasteful.\n\nAlso removing the last comma is not very legible. StringJoiner is here to help you.",
+      "range": {
+        "startLine": 537,
+        "startChar": 12,
+        "endLine": 537,
+        "endChar": 18
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f12c60_6e2f7573",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb46e2b4_e9b09e8a",
       "range": {
         "startLine": 537,
         "startChar": 12,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3eb3ed7_d8cf4554",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "848fa36a_db573224",
+      "range": {
+        "startLine": 539,
+        "startChar": 22,
+        "endLine": 539,
+        "endChar": 24
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12daf0f6_f59c2b71",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-04-21T06:29:05Z",
       "side": 1,
       "message": "Any reason you want to enclose in [] ? This is machine-readable and in an XML tag, I don\u0027t see the point of adding []",
+      "range": {
+        "startLine": 541,
+        "startChar": 56,
+        "endLine": 541,
+        "endChar": 59
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6031cf8_b730078e",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Yes, no, just delete it.",
+      "parentUuid": "12daf0f6_f59c2b71",
       "range": {
         "startLine": 541,
         "startChar": 56,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f787584a_032e2cf2",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f4d173_52443927",
+      "range": {
+        "startLine": 555,
+        "startChar": 41,
+        "endLine": 556,
+        "endChar": 40
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ccd01c_69cc2070",
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0bd8e7_ad263321",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ccd01c_69cc2070",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 558,
+        "endChar": 71
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d735decf_327e28df",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-04-21T06:29:05Z",
       "side": 1,
       "message": "Why this ? I think the node should always be there, even if there are no capabilities.\n\nLikewise below.",
+      "range": {
+        "startLine": 559,
+        "startChar": 16,
+        "endLine": 559,
+        "endChar": 59
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb81129_070078e8",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "My previous design idea:\nif there is the attribute, it means with capabilities in the file.\n\nYes, the node should always be there, we can remove it.\nIf have the attribute, it means w or w/o capabilities in the file.",
+      "parentUuid": "d735decf_327e28df",
       "range": {
         "startLine": 559,
         "startChar": 16,
@@ -231,6 +423,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba08dbca_eeab8858",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Got it, thanks.",
+      "parentUuid": "d98712eb_e6d43612",
+      "range": {
+        "startLine": 990,
+        "startChar": 21,
+        "endLine": 990,
+        "endChar": 27
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1824d3f_a9e6f739",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc294bb_566648f3",
+      "range": {
+        "startLine": 990,
+        "startChar": 8,
+        "endLine": 990,
+        "endChar": 14
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecac6e9d_73b88f2b",
@@ -244,6 +484,30 @@
       "writtenOn": "2021-04-21T06:29:05Z",
       "side": 1,
       "message": "Please get into the habit of making all your locals final. It\u0027s easier to understand and to review.",
+      "range": {
+        "startLine": 991,
+        "startChar": 12,
+        "endLine": 991,
+        "endChar": 15
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a7e56b_5ae872a0",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecac6e9d_73b88f2b",
       "range": {
         "startLine": 991,
         "startChar": 12,
@@ -277,6 +541,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5caa4d8_f1b91e4c",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7cd7e9c_096ca2e2",
+      "range": {
+        "startLine": 1005,
+        "startChar": 32,
+        "endLine": 1005,
+        "endChar": 38
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70e19c68_ff4c54c2",
@@ -290,6 +578,30 @@
       "writtenOn": "2021-04-21T06:29:05Z",
       "side": 1,
       "message": "Your own cover comment says you should only do this if the new tag is not found. Likewise below",
+      "range": {
+        "startLine": 1015,
+        "startChar": 0,
+        "endLine": 1016,
+        "endChar": 46
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8b3acd_402a376c",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e19c68_ff4c54c2",
       "range": {
         "startLine": 1015,
         "startChar": 0,
@@ -323,6 +635,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29cb99e_06524cbe",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1033,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "693d9c18_f78e959c",
+      "range": {
+        "startLine": 1026,
+        "startChar": 0,
+        "endLine": 1033,
+        "endChar": 13
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1d2c6f8_936fdb7c",
@@ -336,6 +672,30 @@
       "writtenOn": "2021-04-21T06:29:05Z",
       "side": 1,
       "message": "capability\n\nAlso let\u0027s make this a private final static int at the top of this fire.",
+      "range": {
+        "startLine": 1039,
+        "startChar": 26,
+        "endLine": 1039,
+        "endChar": 43
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54878742_dd3a0361",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1d2c6f8_936fdb7c",
       "range": {
         "startLine": 1039,
         "startChar": 26,
@@ -369,6 +729,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99708d3_f83f35d4",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9403405a_41cc43fa",
+      "range": {
+        "startLine": 1040,
+        "startChar": 38,
+        "endLine": 1040,
+        "endChar": 41
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c5a8dbe_613c03a5",
@@ -392,6 +776,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe423bf_4bb38155",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c5a8dbe_613c03a5",
+      "range": {
+        "startLine": 1056,
+        "startChar": 20,
+        "endLine": 1056,
+        "endChar": 32
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e946f389_a359e5f5",
@@ -405,6 +813,30 @@
       "writtenOn": "2021-04-21T06:29:05Z",
       "side": 1,
       "message": "available",
+      "range": {
+        "startLine": 1057,
+        "startChar": 64,
+        "endLine": 1057,
+        "endChar": 71
+      },
+      "revId": "35cf19bbde8446ecb4d706a105df7a44cebd9036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7989042c_542fe7d1",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1057,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-22T17:59:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e946f389_a359e5f5",
       "range": {
         "startLine": 1057,
         "startChar": 64,
