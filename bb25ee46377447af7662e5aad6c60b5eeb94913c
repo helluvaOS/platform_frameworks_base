@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dfe799_8fb5894f",
+        "filename": "packages/Connectivity/framework/src/android/net/apf/ApfCapabilities.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2021-04-23T09:55:16Z",
+      "side": 1,
+      "message": "If we move the resources to NetworkStack, could systemRes reference to NetworkStack res ? I think NetworkStack res is application res, no ?\n\nOne possible way I know to access application res probably looks like: Resource networkStackRes \u003d mContext.getPackageManager().getResourcesForApplication(\"com.google.android.networkstack\");",
+      "range": {
+        "startLine": 136,
+        "startChar": 36,
+        "endLine": 136,
+        "endChar": 57
+      },
+      "revId": "bb25ee46377447af7662e5aad6c60b5eeb94913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
