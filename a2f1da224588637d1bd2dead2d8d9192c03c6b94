@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6334a82a_9de34edc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-04-23T03:31:05Z",
+      "side": 1,
+      "message": "It looks like I have done it, but I am not sure if I missed something..\n\n1. Catch all exceptions(look like the NumberFormatException is enough. )\n            try {\n                buildConstraintsFromXml(jobBuilder, parser);\n            } catch (NumberFormatException e) {\n                Slog.d(TAG, \"Error reading constraints, skipping.\");\n                return null;\n            }   \n\n2.  ignore the requests if they can\u0027t be re-read from disk\nhttps://android-review.googlesource.com/c/platform/frameworks/base/+/1679762/4/apex/jobscheduler/service/java/com/android/server/job/JobStore.java#1021\n\n if ((netCapabilitiesIntArray !\u003d null) \u0026\u0026 (netTransportTypesIntArray !\u003d null))  \n  \u003d\u003emake sure we can read from disk, if fail, then ignore the requests",
+      "parentUuid": "01cddc0a_df5a74df",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "a2f1da224588637d1bd2dead2d8d9192c03c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72a412bf_1573a796",
         "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
         "patchSetId": 2
