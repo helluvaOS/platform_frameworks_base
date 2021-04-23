@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010191698",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1684656?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "030e5a69_0ee41102",
+        "filename": "tests/net/common/java/android/net/apf/ApfCapabilitiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-23T06:58:44Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 120,
+        "startChar": 35,
+        "endLine": 120,
+        "endChar": 44
+      },
+      "revId": "98285e71bd50f213ceb9db12a3fcd85e30a4aaa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010191698",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1684656?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3da5f22c_8747bdf5",
+        "filename": "tests/net/common/java/android/net/apf/ApfCapabilitiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-23T06:58:44Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 121,
+        "startChar": 49,
+        "endLine": 121,
+        "endChar": 58
+      },
+      "revId": "98285e71bd50f213ceb9db12a3fcd85e30a4aaa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010191698",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1684656?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1045fdb7_503c1e0d",
+        "filename": "tests/net/common/java/android/net/apf/ApfCapabilitiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-23T06:58:44Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 123,
+        "startChar": 55,
+        "endLine": 123,
+        "endChar": 64
+      },
+      "revId": "98285e71bd50f213ceb9db12a3fcd85e30a4aaa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010191698",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1684656?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ca50650f_3cdfe303",
+        "filename": "tests/net/common/java/android/net/apf/ApfCapabilitiesTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-23T06:58:44Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 129,
+        "startChar": 47,
+        "endLine": 129,
+        "endChar": 56
+      },
+      "revId": "98285e71bd50f213ceb9db12a3fcd85e30a4aaa1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
