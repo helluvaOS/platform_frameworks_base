@@ -69,6 +69,24 @@
       "parentUuid": "fea9ebbc_4b9442da",
       "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cb42b3_b4d11265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1862610
+      },
+      "writtenOn": "2021-04-26T07:34:55Z",
+      "side": 1,
+      "message": "\u003e Thanks, I think the caller is supposed to be holding the wm global lock whenever it modifies the pending animations -- can you verify which path isn\u0027t actually holding that lock?\n\nHi Winson\n\nIt approves that changing the ArrayList to SynchronizedList cannot solve the problem, the problem happens again...\n\n04-01 22:09:27.448  1000  1290  1515 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: android.display\n04-01 22:09:27.448  1000  1290  1515 E AndroidRuntime: java.lang.IndexOutOfBoundsException: Index: 1, Size: 1\n04-01 22:09:27.448  1000  1290  1515 E AndroidRuntime: \tat java.util.ArrayList.remove(ArrayList.java:503)\n04-01 22:09:27.448  1000  1290  1515 E AndroidRuntime: \tat java.util.Collections$SynchronizedList.remove(Collections.java:2477)\n04-01 22:09:27.448  1000  1290  1515 E AndroidRuntime: \tat com.android.server.wm.RemoteAnimationController.onAnimationFinished(RemoteAnimationController.java:258)\n\nIt\u0027s so strange...whatever the path is, SynchronizedList has alrady added lock when the mPendingAnimations doing removal, but the IndexOutOfBoundsException happens again. Do you have any idea?\n\nThank you",
+      "parentUuid": "571c1361_ad09c7d5",
+      "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
