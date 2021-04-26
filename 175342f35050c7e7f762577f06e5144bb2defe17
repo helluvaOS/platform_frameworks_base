@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8270530_53f0730b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1632843
+      },
+      "writtenOn": "2021-04-26T12:21:40Z",
+      "side": 1,
+      "message": "\u003e Will you also update this on google3?\n\nYea ill follow up on the google3 work",
+      "parentUuid": "928afe7c_67f8d71e",
+      "revId": "175342f35050c7e7f762577f06e5144bb2defe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf50e01e_853acd9b",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "316694ee_5ecf2e5a",
+        "filename": "core/res/res/xml/sms_short_codes.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1632843
+      },
+      "writtenOn": "2021-04-26T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf50e01e_853acd9b",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 6
+      },
+      "revId": "175342f35050c7e7f762577f06e5144bb2defe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e71155_b1c1302e",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-04-22T19:21:39Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 7
+      },
+      "revId": "175342f35050c7e7f762577f06e5144bb2defe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e77d233_793ca6e5",
+        "filename": "core/res/res/xml/sms_short_codes.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1632843
+      },
+      "writtenOn": "2021-04-26T12:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e71155_b1c1302e",
       "range": {
         "startLine": 229,
         "startChar": 4,
