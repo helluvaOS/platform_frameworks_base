@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7947bf87_f6f3c2fd",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "This comment has no value. It only reiterates the function name. Please either remove the comment or make it useful, for example by describing the result and/or giving an example.",
+      "range": {
+        "startLine": 536,
+        "startChar": 7,
+        "endLine": 536,
+        "endChar": 39
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9c0b3c_d55a164d",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "private static",
+      "range": {
+        "startLine": 537,
+        "startChar": 8,
+        "endLine": 537,
+        "endChar": 15
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b3cf67_fa735e56",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 538,
+        "startChar": 12,
+        "endLine": 538,
+        "endChar": 24
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e372f398_c9928718",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 539,
+        "startChar": 17,
+        "endLine": 539,
+        "endChar": 20
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c24ceb_5c26acbe",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "Likewise, this comment is not useful because it only restates the function name. Please expand on it, e.g.\n\n  // Converts a string containing a comma-separated list of decimal representations\n  // of ints into an array of int. If the string is not correctly formatted,\n  // or if any value doesn\u0027t fit into an int, NumberFormatException is thrown.",
+      "range": {
+        "startLine": 977,
+        "startChar": 8,
+        "endLine": 977,
+        "endChar": 39
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36f33a0_4ef195b1",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "private static",
+      "range": {
+        "startLine": 978,
+        "startChar": 8,
+        "endLine": 978,
+        "endChar": 15
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893ab982_f0194ae1",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "If str is empty (which will happen if there are no capabilities), this will return an array [ \"\" ], which will throw NumberFormatException and crash the system.\n\nIdeally you should write a unit test.",
+      "range": {
+        "startLine": 979,
+        "startChar": 12,
+        "endLine": 979,
+        "endChar": 42
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908b67ac_69b0e1d9",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "final\n\nPlease make all your locals final. It takes time for your reviewer to know if you mutate stuff.",
+      "range": {
+        "startLine": 979,
+        "startChar": 12,
+        "endLine": 979,
+        "endChar": 18
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d59523_af9afb12",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "final",
+      "range": {
+        "startLine": 980,
+        "startChar": 12,
+        "endLine": 980,
+        "endChar": 15
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704837cd_07f0095f",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "Remove and use TextUtils.isEmpty.\n\n(also, you should have made the function static, it should return a boolean instead of a Boolean, and it should have positive meaning)",
+      "range": {
+        "startLine": 987,
+        "startChar": 8,
+        "endLine": 989,
+        "endChar": 9
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddaec42e_39477064",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "L",
+      "range": {
+        "startLine": 1005,
+        "startChar": 42,
+        "endLine": 1005,
+        "endChar": 43
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e38c2f_0af0e87d",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "This comment is relevant to the old code but not to your new code",
+      "range": {
+        "startLine": 1025,
+        "startChar": 16,
+        "endLine": 1025,
+        "endChar": 65
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedc7820_6fdb0048",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "Instead of testing this I think stringToIntArray should just return an empty array when the string is empty.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 16,
+        "endLine": 1026,
+        "endChar": 61
+      },
+      "revId": "f55df57dda9179677429c49fd4c55646c7231646",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

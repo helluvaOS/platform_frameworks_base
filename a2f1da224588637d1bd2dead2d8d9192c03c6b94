@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "865de559_4d1167b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-04-26T11:35:54Z",
+      "side": 1,
+      "message": "You have no idea what the API may throw – it\u0027s in the module. So only NumberFormatException is not enough.",
+      "parentUuid": "6334a82a_9de34edc",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 58
+      },
+      "revId": "a2f1da224588637d1bd2dead2d8d9192c03c6b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72a412bf_1573a796",
         "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
         "patchSetId": 2
