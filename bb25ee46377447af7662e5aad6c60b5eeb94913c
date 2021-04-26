@@ -22,6 +22,30 @@
       },
       "revId": "bb25ee46377447af7662e5aad6c60b5eeb94913c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671ed016_b0e30d22",
+        "filename": "packages/Connectivity/framework/src/android/net/apf/ApfCapabilities.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-04-26T07:35:53Z",
+      "side": 1,
+      "message": "Good point, but I have some problems to implement this:\n - There\u0027s no Context available in this static method :/\n - The NetworkStack could also be com.android.networkstack or com.android.networkstack.inprocess, so some non-trivial code would be necessary to resolve the package name\n - This would probably add a requirement for QUERY_ALL_PACKAGES permission, which was previously not necessary for this method, so it breaks backwards compatibility\n\nI think this method should be @Deprecated or even @remove in T, so I\u0027m not sure it\u0027s worth implementing it with a different resource. At least as-is it\u0027s useful for the CTS test to verify that the framework resource was not changed even though it\u0027s not used by NetworkStack.",
+      "parentUuid": "c9dfe799_8fb5894f",
+      "range": {
+        "startLine": 136,
+        "startChar": 36,
+        "endLine": 136,
+        "endChar": 57
+      },
+      "revId": "bb25ee46377447af7662e5aad6c60b5eeb94913c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
