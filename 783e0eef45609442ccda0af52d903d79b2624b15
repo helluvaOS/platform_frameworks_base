@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2fb0fa_a0b7bb81",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5487,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-04-27T15:42:05Z",
+      "side": 1,
+      "message": "Given that this is only really needed for testing, I think it should probably require a more restrictive permission such as NETWORK_SETTINGS.",
+      "range": {
+        "startLine": 5487,
+        "startChar": 52,
+        "endLine": 5487,
+        "endChar": 72
+      },
+      "revId": "783e0eef45609442ccda0af52d903d79b2624b15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c1f07f_1d828f57",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5488,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-04-27T15:42:05Z",
+      "side": 1,
+      "message": "Looks like this will throw NPE in getSupportedKeepalivesForNetworkCapabilities if |network| isn\u0027t currently connected. That\u0027s not great, even for a test-only API like this. Might want to at least convert that into IllegalStateException, or make this return Integer and say that null means that the network was not connected, or...",
+      "range": {
+        "startLine": 5488,
+        "startChar": 11,
+        "endLine": 5488,
+        "endChar": 14
+      },
+      "revId": "783e0eef45609442ccda0af52d903d79b2624b15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
