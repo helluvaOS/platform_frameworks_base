@@ -98,4 +98,12 @@ platform_bootclasspath {
             dest: "hiddenapi-unsupported.csv",
         },
     ],
+
+    required: [
+        "platform-systemserverclasspath",
+    ],
+}
+
+systemserver_classpath_fragment {
+    name: "platform-systemserverclasspath",
 }
