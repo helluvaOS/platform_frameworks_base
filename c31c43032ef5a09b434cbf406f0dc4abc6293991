@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a275bc50_8063331f",
+        "filename": "packages/Connectivity/framework/src/android/net/TestNetworkManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-04-30T23:05:15Z",
+      "side": 1,
+      "message": "Having the LinkProperties object and isMetered is probably also useful here; we will need to use LP to set MTUs, and testing that meteredness is reflected from underlying networks could be helpful.\n\nAre there any other NetworkCapability bits that we need to test? I think ROAMING might be one",
+      "range": {
+        "startLine": 149,
+        "startChar": 34,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "c31c43032ef5a09b434cbf406f0dc4abc6293991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ec1f1d_fef243f4",
+        "filename": "services/core/java/com/android/server/TestNetworkService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-04-30T23:05:15Z",
+      "side": 1,
+      "message": "Oh, you do this here. Suggest doing the same for LP",
+      "range": {
+        "startLine": 485,
+        "startChar": 61,
+        "endLine": 485,
+        "endChar": 83
+      },
+      "revId": "c31c43032ef5a09b434cbf406f0dc4abc6293991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa24aabb_aae6991c",
+        "filename": "services/core/java/com/android/server/TestNetworkService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2021-04-30T23:05:15Z",
+      "side": 1,
+      "message": "Is this a bug in the underlying CL? suggest updating there.",
+      "range": {
+        "startLine": 494,
+        "startChar": 25,
+        "endLine": 494,
+        "endChar": 50
+      },
+      "revId": "c31c43032ef5a09b434cbf406f0dc4abc6293991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
