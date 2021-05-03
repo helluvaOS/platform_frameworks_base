@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1731af25_41147850",
+        "filename": "packages/Connectivity/framework/src/android/net/TestNetworkManager.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-05-03T23:50:52Z",
+      "side": 1,
+      "message": "add @param annotations for LinkProperties, isMetered, and isRoaming",
+      "range": {
+        "startLine": 144,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 81
+      },
+      "revId": "9c2321024a063928d886c86dd24276a746934c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

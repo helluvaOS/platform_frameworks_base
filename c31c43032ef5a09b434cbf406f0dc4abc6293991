@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed6b51f_f94594d4",
+        "filename": "packages/Connectivity/framework/src/android/net/TestNetworkManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-05-03T23:50:52Z",
+      "side": 1,
+      "message": "Added LinkProperties, isMetered, and isRoaming to this method",
+      "parentUuid": "a275bc50_8063331f",
+      "range": {
+        "startLine": 149,
+        "startChar": 34,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "c31c43032ef5a09b434cbf406f0dc4abc6293991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3ec1f1d_fef243f4",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15901e8_ca795b5a",
+        "filename": "services/core/java/com/android/server/TestNetworkService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-05-03T23:50:52Z",
+      "side": 1,
+      "message": "applied change in previous CL. done",
+      "parentUuid": "e3ec1f1d_fef243f4",
+      "range": {
+        "startLine": 485,
+        "startChar": 61,
+        "endLine": 485,
+        "endChar": 83
+      },
+      "revId": "c31c43032ef5a09b434cbf406f0dc4abc6293991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa24aabb_aae6991c",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-30T23:05:15Z",
       "side": 1,
       "message": "Is this a bug in the underlying CL? suggest updating there.",
+      "range": {
+        "startLine": 494,
+        "startChar": 25,
+        "endLine": 494,
+        "endChar": 50
+      },
+      "revId": "c31c43032ef5a09b434cbf406f0dc4abc6293991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0a8e56_0877aeb5",
+        "filename": "services/core/java/com/android/server/TestNetworkService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-05-03T23:50:52Z",
+      "side": 1,
+      "message": "meant to do it in previous CL. moved there.",
+      "parentUuid": "fa24aabb_aae6991c",
       "range": {
         "startLine": 494,
         "startChar": 25,
