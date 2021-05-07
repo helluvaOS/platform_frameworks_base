@@ -122,6 +122,24 @@
       "parentUuid": "521a7922_2a3bb693",
       "revId": "8e93d887c910115d1420f919a5688f703c8315a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9352dba6_76a4ec14",
+        "filename": "boot/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2021-05-07T16:42:03Z",
+      "side": 1,
+      "message": "I don\u0027t claim I understand it either.. but if I remove this line, it definitely doesn\u0027t get installed.\n\nNote http://cs/aosp-master/system/core/rootdir/Android.bp?l\u003d25 for platform-bootclasspath. Required chain is as follows platform-bootclasspath -\u003e init.rc -\u003e init_second_stage -\u003e init_system -\u003e http://cs/aosp-master/build/make/target/product/base_system.mk?l\u003d111. Which I assume later determines what\u0027s on /system partition.",
+      "parentUuid": "b0f59627_3f30e6f1",
+      "revId": "8e93d887c910115d1420f919a5688f703c8315a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
