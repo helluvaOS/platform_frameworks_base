@@ -104,6 +104,24 @@
       "parentUuid": "6bf27af2_80957e4d",
       "revId": "8e93d887c910115d1420f919a5688f703c8315a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f59627_3f30e6f1",
+        "filename": "boot/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2021-05-07T16:31:47Z",
+      "side": 1,
+      "message": "I don\u0027t know why anything is installed to be honest. I don\u0027t understand the installation process at all as it is mostly in make.",
+      "parentUuid": "521a7922_2a3bb693",
+      "revId": "8e93d887c910115d1420f919a5688f703c8315a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
