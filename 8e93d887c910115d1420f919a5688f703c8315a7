@@ -36,6 +36,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "117d89ab_ba889a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2021-05-07T16:08:16Z",
+      "side": 1,
+      "message": "Paul, PTAL, this cl is in the ",
+      "revId": "8e93d887c910115d1420f919a5688f703c8315a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bf27af2_80957e4d",
@@ -49,6 +66,24 @@
       "writtenOn": "2021-05-07T15:39:43Z",
       "side": 1,
       "message": "Why is this needed? Why would platform_systemserverclasspath not be installed anyway?",
+      "revId": "8e93d887c910115d1420f919a5688f703c8315a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521a7922_2a3bb693",
+        "filename": "boot/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2021-05-07T16:08:16Z",
+      "side": 1,
+      "message": "Why would it be installed? We require platform-bootclasspath to be installed as well http://cs/aosp-master/system/core/rootdir/Android.bp?l\u003d25",
+      "parentUuid": "6bf27af2_80957e4d",
       "revId": "8e93d887c910115d1420f919a5688f703c8315a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
