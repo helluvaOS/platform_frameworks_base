@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9a952f_ac542775",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5487,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-05-11T08:37:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2fb0fa_a0b7bb81",
+      "range": {
+        "startLine": 5487,
+        "startChar": 52,
+        "endLine": 5487,
+        "endChar": 72
+      },
+      "revId": "783e0eef45609442ccda0af52d903d79b2624b15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c1f07f_1d828f57",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-27T15:42:05Z",
       "side": 1,
       "message": "Looks like this will throw NPE in getSupportedKeepalivesForNetworkCapabilities if |network| isn\u0027t currently connected. That\u0027s not great, even for a test-only API like this. Might want to at least convert that into IllegalStateException, or make this return Integer and say that null means that the network was not connected, or...",
+      "range": {
+        "startLine": 5488,
+        "startChar": 11,
+        "endLine": 5488,
+        "endChar": 14
+      },
+      "revId": "783e0eef45609442ccda0af52d903d79b2624b15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfe8adb_15a54636",
+        "filename": "packages/Connectivity/framework/src/android/net/ConnectivityManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 5488,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-05-11T08:37:21Z",
+      "side": 1,
+      "message": "Done with IllegalStateException",
+      "parentUuid": "f4c1f07f_1d828f57",
       "range": {
         "startLine": 5488,
         "startChar": 11,
