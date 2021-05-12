@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f8413d_d7c3a56b",
+        "filename": "packages/Connectivity/framework/src/android/net/ITestNetworkManager.aidl",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-12T08:58:51Z",
+      "side": 1,
+      "message": "At this point should we just give up and pass a NetworkCapabilities object instead ? Maybe add a TODO here saying that if we need to add more stuff that are part of NC, then we should bite the bullet at some point.",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "e811f107759cc0654ef1896159ae380efd7ac795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e830546a_90925eff",
+        "filename": "packages/Connectivity/framework/src/android/net/TestNetworkManager.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-12T08:58:51Z",
+      "side": 1,
+      "message": "true /* isRoaming */\n\nAlso, should roaming be true by default ? ISTM false is what you\u0027d expect by default.",
+      "range": {
+        "startLine": 109,
+        "startChar": 63,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "e811f107759cc0654ef1896159ae380efd7ac795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
