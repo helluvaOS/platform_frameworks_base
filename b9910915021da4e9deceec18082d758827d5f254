@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "b9910915021da4e9deceec18082d758827d5f254",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06508b7_a129233f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1871105
+      },
+      "writtenOn": "2021-05-12T18:18:58Z",
+      "side": 1,
+      "message": "lsandrade@\n\nThanks for the quick review! 😊  I have no submit rights on AOSP, so please feel free to merge this if there is nothing outstanding.  Thanks again!",
+      "revId": "b9910915021da4e9deceec18082d758827d5f254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
