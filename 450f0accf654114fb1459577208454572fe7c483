@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f7f812_a02af1c6",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "To",
+      "range": {
+        "startLine": 396,
+        "startChar": 33,
+        "endLine": 396,
+        "endChar": 35
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9033035_d1fe10a1",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "It\u0027s not. You catch, you Slog.wtf, and you return.",
+      "range": {
+        "startLine": 408,
+        "startChar": 47,
+        "endLine": 408,
+        "endChar": 78
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a92af06_12852f13",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "To",
+      "range": {
+        "startLine": 411,
+        "startChar": 30,
+        "endLine": 411,
+        "endChar": 32
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88acafe4_0bc49fa0",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "Why return here ? Don\u0027t you want to read the following values ?",
+      "range": {
+        "startLine": 420,
+        "startChar": 16,
+        "endLine": 420,
+        "endChar": 30
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43edbbc7_1c545eb4",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "small f, for consistency",
+      "range": {
+        "startLine": 585,
+        "startChar": 41,
+        "endLine": 585,
+        "endChar": 42
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406af8ae_25b0a7ec",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "F\n\ncamel case for variable names",
+      "range": {
+        "startLine": 1026,
+        "startChar": 22,
+        "endLine": 1026,
+        "endChar": 23
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4287c09b_4eb3f6be",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "F\n\ncamel case",
+      "range": {
+        "startLine": 1031,
+        "startChar": 28,
+        "endLine": 1031,
+        "endChar": 29
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdb463a9_b0c2982b",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "f\n\nsmall f for consistency with the other strings",
+      "range": {
+        "startLine": 1032,
+        "startChar": 31,
+        "endLine": 1032,
+        "endChar": 32
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f8f999_3444cddf",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1061,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "C",
+      "range": {
+        "startLine": 1061,
+        "startChar": 32,
+        "endLine": 1061,
+        "endChar": 33
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c989cf56_c06370d4",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "Why test this, when it\u0027s explicitly okay to crash with NPE as explained in l.1062 ?",
+      "range": {
+        "startLine": 1070,
+        "startChar": 16,
+        "endLine": 1070,
+        "endChar": 59
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0caef0ae_868267ab",
+        "filename": "services/tests/servicestests/src/com/android/server/job/JobStoreTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "T",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 105,
+        "endChar": 27
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d21894_f2f6f30c",
+        "filename": "services/tests/servicestests/src/com/android/server/job/JobStoreTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "Can\u0027 you just use assertArrayEquals ?",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 9
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb0d04b_d322842d",
+        "filename": "services/tests/servicestests/src/com/android/server/job/JobStoreTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-13T12:11:26Z",
+      "side": 1,
+      "message": "Likewise just use assertEquals",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 18
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
