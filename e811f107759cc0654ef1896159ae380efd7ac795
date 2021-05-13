@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3f416e_834ff5b2",
+        "filename": "packages/Connectivity/framework/src/android/net/ITestNetworkManager.aidl",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-05-13T01:56:50Z",
+      "side": 1,
+      "message": "agreed - I had already filed b/187347565 to clean this up for T - my initial thoughts were a params or config class that could use a builder.\n\nAdded a todo for the bug.",
+      "parentUuid": "d4f8413d_d7c3a56b",
+      "range": {
+        "startLine": 35,
+        "startChar": 65,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "e811f107759cc0654ef1896159ae380efd7ac795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e830546a_90925eff",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-12T08:58:51Z",
       "side": 1,
       "message": "true /* isRoaming */\n\nAlso, should roaming be true by default ? ISTM false is what you\u0027d expect by default.",
+      "range": {
+        "startLine": 109,
+        "startChar": 63,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "e811f107759cc0654ef1896159ae380efd7ac795",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2928c8d1_0bf05556",
+        "filename": "packages/Connectivity/framework/src/android/net/TestNetworkManager.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-05-13T01:56:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e830546a_90925eff",
       "range": {
         "startLine": 109,
         "startChar": 63,
