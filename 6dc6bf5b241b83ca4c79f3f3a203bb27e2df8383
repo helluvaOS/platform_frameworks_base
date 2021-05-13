@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0950512_f8f986bf",
+        "filename": "telephony/java/android/telephony/data/ApnSetting.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1081638
+      },
+      "writtenOn": "2021-05-13T22:14:38Z",
+      "side": 1,
+      "message": "We should not allow empty APN name and empty APN entry name, which do not make sense.",
+      "range": {
+        "startLine": 2235,
+        "startChar": 0,
+        "endLine": 2235,
+        "endChar": 64
+      },
+      "revId": "6dc6bf5b241b83ca4c79f3f3a203bb27e2df8383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
