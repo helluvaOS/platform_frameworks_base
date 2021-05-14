@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0091ce55_fd1b83c3",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-14T03:21:35Z",
+      "side": 1,
+      "message": "Not done",
+      "parentUuid": "160c761e_74a72ebf",
+      "range": {
+        "startLine": 408,
+        "startChar": 47,
+        "endLine": 408,
+        "endChar": 78
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a92af06_12852f13",
         "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
         "patchSetId": 6
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Okay, I did the code change to let code to read the following values and also skip the Format Exception one.\nSo, following is the code did: \n\n        final String netCapabilitiesStrWithErrorInt1 \u003d \"1,3,a,7,9\";\n        final int[] netCapabilitiesIntArrayWithErrorInt1 \u003d { 1, 3, 7, 9 };       assertArrayEquals(JobStore.stringToIntArray(netCapabilitiesStrWithErrorInt1),\n                netCapabilitiesIntArrayWithErrorInt1);\n\n\n        final String netCapabilitiesStrWithErrorInt2 \u003d \"1,3,a,X,9\";\n        final int[] netCapabilitiesIntArrayWithErrorInt2 \u003d { 1, 3, 9 };        assertArrayEquals(JobStore.stringToIntArray(netCapabilitiesStrWithErrorInt2),\n                netCapabilitiesIntArrayWithErrorInt2);\n\n\nDo you think the idea is okay?",
       "parentUuid": "88acafe4_0bc49fa0",
+      "range": {
+        "startLine": 420,
+        "startChar": 16,
+        "endLine": 420,
+        "endChar": 30
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f75be2c_c56a7b05",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-14T03:21:35Z",
+      "side": 1,
+      "message": "Yeah I think that\u0027s okay, but I think the code is error-prone. But I also think you could just throw NumberFormatException like the comment says and have none of this.\n\nEither way, make sure that the comment matches what the code is doing.",
+      "parentUuid": "23e85a7a_29f0d42a",
       "range": {
         "startLine": 420,
         "startChar": 16,
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4287c09b_4eb3f6be",
+      "range": {
+        "startLine": 1031,
+        "startChar": 28,
+        "endLine": 1031,
+        "endChar": 29
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3cdba5b_bd990b16",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-05-14T03:21:35Z",
+      "side": 1,
+      "message": "Not done",
+      "parentUuid": "6916be67_87b17515",
       "range": {
         "startLine": 1031,
         "startChar": 28,
