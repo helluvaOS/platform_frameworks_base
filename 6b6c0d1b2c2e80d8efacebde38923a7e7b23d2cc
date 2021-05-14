@@ -16,6 +16,138 @@
       "message": "Happy with the implementation now. Over to owners.",
       "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe30a00_991ebe83",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-05-14T16:07:23Z",
+      "side": 1,
+      "message": "This can just be package private",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 10
+      },
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17be29d4_12cdcd89",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-05-14T16:07:23Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 10
+      },
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9818f873_dcda305b",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1014,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-05-14T16:07:23Z",
+      "side": 1,
+      "message": "nit: s/that/in order",
+      "range": {
+        "startLine": 1014,
+        "startChar": 24,
+        "endLine": 1014,
+        "endChar": 28
+      },
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac52539_d7cb9ef7",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-05-14T16:07:23Z",
+      "side": 1,
+      "message": "How about csv instead of array? When I read array, I keep thinking of an array (or its string representation, including the [ and ], but in reality, it\u0027s just csv",
+      "range": {
+        "startLine": 1027,
+        "startChar": 54,
+        "endLine": 1027,
+        "endChar": 59
+      },
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5abb38_5b64b54f",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-05-14T16:07:23Z",
+      "side": 1,
+      "message": "nit: remove blank line here since the two for loops are connected to net capability",
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1145ba4a_8224914e",
+        "filename": "services/tests/servicestests/src/com/android/server/job/JobStoreTest.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2021-05-14T16:07:23Z",
+      "side": 1,
+      "message": "nit: capitalize S",
+      "range": {
+        "startLine": 107,
+        "startChar": 20,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
