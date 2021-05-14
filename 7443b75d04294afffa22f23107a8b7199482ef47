@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bab24e_cf71e97d",
+        "filename": "services/tests/servicestests/src/com/android/server/job/JobStoreTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-05-14T06:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31729197_72709233",
+      "range": {
+        "startLine": 106,
+        "startChar": 39,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "7443b75d04294afffa22f23107a8b7199482ef47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e272730a_4f9db55d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-14T03:21:35Z",
       "side": 1,
       "message": "assertEquals is (expected, actual) and you\u0027re passing (actual, expected). This will change the error message to be easier to understand.\n\nThis applies to all calls in this method, and also to assertArrayEquals. Please make sure the expected value is first.",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 20
+      },
+      "revId": "7443b75d04294afffa22f23107a8b7199482ef47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff44481e_fe506311",
+        "filename": "services/tests/servicestests/src/com/android/server/job/JobStoreTest.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-05-14T06:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e272730a_4f9db55d",
       "range": {
         "startLine": 121,
         "startChar": 8,

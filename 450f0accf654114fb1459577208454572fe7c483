@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "954f9071_8552c933",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-05-14T06:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0091ce55_fd1b83c3",
+      "range": {
+        "startLine": 408,
+        "startChar": 47,
+        "endLine": 408,
+        "endChar": 78
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a92af06_12852f13",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Yeah I think that\u0027s okay, but I think the code is error-prone. But I also think you could just throw NumberFormatException like the comment says and have none of this.\n\nEither way, make sure that the comment matches what the code is doing.",
       "parentUuid": "23e85a7a_29f0d42a",
+      "range": {
+        "startLine": 420,
+        "startChar": 16,
+        "endLine": 420,
+        "endChar": 30
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193f5695_b001e973",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-05-14T06:31:19Z",
+      "side": 1,
+      "message": "Okay, finally I think I just throw NumberFormatException like the comment says and have none of this.",
+      "parentUuid": "0f75be2c_c56a7b05",
       "range": {
         "startLine": 420,
         "startChar": 16,
@@ -392,6 +440,30 @@
       "side": 1,
       "message": "Not done",
       "parentUuid": "6916be67_87b17515",
+      "range": {
+        "startLine": 1031,
+        "startChar": 28,
+        "endLine": 1031,
+        "endChar": 29
+      },
+      "revId": "450f0accf654114fb1459577208454572fe7c483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5058d792_6c00aa15",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-05-14T06:31:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3cdba5b_bd990b16",
       "range": {
         "startLine": 1031,
         "startChar": 28,
