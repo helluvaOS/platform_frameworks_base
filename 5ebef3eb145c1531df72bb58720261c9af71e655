@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e566f9c7_eb096176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-05-15T04:40:39Z",
+      "side": 1,
+      "message": "LGTM assuming Mark has no other concerns. AFAICS from this CL this method is not used and not implemented correctly in S; if so, can we @deprecate it in S?",
+      "revId": "5ebef3eb145c1531df72bb58720261c9af71e655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a215ca6_57e51988",
+        "filename": "packages/Connectivity/framework/src/android/net/apf/ApfCapabilities.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-05-15T04:40:39Z",
+      "side": 1,
+      "message": "Ditto, can we @deprecate this as well?",
+      "range": {
+        "startLine": 145,
+        "startChar": 11,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "5ebef3eb145c1531df72bb58720261c9af71e655",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
