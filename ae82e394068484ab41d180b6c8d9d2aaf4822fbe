@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cd40bb_bbcc1dd9",
+        "filename": "packages/Connectivity/framework/src/android/net/TestNetworkManager.java",
+        "patchSetId": 24
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1288034
+      },
+      "writtenOn": "2021-05-18T02:09:22Z",
+      "side": 1,
+      "message": "Just use com.android.net.module.util.CollectionUtils#convertToIntArray, it should already be visible from here",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 62
+      },
+      "revId": "ae82e394068484ab41d180b6c8d9d2aaf4822fbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
