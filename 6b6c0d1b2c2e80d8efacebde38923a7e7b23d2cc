@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "870e4e3f_d4ede6eb",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-05-20T17:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6c5543_35f1aab3",
+      "range": {
+        "startLine": 396,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 10
+      },
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17be29d4_12cdcd89",
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "74489c08_126b3e7d",
+      "range": {
+        "startLine": 411,
+        "startChar": 4,
+        "endLine": 411,
+        "endChar": 10
+      },
+      "revId": "6b6c0d1b2c2e80d8efacebde38923a7e7b23d2cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9171545_fe0d5344",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobStore.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-05-20T17:01:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20970b75_6bb6fb5a",
       "range": {
         "startLine": 411,
         "startChar": 4,
