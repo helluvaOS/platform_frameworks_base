@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc91abc_e1279625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-05-20T16:12:09Z",
+      "side": 1,
+      "message": "Similar comment to aosp/1671761 : does this need to be in TestNetworkService? I think it would be better to have the tests themselves register the appropriate NetworkAgents. It\u0027s easier to maintain, and the tests will be much more realistic because the test code will be using the exact same APIs as the production code (e.g., NetworkAgent).",
+      "revId": "877b555b7f67aca4aec885210360eed62b464881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
