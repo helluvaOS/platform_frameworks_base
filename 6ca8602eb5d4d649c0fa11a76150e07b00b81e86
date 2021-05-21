@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e525fc_370a42bb",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "Is this an assumption?",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5afd89a_8a7b9246",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "Instead of reconstructing the Map at every invocation of this method, can we store it in a constant instead?",
+      "range": {
+        "startLine": 766,
+        "startChar": 51,
+        "endLine": 766,
+        "endChar": 81
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067bdd44_9a9ef8fd",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "Instead of a for-loop, can we use a HashSet instead?",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 72
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd3b3273_550c0609",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "There\u0027s a different encoding (AudioFormat.ENCODING_PCM_8BIT, AudioFormat.ENCODING_PCM_16BIT, ENCODING_PCM_32BIT, ENCODING_PCM_[XXX]) per bit rates supported. So we know the supported bit rate and this assumption can be removed.",
+      "range": {
+        "startLine": 780,
+        "startChar": 27,
+        "endLine": 781,
+        "endChar": 33
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1061f76_db2f5116",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "There are multiple encodings connected to this codec: AudioFormat.ENCODING_PCM_8BIT, AudioFormat.ENCODING_PCM_16BIT, ENCODING_PCM_32BIT, ENCODING_PCM_[XXX]. Please add support for those as well.\n\nI think you will need to change the data structure.",
+      "range": {
+        "startLine": 817,
+        "startChar": 85,
+        "endLine": 818,
+        "endChar": 87
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d32496f_f2bedad9",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "Please check if there are other codecs that map to multiple AudioFormats.",
+      "range": {
+        "startLine": 819,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 92
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d936a0db_21de5ad7",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "If we add these codecs to the map this way and if deviceInfo.getEncodings() reports AudioFormat.ENCODING_INVALID, they will be be included in the SAD. I don\u0027t think that\u0027s right.\n\nI suggest removing them from the map and instead mentioning that they are not supported.",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 87
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eae100d_5df34e56",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "Is this an assumption? If so, please state so in the comment.",
+      "range": {
+        "startLine": 859,
+        "startChar": 12,
+        "endLine": 859,
+        "endChar": 59
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0753b0_8944a6d3",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "Is this an assumption? If so, please state so in the comment.",
+      "range": {
+        "startLine": 876,
+        "startChar": 54,
+        "endLine": 877,
+        "endChar": 13
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d44d307_9b680e2d",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-21T15:04:58Z",
+      "side": 1,
+      "message": "Just going through all elements and looking for the maximum would be more efficient: Order(n) instead of Order(n*logn) for sorting.",
+      "range": {
+        "startLine": 898,
+        "startChar": 0,
+        "endLine": 899,
+        "endChar": 98
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
