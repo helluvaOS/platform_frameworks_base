@@ -22,6 +22,30 @@
       },
       "revId": "882059d4bab29fd010a3c1752697f60fcb96d310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1e1ac2_b6a9e4ca",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-05-24T22:21:55Z",
+      "side": 1,
+      "message": "That\u0027s a bit awkward, ActiveDataSubId was introduced in API 30. Before that, the implementation is consistent with javadoc (applied to DefaultDataSubId):\n\nhttp://androidxref.com/9.0.0_r3/xref/frameworks/base/telephony/java/android/telephony/TelephonyManager.java#2074 \n\nBut since we have ActiveDataSubId now and the javadoc should keep consistent with the behavior, from now on (it will only be shown in javadoc S+).\n\nDoes this make sense?",
+      "parentUuid": "135429b6_07497954",
+      "range": {
+        "startLine": 2935,
+        "startChar": 63,
+        "endLine": 2935,
+        "endChar": 90
+      },
+      "revId": "882059d4bab29fd010a3c1752697f60fcb96d310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
