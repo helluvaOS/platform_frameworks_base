@@ -608,6 +608,11 @@ public class ArtManagerService extends android.content.pm.dex.IArtManager.Stub {
     private static final int TRON_COMPILATION_REASON_BOOT_AFTER_OTA = 20;
     private static final int TRON_COMPILATION_REASON_POST_BOOT = 21;
     private static final int TRON_COMPILATION_REASON_CMDLINE = 22;
+    // In practice, this should never be logged because we don't actively used it.
+    // This reason is used to switch the compilation filter of a .dm install when
+    // there's no profile for better telemetry - but it uses the same underlying
+    // code as regular reasons which are statically checked to have a TRON value.
+    private static final int TRON_COMPILATION_REASON_DM_NO_PROFILE = 23;
 
     // The annotation to add as a suffix to the compilation reason when dexopt was
     // performed with dex metadata.
@@ -652,6 +657,7 @@ public class ArtManagerService extends android.content.pm.dex.IArtManager.Stub {
                 return TRON_COMPILATION_REASON_INSTALL_BULK_DOWNGRADED_WITH_DM;
             case "install-bulk-secondary-downgraded" + DEXOPT_REASON_WITH_DEX_METADATA_ANNOTATION :
                 return TRON_COMPILATION_REASON_INSTALL_BULK_SECONDARY_DOWNGRADED_WITH_DM;
+            case "dm-no-profile" : return TRON_COMPILATION_REASON_DM_NO_PROFILE;
             default: return TRON_COMPILATION_REASON_UNKNOWN;
         }
     }

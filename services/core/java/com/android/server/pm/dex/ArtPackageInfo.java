@@ -22,6 +22,12 @@ import java.util.List;
  * Holds package information relevant to ART use cases.
  */
 public class ArtPackageInfo {
+
+    public static final int ART_INFO_SAFE_MODE = 1 << 0;
+    public static final int ART_INFO_DEBUGGABLE = 1 << 1;
+    public static final int ART_INFO_USE_EMBEDDED_DEX = 1 << 2;
+    public static final int ART_INFO_PRIVILEGED = 1 << 3;
+
     private final String mPackageName;
     private final List<String> mInstructionSets;
     private final List<String> mCodePaths;
@@ -29,15 +35,28 @@ public class ArtPackageInfo {
     // logic is too complicated to do it in a single re-factoring.
     private final String mOatDir;
 
+    private final int mFlags;
+
     public ArtPackageInfo(
             String packageName,
             List<String> instructionSets,
             List<String> codePaths,
-            String oatDir) {
+            String oatDir,
+            int flags) {
+        int validityMask =
+                ART_INFO_SAFE_MODE
+                | ART_INFO_DEBUGGABLE
+                | ART_INFO_USE_EMBEDDED_DEX
+                | ART_INFO_PRIVILEGED;
+        if ((flags & (~validityMask)) != 0) {
+            throw new IllegalArgumentException("Invalid flags : " + Integer.toHexString(flags));
+        }
+
         mPackageName = packageName;
         mInstructionSets = instructionSets;
         mCodePaths = codePaths;
         mOatDir = oatDir;
+        mFlags = flags;
     }
 
     public String getPackageName() {
@@ -54,5 +73,25 @@ public class ArtPackageInfo {
 
     public String getOatDir() {
         return mOatDir;
+    }
+
+    /** Corresponds to AndroidPackage#isDebuggable. */
+    public boolean isDebuggable() {
+        return (mFlags & ART_INFO_DEBUGGABLE) != 0;
+    }
+
+    /** Corresponds to AndroidPackage#isVmSafeMode. */
+    public boolean isVmSafeMode() {
+        return (mFlags & ART_INFO_SAFE_MODE) != 0;
+    }
+
+    /** Corresponds to AndroidPackage#isUseEmbeddedDex. */
+    public boolean useEmbeddedDex() {
+        return (mFlags & ART_INFO_USE_EMBEDDED_DEX) != 0;
+    }
+
+    /** Corresponds to AndroidPackage#isPrivileged. */
+    public boolean isPrivileged() {
+        return (mFlags & ART_INFO_PRIVILEGED) != 0;
     }
 }

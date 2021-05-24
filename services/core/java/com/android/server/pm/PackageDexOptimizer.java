@@ -63,8 +63,10 @@ import com.android.internal.annotations.GuardedBy;
 import com.android.internal.util.IndentingPrintWriter;
 import com.android.server.pm.Installer.InstallerException;
 import com.android.server.pm.dex.ArtManagerService;
+import com.android.server.pm.dex.ArtPackageInfo;
 import com.android.server.pm.dex.ArtStatsLogUtils;
 import com.android.server.pm.dex.ArtStatsLogUtils.ArtStatsLogger;
+import com.android.server.pm.dex.ArtUtils;
 import com.android.server.pm.dex.DexManager;
 import com.android.server.pm.dex.DexoptOptions;
 import com.android.server.pm.dex.DexoptUtils;
@@ -246,8 +248,8 @@ public class PackageDexOptimizer {
 
             final boolean isUsedByOtherApps = options.isDexoptAsSharedLibrary()
                     || packageUseInfo.isUsedByOtherApps(path);
-            final String compilerFilter = getRealCompilerFilter(pkg,
-                options.getCompilerFilter(), isUsedByOtherApps);
+            final String compilerFilter = getRealCompilerFilter(pkg, pkgSetting,
+                    options, isUsedByOtherApps, dexMetadataPath);
             final boolean profileUpdated = options.isCheckForProfileUpdates() &&
                 isProfileUpdated(pkg, sharedGid, profileName, compilerFilter);
 
@@ -473,8 +475,8 @@ public class PackageDexOptimizer {
             return DEX_OPT_SKIPPED;
         }
 
-        String compilerFilter = getRealCompilerFilter(info, options.getCompilerFilter(),
-                dexUseInfo.isUsedByOtherApps());
+        String compilerFilter = getRealCompilerFilter(info, options,
+                dexUseInfo.isUsedByOtherApps(), /*dexMetadataPath*/ null);
         // Get the dexopt flags after getRealCompilerFilter to make sure we get the correct flags.
         // Secondary dex files are currently not compiled at boot.
         int dexoptFlags = getDexFlags(info, compilerFilter, options) | DEXOPT_SECONDARY_DEX;
@@ -600,12 +602,12 @@ public class PackageDexOptimizer {
      * The target filter will be updated if the package code is used by other apps
      * or if it has the safe mode flag set.
      */
-    private String getRealCompilerFilter(ApplicationInfo info, String targetCompilerFilter,
-            boolean isUsedByOtherApps) {
+    private String getRealCompilerFilter(ArtPackageInfo info, DexoptOptions options,
+            boolean isUsedByOtherApps, String dexMetadataPath) {
         // When an app or priv app is configured to run out of box, only verify it.
-        if (info.isEmbeddedDexUsed()
-                || (info.isPrivilegedApp()
-                && DexManager.isPackageSelectedToRunOob(info.packageName))) {
+        if (info.useEmbeddedDex()
+                || (info.isPrivileged()
+                && DexManager.isPackageSelectedToRunOob(info.getPackageName()))) {
             return "verify";
         }
 
@@ -619,20 +621,33 @@ public class PackageDexOptimizer {
         // PackageDexOptimizer#canOptimizePackage or PackageManagerService#getOptimizablePackages
         // but that would have the downside of possibly producing a big odex files which would
         // be ignored anyway.
-        boolean vmSafeModeOrDebuggable = ((info.flags & ApplicationInfo.FLAG_VM_SAFE_MODE) != 0)
-                || ((info.flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
+        boolean vmSafeModeOrDebuggable = info.isVmSafeMode() || info.isDebuggable();
 
         if (vmSafeModeOrDebuggable) {
-            return getSafeModeCompilerFilter(targetCompilerFilter);
+            return getSafeModeCompilerFilter(options.getCompilerFilter());
         }
 
-        if (isProfileGuidedCompilerFilter(targetCompilerFilter) && isUsedByOtherApps) {
+        boolean isProfileGuided = isProfileGuidedCompilerFilter(options.getCompilerFilter());
+        if (isProfileGuided && isUsedByOtherApps) {
             // If the dex files is used by other apps, apply the shared filter.
             return PackageManagerServiceCompilerMapping.getCompilerFilterForReason(
                     PackageManagerService.REASON_SHARED);
         }
 
-        return targetCompilerFilter;
+        try {
+            if (isProfileGuided
+                    && options.isDexoptInstallWithDexMetadata()
+                    && (dexMetadataPath == null
+                            || !DexMetadataHelper.containsProfile(dexMetadataPath))) {
+                return PackageManagerServiceCompilerMapping.getCompilerFilterForReason(
+                        PackageManagerService.REASON_DM_MISSING_PROFILE);
+            }
+        } catch (IOException e) {
+            Slog.e(TAG, "Could not process dex metadata file for filter calculation: "
+                    + dexMetadataPath, e);
+        }
+
+        return options.getCompilerFilter();
     }
 
     /**
@@ -640,38 +655,23 @@ public class PackageDexOptimizer {
      * The target filter will be updated if the package code is used by other apps
      * or if it has the safe mode flag set.
      */
-    private String getRealCompilerFilter(AndroidPackage pkg, String targetCompilerFilter,
-            boolean isUsedByOtherApps) {
-        // When an app or priv app is configured to run out of box, only verify it.
-        if (pkg.isUseEmbeddedDex()
-                || (pkg.isPrivileged()
-                    && DexManager.isPackageSelectedToRunOob(pkg.getPackageName()))) {
-            return "verify";
-        }
+    private String getRealCompilerFilter(ApplicationInfo info, DexoptOptions options,
+            boolean isUsedByOtherApps, String dexMetadataPath) {
+        return getRealCompilerFilter(ArtUtils.createArtPackageInfo(info),
+                options, isUsedByOtherApps, dexMetadataPath);
+    }
 
-        // We force vmSafeMode on debuggable apps as well:
-        //  - the runtime ignores their compiled code
-        //  - they generally have lots of methods that could make the compiler used run
-        //    out of memory (b/130828957)
-        // Note that forcing the compiler filter here applies to all compilations (even if they
-        // are done via adb shell commands). That's ok because right now the runtime will ignore
-        // the compiled code anyway. The alternative would have been to update either
-        // PackageDexOptimizer#canOptimizePackage or PackageManagerService#getOptimizablePackages
-        // but that would have the downside of possibly producing a big odex files which would
-        // be ignored anyway.
-        boolean vmSafeModeOrDebuggable = pkg.isVmSafeMode() || pkg.isDebuggable();
-
-        if (vmSafeModeOrDebuggable) {
-            return getSafeModeCompilerFilter(targetCompilerFilter);
-        }
-
-        if (isProfileGuidedCompilerFilter(targetCompilerFilter) && isUsedByOtherApps) {
-            // If the dex files is used by other apps, apply the shared filter.
-            return PackageManagerServiceCompilerMapping.getCompilerFilterForReason(
-                    PackageManagerService.REASON_SHARED);
-        }
-
-        return targetCompilerFilter;
+    /**
+     * TODO: Why there are 2 methods doing exactly the same thing? Fix it!
+     *
+     * Returns the compiler filter that should be used to optimize the package code.
+     * The target filter will be updated if the package code is used by other apps
+     * or if it has the safe mode flag set.
+     */
+    private String getRealCompilerFilter(AndroidPackage pkg, PackageSetting pkgSetting,
+            DexoptOptions options, boolean isUsedByOtherApps, String dexMetadataPath) {
+        return getRealCompilerFilter(ArtUtils.createArtPackageInfo(pkg, pkgSetting),
+                options, isUsedByOtherApps, dexMetadataPath);
     }
 
     private boolean isAppImageEnabled() {

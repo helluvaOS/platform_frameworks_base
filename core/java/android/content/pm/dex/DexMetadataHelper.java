@@ -57,6 +57,9 @@ public class DexMetadataHelper {
 
     private static final String DEX_METADATA_FILE_EXTENSION = ".dm";
 
+    /** The name of the profile entry in the dex metadata file. */
+    private static final String DEX_METADATA_PROFILE_ENTRY = "primary.prof";
+
     private DexMetadataHelper() {}
 
     /** Return true if the given file is a dex metadata file. */
@@ -302,4 +305,21 @@ public class DexMetadataHelper {
         }
     }
 
+    /**
+     * Returns true iff the given dex metadata path contains a profile entry.
+     */
+    public static boolean containsProfile(String dexMetadataPath) throws IOException {
+        StrictJarFile dmFile = null;
+        try {
+            dmFile = new StrictJarFile(dexMetadataPath, false, false);
+            return dmFile.findEntry(DEX_METADATA_PROFILE_ENTRY) != null;
+        } finally {
+            if (dmFile != null) {
+                try {
+                    dmFile.close();
+                } catch (IOException ignored) {
+                }
+            }
+        }
+    }
 }

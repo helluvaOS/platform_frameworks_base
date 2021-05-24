@@ -41,6 +41,7 @@ public class PackageManagerServiceCompilerMapping {
         "ab-ota",
         "inactive",
         "cmdline",
+        "dm-no-profile",
         // "shared" must be the last entry
         "shared"
     };
