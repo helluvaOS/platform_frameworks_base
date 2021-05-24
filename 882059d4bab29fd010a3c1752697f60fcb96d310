@@ -46,6 +46,30 @@
       },
       "revId": "882059d4bab29fd010a3c1752697f60fcb96d310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a4decd7_5a444fad",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-05-24T22:33:46Z",
+      "side": 1,
+      "message": "Probably worth documenting that this changed with the introduction of the Active data sub ID. Just curious, is the behavior tied to the caller\u0027s targetSdk?",
+      "parentUuid": "bb1e1ac2_b6a9e4ca",
+      "range": {
+        "startLine": 2935,
+        "startChar": 63,
+        "endLine": 2935,
+        "endChar": 90
+      },
+      "revId": "882059d4bab29fd010a3c1752697f60fcb96d310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
