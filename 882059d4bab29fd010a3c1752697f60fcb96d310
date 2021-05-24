@@ -70,6 +70,30 @@
       },
       "revId": "882059d4bab29fd010a3c1752697f60fcb96d310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086ab320_a5c637eb",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-05-24T23:22:50Z",
+      "side": 1,
+      "message": "Add note to warn the change.\n\nThe original CL that change behavior is aosp/984651.\n\nI did not see the behavior is tired to caller\u0027s targetSdk since this is a direct behavior change in TelephonyManager interface.\n\nIn other word, app running in e.g Android S will get the latest behavior (applied to Active data sub) even its targetSdkVersion is e.g. Q.",
+      "parentUuid": "4a4decd7_5a444fad",
+      "range": {
+        "startLine": 2935,
+        "startChar": 63,
+        "endLine": 2935,
+        "endChar": 90
+      },
+      "revId": "882059d4bab29fd010a3c1752697f60fcb96d310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
