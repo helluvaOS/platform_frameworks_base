@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135429b6_07497954",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2935,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2021-05-24T22:00:17Z",
+      "side": 1,
+      "message": "Is this true for all SDKs that have the concept of ActiveDataSubId?",
+      "range": {
+        "startLine": 2935,
+        "startChar": 63,
+        "endLine": 2935,
+        "endChar": 90
+      },
+      "revId": "882059d4bab29fd010a3c1752697f60fcb96d310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
