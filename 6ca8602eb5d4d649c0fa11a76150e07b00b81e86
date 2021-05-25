@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7a39165_c51964db",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "Yes, since there are only 3 bits reserved in the first byte of SAD for maximum number of channels.\n\n\nPlease refer to table 34 of https://ia903002.us.archive.org/1/items/CEA-861-D/CEA-861-D.pdf",
+      "parentUuid": "16e525fc_370a42bb",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5afd89a_8a7b9246",
         "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-21T15:04:58Z",
       "side": 1,
       "message": "Instead of reconstructing the Map at every invocation of this method, can we store it in a constant instead?",
+      "range": {
+        "startLine": 766,
+        "startChar": 51,
+        "endLine": 766,
+        "endChar": 81
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425427e2_d46c0b7a",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5afd89a_8a7b9246",
       "range": {
         "startLine": 766,
         "startChar": 51,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef246317_69b2ab27",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "Now audioCodecsMap.get(audioFormatCode) is an ArrayList and HashSet may not be the best approach.",
+      "parentUuid": "067bdd44_9a9ef8fd",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 72
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd3b3273_550c0609",
         "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
         "patchSetId": 6
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-21T15:04:58Z",
       "side": 1,
       "message": "There\u0027s a different encoding (AudioFormat.ENCODING_PCM_8BIT, AudioFormat.ENCODING_PCM_16BIT, ENCODING_PCM_32BIT, ENCODING_PCM_[XXX]) per bit rates supported. So we know the supported bit rate and this assumption can be removed.",
+      "range": {
+        "startLine": 780,
+        "startChar": 27,
+        "endLine": 781,
+        "endChar": 33
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106d906d_a42ca513",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "Nathalie, since there are only three bits(one for each 16 bit, 20 bit and 24 bit) are reserved in the third byte of LPCM SAD. We are not sure which bit should be set for the audio formats ENCODING_PCM_32BIT, ENCODING_PCM_8BIT and ENCODING_PCM_FLOAT.\n\nPlease refer to table 34 of https://ia903002.us.archive.org/1/items/CEA-861-D/CEA-861-D.pdf",
+      "parentUuid": "dd3b3273_550c0609",
       "range": {
         "startLine": 780,
         "startChar": 27,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3db5abe_b0ae8548",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 818,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1061f76_db2f5116",
+      "range": {
+        "startLine": 817,
+        "startChar": 85,
+        "endLine": 818,
+        "endChar": 87
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d32496f_f2bedad9",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-05-21T15:04:58Z",
       "side": 1,
       "message": "Please check if there are other codecs that map to multiple AudioFormats.",
+      "range": {
+        "startLine": 819,
+        "startChar": 0,
+        "endLine": 827,
+        "endChar": 92
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1910602f_e64618d7",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d32496f_f2bedad9",
       "range": {
         "startLine": 819,
         "startChar": 0,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc4c56dd_6ec8fb14",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "We have created a tracking bug with the assumptions made in this CL. And this mapping is also one of the assumption in that. Since we have changed now to return null for these four codecs, the mapping will not lead to any wrong result.",
+      "parentUuid": "d936a0db_21de5ad7",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 87
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7eae100d_5df34e56",
         "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
         "patchSetId": 6
@@ -175,6 +343,30 @@
       "writtenOn": "2021-05-21T15:04:58Z",
       "side": 1,
       "message": "Is this an assumption? If so, please state so in the comment.",
+      "range": {
+        "startLine": 859,
+        "startChar": 12,
+        "endLine": 859,
+        "endChar": 59
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1fc6d94_f2d7e78b",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "No, this is not an assumption. It is stated in the java doc of deviceInfo.getSampleRates().",
+      "parentUuid": "7eae100d_5df34e56",
       "range": {
         "startLine": 859,
         "startChar": 12,
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9f92df3_3e28ccdb",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "No, this is not an assumption. It is stated in the java doc of deviceInfo.getChannelCounts().",
+      "parentUuid": "ef0753b0_8944a6d3",
+      "range": {
+        "startLine": 876,
+        "startChar": 54,
+        "endLine": 877,
+        "endChar": 13
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d44d307_9b680e2d",
         "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
         "patchSetId": 6
@@ -221,6 +437,30 @@
       "writtenOn": "2021-05-21T15:04:58Z",
       "side": 1,
       "message": "Just going through all elements and looking for the maximum would be more efficient: Order(n) instead of Order(n*logn) for sorting.",
+      "range": {
+        "startLine": 898,
+        "startChar": 0,
+        "endLine": 899,
+        "endChar": 98
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ee68f8_631480fc",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-25T15:01:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d44d307_9b680e2d",
       "range": {
         "startLine": 898,
         "startChar": 0,
