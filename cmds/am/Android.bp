@@ -21,7 +21,10 @@ license {
 cc_library_host_static {
     name: "libinstrumentation",
     srcs: ["**/*.proto"],
-    cflags: ["-Wall", "-Werror"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
     proto: {
         type: "full",
         export_proto_headers: true,
@@ -39,4 +42,11 @@ java_binary {
         plugin: "javastream",
     },
     static_libs: ["libprotobuf-java-lite"],
+}
+
+filegroup {
+    name: "instrumentation_data_proto",
+    srcs: [
+        "proto/instrumentation_data.proto",
+    ],
 }
