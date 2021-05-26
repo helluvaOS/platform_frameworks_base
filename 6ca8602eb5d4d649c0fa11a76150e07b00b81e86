@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7862b18_1e93a8f2",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "Thanks for clarifying.",
+      "parentUuid": "f7a39165_c51964db",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5afd89a_8a7b9246",
@@ -142,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ffc8f7_e62f686f",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef246317_69b2ab27",
+      "range": {
+        "startLine": 769,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 72
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd3b3273_550c0609",
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "Nathalie, since there are only three bits(one for each 16 bit, 20 bit and 24 bit) are reserved in the third byte of LPCM SAD. We are not sure which bit should be set for the audio formats ENCODING_PCM_32BIT, ENCODING_PCM_8BIT and ENCODING_PCM_FLOAT.\n\nPlease refer to table 34 of https://ia903002.us.archive.org/1/items/CEA-861-D/CEA-861-D.pdf",
       "parentUuid": "dd3b3273_550c0609",
+      "range": {
+        "startLine": 780,
+        "startChar": 27,
+        "endLine": 781,
+        "endChar": 33
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6f6340_f1579050",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "For ENCODING_PCM_32BIT, ENCODING_PCM_8BIT and ENCODING_PCM_FLOAT, we can use 000, since there is no bit reserved for these rates. Please state this assumption in a comment.",
+      "parentUuid": "106d906d_a42ca513",
       "range": {
         "startLine": 780,
         "startChar": 27,
@@ -332,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cba21cb6_c3077124",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "I agree that it won\u0027t lead to wrong results as it is now. But still, is there any reason to keep these 4 codecs in the map?\n\nHaving AudioFormat.ENCODING_INVALID relate to 4 valid audioCodecs seems dangerous and does not add useful information to the map.",
+      "parentUuid": "dc4c56dd_6ec8fb14",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 87
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7eae100d_5df34e56",
         "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
         "patchSetId": 6
@@ -367,6 +463,30 @@
       "side": 1,
       "message": "No, this is not an assumption. It is stated in the java doc of deviceInfo.getSampleRates().",
       "parentUuid": "7eae100d_5df34e56",
+      "range": {
+        "startLine": 859,
+        "startChar": 12,
+        "endLine": 859,
+        "endChar": 59
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd91d0c1_80261f14",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a1fc6d94_f2d7e78b",
       "range": {
         "startLine": 859,
         "startChar": 12,
@@ -414,6 +534,30 @@
       "side": 1,
       "message": "No, this is not an assumption. It is stated in the java doc of deviceInfo.getChannelCounts().",
       "parentUuid": "ef0753b0_8944a6d3",
+      "range": {
+        "startLine": 876,
+        "startChar": 54,
+        "endLine": 877,
+        "endChar": 13
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a174b6_11f34277",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9f92df3_3e28ccdb",
       "range": {
         "startLine": 876,
         "startChar": 54,

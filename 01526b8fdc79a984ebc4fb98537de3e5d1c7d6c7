@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72a26c9b_f0513bec",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "Naming can be confusing here, with 2 sets of constants that map closely and practically talk about the same thing. I propose to name\n- everything that is annotated @AudioCodec, [xxx]AudioCodec. F.e. rename \u0027audioFormatCode\u0027 to \u0027audioCodec\u0027.\n- everything that is annotated @AudioFormat, [xxx]AudioFormat. F.e. rename \u0027supportedCodecs\u0027 to \u0027supportedAudioFormats\u0027",
+      "range": {
+        "startLine": 766,
+        "startChar": 40,
+        "endLine": 766,
+        "endChar": 71
+      },
+      "revId": "01526b8fdc79a984ebc4fb98537de3e5d1c7d6c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe86dbf_f09645db",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2021-05-26T16:40:31Z",
+      "side": 1,
+      "message": "We can do this outside of the for-loop.",
+      "range": {
+        "startLine": 773,
+        "startChar": 16,
+        "endLine": 773,
+        "endChar": 53
+      },
+      "revId": "01526b8fdc79a984ebc4fb98537de3e5d1c7d6c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
