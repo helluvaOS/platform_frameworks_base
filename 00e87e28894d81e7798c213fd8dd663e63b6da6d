@@ -34,6 +34,24 @@
       "parentUuid": "43665a4d_235ad62e",
       "revId": "00e87e28894d81e7798c213fd8dd663e63b6da6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fbe7f5_94d87add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358301
+      },
+      "writtenOn": "2021-05-27T22:15:22Z",
+      "side": 1,
+      "message": "Turns out you are right! Thanks for the catch. I\u0027ll revert this CL.",
+      "parentUuid": "22beb63d_8181391d",
+      "revId": "00e87e28894d81e7798c213fd8dd663e63b6da6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
