@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1ce5e7_1f974296",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-27T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a26c9b_f0513bec",
+      "range": {
+        "startLine": 766,
+        "startChar": 40,
+        "endLine": 766,
+        "endChar": 71
+      },
+      "revId": "01526b8fdc79a984ebc4fb98537de3e5d1c7d6c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fe86dbf_f09645db",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-26T16:40:31Z",
       "side": 1,
       "message": "We can do this outside of the for-loop.",
+      "range": {
+        "startLine": 773,
+        "startChar": 16,
+        "endLine": 773,
+        "endChar": 53
+      },
+      "revId": "01526b8fdc79a984ebc4fb98537de3e5d1c7d6c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c9a709_3f9792f2",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-27T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe86dbf_f09645db",
       "range": {
         "startLine": 773,
         "startChar": 16,

@@ -263,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40842f9e_c8367fdb",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-27T17:40:05Z",
+      "side": 1,
+      "message": "Nathalie, ENCODING_PCM_FLOAT format can support 24 bit rate as stated in the java doc. Please find the link below.\n\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/media/java/android/media/AudioDeviceInfo.java;l\u003d463",
+      "parentUuid": "1b6f6340_f1579050",
+      "range": {
+        "startLine": 780,
+        "startChar": 27,
+        "endLine": 781,
+        "endChar": 33
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1061f76_db2f5116",
         "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
         "patchSetId": 6
@@ -416,6 +440,30 @@
       "side": 1,
       "message": "I agree that it won\u0027t lead to wrong results as it is now. But still, is there any reason to keep these 4 codecs in the map?\n\nHaving AudioFormat.ENCODING_INVALID relate to 4 valid audioCodecs seems dangerous and does not add useful information to the map.",
       "parentUuid": "dc4c56dd_6ec8fb14",
+      "range": {
+        "startLine": 828,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 87
+      },
+      "revId": "6ca8602eb5d4d649c0fa11a76150e07b00b81e86",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f534c00_52247480",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1625184
+      },
+      "writtenOn": "2021-05-27T17:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba21cb6_c3077124",
       "range": {
         "startLine": 828,
         "startChar": 0,
