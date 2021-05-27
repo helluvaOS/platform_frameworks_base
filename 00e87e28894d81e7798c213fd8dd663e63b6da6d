@@ -16,6 +16,24 @@
       "message": "Hi Julien and Colin, this change exposes the platform instrumentation proto as a filegroup so we can build directly against it in TradeFed. Please see the bug for more context.\n\nColin, if you are not the right owner to review please let me know, and I can try to find someone else.\n\nThanks!",
       "revId": "00e87e28894d81e7798c213fd8dd663e63b6da6d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22beb63d_8181391d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121894
+      },
+      "writtenOn": "2021-05-27T22:01:29Z",
+      "side": 1,
+      "message": "i thought we already have those proto in Tradefed via ddmlib ?\n\n(Althought indirect dep is not great, we should make sure they don\u0027t conflict)",
+      "parentUuid": "43665a4d_235ad62e",
+      "revId": "00e87e28894d81e7798c213fd8dd663e63b6da6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
