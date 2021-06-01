@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb791b2f_39e866da",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-01T08:36:28Z",
+      "side": 1,
+      "message": "Since this method doesn\u0027t actually stop the daemon, would suggest renaming to scheduleStopDaemonIfNotUsed.",
+      "range": {
+        "startLine": 250,
+        "startChar": 25,
+        "endLine": 250,
+        "endChar": 44
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84ce433_0984f578",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-01T08:36:28Z",
+      "side": 1,
+      "message": "I\u0027ve never seen a call to removeMessages in the processMessage function of a StateMachine before. Generally I\u0027d expect to see it in the enter or exit functions, or when processing/cancelling a message of the same type.\n\nWhat is the intent of this code? Is it to ensure that if a client requests an operation, then any cleanup messages are removed? But is it correct to do it for every message type?\n\nAFAICS the invariant here is: \"if there is more than one request, the daemon should be running; if there are no requests, then the daemon should either be stopped, or there should be a DAEMON_CLEANUP message in the queue\".\n\nIf so, then could this code be put at the end of storeRequestMap(), if the size of the map went from 0 to 1? Something like:\n\n    if (mIdToClientInfoMap.put(globalId, clientInfo) \u003d\u003d null\n            \u0026\u0026 mIdToClientInfoMap.size() \u003d\u003d 1)) {\n        removeMessages(NsdManager.DAEMON_CLEANUP);\n    }\n\nor even just \n\n    if (mIdToClientInfoMap.size() \u003e 0) {\n        removeMessages(NsdManager.DAEMON_CLEANUP);\n    }",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 58
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16d3195_6ae0f1d3",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-01T08:36:28Z",
+      "side": 1,
+      "message": "It\u0027s a bit strange that maybeStop is public (and intended to be called from the outside) but maybeStart is private (and inteded to be called automatically by this class), and the delayed cleanup is also external.\n\nIs there a simple way to make this symmetrical? One way might be to make the maybeStart method public and call it from discoverServices, registerService, etc, and move the stopDaemonIfNotUsed to unregisterService, etc.\n\nOr you could even require callers to call it explicitly. That would make the refcounting easy to read:\n\n                    case NsdManager.REGISTER_SERVICE:\n                        // ... check for errors...\n                        maybeStartDaemon();\n                        id \u003d getUniqueId();\n                        if (registerService(id, (NsdServiceInfo) msg.obj)) {\n                            // ... success. call storeRequestMap, etc.\n                        } else {\n                            unregisterService(id);\n                            stopDaemonIfNotUsed();\n                            replyToMessage(msg, NsdManager.REGISTER_SERVICE_FAILED,\n                                    NsdManager.FAILURE_INTERNAL_ERROR);\n                        }\n                        break;\n\nbecause each message would have a start, and immediately a stop on failure. Starting would be very explicit and easy to see.",
+      "range": {
+        "startLine": 726,
+        "startChar": 8,
+        "endLine": 726,
+        "endChar": 33
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

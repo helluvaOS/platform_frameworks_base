@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a8b6dd_c1b17870",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-01T08:36:28Z",
+      "side": 0,
+      "message": "[Note to self: no longer necessary because now the daemon is only started if there are requests, and clients cannot create any requests in DisabledState because all messages are ignored.]",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 17
+      },
+      "revId": "efc3806b1cf298a12882de72cb2e0f27d0a788aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
