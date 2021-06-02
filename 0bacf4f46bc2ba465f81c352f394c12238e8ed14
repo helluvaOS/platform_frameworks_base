@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fc72e1_d383271b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-06-02T01:36:36Z",
+      "side": 1,
+      "message": "Robert, \nI saw your comments in b/144803512. I am actually online to support this javadoc only patch.\nI saw there is very minor risk to integrate before Telephony ZBB (June 4). But I have no problem if you still want to punt it.\nThanks!",
+      "revId": "0bacf4f46bc2ba465f81c352f394c12238e8ed14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
