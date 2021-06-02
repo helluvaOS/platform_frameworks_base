@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000011369440",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1722680?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5b385a4a_08a6a688",
+        "filename": "services/core/java/com/android/server/BluetoothManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-06-02T05:58:15Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 605,
+        "startChar": 0,
+        "endLine": 605,
+        "endChar": 103
+      },
+      "revId": "b78dfc0c7d98bc12712046b94d7831fffccd19c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
