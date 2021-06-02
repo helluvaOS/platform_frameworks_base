@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2e68eb_cd0d8a0f",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-02T06:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb791b2f_39e866da",
+      "range": {
+        "startLine": 250,
+        "startChar": 25,
+        "endLine": 250,
+        "endChar": 44
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a84ce433_0984f578",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b13d8bb5_1c561fa4",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-02T06:32:41Z",
+      "side": 1,
+      "message": "\u003e But is it correct to do it for every message type? \n\nAsyncChannel.CMD_CHANNEL_DISCONNECTED, we don\u0027t care.\nAsyncChannel.CMD_CHANNEL_HALF_CONNECTED, this msg means there comes a new client.\nWe shouldn\u0027t remove the message every time we got a new client.\n\nHence, probably only correct for NsdManager events.\n\nWhy is it correct for NsdManager events?\nAssuming that we call scheduleStopDaemonIfNotUsed () properly for all the NsdManager events, removing DAEMON_CLEANUP from queue would be fine because we will add DAEMON_CLEANUP back if needed after processing the events.",
+      "parentUuid": "a84ce433_0984f578",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 58
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f16d3195_6ae0f1d3",
         "filename": "services/core/java/com/android/server/NsdService.java",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2021-06-01T08:36:28Z",
       "side": 1,
       "message": "It\u0027s a bit strange that maybeStop is public (and intended to be called from the outside) but maybeStart is private (and inteded to be called automatically by this class), and the delayed cleanup is also external.\n\nIs there a simple way to make this symmetrical? One way might be to make the maybeStart method public and call it from discoverServices, registerService, etc, and move the stopDaemonIfNotUsed to unregisterService, etc.\n\nOr you could even require callers to call it explicitly. That would make the refcounting easy to read:\n\n                    case NsdManager.REGISTER_SERVICE:\n                        // ... check for errors...\n                        maybeStartDaemon();\n                        id \u003d getUniqueId();\n                        if (registerService(id, (NsdServiceInfo) msg.obj)) {\n                            // ... success. call storeRequestMap, etc.\n                        } else {\n                            unregisterService(id);\n                            stopDaemonIfNotUsed();\n                            replyToMessage(msg, NsdManager.REGISTER_SERVICE_FAILED,\n                                    NsdManager.FAILURE_INTERNAL_ERROR);\n                        }\n                        break;\n\nbecause each message would have a start, and immediately a stop on failure. Starting would be very explicit and easy to see.",
+      "range": {
+        "startLine": 726,
+        "startChar": 8,
+        "endLine": 726,
+        "endChar": 33
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fcd578_eb938b78",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-02T06:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f16d3195_6ae0f1d3",
       "range": {
         "startLine": 726,
         "startChar": 8,
