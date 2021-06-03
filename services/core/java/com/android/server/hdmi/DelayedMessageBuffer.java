@@ -17,6 +17,7 @@
 package com.android.server.hdmi;
 
 import android.hardware.hdmi.HdmiDeviceInfo;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 
@@ -53,6 +54,9 @@ final class DelayedMessageBuffer {
                 break;
             case Constants.MESSAGE_INITIATE_ARC:
             case Constants.MESSAGE_SET_SYSTEM_AUDIO_MODE:
+                mBuffer.add(message);
+                break;
+            case Constants.MESSAGE_REPORT_AUDIO_STATUS:
                 mBuffer.add(message);
                 break;
             default:

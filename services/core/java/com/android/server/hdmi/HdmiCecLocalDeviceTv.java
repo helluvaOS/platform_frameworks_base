@@ -687,9 +687,15 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
             return false;
         }
 
-        boolean mute = HdmiUtils.isAudioStatusMute(message);
-        int volume = HdmiUtils.getAudioStatusVolume(message);
-        setAudioStatus(mute, volume);
+        if (!isArcEstablished()) {
+            // Arc is not established,
+            // buffer the <Report Audio Status> to avoid setting the volume to speaker
+            mDelayedMessageBuffer.add(message);
+        } else {
+            boolean mute = HdmiUtils.isAudioStatusMute(message);
+            int volume = HdmiUtils.getAudioStatusVolume(message);
+            setAudioStatus(mute, volume);
+        }
         return true;
     }
 
@@ -909,6 +915,10 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
         notifyArcStatusToAudioService(enabled);
         // 3. Update arc status;
         mArcEstablished = enabled;
+        if (isArcEstablished()) {
+            // Arc connected, process the <Report Audio Status> to set volume
+            processAllDelayedMessages();
+        }
         return oldStatus;
     }
 
@@ -1960,6 +1970,12 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
     void processDelayedActiveSource(int address) {
         assertRunOnServiceThread();
         mDelayedMessageBuffer.processActiveSource(address);
+    }
+
+    @ServiceThreadOnly
+    void addDelayedMessages(HdmiCecMessage message) {
+        assertRunOnServiceThread();
+        mDelayedMessageBuffer.add(message);
     }
 
     @Override

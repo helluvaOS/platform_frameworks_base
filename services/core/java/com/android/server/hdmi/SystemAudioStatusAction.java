@@ -92,7 +92,13 @@ final class SystemAudioStatusAction extends HdmiCecFeatureAction {
         byte[] params = cmd.getParams();
         boolean mute = HdmiUtils.isAudioStatusMute(cmd);
         int volume = HdmiUtils.getAudioStatusVolume(cmd);
-        tv().setAudioStatus(mute, volume);
+        if (tv().isArcEstablished()) {
+            tv().setAudioStatus(mute, volume);
+        } else {
+            // Arc is not established,
+            // buffer the <Report Audio Status> to avoid setting the volume to speaker
+            tv().addDelayedMessages(cmd);
+        }
 
         if (!(tv().isSystemAudioActivated() ^ mute)) {
             // Toggle AVR's mute status to match with the system audio status.
