@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a38c2dd_2de63cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "LGTM assuming comments adressed.",
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb955f59_9ae12fb7",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "After your CL, whether the daemon is running or not does not depend on the number of clients, it depends on the number of requests. So I would suggest: delete this code, and instead put a scheduleStopDaemonIfNotUsed at the end of expungeAllRequests.\n\nThis code is correct, because if you have 0 clients, you also have 0 requests, but I still think it\u0027s better to think in terms of number of requests and not number of clients. Ideally, we\u0027d remove all the checks on mClients.size() from this code, and that would be one less thing to worry about when changing the code in the future.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca834b5_4710538c",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "isAnyRequestActive()",
+      "range": {
+        "startLine": 224,
+        "startChar": 20,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a453a4_b6e6bb8b",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "I think this code is incorrect if the following happens:\n\n1. Service is enabled.\n2. Some clients connect and file requests. When the first request is filed, the daemon is started.\n3. Service is disabled. The daemon is stopped, but there are still pending requests.\n4. If the service is started again, the daemon is stopped, but there are still pending requests.\n\nI don\u0027t think we can fix this now. Even if we made EnabledState#enter re-start the daemon iff there are pending requests, the daemon wouldn\u0027t know about the requests anyway. Maybe add a comment like:\n\n    // TODO: it is incorrect to stop the daemon without expunging all requests\n    // and sending error callbacks to clients.",
+      "range": {
+        "startLine": 225,
+        "startChar": 28,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b0b2fb_dda298dd",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "If you take the suggestion above, replace with isAnyRequestActive().",
+      "range": {
+        "startLine": 251,
+        "startChar": 20,
+        "endLine": 251,
+        "endChar": 50
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4945f8_a4fd3c81",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "Do you actually need to make this private? The unit test uses a mock of this class, and mock methods never do anything by default. Even if you were to make this a spy instead of a mock, you could still do something like:\n\n    doReturn(false).when(mDaemon).execute(any(Object[].class));",
+      "range": {
+        "startLine": 709,
+        "startChar": 8,
+        "endLine": 709,
+        "endChar": 15
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6261a18_6c6944f4",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "Starts the daemon if it is not already started.",
+      "range": {
+        "startLine": 723,
+        "startChar": 11,
+        "endLine": 723,
+        "endChar": 40
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c829fcf3_312cdf5b",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "Suggest shortening to maybeStart(), so code looks like \"mDaemon.maybeStart()\".",
+      "range": {
+        "startLine": 725,
+        "startChar": 20,
+        "endLine": 725,
+        "endChar": 36
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8879fd10_5709e23f",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "Stops the daemon if it is started.",
+      "range": {
+        "startLine": 734,
+        "startChar": 11,
+        "endLine": 734,
+        "endChar": 40
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd794902_86df2920",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "Suggest shortening to maybeStop.",
+      "range": {
+        "startLine": 736,
+        "startChar": 20,
+        "endLine": 736,
+        "endChar": 35
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409a4dfc_d611a63f",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-04T08:08:43Z",
+      "side": 1,
+      "message": "Executes the specified",
+      "range": {
+        "startLine": 745,
+        "startChar": 11,
+        "endLine": 745,
+        "endChar": 25
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
