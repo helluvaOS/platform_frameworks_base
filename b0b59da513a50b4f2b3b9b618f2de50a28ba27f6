@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83983a49_bedd7e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T11:06:55Z",
+      "side": 1,
+      "message": "If you try the suggestions I made in my earlier comments but they don\u0027t work, or they make the code ugly/complicated/..., then LGTM to merge this patchset as is.",
+      "revId": "b0b59da513a50b4f2b3b9b618f2de50a28ba27f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
