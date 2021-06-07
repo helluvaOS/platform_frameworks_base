@@ -217,6 +217,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ee9d65a_aa47ac8d",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T11:19:57Z",
+      "side": 1,
+      "message": "fixed it as discussed.",
+      "parentUuid": "1139cfa4_4d3d494f",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 58
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f16d3195_6ae0f1d3",
         "filename": "services/core/java/com/android/server/NsdService.java",
         "patchSetId": 1
