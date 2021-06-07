@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab8f936_24ffb51e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "LGTM. Feel free to address the comments in a follow-up.",
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af24e24_078237c0",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "Do you know what happens when the daemon is stopped and restarted? Does it send announcements on the network or otherwise take action? If so, we might want to increase this number, so that if an app calls NsdManager only occationally, we don\u0027t start the daemon every time but instead keep it running. Something like 10 seconds, or 30, or a minute...\n\nNot for this CL.",
+      "range": {
+        "startLine": 64,
+        "startChar": 49,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b81c73_0bb506b0",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "Does this need to be package-private? Can it be private?",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7674aa8_f76d30b0",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "Is this actually necessary, I wonder? Can this method be called when a stop has already been scheduled? If not, maybe we can remove it.",
+      "range": {
+        "startLine": 104,
+        "startChar": 16,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee5a71b_96510ba4",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "Can this be private?",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e8c9ed_6034c35a",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "I guess this should probably stop the daemon even if there are pending requests. Maybe you could do something like:\n\n        private void scheduleStop() {\n            sendMessageDelayed(NsdManager.DAEMON_CLEANUP, mCleanupDelayMs);\n        }\n\n        void maybeScheduleStop() {\n            if (!isAnyRequestActive()) {\n                cancelStop();\n                scheduleStop();\n            }\n        }\n\nand use scheduleStop here instead of maybeScheduleStop.\n\nThough I don\u0027t think this particularly needs to be in this CL since I don\u0027t think anything in the OS actually calls NsdManager#setEnabled.",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 21
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857a67b9_660da456",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "I think this code can be deleted because of the default clause at line 394.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 1
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc18ea90_ae1c406f",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "Might want to put this next to the caller (maybeScheduleStop).",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 5
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a764775_d689f85d",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T13:40:17Z",
+      "side": 1,
+      "message": "Nit: since this is only called by the NsdStateMachine itself, it could be placed in the caller (around line 171). I think that would avoid the need to make maybeScheduleStop package-private.",
+      "range": {
+        "startLine": 910,
+        "startChar": 12,
+        "endLine": 910,
+        "endChar": 49
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
