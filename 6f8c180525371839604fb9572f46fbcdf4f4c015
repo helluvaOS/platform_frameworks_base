@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06987c5c_af0cdd26",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce177790_364b5294",
+      "range": {
+        "startLine": 250,
+        "startChar": 25,
+        "endLine": 250,
+        "endChar": 44
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a84ce433_0984f578",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Sure, but if someone later adds another message to this method, they might forget about the DAEMON_CLEANUP method.\n\nDid you consider putting it in storeRequestMap as suggested above? That seems better. It would be symmetrical with scheduleStopDaemonIfNotUsed call in removeRequestMap. For extra clarity, you could have a method called cancelScheduledStop.\n\nIf you want to keep it this way, then maybe update the comment:\n\n                // All the messages below are NsdManager events. Always remove any\n                // pending DAEMON_CLEANUP before processing them, becase it will\n                // always be added back if needed.",
       "parentUuid": "b13d8bb5_1c561fa4",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 58
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede266d6_e3cbc99b",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "If we put it into storeRequestMap(), we might have multiple DAEMON_CLEANUP events in the queue at the same time and not reflect the last active time\n\nFor instance, \n1. We have a DAEMON_CLEANUP(1s remaining) in the queue.\n2. Here comes a DISCOVER_SERVICES but discoverServices() failed. Then we would call maybeScheduleStop() to add another delayed DAEMON_CLEANUP event into queue.\n\nThoughts?",
+      "parentUuid": "b23e7b32_8574ac40",
       "range": {
         "startLine": 258,
         "startChar": 16,

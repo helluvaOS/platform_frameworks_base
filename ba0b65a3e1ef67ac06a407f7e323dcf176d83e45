@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4398299b_936ecc48",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb955f59_9ae12fb7",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 25
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bca834b5_4710538c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-04T08:08:43Z",
       "side": 1,
       "message": "isAnyRequestActive()",
+      "range": {
+        "startLine": 224,
+        "startChar": 20,
+        "endLine": 224,
+        "endChar": 39
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8575020_fa837f9b",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca834b5_4710538c",
       "range": {
         "startLine": 224,
         "startChar": 20,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cff45e_1addce6f",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "It\u0027s documented in l.274, \"TODO: cleanup clients\", but also add the comments you suggested.",
+      "parentUuid": "49a453a4_b6e6bb8b",
+      "range": {
+        "startLine": 225,
+        "startChar": 28,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36b0b2fb_dda298dd",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-04T08:08:43Z",
       "side": 1,
       "message": "If you take the suggestion above, replace with isAnyRequestActive().",
+      "range": {
+        "startLine": 251,
+        "startChar": 20,
+        "endLine": 251,
+        "endChar": 50
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9431790d_1a0ef1e6",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36b0b2fb_dda298dd",
       "range": {
         "startLine": 251,
         "startChar": 20,
@@ -156,6 +252,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f72181_44e10b02",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6261a18_6c6944f4",
+      "range": {
+        "startLine": 723,
+        "startChar": 11,
+        "endLine": 723,
+        "endChar": 40
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c829fcf3_312cdf5b",
@@ -169,6 +289,30 @@
       "writtenOn": "2021-06-04T08:08:43Z",
       "side": 1,
       "message": "Suggest shortening to maybeStart(), so code looks like \"mDaemon.maybeStart()\".",
+      "range": {
+        "startLine": 725,
+        "startChar": 20,
+        "endLine": 725,
+        "endChar": 36
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beecee31_d24c5358",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c829fcf3_312cdf5b",
       "range": {
         "startLine": 725,
         "startChar": 20,
@@ -202,6 +346,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d7d2a4_90861091",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8879fd10_5709e23f",
+      "range": {
+        "startLine": 734,
+        "startChar": 11,
+        "endLine": 734,
+        "endChar": 40
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd794902_86df2920",
@@ -225,6 +393,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "876e83e8_33ddbe61",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd794902_86df2920",
+      "range": {
+        "startLine": 736,
+        "startChar": 20,
+        "endLine": 736,
+        "endChar": 35
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "409a4dfc_d611a63f",
@@ -238,6 +430,30 @@
       "writtenOn": "2021-06-04T08:08:43Z",
       "side": 1,
       "message": "Executes the specified",
+      "range": {
+        "startLine": 745,
+        "startChar": 11,
+        "endLine": 745,
+        "endChar": 25
+      },
+      "revId": "ba0b65a3e1ef67ac06a407f7e323dcf176d83e45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ad84fb_ae2f6ed4",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-07T07:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "409a4dfc_d611a63f",
       "range": {
         "startLine": 745,
         "startChar": 11,
