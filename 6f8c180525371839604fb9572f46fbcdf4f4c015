@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1139cfa4_4d3d494f",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2021-06-07T09:42:13Z",
+      "side": 1,
+      "message": "I was thinking that we\u0027d do something like the following:\n\n- Whenever a request is added to the request map by storeRequestMap, call removeMessages(DAEMON_CLEANUP).\n- Whenever a request is removed from the request map by removeRequestMap, call maybeScheduleStop().\n- After calling expungeAllRequests(), call maybeScheduleStop().\n\nThe problem is that we need to create the daemon before calling storeRequestMap, and if we create the daemon and our attempt to do something with it fails (e.g., discoverServices fails), then we do still need to schedule cleanup even though storeRequestMap is never called.\n\nWe could try to get around this by calling removeMessages when starting the daemon (rationale: if we just started it, presumably there was a reason...). That way, we\u0027d only have maybeScheduleStop in failure cases.\n\nOr, maybe better... what about this?\n\n- When the daemon is started, call maybeScheduleStop.\n- When a request is added to the request map by storeRequestMap, call removeMessages(DAEMON_CLEANUP).\n- Whenever a request is removed from the request map by removeRequestMap, call maybeScheduleStop().\n- After calling expungeAllRequests(), call maybeScheduleStop().\n- Remove all the other maybeScheduleStop.",
+      "parentUuid": "ede266d6_e3cbc99b",
+      "range": {
+        "startLine": 258,
+        "startChar": 16,
+        "endLine": 258,
+        "endChar": 58
+      },
+      "revId": "6f8c180525371839604fb9572f46fbcdf4f4c015",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f16d3195_6ae0f1d3",
         "filename": "services/core/java/com/android/server/NsdService.java",
         "patchSetId": 1
