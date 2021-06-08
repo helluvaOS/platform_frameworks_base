@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3247534_7961f2b1",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "\u003e Does it send announcements on the network or otherwise take action?\nYeah, device wouldl send multicast relevant packets. (IGMP/ICMP to change the multicast status.)",
+      "parentUuid": "3af24e24_078237c0",
+      "range": {
+        "startLine": 64,
+        "startChar": 49,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7b81c73_0bb506b0",
         "filename": "services/core/java/com/android/server/NsdService.java",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-07T13:40:17Z",
       "side": 1,
       "message": "Does this need to be package-private? Can it be private?",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed996d6_593b013c",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7b81c73_0bb506b0",
       "range": {
         "startLine": 97,
         "startChar": 8,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04d8865c_f903c718",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "Currently, we may schedule a cleanup event every time a client is disconnected.\n\nTo remove it here, we need to only schedule cleanup event if mClients.size() \u003d\u003d 0.",
+      "parentUuid": "e7674aa8_f76d30b0",
+      "range": {
+        "startLine": 104,
+        "startChar": 16,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ee5a71b_96510ba4",
         "filename": "services/core/java/com/android/server/NsdService.java",
         "patchSetId": 6
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-07T13:40:17Z",
       "side": 1,
       "message": "Can this be private?",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 23
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a922bd31_2082c824",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee5a71b_96510ba4",
       "range": {
         "startLine": 109,
         "startChar": 13,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5e36f1_b76c71dc",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e8c9ed_6034c35a",
+      "range": {
+        "startLine": 238,
+        "startChar": 16,
+        "endLine": 238,
+        "endChar": 21
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857a67b9_660da456",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-06-07T13:40:17Z",
       "side": 1,
       "message": "I think this code can be deleted because of the default clause at line 394.",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 1
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d8d88e9_8bfca3db",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "857a67b9_660da456",
       "range": {
         "startLine": 269,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c2b967_f1b20311",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc18ea90_ae1c406f",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 5
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a764775_d689f85d",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-06-07T13:40:17Z",
       "side": 1,
       "message": "Nit: since this is only called by the NsdStateMachine itself, it could be placed in the caller (around line 171). I think that would avoid the need to make maybeScheduleStop package-private.",
+      "range": {
+        "startLine": 910,
+        "startChar": 12,
+        "endLine": 910,
+        "endChar": 49
+      },
+      "revId": "b99f17a95139136e245478affebb1c691be22367",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3493c07e_9b0d40e4",
+        "filename": "services/core/java/com/android/server/NsdService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1337176
+      },
+      "writtenOn": "2021-06-08T02:14:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a764775_d689f85d",
       "range": {
         "startLine": 910,
         "startChar": 12,
