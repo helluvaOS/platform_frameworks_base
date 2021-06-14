@@ -22,6 +22,30 @@
       },
       "revId": "cc8959bc5e117d6c460339bc4262481a224a4deb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3e055d_d21d9561",
+        "filename": "core/java/android/app/LoadedApk.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1022077
+      },
+      "writtenOn": "2021-06-14T14:32:05Z",
+      "side": 1,
+      "message": "It shouldn\u0027t matter a lot, but you\u0027re right that it\u0027s best to keep consistency. System server reporter is registered somewhere: https://cs.android.com/android/platform/superproject/+/master:frameworks/base/services/java/com/android/server/SystemServer.java;l\u003d949",
+      "parentUuid": "7f2fbc81_fbccf5bc",
+      "range": {
+        "startLine": 949,
+        "startChar": 36,
+        "endLine": 949,
+        "endChar": 62
+      },
+      "revId": "cc8959bc5e117d6c460339bc4262481a224a4deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
