@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2fbc81_fbccf5bc",
+        "filename": "core/java/android/app/LoadedApk.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1038443
+      },
+      "writtenOn": "2021-06-14T09:17:42Z",
+      "side": 1,
+      "message": "Why do you not need this check line 898?",
+      "range": {
+        "startLine": 949,
+        "startChar": 36,
+        "endLine": 949,
+        "endChar": 62
+      },
+      "revId": "cc8959bc5e117d6c460339bc4262481a224a4deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
