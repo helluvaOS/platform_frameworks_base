@@ -22,6 +22,30 @@
       },
       "revId": "65a9536320aa2bf4a55430144a02658e4885b7f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb80b198_3ba2db20",
+        "filename": "core/java/android/os/BatteryStatsManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1880948
+      },
+      "writtenOn": "2021-06-28T20:53:10Z",
+      "side": 1,
+      "message": "Yes, you\u0027re absolutely right, I\u0027ve updated it in BatteryStatsService too, but in BatteryStatsServiceImpl it would instead break consistency as for every stat, the \"reset\" is in first (noteResetAudioLocked, noteResetVideoLocked). I\u0027m updating the CL thanks !",
+      "parentUuid": "f7309895_04ba65e0",
+      "range": {
+        "startLine": 473,
+        "startChar": 16,
+        "endLine": 473,
+        "endChar": 34
+      },
+      "revId": "65a9536320aa2bf4a55430144a02658e4885b7f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
