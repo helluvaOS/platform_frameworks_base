@@ -46,6 +46,30 @@
       },
       "revId": "65a9536320aa2bf4a55430144a02658e4885b7f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3330568_a6eb0343",
+        "filename": "core/java/android/os/BatteryStatsManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1880948
+      },
+      "writtenOn": "2021-06-28T20:53:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb80b198_3ba2db20",
+      "range": {
+        "startLine": 473,
+        "startChar": 16,
+        "endLine": 473,
+        "endChar": 34
+      },
+      "revId": "65a9536320aa2bf4a55430144a02658e4885b7f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
