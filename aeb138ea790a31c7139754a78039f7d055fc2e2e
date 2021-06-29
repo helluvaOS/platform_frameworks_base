@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47da1ca3_19c52fc2",
+        "filename": "core/java/android/os/BatteryStatsManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1880948
+      },
+      "writtenOn": "2021-06-29T12:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b832269_a89dbe95",
+      "revId": "aeb138ea790a31c7139754a78039f7d055fc2e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ab21c3e_007b580d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-28T23:10:19Z",
       "side": 1,
       "message": "nit: Extremely minor, but the description for each of the params should start with a lowercase letter unless the description is a complete sentence. I know this is locally consistent, but we should be following the appropriate style guidelines for a new change 😊",
+      "revId": "aeb138ea790a31c7139754a78039f7d055fc2e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3e5b9b_fcda1189",
+        "filename": "core/java/android/os/BatteryStatsManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1880948
+      },
+      "writtenOn": "2021-06-29T12:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab21c3e_007b580d",
       "revId": "aeb138ea790a31c7139754a78039f7d055fc2e2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
