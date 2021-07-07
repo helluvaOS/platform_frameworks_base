@@ -1127,8 +1127,16 @@ public final class ActivityThread extends ClientTransactionHandler {
         }
 
         public void updateHttpProxy() {
-            ActivityThread.updateHttpProxy(
-                    getApplication() != null ? getApplication() : getSystemContext());
+            final Application app = getApplication();
+            if (null != app) {
+                ActivityThread.updateHttpProxy(app);
+            } else {
+                // This is guaranteed to terminate at some point because the app will either
+                // be bound sooner or later (at which point getApplication() becomes non-null
+                // on the handler thread for sure), or be terminated before it's even bound.
+                // getApplication() never reverts to null once it's been set to non-null.
+                mH.post(() -> updateHttpProxy());
+            }
         }
 
         public void processInBackground() {
