@@ -16,6 +16,24 @@
       "message": "Sorry but another nit: \"Whether\" should also start with a lowercase character because it is not a complete sentence.",
       "revId": "a59c9759796e8ca98e9deb760e7063edf830d9fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7cedaf_d0b2b402",
+        "filename": "core/java/android/os/BatteryStatsManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1880948
+      },
+      "writtenOn": "2021-07-08T11:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343e96f0_788caa2b",
+      "revId": "a59c9759796e8ca98e9deb760e7063edf830d9fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
