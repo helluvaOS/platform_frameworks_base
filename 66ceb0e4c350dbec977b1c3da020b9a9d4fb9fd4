@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c65ace_5e4919e1",
+        "filename": "core/java/android/bluetooth/BluetoothDevice.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2021-07-27T10:17:33Z",
+      "side": 1,
+      "message": "What do we plan for this EXTRA intent attribute ? Should we add these as public api ? or only hidden systemApi ?\nFor both case, I think we still need to update the associated intent action documentation, what do you think ?\nFYI I tried to keep the `device` into the string, but I failed to compile the api these way. I may need help on this.",
+      "revId": "66ceb0e4c350dbec977b1c3da020b9a9d4fb9fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
