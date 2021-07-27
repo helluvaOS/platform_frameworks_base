@@ -16,6 +16,24 @@
       "message": "Per my understanding, currently, this config only uses for KDDI.\n\n I suggest it may use String Overlay instead of this.",
       "revId": "9f8b63383a5304ff20b024065cfce32c9c1cd9ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a815f0ee_6622ab6a",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1673,
+      "author": {
+        "id": 1237921
+      },
+      "writtenOn": "2021-07-27T13:05:22Z",
+      "side": 1,
+      "message": "I changed to use resource config instead.\nCould you please review https://android-review.googlesource.com/c/platform/packages/apps/Settings/+/1757353/2?",
+      "parentUuid": "426994c2_f71df759",
+      "revId": "9f8b63383a5304ff20b024065cfce32c9c1cd9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
