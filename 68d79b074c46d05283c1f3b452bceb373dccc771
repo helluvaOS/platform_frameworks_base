@@ -16,6 +16,23 @@
       "message": "LGTM but aaron might want to take a look before merging.",
       "revId": "68d79b074c46d05283c1f3b452bceb373dccc771",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2fa0e61_fd4a9756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2021-08-04T05:40:08Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "68d79b074c46d05283c1f3b452bceb373dccc771",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
