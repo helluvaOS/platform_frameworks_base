@@ -324,6 +324,21 @@ filegroup {
     ],
 }
 
+// utility classes statically linked into bluetooth
+filegroup {
+    name: "framework-bluetooth-shared-srcs",
+    srcs: [
+        "com/android/internal/util/FastXmlSerializer.java",
+        "com/android/internal/util/HexDump.java",
+        "com/android/internal/util/IState.java",
+        "com/android/internal/util/State.java",
+        "com/android/internal/util/StateMachine.java",
+    ],
+    visibility: [
+        "//packages/apps/Bluetooth",
+    ],
+}
+
 filegroup {
     name: "framework-ims-common-shared-srcs",
     srcs: [
