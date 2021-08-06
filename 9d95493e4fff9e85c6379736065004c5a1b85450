@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa8b669_92e4dcb1",
+        "filename": "packages/SystemUI/src/com/android/systemui/BatteryMeterView.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1041813
+      },
+      "writtenOn": "2021-08-06T15:05:00Z",
+      "side": 1,
+      "message": "maybe we should put this check under the lamda function too, or should we do the same check as the line of 403 for the shouldShow check?",
+      "range": {
+        "startLine": 366,
+        "startChar": 12,
+        "endLine": 366,
+        "endChar": 59
+      },
+      "revId": "9d95493e4fff9e85c6379736065004c5a1b85450",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
