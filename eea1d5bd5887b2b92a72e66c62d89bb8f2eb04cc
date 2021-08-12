@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0763271e_fb57a647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1222074
+      },
+      "writtenOn": "2021-08-12T23:08:45Z",
+      "side": 1,
+      "message": "Please set Autosubmit vote for this CL ",
+      "revId": "eea1d5bd5887b2b92a72e66c62d89bb8f2eb04cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
