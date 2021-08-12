@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b70a5cc_11d7f40d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286922
+      },
+      "writtenOn": "2021-08-12T01:32:28Z",
+      "side": 1,
+      "message": "Do you need for gauge? Better to do it in one shot if so. Also, does this need a Merged-In?",
+      "revId": "a8481ca773e3d3882ed2b2e969eefa7c6d8a6e97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
