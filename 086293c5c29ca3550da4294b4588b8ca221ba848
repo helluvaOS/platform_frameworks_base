@@ -16,6 +16,23 @@
       "message": "I would like to invite you to do the code review, thanks!",
       "revId": "086293c5c29ca3550da4294b4588b8ca221ba848",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9862fcf_7f00f1c0",
+        "filename": "core/jni/android_util_Process.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2021-08-24T16:13:25Z",
+      "side": 1,
+      "message": "Technically, open()/read()/close() can be interrupted, so we should use TEMP_FAILURE_RETRY, but this is just for debug log, so I guess we\u0027re good.",
+      "revId": "086293c5c29ca3550da4294b4588b8ca221ba848",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
