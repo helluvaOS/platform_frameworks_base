@@ -84,6 +84,24 @@
       "message": "Because of b/197579774, this CL cannot be merged.",
       "revId": "68d79b074c46d05283c1f3b452bceb373dccc771",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba8d988_2d9f91b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1890511
+      },
+      "writtenOn": "2021-08-24T06:23:53Z",
+      "side": 1,
+      "message": "Fix: It\u0027s because of b/197462993, not the previous one.",
+      "parentUuid": "e21380c9_ea16500e",
+      "revId": "68d79b074c46d05283c1f3b452bceb373dccc771",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
