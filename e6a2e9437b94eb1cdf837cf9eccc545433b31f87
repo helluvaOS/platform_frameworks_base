@@ -39,6 +39,30 @@
       },
       "revId": "e6a2e9437b94eb1cdf837cf9eccc545433b31f87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5574861_5696a7d6",
+        "filename": "telephony/java/android/telephony/TelephonyManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 15064,
+      "author": {
+        "id": 1890690
+      },
+      "writtenOn": "2021-08-31T20:59:20Z",
+      "side": 1,
+      "message": "I tried to call that function, but it gives me a null. I suppose getOpPackageName() and getCallingPackage() return different strings.",
+      "parentUuid": "4ec4b3ea_861fd4b2",
+      "range": {
+        "startLine": 15064,
+        "startChar": 58,
+        "endLine": 15064,
+        "endChar": 75
+      },
+      "revId": "e6a2e9437b94eb1cdf837cf9eccc545433b31f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
