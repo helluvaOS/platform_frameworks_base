@@ -40,4 +40,9 @@ interface ISystemConfig {
      * @see SystemConfigManager#getSystemPermissionUids
      */
     int[] getSystemPermissionUids(String permissionName);
+
+    /**
+     * @see SystemConfigManager#getComponentsEnabledStates
+     */
+    List<String> getEnabledComponents(String packageName);
 }
