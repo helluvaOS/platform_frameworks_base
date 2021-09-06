@@ -610,6 +610,8 @@ public class DisplayModeDirector {
             mSensorObserver.dumpLocked(pw);
             mHbmObserver.dumpLocked(pw);
         }
+           //mLock not needed to collect sensor dump
+            mSensorObserver.dumpLocked(pw);
     }
 
     private void updateVoteLocked(int priority, Vote vote) {
@@ -2202,7 +2204,6 @@ public class DisplayModeDirector {
 
         void dumpLocked(PrintWriter pw) {
             pw.println("  SensorObserver");
-            synchronized (mSensorObserverLock) {
                 pw.println("    mIsProxActive=" + mIsProxActive);
                 pw.println("    mDozeStateByDisplay:");
                 for (int i = 0; i < mDozeStateByDisplay.size(); i++) {
@@ -2210,7 +2211,6 @@ public class DisplayModeDirector {
                     final boolean dozed = mDozeStateByDisplay.valueAt(i);
                     pw.println("      " + id + " -> " + dozed);
                 }
-            }
         }
 
         @Override
