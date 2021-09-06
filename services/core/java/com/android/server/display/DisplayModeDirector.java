@@ -425,6 +425,8 @@ public class DisplayModeDirector {
             mAppRequestObserver.dumpLocked(pw);
             mBrightnessObserver.dumpLocked(pw);
         }
+           //mLock not needed to collect sensor dump
+            mSensorObserver.dumpLocked(pw);
     }
 
     private void updateVoteLocked(int priority, Vote vote) {
