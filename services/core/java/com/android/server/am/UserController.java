@@ -151,7 +151,6 @@ class UserController implements Handler.Callback {
     static final int USER_UNLOCK_MSG = 100;
     static final int USER_UNLOCKED_MSG = 105;
     static final int REPORT_LOCKED_BOOT_COMPLETE_MSG = 110;
-    static final int START_USER_SWITCH_FG_MSG = 120;
 
     // Message constant to clear {@link UserJourneySession} from {@link mUserIdToUserJourneyMap} if
     // the user journey, defined in the UserLifecycleJourneyReported atom for statsd, is not
@@ -1614,9 +1613,11 @@ class UserController implements Handler.Callback {
             mUiHandler.sendMessage(mHandler.obtainMessage(
                     START_USER_SWITCH_UI_MSG, userNames));
         } else {
-            mHandler.removeMessages(START_USER_SWITCH_FG_MSG);
-            mHandler.sendMessage(mHandler.obtainMessage(
-                    START_USER_SWITCH_FG_MSG, targetUserId, 0));
+            logUserJourneyInfo(getUserInfo(getCurrentUserId()), getUserInfo(targetUserId),
+                    USER_JOURNEY_USER_SWITCH_FG);
+            logUserLifecycleEvent(targetUserId, USER_LIFECYCLE_EVENT_SWITCH_USER,
+                    USER_LIFECYCLE_EVENT_STATE_BEGIN);
+            startUserInForeground(targetUserId);
         }
         return true;
     }
@@ -2446,13 +2447,6 @@ class UserController implements Handler.Callback {
     @Override
     public boolean handleMessage(Message msg) {
         switch (msg.what) {
-            case START_USER_SWITCH_FG_MSG:
-                logUserJourneyInfo(getUserInfo(getCurrentUserId()), getUserInfo(msg.arg1),
-                        USER_JOURNEY_USER_SWITCH_FG);
-                logUserLifecycleEvent(msg.arg1, USER_LIFECYCLE_EVENT_SWITCH_USER,
-                        USER_LIFECYCLE_EVENT_STATE_BEGIN);
-                startUserInForeground(msg.arg1);
-                break;
             case REPORT_USER_SWITCH_MSG:
                 dispatchUserSwitch((UserState) msg.obj, msg.arg1, msg.arg2);
                 break;
