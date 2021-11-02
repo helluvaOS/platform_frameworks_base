@@ -16,6 +16,7 @@
 
 package android.util;
 
+import android.annotation.DurationMillisLong;
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.TestApi;
@@ -28,6 +29,7 @@ import com.android.i18n.timezone.CountryTimeZones.TimeZoneMapping;
 import com.android.i18n.timezone.TimeZoneFinder;
 import com.android.i18n.timezone.ZoneInfoDb;
 
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
@@ -169,6 +171,8 @@ public class TimeUtils {
     /** @hide Field length that can hold 999 days of time */
     public static final int HUNDRED_DAY_FIELD_LEN = 19;
 
+    private static final int MILLIS_PER_SECOND = 1000;
+    private static final int MINUTES_PER_HOUR = 60;
     private static final int SECONDS_PER_MINUTE = 60;
     private static final int SECONDS_PER_HOUR = 60 * 60;
     private static final int SECONDS_PER_DAY = 24 * 60 * 60;
@@ -457,4 +461,74 @@ public class TimeUtils {
             TimeUtils.formatDuration(time, now, pw);
             pw.print(")");
         }
-    }}
+    }
+
+    /**
+     * Outputs the equivalent to calling {@code Duration.ofMillis(durationMillis).toString()} for
+     * positive durations, without some of the overhead. Note, this means the largest unit used is
+     * hours, and not days, and units are only included if they are non-zero except when {@code
+     * durationMillis} is zero and {@code "PT0S"} is returned.
+     *
+     * @hide
+     */
+    @NonNull
+    public static String formatDurationForDebug(@DurationMillisLong long durationMillis) {
+        if (durationMillis == 0) {
+            return "PT0S";
+        }
+        try {
+            // Allow default space for "PTxxxHxxMxx.xxxS".
+            final int capacity = 16;
+            StringBuilder stringBuilder = new StringBuilder(capacity);
+            formatDurationForDebugInternal(durationMillis, stringBuilder);
+            return stringBuilder.toString();
+        } catch (IOException e) {
+            // This should be impossible with StringBuilder.
+            return "Unexpected error: " + e.getMessage();
+        }
+    }
+
+    private static void formatDurationForDebugInternal(
+            @DurationMillisLong long durationMillis, @NonNull Appendable appendable)
+            throws IOException {
+        appendable.append("PT");
+
+        String sign = "";
+        if (durationMillis < 0) {
+            // This is unexpected given @DurationMillisLong means non-negative, but we do something
+            // helpful.
+            sign = "-";
+            durationMillis = -durationMillis;
+        }
+
+        long temp = durationMillis;
+        long millis = temp % MILLIS_PER_SECOND;
+        temp /= MILLIS_PER_SECOND;
+        long seconds = temp % SECONDS_PER_MINUTE;
+        temp /= SECONDS_PER_MINUTE;
+        long minutes = temp % MINUTES_PER_HOUR;
+        temp /= MINUTES_PER_HOUR;
+        long hours = temp;
+
+        if (hours > 0) {
+            appendable.append(sign).append(Long.toString(hours)).append("H");
+        }
+        if (minutes > 0) {
+            appendable.append(sign).append(Long.toString(minutes)).append("M");
+        }
+        if (seconds > 0 || millis > 0) {
+            appendable.append(sign).append(Long.toString(seconds));
+
+            if (millis > 0) {
+                appendable.append(".");
+                if (millis < 10) {
+                    appendable.append("00");
+                } else if (millis < 100) {
+                    appendable.append("0");
+                }
+                appendable.append(Long.toString(millis));
+            }
+            appendable.append("S");
+        }
+    }
+}

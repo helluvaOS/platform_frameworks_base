@@ -22,8 +22,8 @@ import android.annotation.Nullable;
 import android.os.SystemClock;
 import android.os.TimestampedValue;
 import android.util.IndentingPrintWriter;
+import android.util.TimeUtils;
 
-import java.time.Duration;
 import java.util.ArrayDeque;
 
 /**
@@ -116,7 +116,7 @@ public final class ReferenceWithHistory<V> {
             for (TimestampedValue<V> valueHolder : mValues) {
                 ipw.print(--i);
                 ipw.print("@");
-                ipw.print(Duration.ofMillis(valueHolder.getReferenceTimeMillis()).toString());
+                ipw.print(TimeUtils.formatDurationForDebug(valueHolder.getReferenceTimeMillis()));
                 ipw.print(": ");
                 ipw.println(valueHolder.getValue());
             }
