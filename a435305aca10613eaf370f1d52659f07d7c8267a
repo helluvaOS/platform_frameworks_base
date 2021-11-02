@@ -16,6 +16,52 @@
       "message": "Adding Narayan for TimeUtils.",
       "revId": "a435305aca10613eaf370f1d52659f07d7c8267a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdfefee_c1b438be",
+        "filename": "core/java/android/util/TimeUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1793992
+      },
+      "writtenOn": "2021-11-02T14:13:21Z",
+      "side": 1,
+      "message": "nit: Default is 16. Is there any reason to override it?",
+      "range": {
+        "startLine": 479,
+        "startChar": 60,
+        "endLine": 479,
+        "endChar": 62
+      },
+      "revId": "a435305aca10613eaf370f1d52659f07d7c8267a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fc3374_bb09ae7b",
+        "filename": "core/java/android/util/TimeUtils.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1793992
+      },
+      "writtenOn": "2021-11-02T14:13:21Z",
+      "side": 1,
+      "message": "nit: given that Appendable is passed as argument, is return type needed?",
+      "range": {
+        "startLine": 486,
+        "startChar": 19,
+        "endLine": 486,
+        "endChar": 25
+      },
+      "revId": "a435305aca10613eaf370f1d52659f07d7c8267a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
