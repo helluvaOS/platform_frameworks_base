@@ -16,6 +16,23 @@
       "message": "Thanks Almaz for the fast review.",
       "revId": "7ba20bf76cc612fb54669f0efbac4c984e2af599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4841ff8_aa323210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1038039
+      },
+      "writtenOn": "2021-11-02T16:04:19Z",
+      "side": 1,
+      "message": "Removing reviewers for now. I may have to abandon.\n\nThe main place I wanted to use TimeUtils.formatDurationForDebug() is LocalLog, which apparently can only depend on public APIs because of the NetworkStack module.",
+      "revId": "7ba20bf76cc612fb54669f0efbac4c984e2af599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
