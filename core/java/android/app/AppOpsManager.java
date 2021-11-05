@@ -1327,9 +1327,16 @@ public class AppOpsManager {
      */
     public static final int OP_ESTABLISH_VPN_MANAGER = AppProtoEnums.APP_OP_ESTABLISH_VPN_MANAGER;
 
+    /**
+     * Mobile data is enabled with {@link TelephonyManager#DATA_ENABLED_REASON_USER}.
+     *
+     * @hide
+     */
+    public static final int OP_ENABLE_DATA_BY_USER = AppProtoEnums.APP_OP_ENABLE_DATA_BY_USER;
+
     /** @hide */
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.R, trackingBug = 170729553)
-    public static final int _NUM_OP = 119;
+    public static final int _NUM_OP = 120;
 
     /** Access to coarse location information. */
     public static final String OPSTR_COARSE_LOCATION = "android:coarse_location";
@@ -1784,6 +1791,12 @@ public class AppOpsManager {
     @SystemApi
     public static final String OPSTR_ESTABLISH_VPN_MANAGER = "android:establish_vpn_manager";
 
+    /**
+     * @hide
+     */
+    @SystemApi
+    public static final String OPSTR_ENABLE_DATA_BY_USER = "android:enable_data_by_user";
+
     /** {@link #sAppOpsToNote} not initialized yet for this op */
     private static final byte SHOULD_COLLECT_NOTE_OP_NOT_INITIALIZED = 0;
     /** Should not collect noting of this app-op in {@link #sAppOpsToNote} */
@@ -2002,6 +2015,7 @@ public class AppOpsManager {
             OP_NEARBY_WIFI_DEVICES,             // OP_NEARBY_WIFI_DEVICES
             OP_ESTABLISH_VPN_SERVICE,           // OP_ESTABLISH_VPN_SERVICE
             OP_ESTABLISH_VPN_MANAGER,           // OP_ESTABLISH_VPN_MANAGER
+            OP_ENABLE_DATA_BY_USER,             // OP_ENABLE_DATA_BY_USER
     };
 
     /**
@@ -2127,6 +2141,7 @@ public class AppOpsManager {
             OPSTR_NEARBY_WIFI_DEVICES,
             OPSTR_ESTABLISH_VPN_SERVICE,
             OPSTR_ESTABLISH_VPN_MANAGER,
+            OPSTR_ENABLE_DATA_BY_USER ,
     };
 
     /**
@@ -2253,6 +2268,7 @@ public class AppOpsManager {
             "NEARBY_WIFI_DEVICES",
             "ESTABLISH_VPN_SERVICE",
             "ESTABLISH_VPN_MANAGER",
+            "ENABLE_DATA_BY_USER ",
     };
 
     /**
@@ -2380,6 +2396,7 @@ public class AppOpsManager {
             Manifest.permission.NEARBY_WIFI_DEVICES,
             null, // no permission for OP_ESTABLISH_VPN_SERVICE
             null, // no permission for OP_ESTABLISH_VPN_MANAGER
+            null, // no permission for OP_ENABLE_DATA_BY_USER
     };
 
     /**
@@ -2507,6 +2524,7 @@ public class AppOpsManager {
             null, // NEARBY_WIFI_DEVICES
             null, // ESTABLISH_VPN_SERVICE
             null, // ESTABLISH_VPN_MANAGER
+            null, // ENABLE_DATA_BY_USER
     };
 
     /**
@@ -2633,6 +2651,7 @@ public class AppOpsManager {
             null, // NEARBY_WIFI_DEVICES
             null, // ESTABLISH_VPN_SERVICE
             null, // ESTABLISH_VPN_MANAGER
+            null, // ENABLE_DATA_BY_USER
     };
 
     /**
@@ -2758,6 +2777,7 @@ public class AppOpsManager {
             AppOpsManager.MODE_ALLOWED, // NEARBY_WIFI_DEVICES
             AppOpsManager.MODE_ALLOWED, // ESTABLISH_VPN_SERVICE
             AppOpsManager.MODE_ALLOWED, // ESTABLISH_VPN_MANAGER
+            AppOpsManager.MODE_ALLOWED, // ENABLE_DATA_BY_USER
     };
 
     /**
@@ -2887,6 +2907,7 @@ public class AppOpsManager {
             false, // NEARBY_WIFI_DEVICES
             false, // OP_ESTABLISH_VPN_SERVICE
             false, // OP_ESTABLISH_VPN_MANAGER
+            false, // ENABLE_DATA_BY_USER
     };
 
     /**
