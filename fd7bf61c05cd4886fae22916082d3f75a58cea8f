@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017011207",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1884594?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "025c6d0d_bb8bda9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-08T15:53:54Z",
+      "side": 1,
+      "message": "\"compilation\" is not a valid test stanza. Expected one of: gd/cert/run (--device|--rust|--rhost) (\u003cfilter\u003e) OR gd/fuzz/run (--host) \u003ctest\u003e OR atest (--host) \u003ctest\u003e",
+      "range": {
+        "startLine": 13,
+        "startChar": 5,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "fd7bf61c05cd4886fae22916082d3f75a58cea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017011188",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1884594?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "fa22072a_f91777c3",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-08T15:53:54Z",
+      "side": 1,
+      "message": "This CL adds new API(s), but it doesn\u0027t include any CTS test to test them. Please add CTS test(s) in a change and include the change in the same topic. After adding that change, you may need to upload a new patchset such as updating commit message to rerun this presubmit test. If you are unable to add CTS test(s) now, please file a tracking bug via go/new-cts-coverage-bug and add \"CTS-Coverage-Bug: \u003cbug id\u003e\" in this CL\u0027s commit message to pass this presubmit. For more information, please refer to go/api-test-coverage.",
+      "revId": "fd7bf61c05cd4886fae22916082d3f75a58cea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017011188",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1884594?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "839c4dac_16b8ffc0",
+        "filename": "core/api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-08T15:53:54Z",
+      "side": 1,
+      "message": "This CL adds new API(s), but it doesn\u0027t include any CTS test to test them. Please add CTS test(s) in a change and include the change in the same topic. After adding that change, you may need to upload a new patchset such as updating commit message to rerun this presubmit test. If you are unable to add CTS test(s) now, please file a tracking bug via go/new-cts-coverage-bug and add \"CTS-Coverage-Bug: \u003cbug id\u003e\" in this CL\u0027s commit message to pass this presubmit. For more information, please refer to go/api-test-coverage.",
+      "revId": "fd7bf61c05cd4886fae22916082d3f75a58cea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017011210",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1884594?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ef0e18a7_359643a9",
+          "description": "Change to \"core/java/android/bluetooth/BluetoothHapClient.java\"",
+          "replacements": [
+            {
+              "path": "core/java/android/bluetooth/BluetoothHapClient.java",
+              "range": {
+                "startLine": 52,
+                "startChar": 78,
+                "endLine": 52,
+                "endChar": 83
+              },
+              "replacement": "Access"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3fa71294_14a24895",
+        "filename": "core/java/android/bluetooth/BluetoothHapClient.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-08T15:53:54Z",
+      "side": 1,
+      "message": "Common typo found: \"Acess\" -- should it be \"Access\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 52,
+        "startChar": 78,
+        "endLine": 52,
+        "endChar": 83
+      },
+      "revId": "fd7bf61c05cd4886fae22916082d3f75a58cea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017011210",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1884594?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1709eda9_5be44084",
+          "description": "Change to \"core/java/android/bluetooth/BluetoothHapClient.java\"",
+          "replacements": [
+            {
+              "path": "core/java/android/bluetooth/BluetoothHapClient.java",
+              "range": {
+                "startLine": 75,
+                "startChar": 84,
+                "endLine": 75,
+                "endChar": 91
+              },
+              "replacement": "of its"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "bb94ad68_9afbc1df",
+        "filename": "core/java/android/bluetooth/BluetoothHapClient.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-08T15:53:54Z",
+      "side": 1,
+      "message": "Common typo found: \"of it\u0027s\" -- should it be \"of its\"?\nor \u0027if it is\u0027, or \u0027[regardless] of [whether] it is\u0027, etc.\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 75,
+        "startChar": 84,
+        "endLine": 75,
+        "endChar": 91
+      },
+      "revId": "fd7bf61c05cd4886fae22916082d3f75a58cea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017011208",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1884594?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d6d04405_3ff387a0",
+        "filename": "core/java/android/bluetooth/BluetoothHapClient.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-08T15:53:54Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027they\u0027, \u0027them\u0027, or \u0027person\u0027; see https://developers.google.com/style/word-list#gender for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 581,
+        "startChar": 59,
+        "endLine": 581,
+        "endChar": 62
+      },
+      "revId": "fd7bf61c05cd4886fae22916082d3f75a58cea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017011208",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1884594?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "182e2495_38447243",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-08T15:53:54Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 101
+      },
+      "revId": "fd7bf61c05cd4886fae22916082d3f75a58cea8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
