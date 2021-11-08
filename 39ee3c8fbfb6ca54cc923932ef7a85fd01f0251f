@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a79353_b9bc872c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881663
+      },
+      "writtenOn": "2021-11-08T16:36:11Z",
+      "side": 1,
+      "message": "Hello, please review this easter egg patch to be submitted into Android 11 branch.",
+      "revId": "39ee3c8fbfb6ca54cc923932ef7a85fd01f0251f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
