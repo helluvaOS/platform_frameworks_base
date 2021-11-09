@@ -173,9 +173,9 @@ public class NetdEventListenerService extends INetdEventListener.Stub {
     private NetworkMetrics getMetricsForNetwork(long timeMs, int netId) {
         collectPendingMetricsSnapshot(timeMs);
         NetworkMetrics metrics = mNetworkMetrics.get(netId);
-        if (metrics == null) {
-            // TODO: allow to change transport for a given netid.
-            metrics = new NetworkMetrics(netId, getTransports(netId), mConnectTb);
+        final long transports = getTransports(netId);
+        if (metrics == null || metrics.transports != transports) {
+            metrics = new NetworkMetrics(netId, transports, mConnectTb);
             mNetworkMetrics.put(netId, metrics);
         }
         return metrics;
