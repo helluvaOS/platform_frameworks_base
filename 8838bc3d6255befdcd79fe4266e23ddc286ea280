@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b4f613_312dfc77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-11-10T21:00:54Z",
+      "side": 1,
+      "message": "OWNER+1, but see note inside for feedback to the larger HIDL/AIDL team",
+      "revId": "8838bc3d6255befdcd79fe4266e23ddc286ea280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850c8644_f8f8a7d0",
+        "filename": "services/core/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1013508
+      },
+      "writtenOn": "2021-11-10T21:00:54Z",
+      "side": 1,
+      "message": "Thanks for adding the clarifying comments; I\u0027ve highlighted in a separate thread with the HIDL/AIDL folks that I feel it\u0027s going to be quite confusing to have V1 !\u003d V1.0 over time, and I\u0027d encourage them to consider supporting starting their AIDL from a specific version number, like V3 in this case.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8838bc3d6255befdcd79fe4266e23ddc286ea280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
