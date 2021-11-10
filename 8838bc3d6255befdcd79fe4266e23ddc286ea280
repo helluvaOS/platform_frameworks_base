@@ -39,6 +39,30 @@
       },
       "revId": "8838bc3d6255befdcd79fe4266e23ddc286ea280",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f5a9d3_bf1d7ef3",
+        "filename": "services/core/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-11-10T21:10:49Z",
+      "side": 1,
+      "message": "Thanks for the note.",
+      "parentUuid": "850c8644_f8f8a7d0",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 50
+      },
+      "revId": "8838bc3d6255befdcd79fe4266e23ddc286ea280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
