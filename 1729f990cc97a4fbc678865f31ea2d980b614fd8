@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017287920",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1751527?revision\u003d15",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5e16fd65_5dcca47c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-15T18:54:53Z",
+      "side": 1,
+      "message": "\"BluetoothTests\" is not on the list of allowed atest tests. Expected one of: bluetooth_test_gd OR BluetoothInstrumentationTests",
+      "range": {
+        "startLine": 15,
+        "startChar": 5,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "1729f990cc97a4fbc678865f31ea2d980b614fd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
