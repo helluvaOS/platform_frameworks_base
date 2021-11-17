@@ -268,6 +268,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a3b689_fc6a27da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2021-11-17T23:55:13Z",
+      "side": 1,
+      "message": "Yes. framework was merged by \nChange-Id: I3468acc1ef7a273da7b81a223c884079bf465a9e",
+      "parentUuid": "4d065a2a_6f6baeaf",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07107ab_f8ac0148",
