@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f14e04_92e9c3e2",
+        "filename": "core/java/android/net/NetworkTemplate.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-11-17T09:59:34Z",
+      "side": 1,
+      "message": "Define intdef and annotate the parameters.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "0c935d622272f0bcf93220c153940cbd45c16d3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
