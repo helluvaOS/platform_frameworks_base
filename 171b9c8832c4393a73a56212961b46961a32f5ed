@@ -251,6 +251,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d065a2a_6f6baeaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2021-11-17T06:31:23Z",
+      "side": 1,
+      "message": "Hello Henry,\nThe patch you mentioned \"allow system server to read extcon state and type from sysfs\" just adds some selinux rules, are there any other patches to fix this issue?\nThanks ",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07107ab_f8ac0148",
