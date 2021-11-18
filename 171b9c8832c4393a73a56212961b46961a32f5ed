@@ -286,6 +286,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b6861b5_1ca852e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497372
+      },
+      "writtenOn": "2021-11-18T02:11:20Z",
+      "side": 1,
+      "message": "Thanks for you reply.\nThe patch in your link is \"Abandoned\", and I can\u0027t find such \"extcon\" patch in master branch.",
+      "parentUuid": "d0a3b689_fc6a27da",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07107ab_f8ac0148",
