@@ -304,6 +304,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01623acf_7fb1a25c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2021-11-18T03:05:41Z",
+      "side": 1,
+      "message": "Hi Jindong, the CL was submitted into our internal gerrit. It will not be published release until next android letter release.",
+      "parentUuid": "1b6861b5_1ca852e6",
+      "revId": "171b9c8832c4393a73a56212961b46961a32f5ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07107ab_f8ac0148",
