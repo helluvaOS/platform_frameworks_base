@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562ade5d_2d6aea4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2021-11-19T11:30:25Z",
+      "side": 1,
+      "message": "Hi Hai, in android s device, we found write legacy permission state could cause anr issue. Pls help to check if this CL could resolve the issue.",
+      "revId": "d968188bbe91f0a5030e94b904b05d744c4e7c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
