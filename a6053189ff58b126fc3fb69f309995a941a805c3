@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9790f3a3_b14c223f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1594463
+      },
+      "writtenOn": "2021-11-22T23:50:11Z",
+      "side": 1,
+      "message": "What is the use case for this? We did not want to allow runtime configuration for restricted mode to prevent abuse.",
+      "revId": "a6053189ff58b126fc3fb69f309995a941a805c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
