@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "457a1b92_4f474f26",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1351609
+      },
+      "writtenOn": "2021-11-23T15:35:07Z",
+      "side": 1,
+      "message": "Do you have numbers on the performance improvement? It seems to me that since the action is already done under the PMS lock, and the work is only about reading and writing some in-memory data structures, it should be on the scale of milliseconds and shouldn\u0027t matter too much. The reason that it was done for all users was that the LegacyPermissionState is one object for all users (unlike the new UidPermissionState), so maintaining consistency for that one object instead of making it half-valid sounds less error-prone.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "775ac201e4e3ca9851240bb7794b07c82e4fcf5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
