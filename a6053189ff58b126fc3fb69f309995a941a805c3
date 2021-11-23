@@ -16,6 +16,23 @@
       "message": "What is the use case for this? We did not want to allow runtime configuration for restricted mode to prevent abuse.",
       "revId": "a6053189ff58b126fc3fb69f309995a941a805c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6823ddd9_6a6aebf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289143
+      },
+      "writtenOn": "2021-11-23T00:41:12Z",
+      "side": 1,
+      "message": "We use this to allow runtime configuration. We had a custom netd change in previous versions but have now switched to using this as the backend",
+      "revId": "a6053189ff58b126fc3fb69f309995a941a805c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
