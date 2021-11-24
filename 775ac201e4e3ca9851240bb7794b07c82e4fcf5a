@@ -22,6 +22,30 @@
       },
       "revId": "775ac201e4e3ca9851240bb7794b07c82e4fcf5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025f7b7b_6056e247",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1092759
+      },
+      "writtenOn": "2021-11-24T02:00:47Z",
+      "side": 1,
+      "message": "Thanks for reply. From my local test, with this CL the average time consumption won\u0027t more than 200ms when create three users.\n\n11-23 15:32:00.354  2285  2478 I PackageSettingsTiming: writePermState-0\n11-23 15:32:00.513  2285  2478 D PackageManager: writeLegacyPermissionState for user 0 in 159 ms.\n11-23 15:32:00.543  2285  2478 I PackageSettingsTiming: writePermState-11\n11-23 15:32:00.681  2285  2478 D PackageManager: writeLegacyPermissionState for user 11 in 137 ms.\n11-23 15:32:02.097  2285  2478 I PackageSettingsTiming: writePermState-12\n11-23 15:32:02.223  2285  2478 D PackageManager: writeLegacyPermissionState for user 12 in 126 ms.\n\nAnd I think there are three main reasons for performance regression, firstly RuntimePermissionPersistence.writeStateForUserAsyncLPr() is scheduled in android.bg thread, which do not have enough cpu schedule resources. Also this action is not only about writing some in-memory data structures, it will traverse all the PackageSettings and create LegacyPermissionState.PermissionState object for every permission. If we have create two or three users, the time consumption could increase multiply. The last reason is RuntimePermissionPersistence.writeStateForUserSyncLPr is a very very hot spot, the WRITE_PERMISSIONS_DELAY_MILLIS is just 200ms. For example, when revoke a runtime permission for a user, then it was called for all the users. \n\nI do not think making it half-valid could cause more error-prone, because LegacyPermissionState is one object for all users, but in fact it is user differentiated internal. The really useful data structure is SparseArray\u003cUserState\u003e mUserStates in LegacyPermissionState. And almost every time， we could update the LegacyPermissionState for every user at the same time.",
+      "parentUuid": "457a1b92_4f474f26",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "775ac201e4e3ca9851240bb7794b07c82e4fcf5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
