@@ -50,6 +50,7 @@ public final class WifiNetworkPriority extends NetworkPriority {
     }
 
     /** @hide */
+    @Override
     @NonNull
     @VisibleForTesting(visibility = Visibility.PROTECTED)
     public PersistableBundle toPersistableBundle() {
