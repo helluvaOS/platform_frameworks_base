@@ -296,6 +296,8 @@ java_defaults {
     defaults: ["framework-aidl-export-defaults"],
     srcs: [
         ":framework-non-updatable-sources",
+        // TODO: Remove this when moved to updatable-sources
+        ":framework-connectivity-tiramisu-updatable-sources",
         "core/java/**/*.logtags",
         ":apex-info-list",
     ],
