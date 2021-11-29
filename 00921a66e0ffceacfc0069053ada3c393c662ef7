@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b389234_5bba5d19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-29T20:56:23Z",
+      "side": 1,
+      "message": "This CL only focus on notifyNetworkChange. A separate CL will take care of onLoadConfig as well.",
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
