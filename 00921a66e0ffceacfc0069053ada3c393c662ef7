@@ -133,6 +133,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b76317_9867b295",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:46:54Z",
+      "side": 1,
+      "message": "(Looks like indeed it is same as legacy behavior, nvm)",
+      "parentUuid": "a39042bf_fc4286b1",
+      "range": {
+        "startLine": 1716,
+        "startChar": 0,
+        "endLine": 1719,
+        "endChar": 0
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0b1ecc0_3d181f59",
