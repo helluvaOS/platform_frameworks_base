@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68802a9_29be575d",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "Good idea. It\u0027s good time to explicitly specify the current behavior of this API.",
+      "parentUuid": "936fe802_904a8c32",
+      "range": {
+        "startLine": 292,
+        "startChar": 16,
+        "endLine": 292,
+        "endChar": 42
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a19b07a6_87c66ffd",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-30T18:45:47Z",
       "side": 1,
       "message": "\"on the given {@code subscriptionId}\" (match param name whatever it ends up being)",
+      "range": {
+        "startLine": 301,
+        "startChar": 93,
+        "endLine": 302,
+        "endChar": 23
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "903b6c42_bf0bc1c6",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19b07a6_87c66ffd",
       "range": {
         "startLine": 301,
         "startChar": 93,
@@ -100,6 +148,54 @@
       "writtenOn": "2021-11-30T18:45:47Z",
       "side": 1,
       "message": "Is subId the right parameter here, or should it be a phoneId/slotId? Does this behave correctly in DSDS mode when subId 1 goes away (so we get notifyCarrierNetworkChange(1, true)) and gets replaced with subId 2 (then we get notifyCarrierNetworkChange(2, false)), but subId 3 remains stable on the other SIM?",
+      "range": {
+        "startLine": 317,
+        "startChar": 47,
+        "endLine": 317,
+        "endChar": 52
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c90215_5a763303",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "Both subId and phoneId/slotId should work now days. But a fine-grained parameter (subId) may save us from getting the similar issue in the future (e.g. when multiple profiles supported in the same slot).\n\nCarrier app should always be able to know the subId when reporting the network change through this API. And platform can always get phoneId/slotIndex from subId. But not vice versa.\n\nPls let me know if subId still has concern here.",
+      "parentUuid": "6aa040ae_c98c31cd",
+      "range": {
+        "startLine": 317,
+        "startChar": 47,
+        "endLine": 317,
+        "endChar": 52
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0860495c_cf5e89a0",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1207829b_943bb4e6",
       "range": {
         "startLine": 317,
         "startChar": 47,
@@ -180,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f0028f_e3dde587",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "The answer comes from the question \"Do we also need to update Telephony listener/callback to support the subId/slotIndex as well?\"\n\nMy initial patch did include change in the listener/callback. But I removed it here. \n\nThe subId here is only useful on DSDS when client register a shared listener on both subs. As you mentioned, this can be done by register two two separate listeners. This edge case is not a blocker.",
+      "parentUuid": "d0b1ecc0_3d181f59",
+      "range": {
+        "startLine": 1744,
+        "startChar": 35,
+        "endLine": 1744,
+        "endChar": 57
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bae6af9e_8cf8ff71",
@@ -193,6 +313,30 @@
       "writtenOn": "2021-11-30T18:45:47Z",
       "side": 1,
       "message": "Ditto here, update javadoc to document how it behaves in multi-SIM",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca8db42_9b895784",
+        "filename": "telephony/java/android/service/carrier/CarrierService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae6af9e_8cf8ff71",
       "range": {
         "startLine": 121,
         "startChar": 22,
@@ -226,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95bb7ea6_ec20f3b1",
+        "filename": "telephony/java/android/service/carrier/CarrierService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afbbb92e_28bb15d4",
+      "range": {
+        "startLine": 132,
+        "startChar": 21,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6d864a5_85e675fc",
@@ -239,6 +407,30 @@
       "writtenOn": "2021-11-30T18:45:47Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 149,
+        "startChar": 53,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a3359e_2aa38fd7",
+        "filename": "telephony/java/android/service/carrier/CarrierService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1609802
+      },
+      "writtenOn": "2021-11-30T21:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6d864a5_85e675fc",
       "range": {
         "startLine": 149,
         "startChar": 53,
