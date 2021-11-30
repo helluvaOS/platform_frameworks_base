@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4184d92_ffc2a891",
+        "filename": "services/core/java/com/android/server/connectivity/MultipathPolicyTracker.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-11-30T07:27:39Z",
+      "side": 1,
+      "message": "Can this be final since subscriberId is final?",
+      "range": {
+        "startLine": 196,
+        "startChar": 20,
+        "endLine": 196,
+        "endChar": 26
+      },
+      "revId": "8f4c6510c58f8d2a2aff413011d72c5e234708cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927f6b76_2cef224d",
+        "filename": "services/core/java/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-11-30T07:27:39Z",
+      "side": 1,
+      "message": "static?\nCan we put it in frameworks/lib instead of copying?\ne.g. NetworkStatsUtils.java or NetworkStateSnapshot.java",
+      "range": {
+        "startLine": 1277,
+        "startChar": 16,
+        "endLine": 1277,
+        "endChar": 26
+      },
+      "revId": "8f4c6510c58f8d2a2aff413011d72c5e234708cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
