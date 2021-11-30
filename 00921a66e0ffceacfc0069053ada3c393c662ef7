@@ -16,6 +16,213 @@
       "message": "This CL only focus on notifyNetworkChange. A separate CL will take care of onLoadConfig as well.",
       "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "936fe802_904a8c32",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "Update this javadoc to note it will apply to all subs the carrier has privileges on?",
+      "range": {
+        "startLine": 292,
+        "startChar": 16,
+        "endLine": 292,
+        "endChar": 42
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19b07a6_87c66ffd",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "\"on the given {@code subscriptionId}\" (match param name whatever it ends up being)",
+      "range": {
+        "startLine": 301,
+        "startChar": 93,
+        "endLine": 302,
+        "endChar": 23
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1207829b_943bb4e6",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "Nit - I think the long form subscriptionId is now preferred in public APIs? Check with Tyler",
+      "range": {
+        "startLine": 317,
+        "startChar": 47,
+        "endLine": 317,
+        "endChar": 52
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa040ae_c98c31cd",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "Is subId the right parameter here, or should it be a phoneId/slotId? Does this behave correctly in DSDS mode when subId 1 goes away (so we get notifyCarrierNetworkChange(1, true)) and gets replaced with subId 2 (then we get notifyCarrierNetworkChange(2, false)), but subId 3 remains stable on the other SIM?",
+      "range": {
+        "startLine": 317,
+        "startChar": 47,
+        "endLine": 317,
+        "endChar": 52
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a39042bf_fc4286b1",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1719,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "Is this maintaining legacy behavior in DSDS cases? I\u0027d assume it would have only applied to the default (data?) subId rather than both in that case.",
+      "range": {
+        "startLine": 1716,
+        "startChar": 0,
+        "endLine": 1719,
+        "endChar": 0
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b1ecc0_3d181f59",
+        "filename": "services/core/java/com/android/server/TelephonyRegistry.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "Do we need to start sending subIds here? Or does the status bar register two separate listeners for this in DSDS mode",
+      "range": {
+        "startLine": 1744,
+        "startChar": 35,
+        "endLine": 1744,
+        "endChar": 57
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae6af9e_8cf8ff71",
+        "filename": "telephony/java/android/service/carrier/CarrierService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "Ditto here, update javadoc to document how it behaves in multi-SIM",
+      "range": {
+        "startLine": 121,
+        "startChar": 22,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afbbb92e_28bb15d4",
+        "filename": "telephony/java/android/service/carrier/CarrierService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 132,
+        "startChar": 21,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d864a5_85e675fc",
+        "filename": "telephony/java/android/service/carrier/CarrierService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-11-30T18:45:47Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 149,
+        "startChar": 53,
+        "endLine": 149,
+        "endChar": 58
+      },
+      "revId": "00921a66e0ffceacfc0069053ada3c393c662ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
