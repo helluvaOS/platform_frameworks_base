@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63ae4f9_a65be54c",
+        "filename": "core/java/android/telephony/TelephonyRegistryManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-12-01T00:33:36Z",
+      "side": 1,
+      "message": "eh, I wouldn\u0027t necessarily call it a design flaw, in fact some carrier may want to intentionally show the marching dots on all SIMs at once?",
+      "range": {
+        "startLine": 286,
+        "startChar": 14,
+        "endLine": 286,
+        "endChar": 33
+      },
+      "revId": "0b20c44a72b3b5d8b418afe838cf7e8c13357af1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
