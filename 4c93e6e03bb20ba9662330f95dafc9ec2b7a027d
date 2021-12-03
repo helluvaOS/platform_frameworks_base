@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c4172a_bd66103f",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21588,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-03T22:19:52Z",
+      "side": 1,
+      "message": "Needs corresponding change in frameworks/base/media/java/android/media/MediaCodec.java. Java API \u0026 current.txt must match.\n\nOn another note, MediaFormat might be the more appropriate place to have this defined.",
+      "revId": "4c93e6e03bb20ba9662330f95dafc9ec2b7a027d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
