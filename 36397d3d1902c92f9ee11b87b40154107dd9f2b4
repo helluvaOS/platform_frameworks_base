@@ -34,6 +34,24 @@
       "parentUuid": "a4711c91_ffbb7478",
       "revId": "36397d3d1902c92f9ee11b87b40154107dd9f2b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86585db9_4bcbda6c",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-04T10:48:22Z",
+      "side": 1,
+      "message": "Thanks! I think I now understand your idea correctly. Also, I think the \u0027Level\u0027 can be removed from all naming and its implied function, because just having a on/off switch can work. I originally thought level can specify how much or what kind of stats are provided from the SoC encoder (especially considering the evolution/scalability/extension in the future), but I doubt the SoC can add newer kind of stats quickly.\nSo, how about skipping an idea of \u0027level\u0027 at this time, but just provide a on/off switch (but int type, not bool) for now? In the future, if SoC indeed add more kind of stats, I think we can still use the existing KEY_ENCODING_STATISTICS for leveling purpose?\n\nAnother minor questions I have on KEY_* you proposed are:\nKEY_AVERAGE_QP (float) --\u003e I think int type  would work here.\nKEY_PICTURE_TYPE (int)\n\nDo you think we might need extra identifier name right after \"KEY_\", to indicate that this feature is \"output meta data/info of encoder\"? \nEx, KEY_ENC_STAT_AVERAGE_QP, \nKEY_ENC_STAT_PICTURE_TYPE ?\nsince otherwise, the key names could confuse developers or SoC vendors with the existing key to control encoder? I.e. encode current frame as B picture, if any?",
+      "parentUuid": "16006592_de3d7c16",
+      "revId": "36397d3d1902c92f9ee11b87b40154107dd9f2b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
