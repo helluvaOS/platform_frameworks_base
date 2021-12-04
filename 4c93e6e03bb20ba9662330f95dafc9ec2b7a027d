@@ -16,6 +16,24 @@
       "message": "Needs corresponding change in frameworks/base/media/java/android/media/MediaCodec.java. Java API \u0026 current.txt must match.\n\nOn another note, MediaFormat might be the more appropriate place to have this defined.",
       "revId": "4c93e6e03bb20ba9662330f95dafc9ec2b7a027d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8436170_e8ed0d5b",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21588,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-04T01:51:47Z",
+      "side": 1,
+      "message": "Ack\nOh yes, I have completely forgotten to make changes to those three necessary ../media/Media*.java files.\nBtw, would it be possible that I need to define it at both places, current.txt and media/MediaFormat.java?\nIt appears that the low latency decoding feature has done that way, so I did the same way but pls check whether I did it at two places is correct.\n\nhttps://googleplex-android-review.git.corp.google.com/c/platform/frameworks/base/+/9261201/10/media/java/android/media/MediaFormat.java#220\nhttps://googleplex-android-review.git.corp.google.com/c/platform/frameworks/base/+/9261201/10/api/current.txt#24359",
+      "parentUuid": "01c4172a_bd66103f",
+      "revId": "4c93e6e03bb20ba9662330f95dafc9ec2b7a027d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
