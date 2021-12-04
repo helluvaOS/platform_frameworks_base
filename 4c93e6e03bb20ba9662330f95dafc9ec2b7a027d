@@ -52,6 +52,24 @@
       "parentUuid": "e8436170_e8ed0d5b",
       "revId": "4c93e6e03bb20ba9662330f95dafc9ec2b7a027d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b17088_e330a70a",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21588,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-04T11:13:15Z",
+      "side": 1,
+      "message": "Oh, there is a good tool that can save my time! 😎",
+      "parentUuid": "eab0fa51_a40be14c",
+      "revId": "4c93e6e03bb20ba9662330f95dafc9ec2b7a027d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
