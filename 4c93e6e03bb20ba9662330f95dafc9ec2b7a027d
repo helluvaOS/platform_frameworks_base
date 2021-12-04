@@ -34,6 +34,24 @@
       "parentUuid": "01c4172a_bd66103f",
       "revId": "4c93e6e03bb20ba9662330f95dafc9ec2b7a027d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab0fa51_a40be14c",
+        "filename": "core/api/current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 21588,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-04T07:51:16Z",
+      "side": 1,
+      "message": "A typical work flow is:\n\n1. Add the new API in MediaFormat.java \n2. Run \"m update-api\". This step automatically updates current.txt",
+      "parentUuid": "e8436170_e8ed0d5b",
+      "revId": "4c93e6e03bb20ba9662330f95dafc9ec2b7a027d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

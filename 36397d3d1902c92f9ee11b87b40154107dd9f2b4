@@ -16,6 +16,24 @@
       "message": "@wonsik, so this will become NEW entry in media format and I think you meant to replace this with using:\nMediaFormat change\nKEY_AVERAGE_QP (float)\nKEY_PICTURE_TYPE (int)\nPICTURE_TYPE_I\nPICTURE_TYPE_P\nPICTURE_TYPE_B\nPICTURE_TYPE_UNKNOWN (as you commented in feature request doc)?\nI.e. instead of a title \u0027enc... stat..\u0027, better with each individual kind, that also map to Codec2 layer\u0027s understanding.\nI was thinking that we can place a one switch at MediaCodec to enable exporting the enc stat by encoder.",
       "revId": "36397d3d1902c92f9ee11b87b40154107dd9f2b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16006592_de3d7c16",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-04T07:51:16Z",
+      "side": 1,
+      "message": "Yes we need the MediaFormat keys for avg qp \u0026 pict type.\n\nI agree that we may need a control key (e.g. KEY_ENCODER_STAT_LEVEL), and I expect CCodec to interpret this param into avg qp \u0026 picture type param subscription at Codec 2.0 layer.",
+      "parentUuid": "a4711c91_ffbb7478",
+      "revId": "36397d3d1902c92f9ee11b87b40154107dd9f2b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
