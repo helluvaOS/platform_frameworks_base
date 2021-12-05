@@ -52,6 +52,24 @@
       "parentUuid": "16006592_de3d7c16",
       "revId": "36397d3d1902c92f9ee11b87b40154107dd9f2b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f26b5f4_47a5474b",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-05T00:34:49Z",
+      "side": 1,
+      "message": "\"Yes we need the MediaFormat keys for avg qp \u0026 pict type.\" \u003c\u003d\u003d\u003d\u003d This is just done!\nI added keys to avg_qp and pict_type to both MediaFormat and MediaCodec (each of this stat can be requested to encoder independently)",
+      "parentUuid": "86585db9_4bcbda6c",
+      "revId": "36397d3d1902c92f9ee11b87b40154107dd9f2b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
