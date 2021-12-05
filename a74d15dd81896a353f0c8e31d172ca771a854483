@@ -16,6 +16,24 @@
       "message": "Fix this to individual keys to avg_qp and pict_type.",
       "revId": "a74d15dd81896a353f0c8e31d172ca771a854483",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc5f66d5_1e7226e4",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-05T03:25:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d98552_5af9f358",
+      "revId": "a74d15dd81896a353f0c8e31d172ca771a854483",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
