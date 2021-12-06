@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e3d891_f646e38e",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-12-06T19:33:06Z",
+      "side": 1,
+      "message": "+1 to this using the MediaFormat.xxx value instead of a string literal.\n\nNot clear to me that we need PARAMETER_XXX formats for these. I suppose it\u0027s a way of indicating which MediaFormat keys can be passed in mid-stream via setParameters(). \n\nI do have comments on the \"KEY_AVERAGE_QP\" part of the name; i\u0027ll make those\nover in the MediaFormat part of the CL, but know they apply here too.",
+      "range": {
+        "startLine": 4489,
+        "startChar": 42,
+        "endLine": 4489,
+        "endChar": 50
+      },
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975ee8ee_f6e37585",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-12-06T19:33:06Z",
+      "side": 1,
+      "message": "let\u0027s keep the same patterns that we did for the qp min/max\n\nKEY_VIDEO_QP_AVERAGE to line up with KEY_VIDEO_QP_{MIN,MAX}\n\nand the string itself -- \"video-qp-average\" to line up with \"video-qp-max\"",
+      "range": {
+        "startLine": 1111,
+        "startChar": 30,
+        "endLine": 1111,
+        "endChar": 45
+      },
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8102d1ee_849f11bc",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-12-06T19:33:06Z",
+      "side": 1,
+      "message": "similarly to the average above\nKEY_VIDEO_PICTURE_TYPE  \u003d \"video-picture_type\"   (maybe all dashes, no underscore)\n\nalso define the known types here, \n\nKEY_VIDEO_PICTURE_TYPE_I \u003d 0\nKEY_VIDEO_PICTURE_TYPE_P \u003d 1\netc.",
+      "range": {
+        "startLine": 1120,
+        "startChar": 30,
+        "endLine": 1120,
+        "endChar": 48
+      },
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
