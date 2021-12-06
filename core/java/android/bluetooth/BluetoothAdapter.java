@@ -2524,7 +2524,9 @@ public final class BluetoothAdapter {
      * BluetoothProfile}.
      * @hide
      */
-    @RequiresNoPermission
+    @SystemApi
+    @ConnectionPolicy
+    @RequiresPermission(android.Manifest.permission.BLUETOOTH_PRIVILEGED)
     public @NonNull List<Integer> getSupportedProfiles() {
         final ArrayList<Integer> supportedProfiles = new ArrayList<Integer>();
 

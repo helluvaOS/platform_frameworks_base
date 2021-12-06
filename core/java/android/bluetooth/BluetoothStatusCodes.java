@@ -34,6 +34,16 @@ public final class BluetoothStatusCodes {
     public static final int SUCCESS = 0;
 
     /**
+     * Indicates that the operation is allowed
+     */
+    public static final int ALLOWED = 0;
+
+    /**
+     * Indicates that the operation is not allowed
+     */
+    public static final int NOT_ALLOWED = 1;
+
+    /**
      * Error code indicating that Bluetooth is not enabled
      */
     public static final int ERROR_BLUETOOTH_NOT_ENABLED = 1;
@@ -104,6 +114,11 @@ public final class BluetoothStatusCodes {
      * A GATT writeCharacteristic request is issued to a busy remote device.
      */
     public static final int ERROR_GATT_WRITE_REQUEST_BUSY = 102;
+
+    /**
+     * Error code indicating that there was an exception waiting for the api response.
+     */
+    public static final int ERROR_REMOTE_EXCEPTION = 200;
 
     /**
      * If another application has already requested {@link OobData} then another fetch will be
