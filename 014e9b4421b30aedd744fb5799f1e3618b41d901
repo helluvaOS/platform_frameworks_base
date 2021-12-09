@@ -26,6 +26,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b1c0dc9_13eb7d2d",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-09T23:39:13Z",
+      "side": 1,
+      "message": "@Wonsik, I think we need to replace these two KEY assignments (mappings?) for each stat with enc stat level. Correct?",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0f28ea_9d3ea122",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-09T23:39:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31e3d891_f646e38e",
+      "range": {
+        "startLine": 4489,
+        "startChar": 42,
+        "endLine": 4489,
+        "endChar": 50
+      },
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88c77668_c2e65d97",
         "filename": "media/java/android/media/MediaCodecInfo.java",
         "patchSetId": 6
@@ -81,6 +122,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7edf65c5_e4c8a962",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1111,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-09T23:39:13Z",
+      "side": 1,
+      "message": "Ack. Thanks for suggestion!",
+      "parentUuid": "975ee8ee_f6e37585",
+      "range": {
+        "startLine": 1111,
+        "startChar": 30,
+        "endLine": 1111,
+        "endChar": 45
+      },
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8102d1ee_849f11bc",
@@ -117,6 +182,30 @@
       "writtenOn": "2021-12-09T23:31:47Z",
       "side": 1,
       "message": "+1, except that we do not use KEY_ prefix for the known values.\n\nFor the known values we also need @IntDef entries (see COLOR_STANDARD_*)",
+      "parentUuid": "8102d1ee_849f11bc",
+      "range": {
+        "startLine": 1120,
+        "startChar": 30,
+        "endLine": 1120,
+        "endChar": 48
+      },
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f29ff8_f22c5190",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-09T23:39:13Z",
+      "side": 1,
+      "message": "Since Picture is only used for the context of Video in MediaFormat, I\u0027d like to pass your suggestion for this case. Thank you!",
       "parentUuid": "8102d1ee_849f11bc",
       "range": {
         "startLine": 1120,
