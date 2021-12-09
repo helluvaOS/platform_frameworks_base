@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d765c244_f2d91b92",
+        "filename": "core/java/android/net/NetworkIdentity.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "We don\u0027t need this one, remove it.",
+      "parentUuid": "1c8138e1_9caf72f7",
+      "range": {
+        "startLine": 225,
+        "startChar": 16,
+        "endLine": 225,
+        "endChar": 21
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "359379af_483c04d9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-08T11:06:10Z",
       "side": 1,
       "message": "Should we mark this @Deprecated(\"Please use #getSubId instead\") ?",
+      "range": {
+        "startLine": 105,
+        "startChar": 18,
+        "endLine": 105,
+        "endChar": 33
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a3bbef_a07034e9",
+        "filename": "core/java/android/net/NetworkStateSnapshot.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359379af_483c04d9",
       "range": {
         "startLine": 105,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3b00cd_2529c233",
+        "filename": "core/java/android/net/NetworkStateSnapshot.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee4765e_6bb607da",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 13
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9bc6b1b_8782d12d",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-08T11:06:10Z",
       "side": 1,
       "message": "Let\u0027s not have mutable state. Instead, just return immediately.\n\n  if (mNetworkCapabilities.hasTransport(TRANSPORT_CELLULAR)) {\n    final NetworkSpecifier spec \u003d mNetworkCapabilities.getNetworkSpecifier();\n     if (spec instanceof TelephonyNetworkSpecifier) {\n       return ((TelephonyNetworkSpecifier) spec).getSubscriptionId();\n     }\n  }\n  return INVALID_SUBSCRIPTION_ID;",
+      "range": {
+        "startLine": 112,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 11
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbb6e7f_2c9a161d",
+        "filename": "core/java/android/net/NetworkStateSnapshot.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9bc6b1b_8782d12d",
       "range": {
         "startLine": 112,
         "startChar": 8,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6374a892_b6bb1463",
+        "filename": "core/java/android/net/NetworkStateSnapshot.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac7df37_f6216c25",
+      "range": {
+        "startLine": 114,
+        "startChar": 12,
+        "endLine": 114,
+        "endChar": 28
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dba1322_694c8903",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-12-08T11:06:10Z",
       "side": 1,
       "message": "This needs to be 7 ?",
+      "range": {
+        "startLine": 45,
+        "startChar": 50,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b4067d_4440707a",
+        "filename": "services/core/java/com/android/server/net/NetworkIdentitySet.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dba1322_694c8903",
       "range": {
         "startLine": 45,
         "startChar": 50,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "656db209_0c2db2f1",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 2036,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d4059b_23ad0db5",
+      "range": {
+        "startLine": 2036,
+        "startChar": 12,
+        "endLine": 2036,
+        "endChar": 15
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23cf857_7b078233",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-12-08T11:06:10Z",
       "side": 1,
       "message": "This is now unused, please remove it",
+      "range": {
+        "startLine": 5864,
+        "startChar": 16,
+        "endLine": 5864,
+        "endChar": 26
+      },
+      "revId": "46d823fcd0f0fea48f3a65e69c4f0296a5e077d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27258e22_eb94d4d9",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 5864,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-09T17:13:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23cf857_7b078233",
       "range": {
         "startLine": 5864,
         "startChar": 16,
