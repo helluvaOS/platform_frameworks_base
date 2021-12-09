@@ -26,6 +26,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88c77668_c2e65d97",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-09T23:31:47Z",
+      "side": 1,
+      "message": "We need to define what it means for each device, e.g.\n\n  For devices launching at API level 33 or later, encoders with this feature\n  is able to report the following metadata per each frame:\n  KEY_AVERAGE_QP and KEY_PICTURE_TYPE\n  \nThere are alternatives, e.g.:\n\n* Add EncodingCapabilities.getSupportedEncodingStatisticsLevel()\n* Add separate features per level, e.g. FEATURE_BasicEncodingStats, FEATURE_AdvancedEncodingStats, etc.",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f413295f_288ba8a1",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-09T23:31:47Z",
+      "side": 1,
+      "message": "* Needs clear definition of average here. Especially since we define it as an integer, we need to define rounding as well.",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "975ee8ee_f6e37585",
         "filename": "media/java/android/media/MediaFormat.java",
         "patchSetId": 6
@@ -60,6 +94,30 @@
       "writtenOn": "2021-12-06T19:33:06Z",
       "side": 1,
       "message": "similarly to the average above\nKEY_VIDEO_PICTURE_TYPE  \u003d \"video-picture_type\"   (maybe all dashes, no underscore)\n\nalso define the known types here, \n\nKEY_VIDEO_PICTURE_TYPE_I \u003d 0\nKEY_VIDEO_PICTURE_TYPE_P \u003d 1\netc.",
+      "range": {
+        "startLine": 1120,
+        "startChar": 30,
+        "endLine": 1120,
+        "endChar": 48
+      },
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb895858_b5c59c36",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-09T23:31:47Z",
+      "side": 1,
+      "message": "+1, except that we do not use KEY_ prefix for the known values.\n\nFor the known values we also need @IntDef entries (see COLOR_STANDARD_*)",
+      "parentUuid": "8102d1ee_849f11bc",
       "range": {
         "startLine": 1120,
         "startChar": 30,
