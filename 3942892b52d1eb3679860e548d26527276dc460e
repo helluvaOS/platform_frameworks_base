@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e20044e_47dc0dcc",
+        "filename": "core/java/android/net/NetworkStateSnapshot.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-12-10T03:00:51Z",
+      "side": 1,
+      "message": "Let\u0027s be just a little bit more expansive, e.g.\n\n  @deprecated Please use #getSubId, which doesn\u0027t return personally identifiable information.",
+      "range": {
+        "startLine": 105,
+        "startChar": 19,
+        "endLine": 105,
+        "endChar": 49
+      },
+      "revId": "3942892b52d1eb3679860e548d26527276dc460e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
