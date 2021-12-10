@@ -82,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89547e9f_da664401",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-10T00:54:17Z",
+      "side": 1,
+      "message": "Done.\nI guess getSupportedEncodingStatisticsLevel() enables app developers to write one version of code that can check the availability of this feature at runtime, and behave based upon availability?",
+      "parentUuid": "88c77668_c2e65d97",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f413295f_288ba8a1",
@@ -95,6 +113,24 @@
       "writtenOn": "2021-12-09T23:31:47Z",
       "side": 1,
       "message": "* Needs clear definition of average here. Especially since we define it as an integer, we need to define rounding as well.",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace0bb21_1b933dfa",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1107,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-10T00:54:17Z",
+      "side": 1,
+      "message": "Done.\nFor now, I assume the average is rounding down. We should check back what vendor currently does, though.",
+      "parentUuid": "f413295f_288ba8a1",
       "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
