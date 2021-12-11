@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f460d35e_4b070f4d",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-11T08:50:43Z",
+      "side": 1,
+      "message": "I think we can remove PARAMETER_KEYs, keeping just the MediaFormat keys.\n\nFor levels, we need an additional key in MediaFormat.",
+      "parentUuid": "5b1c0dc9_13eb7d2d",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88c77668_c2e65d97",
         "filename": "media/java/android/media/MediaCodecInfo.java",
         "patchSetId": 6
@@ -114,6 +132,24 @@
       "side": 1,
       "message": "Btw, thanks a lot for suggesting the other options here.\nIt would be even more appreciated what would be pros and cons for each of options you provided, i.e. 1) member function under Encoding Capabilities, 2) having separate Feature_* for each level. Thank you!",
       "parentUuid": "89547e9f_da664401",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b374a7ef_731af186",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-11T08:50:43Z",
+      "side": 1,
+      "message": "Let me share what I think about the pros \u0026 cons of the options. But the analysis can be different from your point of view --- something I think as a shortcoming may be a strength from other direction. I suppose it would depend on how you plan to evolve this feature going forward. Having said that, please see below:\n\n  * A single FEATURE_EncodingStats, supported levels vary per launching API:\n    * Pros\n      * Simple API surface\n      * Uniform behavior across the same gen device.\n    * Cons\n      * Vendors have less flexibility on implementing this feature\n        (i.e. they cannot launch high-end devices w/ full encoder stat\n         while launching low-end devices with minimal stats,\n         when the devices are launching at the same API level)\n  * EncoderCapabilities.getSupportedEncodingStatisticsLevel()\n    * Pros\n      * More flexibility for vendors (see above)\n    * Cons\n      * More complex API surface\n      * Need additional XML entry defined for media_codecs.xml,\n        and plumbing from XML parser to Java API.\n  * FEATURE_BasicEncStats, FEATURE_AdvancedEncStats, etc.\n    * Pros\n      * ???\n    * Cons\n      * Need to add FEATURE_ entry every time we add new encoder stats,\n        in addition to the levels.",
+      "parentUuid": "6cf35a30_587d6012",
       "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

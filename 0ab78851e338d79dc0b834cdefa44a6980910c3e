@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2a6d2d1_eef7558d",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-11T08:50:43Z",
+      "side": 1,
+      "message": "\"picture-type\" for consistency",
+      "range": {
+        "startLine": 1121,
+        "startChar": 51,
+        "endLine": 1121,
+        "endChar": 63
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572c6bdf_44fa5625",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-11T08:50:43Z",
+      "side": 1,
+      "message": "nit: indent",
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51b26af_0bb4a6e6",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2021-12-11T08:50:43Z",
+      "side": 1,
+      "message": "PICTURE_TYPE_UNKNOWN?",
+      "range": {
+        "startLine": 1124,
+        "startChar": 28,
+        "endLine": 1124,
+        "endChar": 45
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
