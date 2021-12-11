@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ab8b3aa_e6a6ede1",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 4492,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-12-11T16:25:02Z",
+      "side": 1,
+      "message": "see mediaformat discussion about my confusion over \u0027control\u0027 vs \u0027output\u0027 for these keys.\n\nconsider specifying a default for these.\nwe know that an encoder that doesn\u0027t have the FEATURE_xxx field will not provide these, so there\u0027s an argument that the new codecs might default to \u0027just like the old ones\u0027.\n\ni think my choices for default would either be between:\n(1) both off\n(2) qp_average off,  picture type on\n\n[my argument for picture type on is that it helps me identify the frames that are good for seek targets in a generated video so I could use exact timestamps for seekable points in a generated video file]",
+      "range": {
+        "startLine": 4492,
+        "startChar": 7,
+        "endLine": 4492,
+        "endChar": 21
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c28039_ebd20bff",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-12-11T16:25:02Z",
+      "side": 1,
+      "message": "i\u0027ve got a little confusion here. [the prose in this talks about qp-average, but it applies to both qp-average and picture-type]\n\nthe PARAMETER_KEY_VIDEO_QP_AVERAGE in the MediaCodec.SetParameter() section describes \"enable/disable the feature\". But here, the comment points more at\nthe same key representing values that come back with the encoded frame.\n\nphrased another way -- i\u0027m confused about \"control\" vs \"output\".\n\nRe-reading the current CL, it doesn\u0027t seem that I have a \"control\" option here in MediaFormat; that I can only turn on/off with MediaCodec.setParameter(). \n\nI think for API completeness we should have ability to control the reporting with the MediaFormat that we feed to the codec.configure().",
+      "range": {
+        "startLine": 1105,
+        "startChar": 12,
+        "endLine": 1105,
+        "endChar": 43
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2a6d2d1_eef7558d",
         "filename": "media/java/android/media/MediaFormat.java",
         "patchSetId": 10
@@ -14,6 +60,30 @@
       "writtenOn": "2021-12-11T08:50:43Z",
       "side": 1,
       "message": "\"picture-type\" for consistency",
+      "range": {
+        "startLine": 1121,
+        "startChar": 51,
+        "endLine": 1121,
+        "endChar": 63
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399bbd5c_cef325f3",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-12-11T16:25:02Z",
+      "side": 1,
+      "message": "should it be \"video-picture-type\"?\n\nto differentiate from things like jpg/gif and other static image types?",
+      "parentUuid": "c2a6d2d1_eef7558d",
       "range": {
         "startLine": 1121,
         "startChar": 51,
