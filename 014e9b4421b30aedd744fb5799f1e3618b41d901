@@ -100,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf35a30_587d6012",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-11T05:58:23Z",
+      "side": 1,
+      "message": "Btw, thanks a lot for suggesting the other options here.\nIt would be even more appreciated what would be pros and cons for each of options you provided, i.e. 1) member function under Encoding Capabilities, 2) having separate Feature_* for each level. Thank you!",
+      "parentUuid": "89547e9f_da664401",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f413295f_288ba8a1",
