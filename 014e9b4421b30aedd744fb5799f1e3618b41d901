@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc366b41_f58247cb",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 4489,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-13T18:58:02Z",
+      "side": 1,
+      "message": "Done for removing PARAMETER_KEYs here.\nI added new key for level in MEdiaFormat, with its name including \"LEVEL\". Would that sound good? Please check.\nKEY_VIDEO_ENCODING_STATISTICS_LEVEL \u003d\n  \"video-encoding-statistics-level\";",
+      "parentUuid": "f460d35e_4b070f4d",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88c77668_c2e65d97",
         "filename": "media/java/android/media/MediaCodecInfo.java",
         "patchSetId": 6
@@ -150,6 +168,24 @@
       "side": 1,
       "message": "Let me share what I think about the pros \u0026 cons of the options. But the analysis can be different from your point of view --- something I think as a shortcoming may be a strength from other direction. I suppose it would depend on how you plan to evolve this feature going forward. Having said that, please see below:\n\n  * A single FEATURE_EncodingStats, supported levels vary per launching API:\n    * Pros\n      * Simple API surface\n      * Uniform behavior across the same gen device.\n    * Cons\n      * Vendors have less flexibility on implementing this feature\n        (i.e. they cannot launch high-end devices w/ full encoder stat\n         while launching low-end devices with minimal stats,\n         when the devices are launching at the same API level)\n  * EncoderCapabilities.getSupportedEncodingStatisticsLevel()\n    * Pros\n      * More flexibility for vendors (see above)\n    * Cons\n      * More complex API surface\n      * Need additional XML entry defined for media_codecs.xml,\n        and plumbing from XML parser to Java API.\n  * FEATURE_BasicEncStats, FEATURE_AdvancedEncStats, etc.\n    * Pros\n      * ???\n    * Cons\n      * Need to add FEATURE_ entry every time we add new encoder stats,\n        in addition to the levels.",
       "parentUuid": "6cf35a30_587d6012",
+      "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f01d144_bc53342a",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-13T18:58:02Z",
+      "side": 1,
+      "message": "Thank you for the further clear \u0026 detailed explanations! It is very helpful to learn the implications and insights over this varying design options. Yes, \" it would depend on how you plan to evolve this feature\", I also think that the plan for scalability would most impact design direction.\n\nSo,the approach of EncodrerCapabilities.getSupportedEncodingStatisticsLevel() seem comparable to existing two functions in https://developer.android.com/reference/android/media/MediaCodecInfo.EncoderCapabilities, i.e. getComplexityRange() and getQualityRange(), which I can understand that different vendor chipset can support different capacity in options.\n\nFor FEATURE_BasicEncStats, FEATURE_AdvancedEncStats, once subset features are determined and released with API level #, I assume it cannot extend to include more sub-features (i.e. stats). Instead, new or advanced sub-feature will go to FEATURE_AdvancedEncStats?\n\nThen, I believe the 1st option makes the framework developers (us!) work most simper! :) Though limits the options for vendors, as you explained. Thank you! This is great learning.",
+      "parentUuid": "b374a7ef_731af186",
       "revId": "014e9b4421b30aedd744fb5799f1e3618b41d901",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

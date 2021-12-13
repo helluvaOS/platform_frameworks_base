@@ -94,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb8e7a7_c983ae00",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-13T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399bbd5c_cef325f3",
+      "range": {
+        "startLine": 1121,
+        "startChar": 51,
+        "endLine": 1121,
+        "endChar": 63
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "572c6bdf_44fa5625",
@@ -111,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef06dd3f_829dac30",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-13T18:58:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572c6bdf_44fa5625",
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b51b26af_0bb4a6e6",
@@ -124,6 +166,30 @@
       "writtenOn": "2021-12-11T08:50:43Z",
       "side": 1,
       "message": "PICTURE_TYPE_UNKNOWN?",
+      "range": {
+        "startLine": 1124,
+        "startChar": 28,
+        "endLine": 1124,
+        "endChar": 45
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ed1b39_5d2a1355",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-13T18:58:02Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b51b26af_0bb4a6e6",
       "range": {
         "startLine": 1124,
         "startChar": 28,
