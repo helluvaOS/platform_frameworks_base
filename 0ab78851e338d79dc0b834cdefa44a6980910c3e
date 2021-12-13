@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "688532d3_5a06a919",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-13T19:32:09Z",
+      "side": 1,
+      "message": "Sorry for the confusion, Ray.\nThe \"the PARAMETER_KEY_VIDEO_QP_AVERAGE in the MediaCodec.SetParameter() section describes \"enable/disable the feature\".\" has been removed, as Wonsik requested.\n\nI think we want to \"control\" with the level key, i.e. KEY_VIDEO_ENCODING_STATISTICS_LEVEL (just added to revision), via MediaCodec.setParameter().\n\nThen now, I think the KEY_VIDEO_QP_AVERAGE and KEY_PICTURE_TYPE can be used as output (each enc stat kind) from encoder.\n\nAs recap, the control to turn on/off this feature at MediaCodec is done by Level key.\nThis level key is mapped to corresponding stat keys at Codec2, with App Client\u0027s subscription request. \nWonsik, this is all correct understanding, right?",
+      "parentUuid": "73c28039_ebd20bff",
+      "range": {
+        "startLine": 1105,
+        "startChar": 12,
+        "endLine": 1105,
+        "endChar": 43
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2a6d2d1_eef7558d",
         "filename": "media/java/android/media/MediaFormat.java",
         "patchSetId": 10
