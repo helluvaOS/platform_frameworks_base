@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be0b751_3ff823c4",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentitySet.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-12-13T08:02:50Z",
+      "side": 1,
+      "message": "Do we need to look this up if the version is old ?\n\nAlso, do we need to stop writing the subscriberId to |out| in l.117 ?",
+      "range": {
+        "startLine": 100,
+        "startChar": 24,
+        "endLine": 100,
+        "endChar": 47
+      },
+      "revId": "1641b765d1250fcdab534a0efafcca1a48c813ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
