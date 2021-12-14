@@ -22,6 +22,23 @@
       },
       "revId": "1641b765d1250fcdab534a0efafcca1a48c813ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187ccf2f_22f6556d",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentitySet.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2021-12-14T03:03:50Z",
+      "side": 1,
+      "message": "Do we need to look this up if the version is old ?\n＝\u003e  No, it can\u0027t be read the subId at this stage, because the the code be Guarded by mStatsLock. So, we can get the SubId from Telephony.\nBut we will update the subId in l.112 in the code of \"write NetworkIdentity\" instead of the code of \"read NetworkIdentity code\".\n\nAlso, do we need to stop writing the subscriberId to |out| in l.117 ?\n\u003d\u003e No, we still use the subscriberId as a key when device reset.",
+      "revId": "1641b765d1250fcdab534a0efafcca1a48c813ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
