@@ -217,6 +217,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "853496b9_a6991e98",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-12-14T00:30:07Z",
+      "side": 1,
+      "message": "so it\u0027s \"level of detail\", not \"profile/level for the encoding\". I had thought about it from the second (and now shown to be incorrect) perspective.\n\nfrom that perspective -- consider whether level works better as a mask than\nas a simple \u0027increasingly more inclusive set of information\".\nwith masks, we can still define masks such as \"REPORTING_LEVEL_ALL \u003d 0xffffff\"\nREPORTING_LEVEL_NONE \u003d 0, REPORTING_LEVEL_MINIMAL\u003d 0x00003 and the like\nwhich give some standardized, oft-used configurations.",
+      "parentUuid": "3bf7ebe6_b51a730e",
+      "range": {
+        "startLine": 601,
+        "startChar": 58,
+        "endLine": 602,
+        "endChar": 67
+      },
+      "revId": "5fbab1ddc4e39c122d6e961325dc5d20cb141efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbe02fbe_554db61b",
         "filename": "media/java/android/media/MediaFormat.java",
         "patchSetId": 9
