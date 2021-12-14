@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8412c23c_8ad53ccf",
+        "filename": "media/java/android/media/MediaCodec.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 4492,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-14T04:29:26Z",
+      "side": 1,
+      "message": "Thank you for the suggestion.\nSimilar to above comments as well, our design decision is to turn on all or none for the specified level.\nRegarding using picture type as seek operation, I think the IDR is most common random seek point. Supporting non-IDR frame as the granularity of random seek is very demanding feature, mostly used for video editor, bitstream analyzer (like StreamEye that we use), and uncommon for most consumer oriented video playback products or services. Thank you!",
+      "parentUuid": "9ab8b3aa_e6a6ede1",
+      "range": {
+        "startLine": 4492,
+        "startChar": 7,
+        "endLine": 4492,
+        "endChar": 21
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c28039_ebd20bff",
