@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1438113_b6b7f16b",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-14T03:30:30Z",
+      "side": 1,
+      "message": "As similar to above comments, this topic has been exactly discussed and we have decided all or none approach based on level. FYI, goals for providing enc stat is many, but one major thing is to use it as lookahead alternative since most mobile App SoC does not support it. With it, one purpose of picture_type info is to help interpretation of the frame size (in bits) and average QP of the frame (since I-frame spend much more bits than P or B and I-frame mostly needs smaller QP value).",
+      "parentUuid": "2ff9a550_ff3c10fc",
+      "range": {
+        "startLine": 1105,
+        "startChar": 12,
+        "endLine": 1105,
+        "endChar": 43
+      },
+      "revId": "0ab78851e338d79dc0b834cdefa44a6980910c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2a6d2d1_eef7558d",
         "filename": "media/java/android/media/MediaFormat.java",
         "patchSetId": 10
