@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018514476",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1927060?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "b86476a5_4f439a54",
+          "description": "Change to \"tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java\"",
+          "replacements": [
+            {
+              "path": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+              "range": {
+                "startLine": 28,
+                "startChar": 40,
+                "endLine": 28,
+                "endChar": 49
+              },
+              "replacement": "Classifier"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3e8e6f7e_d80d2c3f",
+        "filename": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-17T02:28:05Z",
+      "side": 1,
+      "message": "Common typo found: \"Classifer\" -- should it be \"Classifier\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 28,
+        "startChar": 40,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "48954dc1d0c7c9647b5998cd18433ddc2794e638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018514476",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1927060?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "ede225eb_5c732718",
+          "description": "Change to \"tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java\"",
+          "replacements": [
+            {
+              "path": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+              "range": {
+                "startLine": 31,
+                "startChar": 40,
+                "endLine": 31,
+                "endChar": 49
+              },
+              "replacement": "Classifier"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "054e7c6f_fd150307",
+        "filename": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-17T02:28:05Z",
+      "side": 1,
+      "message": "Common typo found: \"Classifer\" -- should it be \"Classifier\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 31,
+        "startChar": 40,
+        "endLine": 31,
+        "endChar": 49
+      },
+      "revId": "48954dc1d0c7c9647b5998cd18433ddc2794e638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018514476",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1927060?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "d9e9f352_3744dd06",
+          "description": "Change to \"tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java\"",
+          "replacements": [
+            {
+              "path": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+              "range": {
+                "startLine": 34,
+                "startChar": 40,
+                "endLine": 34,
+                "endChar": 49
+              },
+              "replacement": "Classifier"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "84c10219_0cca0684",
+        "filename": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-17T02:28:05Z",
+      "side": 1,
+      "message": "Common typo found: \"Classifer\" -- should it be \"Classifier\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 34,
+        "startChar": 40,
+        "endLine": 34,
+        "endChar": 49
+      },
+      "revId": "48954dc1d0c7c9647b5998cd18433ddc2794e638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018514476",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1927060?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "b4f80f9e_984d211b",
+          "description": "Change to \"tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java\"",
+          "replacements": [
+            {
+              "path": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+              "range": {
+                "startLine": 39,
+                "startChar": 40,
+                "endLine": 39,
+                "endChar": 49
+              },
+              "replacement": "Classifier"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "38738be0_70dc034c",
+        "filename": "tests/vcn/java/android/net/vcn/VcnLinkCriterionTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-17T02:28:05Z",
+      "side": 1,
+      "message": "Common typo found: \"Classifer\" -- should it be \"Classifier\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 49
+      },
+      "revId": "48954dc1d0c7c9647b5998cd18433ddc2794e638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
