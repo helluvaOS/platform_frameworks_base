@@ -234,6 +234,30 @@
       },
       "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed4f5f2_ce98d0d0",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-12-20T12:14:50Z",
+      "side": 1,
+      "message": "Found some history.\n * Ugh, templates are designed to target a single subscriber, but we might\n * need to match several \"merged\" subscribers. These are the subscribers\n * that should be considered to match this template.\n * \u003cp\u003e\n * Since the merge set is dynamic, it should \u003cem\u003enot\u003c/em\u003e be persisted or\n * used for determining equality.\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:frameworks/base/packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java;l\u003d343?q\u003dNetworkTemplate\u0026ss\u003dandroid%2Fplatform%2Fsuperproject\n\nNot sure if we could change the design if we think the new design will be better.\nRefer to https://android-review.googlesource.com/c/platform/frameworks/base/+/1926897/comment/46681ecb_e7a9c5f6/",
+      "parentUuid": "61e8d840_e478f8e7",
+      "range": {
+        "startLine": 897,
+        "startChar": 51,
+        "endLine": 897,
+        "endChar": 59
+      },
+      "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
