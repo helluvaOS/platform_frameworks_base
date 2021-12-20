@@ -258,6 +258,30 @@
       },
       "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edca16a_c55f340a",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2021-12-20T12:32:54Z",
+      "side": 1,
+      "message": "But this doesn\u0027t make for a very nice public API. I don\u0027t thinke the API council would approve of an object with setters that are ignored in equals().\n\nI think the broader discussion is :\n\n  val set1 \u003d NetworkTemplate.Builder().setSubscriberIds(listOf(1,2))\n  val set2 \u003d NetworkTemplate.Builder().setSubscriberIds(listOf(2,1))\n  val set3 \u003d NetworkTemplate.Builder().setSubscriberIds(listOf(1,2,3))\n  assertEquals(set1, set2)\n  assertEquals(set1, set3)\n\nToday the code returns true for both. For the former assert, you could argue that it\u0027s correct. For the latter, it\u0027s pretty clearly incorrect.\n\nIf we say that the latter should return false, then what do we do with the former ? I think you could say that it should return true always, or you can require your user to normalize them if they\u0027re going to use them like that. Strings, after all, work like this. E.g.\n\n  \"aêo\"\n  \"aêo\"\n\nBelieve it or not, while these two strings are exactly the same characters, if you copy-paste these two strings they won\u0027t .equals() (unless gerrit normalizes them before it\u0027s stored :p). If you want them to .equals() you need to use java.text.Normalizer. So there is precedent.\n\nIn this case though I think maybe we can afford to always normalize at build time. This kind of advocates against using LinkedHashMap\u003c\u003e in your other patch, because you would like to *sort* them deterministically in all cases, which is also reasonable, and then you could just compare them the normal way. Maybe you\u0027ll even be able to remove the normalize() method.",
+      "parentUuid": "1ed4f5f2_ce98d0d0",
+      "range": {
+        "startLine": 897,
+        "startChar": 51,
+        "endLine": 897,
+        "endChar": 59
+      },
+      "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
