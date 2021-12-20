@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2029609_c04c360d",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-12-20T04:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1c5a02_cdac509b",
+      "range": {
+        "startLine": 86,
+        "startChar": 27,
+        "endLine": 86,
+        "endChar": 30
+      },
+      "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0f0e8df_002c45cd",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16a7bdf_0d4f1407",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-12-20T04:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f0e8df_002c45cd",
+      "range": {
+        "startLine": 99,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "584e1d1b_9edbd591",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-12-20T02:22:59Z",
       "side": 1,
       "message": "Suggest clarifying :\n\n  Some carriers may offer non-cellular networks like WiFi, which will be matched by this rule.",
+      "range": {
+        "startLine": 101,
+        "startChar": 78,
+        "endLine": 101,
+        "endChar": 79
+      },
+      "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe7e8fd_1b2fd474",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-12-20T04:13:39Z",
+      "side": 1,
+      "message": "Done, thanks for the wording.",
+      "parentUuid": "584e1d1b_9edbd591",
       "range": {
         "startLine": 101,
         "startChar": 78,
@@ -95,6 +167,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e8851dd4_264bd6e0",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-12-20T04:13:39Z",
+      "side": 1,
+      "message": "Done, thanks for the idea.\nit seems to me this should be moved into the NetworkPolicy as well. Let\u0027s do it in follow-ups.",
+      "parentUuid": "f452afb6_3c9e36c4",
+      "range": {
+        "startLine": 522,
+        "startChar": 19,
+        "endLine": 522,
+        "endChar": 32
+      },
+      "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fd723d98_5752e23a",
         "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2021-12-20T02:22:59Z",
       "side": 1,
       "message": "Not for this patch :\nI was observing that this logic kind of flies in the face of the name \"normalize\", in that you\u0027d expect a normalization function to always return the same order for mMatchedSubscriberIds. This is in relation with equals() because a normalizing function is a way to define equivalence classes for equality.\n...but in fact, mMatchedSubscriberIds is not considered by equals(). Which means normalize() is probably fine by that measure... but why do we ignore mMatchedSubscriberIds in equals() ?\n\nJust something to consider for exposing.",
+      "range": {
+        "startLine": 897,
+        "startChar": 51,
+        "endLine": 897,
+        "endChar": 59
+      },
+      "revId": "d340933ec4fccbcc8859af098b3406d66a16c06d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e8d840_e478f8e7",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkTemplate.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2021-12-20T04:13:39Z",
+      "side": 1,
+      "message": "Ack, will check this later.\nKeep open for tracking.",
+      "parentUuid": "fd723d98_5752e23a",
       "range": {
         "startLine": 897,
         "startChar": 51,
