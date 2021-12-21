@@ -16,6 +16,24 @@
       "message": "I would like to have the levels defined (e.g. VIDEO_ENCODING_STATISTICS_LEVEL_1 or VIDEO_ENCODING_STATISTICS_LEVEL_BASIC). For each constant definition we can document which enc-stat params will be generated from the encoder (e.g. LEVEL_1 will generate PICTURE_TYPE \u0026 VIDEO_QP_AVERAGE).",
       "revId": "2e78f22c960cc6aaa94dce1141e5840cef3f6f99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168fcdb8_b4ad5771",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2021-12-21T21:04:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "165033e2_93c47d48",
+      "revId": "2e78f22c960cc6aaa94dce1141e5840cef3f6f99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
