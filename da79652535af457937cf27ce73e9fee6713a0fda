@@ -16,6 +16,24 @@
       "message": "looks like no files were edited.",
       "revId": "da79652535af457937cf27ce73e9fee6713a0fda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "946201a6_ca87fcaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1837325
+      },
+      "writtenOn": "2021-12-30T23:56:18Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "bfc8dbaf_e275fcef",
+      "revId": "da79652535af457937cf27ce73e9fee6713a0fda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
