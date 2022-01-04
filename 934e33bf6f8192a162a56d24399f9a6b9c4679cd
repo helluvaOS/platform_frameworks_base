@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4edc13_7e24b460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1565948
+      },
+      "writtenOn": "2022-01-04T18:24:12Z",
+      "side": 1,
+      "message": "There is a pending fix for this internally that address the problem more broadly (i.e. not only fingerprint). We may be able to move it to this branch sooner if that would be helpful.",
+      "revId": "934e33bf6f8192a162a56d24399f9a6b9c4679cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
