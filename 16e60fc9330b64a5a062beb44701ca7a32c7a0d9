@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93779cb_c5392835",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5176,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-05T14:03:06Z",
+      "side": 1,
+      "message": "What is this used for ?",
+      "range": {
+        "startLine": 5176,
+        "startChar": 8,
+        "endLine": 5176,
+        "endChar": 76
+      },
+      "revId": "16e60fc9330b64a5a062beb44701ca7a32c7a0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2ec019_91debfff",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/EthernetManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-05T14:03:06Z",
+      "side": 1,
+      "message": "Are this callback really necessary ? If you just registerNetworkCallback from ConnectivityManager and specify the ethernet transport to listen ethernet network, you could receive the network callback when ethernet network is available. You could also get interface from linkproperties which would be callback by onLinkPropertiesChange. Is this work for you ?",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 5
+      },
+      "revId": "16e60fc9330b64a5a062beb44701ca7a32c7a0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5859083e_c3d5f52f",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/EthernetManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-05T14:03:06Z",
+      "side": 1,
+      "message": "ditto, registerNetworkCallback from ConnectivityManager to know whether ethernet is connected ?",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 5
+      },
+      "revId": "16e60fc9330b64a5a062beb44701ca7a32c7a0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
