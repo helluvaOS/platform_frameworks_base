@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff30f9be_7fcb4931",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5176,
+      "author": {
+        "id": 1520437
+      },
+      "writtenOn": "2022-01-06T01:07:24Z",
+      "side": 1,
+      "message": "This is to make Settings know eth interfaces added or not.\nUsing this variable, Settings could activate Ethernet menu when it\u0027s set 2 (means connected), and gray-out the menu when it\u0027s set 1 (means disconnected).\n\nPlease refer to the video shared.",
+      "parentUuid": "c93779cb_c5392835",
+      "range": {
+        "startLine": 5176,
+        "startChar": 8,
+        "endLine": 5176,
+        "endChar": 76
+      },
+      "revId": "16e60fc9330b64a5a062beb44701ca7a32c7a0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c2ec019_91debfff",
         "filename": "packages/ConnectivityT/framework-t/src/android/net/EthernetManager.java",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ab3e4b2_10af5a61",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/EthernetManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1520437
+      },
+      "writtenOn": "2022-01-06T01:07:24Z",
+      "side": 1,
+      "message": "This is not for apps which want to use data via Ethernet, but Settings Ethernet menu which needs to show if Ethernet is connected or not.\nPlease refer to the video shared. It\u0027s related with Ethernet on/off switch.\n\nWe have another way to do this: using an intent.\n\nWhat would be better about handling Ethernet on/off switch?",
+      "parentUuid": "5c2ec019_91debfff",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 5
+      },
+      "revId": "16e60fc9330b64a5a062beb44701ca7a32c7a0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5859083e_c3d5f52f",
         "filename": "packages/ConnectivityT/framework-t/src/android/net/EthernetManager.java",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-05T14:03:06Z",
       "side": 1,
       "message": "ditto, registerNetworkCallback from ConnectivityManager to know whether ethernet is connected ?",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 5
+      },
+      "revId": "16e60fc9330b64a5a062beb44701ca7a32c7a0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9284ea7_fd5fcdfb",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/EthernetManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1520437
+      },
+      "writtenOn": "2022-01-06T01:07:24Z",
+      "side": 1,
+      "message": "Actually, we comment-out needNetworkFor() in EthernetNetworkFactory.java due to a bug to us.\n\nLet\u0027s talk about it more at https://android-review.googlesource.com/c/platform/frameworks/opt/net/ethernet/+/1935342",
+      "parentUuid": "5859083e_c3d5f52f",
       "range": {
         "startLine": 408,
         "startChar": 0,
