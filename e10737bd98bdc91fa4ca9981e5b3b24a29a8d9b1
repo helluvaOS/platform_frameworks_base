@@ -87,6 +87,24 @@
       "parentUuid": "e25269c4_965a710c",
       "revId": "e10737bd98bdc91fa4ca9981e5b3b24a29a8d9b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0c1ef0_75e82161",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 20
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1018606
+      },
+      "writtenOn": "2022-01-07T18:03:31Z",
+      "side": 1,
+      "message": "I realized that the description is already in. Resolving the comment.",
+      "parentUuid": "479d7b40_a764ce4d",
+      "revId": "e10737bd98bdc91fa4ca9981e5b3b24a29a8d9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
