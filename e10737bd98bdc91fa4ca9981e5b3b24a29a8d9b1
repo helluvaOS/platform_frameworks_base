@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb7cfd7_b3e28f33",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 20
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-07T01:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b24d2d_5f421f23",
+      "revId": "e10737bd98bdc91fa4ca9981e5b3b24a29a8d9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08044530_b5afe7d3",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-07T00:21:38Z",
       "side": 1,
       "message": "TODO: description about the corner case, when there\u0027s no block qp",
+      "revId": "e10737bd98bdc91fa4ca9981e5b3b24a29a8d9b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25269c4_965a710c",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 20
+      },
+      "lineNbr": 1134,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-07T01:27:06Z",
+      "side": 1,
+      "message": "I think if all of blocks in current inter frame are skipped hence no meaningful QP information is available, the encoder will emit \u0027-1\u0027.\nSo that App can define their behavior, whether use previously reported avg_qp, etc. Would this sound reasonable to Framework guidance?",
+      "parentUuid": "08044530_b5afe7d3",
       "revId": "e10737bd98bdc91fa4ca9981e5b3b24a29a8d9b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
