@@ -16,7 +16,10 @@
 
 package android.net;
 
+import android.annotation.NonNull;
+import android.annotation.SystemApi;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.os.ParcelFileDescriptor;
 
 import java.io.Closeable;
 import java.io.FileDescriptor;
@@ -79,9 +82,23 @@ public class LocalSocket implements Closeable {
      * AF_LOCAL/UNIX domain stream socket. Note: the FileDescriptor must be closed by the caller:
      * closing the LocalSocket will not close it.
      *
-     * @hide - used by BluetoothSocket.
+     * @hide - used by ConnectivityTest.
      */
     public static LocalSocket createConnectedLocalSocket(FileDescriptor fd) {
+        return createConnectedLocalSocket(new LocalSocketImpl(fd), SOCKET_UNKNOWN);
+    }
+
+    /**
+     * Creates a LocalSocket instances using the FileDescriptor for an already-connected
+     * AF_LOCAL/UNIX domain stream socket. Note: the FileDescriptor must be closed by the caller:
+     * closing the LocalSocket will not close it.
+     *
+     * @hide - used by BluetoothSocket.
+     */
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    @NonNull
+    public static LocalSocket createConnectedLocalSocket(@NonNull ParcelFileDescriptor pfd) {
+        FileDescriptor fd = pfd.getFileDescriptor();
         return createConnectedLocalSocket(new LocalSocketImpl(fd), SOCKET_UNKNOWN);
     }
 
