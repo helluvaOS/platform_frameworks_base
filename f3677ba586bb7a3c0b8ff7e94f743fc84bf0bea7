@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3767e03c_428dc627",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1106424
+      },
+      "writtenOn": "2022-01-11T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3aeb36fe_2a2d570e",
+      "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd8bf14f_4a38ee11",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-11T01:19:00Z",
       "side": 1,
       "message": "For all methods returning an int, please create IntDef annotations for the possible return values (if one doesn\u0027t already exist) and add that to the method signature.",
+      "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a1f0ff_accc2724",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1106424
+      },
+      "writtenOn": "2022-01-11T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd8bf14f_4a38ee11",
       "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0f8636_362d9e3d",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1106424
+      },
+      "writtenOn": "2022-01-11T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9fff1e0_48554431",
+      "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59597fcd_5984df91",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-01-11T01:19:00Z",
       "side": 1,
       "message": "We can remove the connect \u0026 disconnect methods. We\u0027re no longer using them going forward (setConnectionPolicy replaces them)",
+      "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39bbd615_8c78c905",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1106424
+      },
+      "writtenOn": "2022-01-11T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59597fcd_5984df91",
       "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc3d81c_485e3b52",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1106424
+      },
+      "writtenOn": "2022-01-11T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d478fd3_dd765597",
+      "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798f784f_ff6d4f39",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-01-11T01:19:00Z",
       "side": 1,
       "message": "Nullability here too",
+      "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced06a1d_8d6e3c57",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1106424
+      },
+      "writtenOn": "2022-01-11T18:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "798f784f_ff6d4f39",
       "revId": "f3677ba586bb7a3c0b8ff7e94f743fc84bf0bea7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
