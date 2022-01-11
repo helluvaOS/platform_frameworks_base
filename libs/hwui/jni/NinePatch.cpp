@@ -67,7 +67,7 @@ public:
         size_t chunkSize = env->GetArrayLength(obj);
         if (chunkSize < (int) (sizeof(Res_png_9patch))) {
             jniThrowRuntimeException(env, "Array too small for chunk.");
-            return NULL;
+            return reinterpret_cast<jlong>(NULL);
         }
 
         int8_t* storage = new int8_t[chunkSize];
