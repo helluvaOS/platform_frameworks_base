@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc737019_f6b641a0",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-11T11:14:23Z",
+      "side": 1,
+      "message": "Is it ok to just @SystemApi?\nIf so, maybe remove these lines to make it just @SystemApi?\nalso for below.",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 45
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
