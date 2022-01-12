@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3983a92_227419b6",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1929540
+      },
+      "writtenOn": "2022-01-12T14:01:33Z",
+      "side": 1,
+      "message": "is something wrong with formating here? Asking because gerrit have problems with the java style",
+      "revId": "30238e7af261fa642dfbd3745c48db79f2fe68b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
