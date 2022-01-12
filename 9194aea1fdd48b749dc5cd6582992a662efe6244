@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec992c51_44ac4657",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "I\u0027ve tried explained what app clients will obtain, and how the scope of encoding statistics returned can be controlled with the \u0027level\u0027 key. Please let me know if this suffices.",
+      "parentUuid": "364456d8_d43504f5",
+      "range": {
+        "startLine": 607,
+        "startChar": 11,
+        "endLine": 607,
+        "endChar": 80
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a663541e_d0867a4b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-12T02:35:21Z",
       "side": 1,
       "message": "designated",
+      "range": {
+        "startLine": 609,
+        "startChar": 15,
+        "endLine": 609,
+        "endChar": 24
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f918059e_fee654b9",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a663541e_d0867a4b",
       "range": {
         "startLine": 609,
         "startChar": 15,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fc8956_d8bd88fb",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "Done\n\nThanks for the great suggestion!\n\nI\u0027ve searched for \"... _OTHER\" enum,to figure out its intended meanings in the codebase,\nthen in media/tv/TvContract.java,  \n/** A generic service type. */\npublic static final String SERVICE_TYPE_OTHER \u003d \"SERVICE_TYPE_OTHER\";\n\nSince I see the use case of naming \"_OTHER\" shows \"generic ... type\", which is one of choosable options at the version it is exposed as above, I\u0027d like to avoid introducing STATISTICS_LEVEL_OTHER constant for my purpose.\nPlease let me know if this does not make sense.",
+      "parentUuid": "b1e97e14_d477d672",
+      "range": {
+        "startLine": 1106,
+        "startChar": 7,
+        "endLine": 1108,
+        "endChar": 30
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dda1a86_d831b098",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-12T02:35:21Z",
       "side": 1,
       "message": "for",
+      "range": {
+        "startLine": 1124,
+        "startChar": 48,
+        "endLine": 1124,
+        "endChar": 51
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0895dee7_b0961ade",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dda1a86_d831b098",
       "range": {
         "startLine": 1124,
         "startChar": 48,
@@ -156,6 +252,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03fe801_59842613",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9f47f14_7e72b03d",
+      "range": {
+        "startLine": 1137,
+        "startChar": 28,
+        "endLine": 1137,
+        "endChar": 37
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d65f7b_41e31686",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4b9fe02_01036ee3",
+      "range": {
+        "startLine": 1137,
+        "startChar": 52,
+        "endLine": 1137,
+        "endChar": 54
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f850fc_ad14c846",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c0f8b3_0adb84d4",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f850fc_ad14c846",
+      "range": {
+        "startLine": 1141,
+        "startChar": 10,
+        "endLine": 1141,
+        "endChar": 23
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "350d68aa_14ee7b1c",
@@ -192,6 +360,30 @@
       "writtenOn": "2022-01-12T02:35:21Z",
       "side": 1,
       "message": "add parenthesis so the sentence is easier to read",
+      "range": {
+        "startLine": 1141,
+        "startChar": 63,
+        "endLine": 1142,
+        "endChar": 31
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fbf79e2_e5fe662c",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-12T05:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "350d68aa_14ee7b1c",
       "range": {
         "startLine": 1141,
         "startChar": 63,
