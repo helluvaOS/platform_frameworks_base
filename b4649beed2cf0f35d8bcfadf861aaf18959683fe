@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77b66d1d_059cb98c",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-12T12:15:03Z",
+      "side": 1,
+      "message": "I would prefer we don\u0027t expose this method. A quick look through the code suggested there is no read usage of the member outside of the connectivity code. Is it possible to remove just this method ?",
+      "range": {
+        "startLine": 242,
+        "startChar": 35,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc737019_f6b641a0",
         "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
         "patchSetId": 1
@@ -36,6 +59,76 @@
         "startChar": 0,
         "endLine": 389,
         "endChar": 45
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173f85ac_7db2cf0a",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-12T12:15:03Z",
+      "side": 1,
+      "message": "Yes I think it makes sense. After all you can build one.",
+      "parentUuid": "cc737019_f6b641a0",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 45
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb852170_3915e4fb",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-12T12:15:03Z",
+      "side": 1,
+      "message": "You will need to have true javadoc for each of these fields. For some of these (like getUid) it\u0027s trivial and not very useful, but you still need it.\n\nBut the getters that return an int with a meaning, they need to clarify what they can return. Without documentation it\u0027s very unclear what \"int getMetered()\" might return.\n\nBesides, I think you also need to annotate the return values with the relevant intdefs ?",
+      "range": {
+        "startLine": 394,
+        "startChar": 13,
+        "endLine": 394,
+        "endChar": 17
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd0b9ea_c310f66f",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-12T12:15:03Z",
+      "side": 1,
+      "message": "Nope, this one is clearly @Nullable, as you can see on the next line",
+      "range": {
+        "startLine": 670,
+        "startChar": 35,
+        "endLine": 670,
+        "endChar": 42
       },
       "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
