@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0286eb57_0cb1b078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1106424
+      },
+      "writtenOn": "2022-01-12T18:00:14Z",
+      "side": 1,
+      "message": "Adding the explanation I gave in the meeting:\n\n\"searchForBroadcastSources\" implementation could also return the local Broadcast Source information (no scanning needed for that).\n\nFrom there, the user can directly call the \"addBroadcastSource(sink, source, isGroupOp)\" API with the local source as the second argument. The BroadcastSourceInfo class has both BluetoohDevice and advSid fields that can be used to find out that this is indeed a local source.\n\nIn the current API, \"selectBroadcastSource\" is only needed for a remote Broadcast Source and that step can be skipped for a local Broadcast Source.",
+      "parentUuid": "0c0e9d1f_d355d81a",
+      "revId": "30238e7af261fa642dfbd3745c48db79f2fe68b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3983a92_227419b6",
