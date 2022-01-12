@@ -33,6 +33,24 @@
       "message": "is something wrong with formating here? Asking because gerrit have problems with the java style",
       "revId": "30238e7af261fa642dfbd3745c48db79f2fe68b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3840a5_acdd0f8e",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1121403
+      },
+      "writtenOn": "2022-01-12T17:15:04Z",
+      "side": 1,
+      "message": "hmm, the code seems fine, maybe a glitch in Gerrit :P",
+      "parentUuid": "e3983a92_227419b6",
+      "revId": "30238e7af261fa642dfbd3745c48db79f2fe68b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
