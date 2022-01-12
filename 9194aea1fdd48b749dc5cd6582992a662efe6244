@@ -16,6 +16,190 @@
       "message": "Hi Jean-Michel, could you do API change review please? I\u0027ve also sent out email with more info in separate email.\nThank you!",
       "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364456d8_d43504f5",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "note this is a hard concept for developers, they\u0027re only seeing which version they\u0027re running on. Can this be explained more in terms of what an app developer would observe?",
+      "range": {
+        "startLine": 607,
+        "startChar": 11,
+        "endLine": 607,
+        "endChar": 80
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a663541e_d0867a4b",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "designated",
+      "range": {
+        "startLine": 609,
+        "startChar": 15,
+        "endLine": 609,
+        "endChar": 24
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e97e14_d477d672",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "This is not needed, as the javadoc will show for which version this was introduced. What would be needed though, since you know already that you will extend this, is a STATISTICS_LEVEL_OTHER constant, that you will return in the future for apps built with the T SDK, which will not know about the new constants introduced in U for instance.",
+      "range": {
+        "startLine": 1106,
+        "startChar": 7,
+        "endLine": 1108,
+        "endChar": 30
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dda1a86_d831b098",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "for",
+      "range": {
+        "startLine": 1124,
+        "startChar": 48,
+        "endLine": 1124,
+        "endChar": 51
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b9fe02_01036ee3",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "define in parenthesis what \"QP\" stands for.",
+      "range": {
+        "startLine": 1137,
+        "startChar": 52,
+        "endLine": 1137,
+        "endChar": 54
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f47f14_7e72b03d",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "per-frame",
+      "range": {
+        "startLine": 1137,
+        "startChar": 28,
+        "endLine": 1137,
+        "endChar": 37
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f850fc_ad14c846",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "all blocks",
+      "range": {
+        "startLine": 1141,
+        "startChar": 10,
+        "endLine": 1141,
+        "endChar": 23
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350d68aa_14ee7b1c",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 26
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-12T02:35:21Z",
+      "side": 1,
+      "message": "add parenthesis so the sentence is easier to read",
+      "range": {
+        "startLine": 1141,
+        "startChar": 63,
+        "endLine": 1142,
+        "endChar": 31
+      },
+      "revId": "9194aea1fdd48b749dc5cd6582992a662efe6244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
