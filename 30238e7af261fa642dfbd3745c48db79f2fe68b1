@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c0e9d1f_d355d81a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1929540
+      },
+      "writtenOn": "2022-01-12T14:35:56Z",
+      "side": 1,
+      "message": "One question - how we will choose local Broadcast Source as the one which we are going to sync with a peer device?",
+      "revId": "30238e7af261fa642dfbd3745c48db79f2fe68b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3983a92_227419b6",
