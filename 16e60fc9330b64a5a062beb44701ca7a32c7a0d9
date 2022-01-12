@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "136a2588_397192e4",
+        "filename": "core/api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 7416,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-12T08:03:37Z",
+      "side": 1,
+      "message": "We want to avoid as much as possible having interface names in the API surface. Generally, apps should use Network as the abstraction instead of an interface name.\n\nAs Mark said, even if the client wants to look at the interface name, this can be known by any client by calling registerNetworkCallback, and getting the interface name from the LinkProperties. So I do not understand why we need this, since it seems everything it does can be done today in a better way with existing APIs.\n\n\nAlso, if I understand correctly the point of this feature is to have a global toggle on Ethernet, turning Ethernet on or off completely. I don\u0027t see an obvious link between turning Ethernet off globally and having a callback with a given interface ?\n\nIf you have a component that wants to know whether Ethernet is on or off globally, it doesn\u0027t seem like onConnected and onDisconnected are what you need, especially not with interface names ; instead, you\u0027d need onEthernetEnabled() and onEthernetDisabled().",
+      "range": {
+        "startLine": 7412,
+        "startChar": 0,
+        "endLine": 7416,
+        "endChar": 3
+      },
+      "revId": "16e60fc9330b64a5a062beb44701ca7a32c7a0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c93779cb_c5392835",
         "filename": "core/java/android/provider/Settings.java",
         "patchSetId": 1
