@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853b41c3_d7be0cf5",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-13T23:36:59Z",
+      "side": 1,
+      "message": "as discussed, this can be removed.",
+      "range": {
+        "startLine": 607,
+        "startChar": 11,
+        "endLine": 609,
+        "endChar": 39
+      },
+      "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99abca8e_ec093444",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-13T23:36:59Z",
+      "side": 1,
+      "message": "this can be documented more precisely once more features are available, remove",
+      "range": {
+        "startLine": 612,
+        "startChar": 11,
+        "endLine": 613,
+        "endChar": 35
+      },
+      "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835963f4_1c9a087c",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-13T23:36:59Z",
+      "side": 1,
+      "message": "this is implied by it being a T API, remove.",
+      "range": {
+        "startLine": 614,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 70
+      },
+      "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a5dfb9_707d2712",
+        "filename": "media/java/android/media/MediaCodecInfo.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-13T23:36:59Z",
+      "side": 1,
+      "message": "you can add a comment like \n  // for consistency with other FEATURE_* constants",
+      "range": {
+        "startLine": 619,
+        "startChar": 32,
+        "endLine": 619,
+        "endChar": 33
+      },
+      "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcd7593_8b21920f",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2022-01-13T23:36:59Z",
+      "side": 1,
+      "message": "rounded",
+      "range": {
+        "startLine": 1137,
+        "startChar": 33,
+        "endLine": 1137,
+        "endChar": 36
+      },
+      "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
