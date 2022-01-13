@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4633779_7c9640c5",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-13T10:13:00Z",
+      "side": 1,
+      "message": "NetworkPolicyManagerService starts before ConnectivityService. Can it happen that it will call one of these methods before ConnectivityService is started? If so, the system will crash with an NPE here.\n\nPer discussion this might be OK due to service initialization order in SystemServer. But if so, please write this in the commit message.",
+      "range": {
+        "startLine": 1166,
+        "startChar": 52,
+        "endLine": 1166,
+        "endChar": 68
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339baf8b_cde7c11e",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-13T10:13:00Z",
+      "side": 1,
+      "message": "Doesn\u0027t updateMeteredNetworkAllowList only ever throw IllegalStateException? If so, then this catch is not useful.",
+      "range": {
+        "startLine": 1180,
+        "startChar": 0,
+        "endLine": 1181,
+        "endChar": 51
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919d1e4d_9c121607",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-13T10:13:00Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1469,
+        "endChar": 51
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c450ad1_7df292cc",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-13T10:13:00Z",
+      "side": 1,
+      "message": "Can you be more specific than \"RuntimeException\" here?",
+      "range": {
+        "startLine": 1543,
+        "startChar": 21,
+        "endLine": 1543,
+        "endChar": 37
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856e2fcc_6940ce69",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-13T10:13:00Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 1562,
+        "startChar": 21,
+        "endLine": 1562,
+        "endChar": 37
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
