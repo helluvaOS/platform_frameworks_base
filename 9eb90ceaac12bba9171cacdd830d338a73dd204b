@@ -16,6 +16,24 @@
       "message": "Just remove the @hide instead of adding it.",
       "revId": "9eb90ceaac12bba9171cacdd830d338a73dd204b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb47c4fe_0f26a9eb",
+        "filename": "apex/jobscheduler/framework/java/android/os/PowerExemptionManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1880948
+      },
+      "writtenOn": "2022-01-13T18:45:18Z",
+      "side": 1,
+      "message": "Oh, good catch, thanks!",
+      "parentUuid": "b48ee4e2_e174d1c4",
+      "revId": "9eb90ceaac12bba9171cacdd830d338a73dd204b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
