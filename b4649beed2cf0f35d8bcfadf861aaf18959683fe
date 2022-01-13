@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18143a0_a5d637a3",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-13T07:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b66d1d_059cb98c",
+      "range": {
+        "startLine": 242,
+        "startChar": 35,
+        "endLine": 242,
+        "endChar": 43
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc737019_f6b641a0",
@@ -88,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f6673f_b58e59eb",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-13T07:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "173f85ac_7db2cf0a",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 45
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb852170_3915e4fb",
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "610e205b_2b26c3c9",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-13T07:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb852170_3915e4fb",
+      "range": {
+        "startLine": 394,
+        "startChar": 13,
+        "endLine": 394,
+        "endChar": 17
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bd0b9ea_c310f66f",
@@ -124,6 +196,30 @@
       "writtenOn": "2022-01-12T12:15:03Z",
       "side": 1,
       "message": "Nope, this one is clearly @Nullable, as you can see on the next line",
+      "range": {
+        "startLine": 670,
+        "startChar": 35,
+        "endLine": 670,
+        "endChar": 42
+      },
+      "revId": "b4649beed2cf0f35d8bcfadf861aaf18959683fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afeac2e_7bdd6da3",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-13T07:14:33Z",
+      "side": 1,
+      "message": "Ah, thanks! Done",
+      "parentUuid": "8bd0b9ea_c310f66f",
       "range": {
         "startLine": 670,
         "startChar": 35,
