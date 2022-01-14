@@ -189,6 +189,29 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3846db44_bb189bc1",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 1136,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-14T00:18:49Z",
+      "side": 1,
+      "message": "Wonsik and I discussed we\u0027d better not limit it to H/W encoder only, since S/W (though not popularly used) always can be revised to support the feature.",
+      "range": {
+        "startLine": 1136,
+        "startChar": 34,
+        "endLine": 1136,
+        "endChar": 37
+      },
+      "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bcd7593_8b21920f",
@@ -231,6 +254,29 @@
         "startChar": 33,
         "endLine": 1137,
         "endChar": 36
+      },
+      "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3baf86_42039dc8",
+        "filename": "media/java/android/media/MediaFormat.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1903520
+      },
+      "writtenOn": "2022-01-14T00:18:49Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 1149,
+        "startChar": 34,
+        "endLine": 1149,
+        "endChar": 37
       },
       "revId": "8446c3b4a26c28e2adfd46f840f1ce8df0bc04e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
