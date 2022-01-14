@@ -1750,6 +1750,8 @@ public final class BluetoothDevice implements Parcelable, Attributable {
             android.Manifest.permission.BLUETOOTH_PRIVILEGED,
     })
     public @ConnectionReturnValues int disconnect() {
+        enableAudioLowLatency(true);
+        enableAudioLowLatency(false);
         if (!BluetoothAdapter.checkBluetoothAddress(getAddress())) {
             throw new IllegalArgumentException("device cannot have an invalid address");
         }
@@ -2826,5 +2828,33 @@ public final class BluetoothDevice implements Parcelable, Attributable {
      */
     public static @MetadataKey int getMaxMetadataKey() {
         return METADATA_UNTETHERED_CASE_LOW_BATTERY_THRESHOLD;
+    }
+
+    /**
+     * Enable or disable audio low latency for  this {@link BluetoothDevice}
+     *
+     * @param enabled boolean to enable or disable low latency
+     * @return true if the value is successfully set
+     * @hide
+     */
+    @SystemApi
+    @RequiresPermission(allOf = {
+            android.Manifest.permission.BLUETOOTH_CONNECT,
+            android.Manifest.permission.BLUETOOTH_PRIVILEGED,
+    })
+    public boolean enableAudioLowLatency(boolean enabled) {
+        final IBluetooth service = sService;
+        Log.i(TAG, "Enabling bluetooth audio low latency: " + enabled);
+        if (service == null) {
+            Log.e(TAG, "Bluetooth is not enabled. Cannot enable low latency");
+            return false;
+        }
+        try {
+            service.enableAudioLowLatency(enabled, this);
+        } catch (RemoteException e) {
+            Log.e(TAG, "enableAudioLowLatency fail ", e);
+            return false;
+        }
+        return true;
     }
 }
