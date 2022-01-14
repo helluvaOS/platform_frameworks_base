@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df64261_fdf31553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-14T05:28:23Z",
+      "side": 1,
+      "message": "LGTM but see my remaining comment",
+      "revId": "165dfc1c1c4e0e60ea1b745da64426c684671782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15aa3eaa_f6c31794",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-14T05:28:23Z",
+      "side": 1,
+      "message": "Can this never be METERED_ALL ? I think there are cases where we aggregate entries and this may code for an aggregate of metered and non-metered cases ?",
+      "range": {
+        "startLine": 418,
+        "startChar": 18,
+        "endLine": 418,
+        "endChar": 59
+      },
+      "revId": "165dfc1c1c4e0e60ea1b745da64426c684671782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
