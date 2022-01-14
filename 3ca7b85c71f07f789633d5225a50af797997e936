@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c44a8b3_2f8651d2",
+        "filename": "core/java/android/bluetooth/BluetoothLeBroadcastAssistant.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1546552
+      },
+      "writtenOn": "2022-01-14T01:34:19Z",
+      "side": 1,
+      "message": "We still need an @return tag for methods that return an int that also have an IntDef. Usually a generic comment about what it returns (e.g. \"@return the sink device\u0027s connection state to the broadcast assistant).",
+      "revId": "3ca7b85c71f07f789633d5225a50af797997e936",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
