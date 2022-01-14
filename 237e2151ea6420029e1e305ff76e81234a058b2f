@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b3cbf3_4e912993",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1166,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-14T04:00:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4633779_7c9640c5",
+      "range": {
+        "startLine": 1166,
+        "startChar": 52,
+        "endLine": 1166,
+        "endChar": 68
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "339baf8b_cde7c11e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-13T10:13:00Z",
       "side": 1,
       "message": "Doesn\u0027t updateMeteredNetworkAllowList only ever throw IllegalStateException? If so, then this catch is not useful.",
+      "range": {
+        "startLine": 1180,
+        "startChar": 0,
+        "endLine": 1181,
+        "endChar": 51
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1806bb_4846d56e",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-14T04:00:13Z",
+      "side": 1,
+      "message": "No, there is rethrowFromSystemServer which would also throw DeadSystemRuntimeException/RuntimeException.",
+      "parentUuid": "339baf8b_cde7c11e",
       "range": {
         "startLine": 1180,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbcef7d_8c192e8d",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-14T04:00:13Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "919d1e4d_9c121607",
+      "range": {
+        "startLine": 1468,
+        "startChar": 0,
+        "endLine": 1469,
+        "endChar": 51
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c450ad1_7df292cc",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e47f99_3984e639",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1543,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-14T04:00:13Z",
+      "side": 1,
+      "message": "No, the Exception may be IllegalStateException/RuntimeException/DeadSystemRuntimeException. Since RuntimeException is the parent class, we only can specify RuntimeException here.",
+      "parentUuid": "7c450ad1_7df292cc",
+      "range": {
+        "startLine": 1543,
+        "startChar": 21,
+        "endLine": 1543,
+        "endChar": 37
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "856e2fcc_6940ce69",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-01-13T10:13:00Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 1562,
+        "startChar": 21,
+        "endLine": 1562,
+        "endChar": 37
+      },
+      "revId": "237e2151ea6420029e1e305ff76e81234a058b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d11e570_ae11f5d6",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-14T04:00:13Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "856e2fcc_6940ce69",
       "range": {
         "startLine": 1562,
         "startChar": 21,
