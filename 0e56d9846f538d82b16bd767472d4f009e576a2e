@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d0e684_484e8fe8",
+        "filename": "core/api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-14T09:44:16Z",
+      "side": 1,
+      "message": "Spoke about this at length with Junyu this morning. I don\u0027t think this is the shape we want for multiple reasons :\n- All data-querying API in NetworkStatsService are named query*, we don\u0027t have any get*.\n- All data-querying API in NetworkStatsService are for historical data. This is realtime data, which normally is the job of TrafficStats.\n- This takes a set of interfaces, and then again not even the full set as server side is returning data for stacked interfaces.\n\nHowever I\u0027m not sure what is a good option for this API. It should probably move to TrafficStats, but it still should require a context in some capacity. It could take a transport or a network type and let NetworkStatsService choose the interfaces – Junyu and I checked the code and that should be fine and in fact simplify the code, but we\u0027re not too sure what to choose to pass as an argument.\n\nSo, sorry this is not solved yet. I don\u0027t think we want this shape but I need to discuss this more with Junyu before we decide what we should do.",
+      "range": {
+        "startLine": 1851,
+        "startChar": 132,
+        "endLine": 1851,
+        "endChar": 151
+      },
+      "revId": "0e56d9846f538d82b16bd767472d4f009e576a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
