@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f75dcdb_7cc17bb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-14T14:21:03Z",
+      "side": 1,
+      "message": "Is NPMS the only caller? If so, then this should say \"The only caller\". If it\u0027s not the only caller, then this should say what the other callers are.",
+      "range": {
+        "startLine": 10,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c1a442_808ff52f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-14T14:21:03Z",
+      "side": 1,
+      "message": "New line before here.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b11529_211c6058",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-14T14:21:03Z",
+      "side": 1,
+      "message": "This needs to explain why it is safe, and to do so, it should provide more details than just \"due to service initialization order\". It probably needs to mention the specific method names and what guarantees that ConnectivityManager will always be initialized when it is called.",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85043e4_79180333",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-14T14:21:03Z",
+      "side": 1,
+      "message": "LGTM but see comments. In particular, before merging this CL please make sure the commit message contains more details about why CM will always be initialized when one of these methods is called.",
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eab9bbb_31803177",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-14T14:21:03Z",
+      "side": 1,
+      "message": "These should be imported from ConnectivityManager instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832584a8_4cdf934e",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-14T14:21:03Z",
+      "side": 1,
+      "message": "Perhaps not for this CL, but: looks like FIREWALL_ALLOWLIST and FIREWALL_DENYLIST are only used in this file. We can probably remove them entirely by just renaming this function to:\n\n    private boolean IsAllowList(@FirewallChain int chain) {",
+      "range": {
+        "startLine": 1493,
+        "startChar": 16,
+        "endLine": 1493,
+        "endChar": 31
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2e2229_985afe1b",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-14T14:21:03Z",
+      "side": 1,
+      "message": "Perhaps not for this CL, but when this code moves out of netd, it probably makes sense to deprecate / stop using the INetd constants and introduce NetworkPolicyManager.FIREWALL_RULE_ALLOW and NetworkPolicyManager.FIREWALL_RULE_DENY.",
+      "range": {
+        "startLine": 1633,
+        "startChar": 23,
+        "endLine": 1633,
+        "endChar": 28
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
