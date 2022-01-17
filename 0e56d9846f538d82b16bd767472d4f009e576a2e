@@ -22,6 +22,30 @@
       },
       "revId": "0e56d9846f538d82b16bd767472d4f009e576a2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73182a1a_33b8118f",
+        "filename": "core/api/system-current.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1851,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-17T04:06:53Z",
+      "side": 1,
+      "message": "Discussed this at length with Junyu. We don\u0027t think there is a good solution at all. However :\n- We don\u0027t think it\u0027s too bad if NetworkStatsManager grows new real-time APIs. Adding some here will let us deprecate TrafficStats in the future.\n- Conversely, putting this API in TrafficStats would mean add a context-taking API in TrafficStats, and we don\u0027t have any.\n- APIs in NetworkStatsManager should not take interfaces.\n- We don\u0027t think it\u0027s a great idea to pass a (deprecated) NetworkType, nor to make a new intdef, nor to use transports because it can never be clear what it means.\n\nTherefore, we landed on the following (unsatisfactory) shape :\n\n  method @NonNull @RequiresPermission(android.net.NetworkStack.PERMISSION_MAINLINE_NETWORK_STACK) public android.net.NetworkStats getMobileUidStats();\n        method @NonNull @RequiresPermission(android.net.NetworkStack.PERMISSION_MAINLINE_NETWORK_STACK) public android.net.NetworkStats getWiFiUidStats();\n\nThis allows for not passing interfaces, and it\u0027s a lot clearer. It\u0027s less flexible, but we strongly hope never to add new APIs like this in the future (and if we have to, we can).\n\nTo implement this, we\u0027d use the list of interfaces stored in NetworkStatsService for either type. We have checked the code and we think it\u0027s fine.",
+      "parentUuid": "30d0e684_484e8fe8",
+      "range": {
+        "startLine": 1851,
+        "startChar": 132,
+        "endLine": 1851,
+        "endChar": 151
+      },
+      "revId": "0e56d9846f538d82b16bd767472d4f009e576a2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
