@@ -39,6 +39,30 @@
       },
       "revId": "165dfc1c1c4e0e60ea1b745da64426c684671782",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d515ebf3_49ef2851",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkStats.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-17T08:40:48Z",
+      "side": 1,
+      "message": "IIUC, the meteredness was determined while building the NetworkIdentity and it relies on the network capabilities of the network snapshot.\nI think METERED_ALL is used to build a NetworkTemplate to get both metered and unmetered stats.",
+      "parentUuid": "15aa3eaa_f6c31794",
+      "range": {
+        "startLine": 418,
+        "startChar": 18,
+        "endLine": 418,
+        "endChar": 59
+      },
+      "revId": "165dfc1c1c4e0e60ea1b745da64426c684671782",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
