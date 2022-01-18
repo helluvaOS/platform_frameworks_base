@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92a8f27_a17ded76",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2022-01-18T14:48:51Z",
+      "side": 1,
+      "message": "So how are you going to remember to remove this once you move ConnectivityT out? I suspect we won\u0027t. And what about the other libs below -- are they only used (temporarily) by connectivity?\n\nWe should jarjar these classes when including them",
+      "revId": "3e4b0d7c4c3a1ed640ee449ef85afddd66892d7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
