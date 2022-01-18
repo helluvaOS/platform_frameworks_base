@@ -169,8 +169,8 @@ public class BinderLatencyObserver {
     }
 
     private void noteLatencyDelayed() {
-        mLatencyObserverHandler.removeCallbacks(mLatencyObserverRunnable);
-        mLatencyObserverHandler.postDelayed(mLatencyObserverRunnable,
+        BackgroundThread.getHandler().removeCallbacks(mLatencyObserverRunnable);
+        BackgroundThread.getHandler().postDelayed(mLatencyObserverRunnable,
                 mStatsdPushIntervalMinutes * 60 * 1000);
     }
 
