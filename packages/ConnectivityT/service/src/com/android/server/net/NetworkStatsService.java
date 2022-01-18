@@ -356,6 +356,9 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
     @NonNull
     private final LocationPermissionChecker mLocationPermissionChecker;
 
+    @NonNull
+    private final BpfInterfaceMapUpdater mInterfaceMapUpdater;
+
     private static @NonNull File getDefaultSystemDir() {
         return new File(Environment.getDataDirectory(), "system");
     }
@@ -453,6 +456,8 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
         mContentObserver = mDeps.makeContentObserver(mHandler, mSettings,
                 mNetworkStatsSubscriptionsMonitor);
         mLocationPermissionChecker = mDeps.makeLocationPermissionChecker(mContext);
+        mInterfaceMapUpdater = mDeps.makeBpfInterfaceMapUpdater(mHandler, mNetd);
+        mInterfaceMapUpdater.start();
     }
 
     /**
@@ -506,6 +511,13 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
          */
         public LocationPermissionChecker makeLocationPermissionChecker(final Context context) {
             return new LocationPermissionChecker(context);
+        }
+
+        /** Create BpfInterfaceMapUpdater to update bpf interface map. */
+        @NonNull
+        public BpfInterfaceMapUpdater makeBpfInterfaceMapUpdater(
+                @NonNull Handler handler, @NonNull INetd netd) {
+            return new BpfInterfaceMapUpdater(handler, netd);
         }
     }
 
