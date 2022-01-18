@@ -22,6 +22,30 @@
       },
       "revId": "7786c9088db79d99badbfaad320132d411528e19",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8afaa545_a7c836d0",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/TrafficStats.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-18T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a611582_f2cbaeae",
+      "range": {
+        "startLine": 219,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 14
+      },
+      "revId": "7786c9088db79d99badbfaad320132d411528e19",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
