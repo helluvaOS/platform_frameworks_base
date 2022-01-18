@@ -358,6 +358,9 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
     @NonNull
     private final NetworkStatsSubscriptionsMonitor mNetworkStatsSubscriptionsMonitor;
 
+    @NonNull
+    private final BpfInterfaceMapUpdater mInterfaceMapUpdater;
+
     private static @NonNull File getDefaultSystemDir() {
         return new File(Environment.getDataDirectory(), "system");
     }
@@ -455,6 +458,8 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
         mContentResolver = mContext.getContentResolver();
         mContentObserver = mDeps.makeContentObserver(mHandler, mSettings,
                 mNetworkStatsSubscriptionsMonitor);
+        mInterfaceMapUpdater = mDeps.makeBpfInterfaceMapUpdater(mHandler, mNetd);
+        mInterfaceMapUpdater.start();
     }
 
     /**
@@ -501,6 +506,13 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
                     }
                 }
             };
+        }
+
+        /** Create BpfInterfaceMapUpdater to update bpf interface map. */
+        @NonNull
+        public BpfInterfaceMapUpdater makeBpfInterfaceMapUpdater(
+                @NonNull Handler handler, @NonNull INetd netd) {
+            return new BpfInterfaceMapUpdater(handler, netd);
         }
     }
 
