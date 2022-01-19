@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee87d1bb_72b0585c",
+        "filename": "core/tests/coretests/src/com/android/internal/os/MockBatteryStatsImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-19T09:52:05Z",
+      "side": 1,
+      "message": "\"only\" is not useful here right ? The important point to highlight is that it will be used for *both* wifi and mobile.",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "e450c0580dbae98f800959db085cca531645702a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
