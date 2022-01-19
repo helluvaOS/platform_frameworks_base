@@ -22,6 +22,30 @@
       },
       "revId": "e450c0580dbae98f800959db085cca531645702a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e3fc3be_d95c27b2",
+        "filename": "core/tests/coretests/src/com/android/internal/os/MockBatteryStatsImpl.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T16:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee87d1bb_72b0585c",
+      "range": {
+        "startLine": 43,
+        "startChar": 30,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "e450c0580dbae98f800959db085cca531645702a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
