@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc3aae2_3b19c82e",
+        "filename": "core/tests/coretests/src/com/android/internal/os/MockBatteryStatsImpl.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T09:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3517487_7475fea1",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "ed7664bbb5940dca51ad190bc4fc382a613da845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486661f5_3e38aadd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-19T03:42:33Z",
       "side": 1,
       "message": "As this is now public doc it should conform to the javadoc standard where the first line is the summary, then an empty line. Maybe we should also reword this a little. Example wording :\n\n  /**\n   * Query realtime mobile network usage statistics.\n   *\n   * Return a snapshot of current UID network statistics, as it applies\n   * to the mobile radios of the device. The snapshot will include any\n   * tethering traffic, video calling data usage and count of\n   * network operations set by {@link TrafficStats#incrementOperationCount}\n   * made over a mobile radio.\n   * The snapshot will not include any statistics that cannot be seen by\n   * the kernel, e.g. statistics reported by {@link NetworkStatsProvider}s.",
+      "range": {
+        "startLine": 580,
+        "startChar": 5,
+        "endLine": 585,
+        "endChar": 0
+      },
+      "revId": "ed7664bbb5940dca51ad190bc4fc382a613da845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f508312a_0f359579",
+        "filename": "packages/ConnectivityT/framework-t/src/android/app/usage/NetworkStatsManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T09:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "486661f5_3e38aadd",
       "range": {
         "startLine": 580,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "322dd5c8_09937a05",
+        "filename": "packages/ConnectivityT/framework-t/src/android/app/usage/NetworkStatsManager.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T09:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd13a23f_d265996d",
+      "range": {
+        "startLine": 599,
+        "startChar": 4,
+        "endLine": 599,
+        "endChar": 7
+      },
+      "revId": "ed7664bbb5940dca51ad190bc4fc382a613da845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd28f3c2_48e248a7",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-19T03:42:33Z",
       "side": 1,
       "message": "There should be no caller of this now, so let\u0027s remove it.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "ed7664bbb5940dca51ad190bc4fc382a613da845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2aa4da6_75d15cb9",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/INetworkStatsService.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T09:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd28f3c2_48e248a7",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebde9df_dab94972",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/INetworkStatsService.aidl",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T09:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a9e7064_c5b332e2",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "ed7664bbb5940dca51ad190bc4fc382a613da845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d3a526f_dfb6c822",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2224a97d_3650e479",
+        "filename": "packages/ConnectivityT/service/src/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T09:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d3a526f_dfb6c822",
+      "range": {
+        "startLine": 978,
+        "startChar": 34,
+        "endLine": 978,
+        "endChar": 62
+      },
+      "revId": "ed7664bbb5940dca51ad190bc4fc382a613da845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07fc867_274dd326",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-01-19T03:42:33Z",
       "side": 1,
       "message": "Please don\u0027t copy-paste that much code.\n\nYou could have a helper method and pass it the set of interfaces, and change the error message to just \"Error compiling UID stats\"\n\nYou could also have only one method in the AIDL and pass an argument. Since AIDL is not public, you could afford to pass TRANSPORT_WIFI or TRANSPORT_CELLULAR and have the method here handle it thusly :\n\n  @Override\n  public NetworkStats getUidStats(int transport) {\n    enforceAnyPermissionOf(NetworkStack.PERMISSION_MAINLINE_NETWORK_STACK);\n    try {\n      final String relevantIfaces \u003d transport \u003d\u003d TRANSPORT_WIFI ? mWifiIfaces : mMobileIfaces;\n      final String[] ifacesToQuery \u003d\n              mStatsFactory.augmentWithStackedInterfaces(relevantIfaces);\n      return getNetworkStatsUidDetail(ifacesToQuery);\n    } catch (RemoteException e) {\n      Log.wtf(TAG, \"Error compiling UID stats\", e);\n      return new NetworkStats(0L, 0);\n    }\n  }",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 984,
+        "endChar": 5
+      },
+      "revId": "ed7664bbb5940dca51ad190bc4fc382a613da845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b7b451_d57f521f",
+        "filename": "packages/ConnectivityT/service/src/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-19T09:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a07fc867_274dd326",
       "range": {
         "startLine": 973,
         "startChar": 0,
