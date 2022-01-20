@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02970fe3_3b57cc5e",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-20T01:51:14Z",
+      "side": 1,
+      "message": "Per discussion: if we don\u0027t have a better way to do this, maybe we could do something like this in TrafficStats.java?\n\n        /**\n         * Used by the system to initialize TrafficStats.\n         *\n         * Needed because TrafficStats provides several static APIs\n         * that are widely used and need access to a system service.\n         *\n         * @param b a binder token for NetworkStatsService.\n         */\n        @SystemApi(client \u003d MODULE_LIBRARIES)\n        public static void init(IBinder b) {\n            // This is type-safe because INetworkStatsService is\n            // defined and registered by module code.\n            sService \u003d INetworkStatsService.Stub.asInterface(b);\n        }",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
