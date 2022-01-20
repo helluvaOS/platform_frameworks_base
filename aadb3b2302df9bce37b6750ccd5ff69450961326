@@ -94,6 +94,30 @@
       },
       "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e5f1b8_58daef84",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-20T06:04:54Z",
+      "side": 1,
+      "message": "Ok, so that\u0027s not great because it still exposes the IBinder. Let me see if I can do better.",
+      "parentUuid": "c2ef0a15_3acfe402",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
