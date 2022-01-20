@@ -46,6 +46,30 @@
       },
       "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc50dd3d_7531b369",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-20T04:26:32Z",
+      "side": 1,
+      "message": "I don\u0027t think the second proposal works. StaticServiceProducerWithBinder#createService takes an IBinder as an argument, and the getService implementation above doesn\u0027t have such an object to pass to the lambda registered in setServiceWrapper.",
+      "parentUuid": "5ec0eda6_ce8b7254",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
