@@ -118,6 +118,30 @@
       },
       "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba735ac9_a1992473",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-20T16:49:59Z",
+      "side": 1,
+      "message": "Addressed in the parent CL.",
+      "parentUuid": "a7e5f1b8_58daef84",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
