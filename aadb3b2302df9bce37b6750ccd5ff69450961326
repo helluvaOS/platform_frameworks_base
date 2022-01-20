@@ -70,6 +70,30 @@
       },
       "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ef0a15_3acfe402",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-20T05:30:38Z",
+      "side": 1,
+      "message": "Yup. I did get to some code that compiles though. Just needed to use StaticServiceProducerWithoutBinder instead. See aosp/1954388. It\u0027s not rebased on top of the most recent changes to TrafficStats (or even tested), but I\u0027m hopeful that it will work.",
+      "parentUuid": "bc50dd3d_7531b369",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
