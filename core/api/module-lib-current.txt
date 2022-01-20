@@ -292,6 +292,14 @@ package android.net {
     method public static void setHttpProxyConfiguration(@Nullable android.net.ProxyInfo);
   }
 
+  public class TrafficStats {
+    method public static void init(@NonNull android.app.SystemServiceRegistry.StaticServiceProducerWithoutBinder<android.net.TrafficStats.ServiceWrapper>);
+  }
+
+  public static class TrafficStats.ServiceWrapper {
+    ctor public TrafficStats.ServiceWrapper(@NonNull android.os.IBinder);
+  }
+
   public final class UnderlyingNetworkInfo implements android.os.Parcelable {
     ctor public UnderlyingNetworkInfo(int, @NonNull String, @NonNull java.util.List<java.lang.String>);
     method public int describeContents();

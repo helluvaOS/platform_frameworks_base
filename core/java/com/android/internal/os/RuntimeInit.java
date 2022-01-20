@@ -21,11 +21,14 @@ import android.app.ActivityThread;
 import android.app.ApplicationErrorReport;
 import android.app.IActivityManager;
 import android.compat.annotation.UnsupportedAppUsage;
+import android.content.Context;
 import android.content.type.DefaultMimeMapFactory;
+import android.net.TrafficStats;
 import android.os.Build;
 import android.os.DeadObjectException;
 import android.os.IBinder;
 import android.os.Process;
+import android.os.ServiceManager;
 import android.os.SystemProperties;
 import android.os.Trace;
 import android.util.Log;
@@ -255,6 +258,8 @@ public class RuntimeInit {
          * Wire socket tagging to traffic stats.
          */
         NetworkManagementSocketTagger.install();
+        TrafficStats.init(() -> new TrafficStats.ServiceWrapper(
+                ServiceManager.getService(Context.NETWORK_STATS_SERVICE)));
 
         initialized = true;
     }

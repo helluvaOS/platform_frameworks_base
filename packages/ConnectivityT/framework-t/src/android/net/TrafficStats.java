@@ -21,14 +21,15 @@ import android.annotation.SuppressLint;
 import android.annotation.SystemApi;
 import android.annotation.TestApi;
 import android.app.DownloadManager;
+import android.app.SystemServiceRegistry.StaticServiceProducerWithoutBinder;
 import android.app.backup.BackupManager;
 import android.app.usage.NetworkStatsManager;
 import android.compat.annotation.UnsupportedAppUsage;
 import android.content.Context;
 import android.media.MediaPlayer;
 import android.os.Build;
+import android.os.IBinder;
 import android.os.RemoteException;
-import android.os.ServiceManager;
 
 import com.android.server.NetworkManagementSocketTagger;
 
@@ -170,13 +171,59 @@ public class TrafficStats {
 
     private static INetworkStatsService sStatsService;
 
+    /**
+     * Service wrapper for NetworkStatsService. Must be passed into init().
+     *
+     * @hide
+     */
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    public static class ServiceWrapper {
+        private final INetworkStatsService mService;
+
+        public ServiceWrapper(@NonNull IBinder b) {
+            mService = INetworkStatsService.Stub.asInterface(b);
+        }
+
+        INetworkStatsService getService() {
+            return mService;
+        }
+    }
+
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.P, trackingBug = 130143562)
     private synchronized static INetworkStatsService getStatsService() {
-        if (sStatsService == null) {
-            sStatsService = INetworkStatsService.Stub.asInterface(
-                    ServiceManager.getService(Context.NETWORK_STATS_SERVICE));
-        }
+        if (sStatsService != null) return sStatsService;
+
+        // RuntimeInit has not called init(). Cannot happen?
+        if (sServiceProducer == null) return null;
+
+        // NetworkStatsService has not yet been published. Cannot happen in app space.
+        // Likely cannot happen in system server either: previous version of Android would crash.
+        ServiceWrapper w = sServiceProducer.createService();
+        if (w == null) return null;
+
+        sStatsService = w.getService();
+
         return sStatsService;
+    }
+
+    private static StaticServiceProducerWithoutBinder<ServiceWrapper> sServiceProducer;
+
+    /**
+     * Called by the system to initialize TrafficStats and socket tagging.
+     *
+     * Must be called before any of the methods that return statistics (e.g., #getRxBytes) are
+     * called.
+     *
+     * @hide
+     */
+    @SuppressLint("VisiblySynchronized")  // Must be consistent with existing locking
+    @SystemApi(client = SystemApi.Client.MODULE_LIBRARIES)
+    public static synchronized void init(
+            @NonNull StaticServiceProducerWithoutBinder<ServiceWrapper> p) {
+        if (sServiceProducer != null) {
+            throw new IllegalStateException("TrafficStats already initialized");
+        }
+        sServiceProducer = p;
     }
 
     /**
