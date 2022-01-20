@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019497480",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1956296?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "02b8c14e_dc886334",
+        "filename": "apex/media/framework/java/android/media/MediaSession2Service.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-20T15:44:11Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 103
+      },
+      "revId": "ed2d98ae749a3ff7f3b782c7682e548c24245159",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019497480",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1956296?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f2425917_07ee0ade",
+        "filename": "apex/media/framework/java/android/media/MediaSession2Service.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-20T15:44:11Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 102
+      },
+      "revId": "ed2d98ae749a3ff7f3b782c7682e548c24245159",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019497480",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1956296?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6f05bb13_c7f11d42",
+        "filename": "apex/media/framework/java/android/media/MediaSession2Service.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-20T15:44:11Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 106
+      },
+      "revId": "ed2d98ae749a3ff7f3b782c7682e548c24245159",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
