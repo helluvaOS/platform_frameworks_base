@@ -22,6 +22,30 @@
       },
       "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ec0eda6_ce8b7254",
+        "filename": "core/api/module-lib-current.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-20T02:19:30Z",
+      "side": 1,
+      "message": "The above might not work in the system server if RuntimeInit runs before NetworkStatsService is published with the service manager. Possible alternative:\n\n    class TrafficStats {\n        // Races don\u0027t matter here.\n        private static INetworksStatsService sService;\n\n        @SystemApi(client \u003d MODULE_LIBRARIES)\n        static class ServiceWrapper {\n            @SystemApi(client \u003d MODULE_LIBRARIES)\n            public ServiceWrapper(IBinder b) {\n                mStatsService \u003d INetworkStatsService.Stub.AsInterface(b);\n            }\n\n            static INetworkStatsService getNetworkStatsService() {\n                return mStatsService;\n            }\n        }\n\n        @SystemApi(client \u003d MODULE_LIBRARIES)\n        public static setServiceManager(SystemServiceRegistry.StaticServiceProducerWithBinder\u003cServiceManager\u003e p) {\n            sServiceProducer \u003d p;\n        }\n\n       private static INetworkStatsService getService() {\n           if (sService !\u003d null) {\n               ServiceWrapper s \u003d p.createService();\n               if (s !\u003d null) {\n                   sService \u003d s.getNetworkStatsService();\n               }\n           }\n           return sService;\n       }\n\n    // public\n    public static getTxBytes() {\n        INetworkStatsService s \u003d getService();\n        if (s \u003d\u003d null) return UNSUPPORTED;\n        return s.getTxBytes();\n    }\n    \n...\n\nIn RuntimeInit,java (which already inits TrafficStats here):\n\n    TrafficStats.setServiceWrapper((b) -\u003e new TrafficStats.ServiceWrapper(b));",
+      "parentUuid": "02970fe3_3b57cc5e",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "aadb3b2302df9bce37b6750ccd5ff69450961326",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
