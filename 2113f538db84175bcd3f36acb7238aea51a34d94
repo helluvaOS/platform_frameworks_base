@@ -231,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9eb12e8_cbfbe37f",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-21T14:25:07Z",
+      "side": 1,
+      "message": "Thanks for suggestion, will have follow up to fix this.",
+      "parentUuid": "832584a8_4cdf934e",
+      "range": {
+        "startLine": 1493,
+        "startChar": 16,
+        "endLine": 1493,
+        "endChar": 31
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f2e2229_985afe1b",
         "filename": "services/core/java/com/android/server/NetworkManagementService.java",
         "patchSetId": 3
@@ -242,6 +266,30 @@
       "writtenOn": "2022-01-14T14:21:03Z",
       "side": 1,
       "message": "Perhaps not for this CL, but when this code moves out of netd, it probably makes sense to deprecate / stop using the INetd constants and introduce NetworkPolicyManager.FIREWALL_RULE_ALLOW and NetworkPolicyManager.FIREWALL_RULE_DENY.",
+      "range": {
+        "startLine": 1633,
+        "startChar": 23,
+        "endLine": 1633,
+        "endChar": 28
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0976d0_8439ff3b",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-21T14:25:07Z",
+      "side": 1,
+      "message": "Thanks for suggestion, will have follow up to fix this.",
+      "parentUuid": "0f2e2229_985afe1b",
       "range": {
         "startLine": 1633,
         "startChar": 23,
