@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f72750_52ec06af",
+        "filename": "packages/ConnectivityT/service/src/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 967,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-21T02:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "389d2179_e0c0fb10",
+      "range": {
+        "startLine": 967,
+        "startChar": 15,
+        "endLine": 967,
+        "endChar": 19
+      },
+      "revId": "613a44f35eb465a51cf43179f9e2f17fe63eee65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f734564e_458fa9ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-20T19:04:35Z",
       "side": 1,
       "message": "Is this TODO still needed?",
+      "range": {
+        "startLine": 1425,
+        "startChar": 11,
+        "endLine": 1425,
+        "endChar": 29
+      },
+      "revId": "613a44f35eb465a51cf43179f9e2f17fe63eee65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae54c788_32284ee4",
+        "filename": "packages/ConnectivityT/service/src/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1364839
+      },
+      "writtenOn": "2022-01-21T02:50:41Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "f734564e_458fa9ac",
       "range": {
         "startLine": 1425,
         "startChar": 11,
