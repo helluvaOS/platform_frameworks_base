@@ -22,6 +22,30 @@
       },
       "revId": "2e1445d36571a4b2dd312f4f36cc9bcd373a672f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a573ce_736810dd",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-21T17:51:46Z",
+      "side": 1,
+      "message": "No， NETWORK_TYPE_5G_NSA is private to NetworkTemplate.\nThe telephony doesn\u0027t have this constant and will not report this radio acces tech.",
+      "parentUuid": "405bfdd4_33a0312b",
+      "range": {
+        "startLine": 411,
+        "startChar": 81,
+        "endLine": 411,
+        "endChar": 88
+      },
+      "revId": "2e1445d36571a4b2dd312f4f36cc9bcd373a672f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
