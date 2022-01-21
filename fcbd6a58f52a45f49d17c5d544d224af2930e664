@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9ad648_70499ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-21T00:52:46Z",
+      "side": 1,
+      "message": "ag/16678095 is the cherry-picked changed on internal with conflicts resolved",
+      "revId": "fcbd6a58f52a45f49d17c5d544d224af2930e664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
