@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7036031f_5c8cc9ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-21T14:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f75dcdb_7cc17bb7",
+      "range": {
+        "startLine": 10,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 70
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c1a442_808ff52f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed2e392_e76da136",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-21T14:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c1a442_808ff52f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86b11529_211c6058",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-14T14:21:03Z",
       "side": 1,
       "message": "This needs to explain why it is safe, and to do so, it should provide more details than just \"due to service initialization order\". It probably needs to mention the specific method names and what guarantees that ConnectivityManager will always be initialized when it is called.",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f38da3_c02e8bf3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-21T14:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b11529_211c6058",
       "range": {
         "startLine": 13,
         "startChar": 32,
@@ -100,6 +172,30 @@
       "writtenOn": "2022-01-14T14:21:03Z",
       "side": 1,
       "message": "These should be imported from ConnectivityManager instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "2113f538db84175bcd3f36acb7238aea51a34d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad95539_906e0a41",
+        "filename": "services/core/java/com/android/server/NetworkManagementService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1308504
+      },
+      "writtenOn": "2022-01-21T14:24:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eab9bbb_31803177",
       "range": {
         "startLine": 24,
         "startChar": 0,
