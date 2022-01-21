@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405bfdd4_33a0312b",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-21T17:49:02Z",
+      "side": 1,
+      "message": "Can this be NETWORK_TYPE_5G_NSA?",
+      "range": {
+        "startLine": 411,
+        "startChar": 81,
+        "endLine": 411,
+        "endChar": 88
+      },
+      "revId": "2e1445d36571a4b2dd312f4f36cc9bcd373a672f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
