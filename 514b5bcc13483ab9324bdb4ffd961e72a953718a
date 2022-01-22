@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bbd9a3_7e0a5329",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-22T16:24:04Z",
+      "side": 1,
+      "message": "Ah, yes you\u0027re right.",
+      "parentUuid": "387d2eba_067130c1",
+      "range": {
+        "startLine": 493,
+        "startChar": 18,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2398f0e9_7f07fef6",
