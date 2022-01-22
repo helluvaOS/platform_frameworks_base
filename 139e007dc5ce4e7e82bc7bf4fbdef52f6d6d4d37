@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3225deda_6d1151eb",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-22T06:17:26Z",
+      "side": 0,
+      "message": "Why remove this ? It was helpful.",
+      "revId": "139e007dc5ce4e7e82bc7bf4fbdef52f6d6d4d37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

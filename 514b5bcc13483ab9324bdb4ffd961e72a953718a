@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e71d233_d828e658",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-22T06:17:26Z",
+      "side": 1,
+      "message": "aosp/1954383 said : \"Want to validate the argument ?\" This lets me pass Integer.MAX_VALUE - 1, and even build() doesn\u0027t have an issue with that in the current patch (but it should be rejected here already).",
+      "range": {
+        "startLine": 387,
+        "startChar": 23,
+        "endLine": 387,
+        "endChar": 30
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a422d311_38739b87",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-22T06:17:26Z",
+      "side": 1,
+      "message": "SUPPORTED_OEM_MANAGED_TYPES \u003d OEM_PAID | OEM_PRIVATE \u003d 1 | 2 \u003d 3\n\nSo I can pass 3. Is that expected ? Does that mean the network has both PAID and PRIVATE ?",
+      "range": {
+        "startLine": 493,
+        "startChar": 18,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2398f0e9_7f07fef6",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-22T06:17:26Z",
+      "side": 1,
+      "message": "Nobody \"requests\" this. CS#ensureRequestableCapabilities is because CM#requestNetwork.\n\nAlso normally we reserve \"assert\" for stuff that\u0027s supposed to be known true. Usually we call these methods \"ensure\".\n\nSo... ensureValid ?",
+      "range": {
+        "startLine": 500,
+        "startChar": 27,
+        "endLine": 500,
+        "endChar": 38
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
