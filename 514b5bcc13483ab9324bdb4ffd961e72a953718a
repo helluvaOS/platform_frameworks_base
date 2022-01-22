@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36a74544_9e1499e6",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-22T14:53:21Z",
+      "side": 1,
+      "message": "So, if a network is acceptable to have both PAID and PRIVATE, IIUC, you mean pass 3 is valid? However, current code will throw IAE if pass 3, that\u0027s because you changed l.76 and l.81.",
+      "parentUuid": "b1c149e7_6baa64e9",
+      "range": {
+        "startLine": 493,
+        "startChar": 18,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2398f0e9_7f07fef6",
         "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
         "patchSetId": 4
