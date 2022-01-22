@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7102b412_f0514d1a",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1385042
+      },
+      "writtenOn": "2022-01-22T06:32:15Z",
+      "side": 1,
+      "message": "I think this should be (1 \u003c\u003c OEM_PAID) | (1 \u003c\u003c OEM_PRIVATE), IIUC, if I pass 0x3 then (~SUPPORTED_OEM_MANAGED_TYPES \u0026 0x3) is 0 which won\u0027t throw IAE.",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 82
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e71d233_d828e658",
         "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
         "patchSetId": 4
