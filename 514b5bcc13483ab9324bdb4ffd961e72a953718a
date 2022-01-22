@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387d2eba_067130c1",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-22T15:47:30Z",
+      "side": 1,
+      "message": "no, l.76 and l.81 is no-op refactoring.\nThis behavior is verified in unit test.\nPlease kindly review\nhttps://android-review.googlesource.com/c/platform/packages/modules/Connectivity/+/1956073/4/tests/unit/java/android/net/NetworkIdentityTest.kt#213\nWhere  NetworkTemplate.OEM_MANAGED_PAID or NetworkTemplate.OEM_MANAGED_PRIVATE\nis legitimate to make an identity.",
+      "parentUuid": "36a74544_9e1499e6",
+      "range": {
+        "startLine": 493,
+        "startChar": 18,
+        "endLine": 493,
+        "endChar": 45
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2398f0e9_7f07fef6",
