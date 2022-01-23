@@ -16,6 +16,29 @@
       "message": "LGTM, I think Jean may want to take a look.",
       "revId": "e6281e1559f231aebde81f14ddb416205a9e0cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f6d6ea_c11d3f63",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-23T07:33:31Z",
+      "side": 1,
+      "message": "You should be able to access ConnectivityManager#MAX_NETWORK_TYPE since it\u0027s @hide public and you\u0027re in the same module.\n\nI suppose you can\u0027t do it yet because this code is not yet built together ? Then let\u0027s make this comment a TODO to use CM#MAX_NETWORK_TYPE when this file is in the module.",
+      "range": {
+        "startLine": 334,
+        "startChar": 11,
+        "endLine": 334,
+        "endChar": 60
+      },
+      "revId": "e6281e1559f231aebde81f14ddb416205a9e0cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c370e1e5_c2ced173",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1015428
+      },
+      "writtenOn": "2022-01-23T07:33:31Z",
+      "side": 1,
+      "message": "From the code above, this looks correct ; OEM_PAID is 1 \u003c\u003c 0 and OEM_PRIVATE is 1 \u003c\u003c 1, so this looks consistent as flags (bit with rank 0 is PAID and bit with rank 1 is PRIVATE). The expression \"1 \u003c\u003c OEM_PAID\" evaluates to \"1 \u003c\u003c (1 \u003c\u003c 0)\", which is pretty clearly unintended.\n\n0x3 is legal IIUC ? It codes for a network that\u0027s both OEM_PAID and OEM_PRIVATE.",
+      "parentUuid": "a1c99781_87753d38",
+      "range": {
+        "startLine": 71,
+        "startChar": 60,
+        "endLine": 71,
+        "endChar": 82
+      },
+      "revId": "514b5bcc13483ab9324bdb4ffd961e72a953718a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e71d233_d828e658",
