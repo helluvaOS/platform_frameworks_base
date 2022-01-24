@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019630628",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1958566?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "30b93782_7910d5b8",
+        "filename": "services/core/java/com/android/server/notification/NotificationManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T07:11:39Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 1147,
+        "startChar": 0,
+        "endLine": 1147,
+        "endChar": 112
+      },
+      "revId": "a79a25dbd47c01f85c33820864235e642ae27c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019630628",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1958566?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8ef5994b_9b964726",
+        "filename": "services/core/java/com/android/server/notification/NotificationManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1208,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T07:11:39Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 1208,
+        "startChar": 0,
+        "endLine": 1208,
+        "endChar": 111
+      },
+      "revId": "a79a25dbd47c01f85c33820864235e642ae27c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019630628",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1958566?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f0c9fad4_10a2d12c",
+        "filename": "services/core/java/com/android/server/notification/NotificationManagerService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 8722,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T07:11:39Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 8722,
+        "startChar": 0,
+        "endLine": 8722,
+        "endChar": 173
+      },
+      "revId": "a79a25dbd47c01f85c33820864235e642ae27c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
