@@ -63,6 +63,30 @@
       },
       "revId": "e6281e1559f231aebde81f14ddb416205a9e0cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf4bb38_8da5d925",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-24T11:03:53Z",
+      "side": 1,
+      "message": "No we can\u0027t because we are building against framework-connecntivity.stubs.module-lib. So only Apis are available.",
+      "parentUuid": "16f6d6ea_c11d3f63",
+      "range": {
+        "startLine": 334,
+        "startChar": 11,
+        "endLine": 334,
+        "endChar": 60
+      },
+      "revId": "e6281e1559f231aebde81f14ddb416205a9e0cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
