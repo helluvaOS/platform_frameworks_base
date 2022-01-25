@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019673006",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1958566?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "850f4b64_22d9a0ce",
+        "filename": "services/core/java/com/android/server/notification/NotificationManagerService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-25T01:48:26Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 1147,
+        "startChar": 66,
+        "endLine": 1147,
+        "endChar": 67
+      },
+      "revId": "98a42144c26b0835739cec9395cc0fc155260635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019673006",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1958566?revision\u003d4",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f337bd16_fd9aae74",
+        "filename": "services/core/java/com/android/server/notification/NotificationManagerService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 8725,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-25T01:48:26Z",
+      "side": 1,
+      "message": "Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details.",
+      "range": {
+        "startLine": 8725,
+        "startChar": 0,
+        "endLine": 8725,
+        "endChar": 104
+      },
+      "revId": "98a42144c26b0835739cec9395cc0fc155260635",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
