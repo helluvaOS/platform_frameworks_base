@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29f5c46e_c4a66ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-25T00:46:03Z",
+      "side": 1,
+      "message": "LGTM, feel free to address the comment in a follow-up.",
+      "revId": "5262c0eb82471f47169bd0389965a3535913975e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f589ce2_75476eda",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/TrafficStats.java",
+        "patchSetId": 19
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-01-25T00:46:03Z",
+      "side": 1,
+      "message": "ensure that socket creation correctly applies thread stats tags, untagged sockets are logged as StrictMode violations if necessary, etc. See {@link SocketTagger#set(SocketTagger)}.",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 60
+      },
+      "revId": "5262c0eb82471f47169bd0389965a3535913975e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
