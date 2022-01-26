@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b67905a_d0340552",
+        "filename": "packages/ConnectivityT/service/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-26T02:50:47Z",
+      "side": 1,
+      "message": "nit: typo.",
+      "range": {
+        "startLine": 129,
+        "startChar": 23,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "3073cdb83ccc06ebf921fe4004066db328789b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
