@@ -94,6 +94,30 @@
       },
       "revId": "6d887256eede2f0704a657eae4905a00f900440a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dba6c0a_293a5323",
+        "filename": "core/java/android/os/UserHandle.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1881060
+      },
+      "writtenOn": "2022-01-26T16:18:25Z",
+      "side": 1,
+      "message": "Hi\nI am un-digging this because we noticed failure in Bluetooth cts test and replacing CURRENT with CURRENT_OR_SELF works.\n\nWe can work around it by calling `UserHandl.of(-3)`, but from my point of view it seems worse than having a systemApi\n\nFYI: the SystemApi(MODULE) Would be enough for the usecase, I am not sure it change something for you",
+      "parentUuid": "30456b96_c6f5ce96",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "6d887256eede2f0704a657eae4905a00f900440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
