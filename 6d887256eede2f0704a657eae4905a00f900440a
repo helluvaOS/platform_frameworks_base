@@ -118,6 +118,30 @@
       },
       "revId": "6d887256eede2f0704a657eae4905a00f900440a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b658f4_b1282449",
+        "filename": "core/java/android/os/UserHandle.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1165283
+      },
+      "writtenOn": "2022-01-27T20:50:29Z",
+      "side": 1,
+      "message": "Can you elaborate on the problem?\n\nWhat is the CTS test that\u0027s failing, and why? It could just be that the CTS test needs adjusting.\n\nI\u0027m assuming that, whatever it is, it was CURRENT_OR_SELF due to ag/5274154. I don\u0027t fully understand that cl though. That\u0027s kind of the point though - this is a weird, tricky, rarely-used handle, so I\u0027m wary of making it a SystemApi. It\u0027d be better to understand why it was being used (as a crutch to avoid dealing with lack of permission for some callers?) and do it properly, if possible.",
+      "parentUuid": "9dba6c0a_293a5323",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "6d887256eede2f0704a657eae4905a00f900440a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
