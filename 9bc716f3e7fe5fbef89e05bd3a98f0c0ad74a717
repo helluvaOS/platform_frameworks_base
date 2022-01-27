@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b9394e_3d47a129",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-27T14:42:17Z",
+      "side": 1,
+      "message": "I don\u0027t think the sub id is valid in metrics since it could not be used to identity anything.\nMaybe remove this also the definition in netstats.proto",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 57
+      },
+      "revId": "9bc716f3e7fe5fbef89e05bd3a98f0c0ad74a717",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ada673_258fd492",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-27T14:42:17Z",
+      "side": 1,
+      "message": "Subscription Id",
+      "range": {
+        "startLine": 559,
+        "startChar": 19,
+        "endLine": 559,
+        "endChar": 22
+      },
+      "revId": "9bc716f3e7fe5fbef89e05bd3a98f0c0ad74a717",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c303ae_16ae8c9b",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-27T14:42:17Z",
+      "side": 1,
+      "message": "INVALID_SUBSCRIPTION_ID",
+      "range": {
+        "startLine": 561,
+        "startChar": 53,
+        "endLine": 561,
+        "endChar": 57
+      },
+      "revId": "9bc716f3e7fe5fbef89e05bd3a98f0c0ad74a717",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3ec40d_518f0796",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentity.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-27T14:42:17Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 561,
+        "startChar": 28,
+        "endLine": 561,
+        "endChar": 33
+      },
+      "revId": "9bc716f3e7fe5fbef89e05bd3a98f0c0ad74a717",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a163b1_e61625ce",
+        "filename": "packages/ConnectivityT/service/src/com/android/server/net/NetworkStatsService.java",
+        "patchSetId": 12
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-27T14:42:17Z",
+      "side": 1,
+      "message": "Please use builder instead.",
+      "range": {
+        "startLine": 1427,
+        "startChar": 46,
+        "endLine": 1430,
+        "endChar": 98
+      },
+      "revId": "9bc716f3e7fe5fbef89e05bd3a98f0c0ad74a717",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
