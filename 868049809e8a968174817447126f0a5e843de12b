@@ -16,6 +16,24 @@
       "message": "IIUC you also need to update NetworkStatsDataMigrationUtil\nhttps://osscs.corp.google.com/android/platform/superproject/+/master:frameworks/base/core/java/android/net/netstats/NetworkStatsDataMigrationUtils.java;l\u003d405?ss\u003dandroid\u0026q\u003dcore%2Fjava%2Fandroid%2Fnet%2Fnetstats%2FNetworkStatsDataMigrationUtils.java",
       "revId": "868049809e8a968174817447126f0a5e843de12b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb22c55e_05f2cc66",
+        "filename": "packages/ConnectivityT/framework-t/src/android/net/NetworkIdentitySet.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2022-01-28T02:05:33Z",
+      "side": 1,
+      "message": "While you are on it, please kindly also address these 3 nits:\naosp/1951480",
+      "parentUuid": "5336af95_cc5811e9",
+      "revId": "868049809e8a968174817447126f0a5e843de12b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
