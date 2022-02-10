@@ -248,7 +248,8 @@ class ZygoteConnection {
                 }
 
                 if (parsedArgs.mInvokeWith != null || parsedArgs.mStartChildZygote
-                        || !multipleOK || peer.getUid() != Process.SYSTEM_UID) {
+                        || !multipleOK || peer.getUid() != Process.SYSTEM_UID
+                        || RoSystemProperties.DEBUGGABLE) {
                     // Continue using old code for now. TODO: Handle these cases in the other path.
                     pid = Zygote.forkAndSpecialize(parsedArgs.mUid, parsedArgs.mGid,
                             parsedArgs.mGids, parsedArgs.mRuntimeFlags, rlimits,

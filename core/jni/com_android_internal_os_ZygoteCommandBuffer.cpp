@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <android-base/logging.h>
+#include <android-base/properties.h>
 #include <async_safe/log.h>
 #include <cctype>
 #include <chrono>
@@ -43,10 +44,9 @@ using android::base::StringPrintf;
 using android::zygote::ZygoteFailure;
 
 // WARNING: Knows a little about the wire protocol used to communicate with Zygote.
-// TODO: Fix error handling.
 
 constexpr size_t MAX_COMMAND_BYTES = 12200;
-constexpr size_t NICE_NAME_BYTES = 50;
+constexpr size_t NICE_NAME_BYTES = 68;
 
 // A buffer optionally bundled with a file descriptor from which we can fill it.
 // Does not own the file descriptor; destroying a NativeCommandBuffer does not
@@ -190,6 +190,9 @@ class NativeCommandBuffer {
         size_t copy_len = std::min(name_len, NICE_NAME_BYTES - 1);
         memcpy(mNiceName, arg_start + NN_LENGTH, copy_len);
         mNiceName[copy_len] = '\0';
+        if (hasWrapProperty()) {
+          return false;
+        }
         continue;
       }
       if (arg_end - arg_start == IW_LENGTH
@@ -249,6 +252,17 @@ class NativeCommandBuffer {
   }
 
  private:
+  bool hasWrapProperty() {
+    static const char* WRAP = "wrap.";
+    static const size_t WRAP_LENGTH = strlen(WRAP);
+    char propNameBuf[WRAP_LENGTH + NICE_NAME_BYTES];
+    strcpy(propNameBuf, WRAP);
+    strncpy(propNameBuf + WRAP_LENGTH, mNiceName, NICE_NAME_BYTES);
+    // TODO: Can we do this while allocating even less memory each time through here?
+    // Use cutils/properties.h here for that purpose?
+    std::string result = base::GetProperty(propNameBuf, "");
+    return !result.empty();
+  }
   // Picky version of atoi(). No sign or unexpected characters allowed. Return -1 on failure.
   static int digitsVal(char* start, char* end) {
     int result = 0;
@@ -269,7 +283,7 @@ class NativeCommandBuffer {
   uint32_t mNext;  // Index of first character past last line returned by readLine.
   int32_t mLinesLeft;  // Lines in current command that haven't yet been read.
   int mFd;  // Open file descriptor from which we can read more. -1 if none.
-  char mNiceName[NICE_NAME_BYTES];
+  char mNiceName[NICE_NAME_BYTES];  // Always null terminated.
   char mBuffer[MAX_COMMAND_BYTES];
 };
 
