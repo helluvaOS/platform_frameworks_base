@@ -157,6 +157,7 @@ import java.time.Clock;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.ConcurrentModificationException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
@@ -1875,6 +1876,11 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
     private void deleteKernelTagData(int uid) {
         try {
             mCookieTagMap.forEach((key, value) -> {
+                if (value == null) {
+                    throw new ConcurrentModificationException(
+                            "iterate null value for key.socketCookie: " + key.socketCookie);
+                }
+
                 if (value.uid == uid) {
                     try {
                         mCookieTagMap.deleteEntry(key);
@@ -1883,7 +1889,7 @@ public class NetworkStatsService extends INetworkStatsService.Stub {
                     }
                 }
             });
-        } catch (ErrnoException e) {
+        } catch (ErrnoException | ConcurrentModificationException e) {
             Log.e(TAG, "Failed to delete tag data from cookie tag map", e);
         }
 
