@@ -29918,6 +29918,7 @@ package android.os {
     method @Deprecated public static java.io.File getExternalStoragePublicDirectory(String);
     method public static String getExternalStorageState();
     method public static String getExternalStorageState(java.io.File);
+    method @NonNull public static java.io.File getMetadataDirectory();
     method @NonNull public static java.io.File getRootDirectory();
     method @NonNull public static java.io.File getStorageDirectory();
     method @Deprecated public static String getStorageState(java.io.File);
