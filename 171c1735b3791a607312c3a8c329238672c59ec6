@@ -22,6 +22,76 @@
       },
       "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438cdab9_367f6565",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2022-02-21T04:15:18Z",
+      "side": 1,
+      "message": "Ack, I think so.",
+      "parentUuid": "2cab96ee_9a229e6c",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dd4d18_72a20a43",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2022-02-21T04:15:18Z",
+      "side": 1,
+      "message": "nit: ArrayMap",
+      "range": {
+        "startLine": 56,
+        "startChar": 51,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4f6042_ed0b5b72",
+        "filename": "services/core/java/com/android/server/pm/UserRestrictionsUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2022-02-21T04:15:18Z",
+      "side": 1,
+      "message": "I\u0027m not sure if all of the doze settings should be disabled in this case. Adding other reviewers who may know better.",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 60
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
