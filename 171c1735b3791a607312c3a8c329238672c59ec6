@@ -116,6 +116,30 @@
       },
       "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4818fe1b_6ad910f2",
+        "filename": "services/core/java/com/android/server/pm/UserRestrictionsUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1411450
+      },
+      "writtenOn": "2022-02-23T14:07:58Z",
+      "side": 1,
+      "message": "Can someone give context on this?\n\nLooking at the code it\u0027s replacing  a bunch of secure settings controlling doze mode with disableDozeSettings doing essentially the same thing? what\u0027s the actual change?",
+      "parentUuid": "00f8518b_f3d9b7b3",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 60
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
