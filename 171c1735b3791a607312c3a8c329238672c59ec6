@@ -140,6 +140,30 @@
       },
       "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433240f8_58381b88",
+        "filename": "services/core/java/com/android/server/pm/UserRestrictionsUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2022-02-23T15:28:27Z",
+      "side": 1,
+      "message": "With the changes, the API can be used in CTS to disable AOD, see also aosp/1988352.",
+      "parentUuid": "4818fe1b_6ad910f2",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 60
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
