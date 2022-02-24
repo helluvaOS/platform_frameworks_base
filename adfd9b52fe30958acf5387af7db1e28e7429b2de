@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6d4725_0e830db4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2022-02-24T16:15:05Z",
+      "side": 1,
+      "message": "The entries in privapp-permissions-platform.xml have diverged between AOSP and internal, so will remove those entries in internal first then cherry-pick in AOSP.",
+      "revId": "adfd9b52fe30958acf5387af7db1e28e7429b2de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

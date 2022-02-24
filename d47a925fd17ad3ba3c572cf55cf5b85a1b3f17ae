@@ -16,6 +16,24 @@
       "message": "can we instead split apex/permissions/permissions.xml into two, and use those instead of having the list here?",
       "revId": "d47a925fd17ad3ba3c572cf55cf5b85a1b3f17ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3365461_3b4feb80",
+        "filename": "data/etc/com.android.cellbroadcastservice.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1431994
+      },
+      "writtenOn": "2022-02-24T16:15:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ad0304_76679ae4",
+      "revId": "d47a925fd17ad3ba3c572cf55cf5b85a1b3f17ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
