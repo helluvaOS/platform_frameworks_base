@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "486b392e_297f2cf2",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1278152
+      },
+      "writtenOn": "2022-02-24T14:15:49Z",
+      "side": 1,
+      "message": "Thanks! Added a comment below about DOZE_QUICK_PICKUP_GESTURE - we may want to remove it here. It\u0027s gated on the DOZE_PICK_UP_GESTURE setting so as long as DOZE_PICK_UP_GESTURE is disabled, the quick pickup gesture won\u0027t trigger.",
+      "parentUuid": "438cdab9_367f6565",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97dd4d18_72a20a43",
         "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
         "patchSetId": 3
@@ -66,6 +90,29 @@
         "startChar": 51,
         "endLine": 56,
         "endChar": 58
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6240c15f_e798ddda",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1278152
+      },
+      "writtenOn": "2022-02-24T14:15:49Z",
+      "side": 1,
+      "message": "Replace this with an assert statement that the map is empty. I don\u0027t think we ever want this method called twice in a row and potentially losing the actual initial values.",
+      "range": {
+        "startLine": 267,
+        "startChar": 8,
+        "endLine": 267,
+        "endChar": 31
       },
       "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -156,6 +203,30 @@
       "side": 1,
       "message": "With the changes, the API can be used in CTS to disable AOD, see also aosp/1988352.",
       "parentUuid": "4818fe1b_6ad910f2",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 60
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4550041_4a8bb4d2",
+        "filename": "services/core/java/com/android/server/pm/UserRestrictionsUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1278152
+      },
+      "writtenOn": "2022-02-24T14:15:49Z",
+      "side": 1,
+      "message": "Don\u0027t disable Settings.Secure.DOZE_QUICK_PICKUP_GESTURE. It\u0027s not explicitly user-configurable (so if users were to get into this state, they\u0027d never be able to re-enable it themselves) and it\u0027s already gated on DOZE_PICK_UP_GESTURE.\n\nI think the other gestures are OK to disable.",
+      "parentUuid": "433240f8_58381b88",
       "range": {
         "startLine": 648,
         "startChar": 24,
