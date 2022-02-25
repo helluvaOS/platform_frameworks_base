@@ -46,6 +46,30 @@
       },
       "revId": "04eeb94b79af1b9b6dd9f850e07d981d7b1bf54e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44792eff_4298c00f",
+        "filename": "data/etc/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2022-02-25T16:43:53Z",
+      "side": 0,
+      "message": "In the source file? shouldn\u0027t this topic be submitted internally first then?",
+      "parentUuid": "97c1fa69_f5c8ec0a",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "04eeb94b79af1b9b6dd9f850e07d981d7b1bf54e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
