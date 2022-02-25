@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f02355_f3526543",
+        "filename": "data/etc/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2022-02-25T15:01:50Z",
+      "side": 0,
+      "message": "delete this source file?",
+      "range": {
+        "startLine": 77,
+        "startChar": 10,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "04eeb94b79af1b9b6dd9f850e07d981d7b1bf54e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
