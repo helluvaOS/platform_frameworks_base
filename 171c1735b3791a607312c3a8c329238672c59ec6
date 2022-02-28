@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfdbd4e_08bc5ff3",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-02-28T22:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "486b392e_297f2cf2",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97dd4d18_72a20a43",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ff8fef_57297ea8",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-02-28T22:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97dd4d18_72a20a43",
+      "range": {
+        "startLine": 56,
+        "startChar": 51,
+        "endLine": 56,
+        "endChar": 58
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6240c15f_e798ddda",
@@ -108,6 +156,30 @@
       "writtenOn": "2022-02-24T14:15:49Z",
       "side": 1,
       "message": "Replace this with an assert statement that the map is empty. I don\u0027t think we ever want this method called twice in a row and potentially losing the actual initial values.",
+      "range": {
+        "startLine": 267,
+        "startChar": 8,
+        "endLine": 267,
+        "endChar": 31
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed535450_94e4560f",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-02-28T22:36:32Z",
+      "side": 1,
+      "message": "\u003e Replace this with an assert statement that the map is empty.\n\nSomething like this?",
+      "parentUuid": "6240c15f_e798ddda",
       "range": {
         "startLine": 267,
         "startChar": 8,
@@ -227,6 +299,30 @@
       "side": 1,
       "message": "Don\u0027t disable Settings.Secure.DOZE_QUICK_PICKUP_GESTURE. It\u0027s not explicitly user-configurable (so if users were to get into this state, they\u0027d never be able to re-enable it themselves) and it\u0027s already gated on DOZE_PICK_UP_GESTURE.\n\nI think the other gestures are OK to disable.",
       "parentUuid": "433240f8_58381b88",
+      "range": {
+        "startLine": 648,
+        "startChar": 24,
+        "endLine": 648,
+        "endChar": 60
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bea339_7d5d4c6a",
+        "filename": "services/core/java/com/android/server/pm/UserRestrictionsUtils.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-02-28T22:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4550041_4a8bb4d2",
       "range": {
         "startLine": 648,
         "startChar": 24,
