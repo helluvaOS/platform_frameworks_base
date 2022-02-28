@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9669da30_6de00bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-02-28T22:38:29Z",
+      "side": 1,
+      "message": "Sorry for the delay - I was out-of-office last week.",
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
