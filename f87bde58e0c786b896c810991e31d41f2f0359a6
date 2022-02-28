@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04861a7c_e3179fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061164
+      },
+      "writtenOn": "2022-02-28T15:57:03Z",
+      "side": 1,
+      "message": "Let\u0027s submit internal first, due to differences in the lists",
+      "revId": "f87bde58e0c786b896c810991e31d41f2f0359a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
