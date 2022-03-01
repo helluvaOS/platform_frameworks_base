@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cafb41c_87880cca",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1278152
+      },
+      "writtenOn": "2022-03-01T12:53:39Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "ed535450_94e4560f",
+      "range": {
+        "startLine": 267,
+        "startChar": 8,
+        "endLine": 267,
+        "endChar": 31
+      },
+      "revId": "171c1735b3791a607312c3a8c329238672c59ec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4f6042_ed0b5b72",
