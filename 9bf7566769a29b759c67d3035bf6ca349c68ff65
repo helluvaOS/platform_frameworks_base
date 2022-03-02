@@ -37,6 +37,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f1f8f51_bafa2fc8",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2022-03-02T07:40:59Z",
+      "side": 1,
+      "message": "nit: `IllegalStateException`",
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b242559_42b64dd3",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2022-03-02T07:40:59Z",
+      "side": 1,
+      "message": "nit: don\u0027t use `Arrays.stream` in platform code. replace with:\n\n for (String name : DOZE_SETTINGS) {\n  ...\n }",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 0
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5931e16_3680f5a0",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2022-03-02T07:40:59Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61f4b8fe_a320d35a",
         "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
         "patchSetId": 4
@@ -53,6 +116,53 @@
         "startChar": 0,
         "endLine": 291,
         "endChar": 5
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a231741a_53b65604",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2022-03-02T07:40:59Z",
+      "side": 1,
+      "message": "Looks ok to me. The test rule should use adoptShellPermissionIdentity to avoid the permission (like it implicitly did before).",
+      "parentUuid": "61f4b8fe_a320d35a",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 5
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63617e8_25a285bb",
+        "filename": "services/core/java/com/android/server/pm/UserRestrictionsUtils.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1061009
+      },
+      "writtenOn": "2022-03-02T07:40:59Z",
+      "side": 1,
+      "message": "this triggers the mInitialValues.isEmpty() check. Is it guaranteed that this never gets called twice?",
+      "range": {
+        "startLine": 648,
+        "startChar": 39,
+        "endLine": 648,
+        "endChar": 58
       },
       "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
