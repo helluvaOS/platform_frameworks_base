@@ -16,6 +16,46 @@
       "message": "Sorry for the delay - I was out-of-office last week.",
       "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40cd5ec7_56cbbaef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042793
+      },
+      "writtenOn": "2022-03-02T02:40:48Z",
+      "side": 1,
+      "message": "Adding Adrian, who originally introduced AmbientDisplayConfiguration.java.",
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f4b8fe_a320d35a",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1042793
+      },
+      "writtenOn": "2022-03-02T02:40:48Z",
+      "side": 1,
+      "message": "Adrian, do you have any suggestion on how to abstract out a way to temporarily disabling the doze then restoring it for CTS?\n\nThe proposed solution here requires each CTS test APK to have WRITE_SECURE_SETTINGS, which I\u0027m not supper happy about.  See https://android-review.googlesource.com/c/platform/cts/+/1988352/1/tests/inputmethod/AndroidManifest.xml as an example.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 5
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
