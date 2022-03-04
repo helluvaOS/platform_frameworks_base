@@ -885,6 +885,17 @@ public class VcnManagementService extends IVcnManagementService.Stub {
                 }
             }
 
+            // Exempt RESTRICTED INTERNET cellular from being VCN managed to prevent thrashing;
+            // the UnderlyingNetworkTracker does not file a request for RESTRICTED cellular, and
+            // thus if it also fails to match the request that brought it up, it'll get reaped
+            // immediately. In future, the VCN should add support for providing RESTRICTED INTERNET.
+            if (ncCopy.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)
+                    && ncCopy.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    && !ncCopy.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_RESTRICTED)) {
+                logInfo("Exempting a RESTRICTED, INTERNET, CELLULAR network from VCN_MANAGED");
+                isVcnManagedNetwork = false;
+            }
+
             final NetworkCapabilities.Builder ncBuilder = new NetworkCapabilities.Builder(ncCopy);
 
             if (isVcnManagedNetwork) {
@@ -903,7 +914,7 @@ public class VcnManagementService extends IVcnManagementService.Stub {
             final VcnUnderlyingNetworkPolicy policy = new VcnUnderlyingNetworkPolicy(
                     mTrackingNetworkCallback.requiresRestartForCarrierWifi(result), result);
 
-            logVdbg("getUnderlyingNetworkPolicy() called for caps: " + networkCapabilities
+            logVdbg("getUnderlyingNetworkPolicy() called for caps: " + ncCopy
                         + "; and lp: " + linkProperties + "; result = " + policy);
             return policy;
         });
@@ -1048,6 +1059,16 @@ public class VcnManagementService extends IVcnManagementService.Stub {
 
     private void logDbg(String msg, Throwable tr) {
         Slog.d(TAG, msg, tr);
+    }
+
+    private void logInfo(String msg) {
+        Slog.i(TAG, msg);
+        LOCAL_LOG.log(TAG + " INFO: " + msg);
+    }
+
+    private void logInfo(String msg, Throwable tr) {
+        Slog.i(TAG, msg, tr);
+        LOCAL_LOG.log(TAG + " INFO: " + msg + tr);
     }
 
     private void logErr(String msg) {
