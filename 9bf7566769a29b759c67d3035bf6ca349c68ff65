@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "395f47af_b57ff9f1",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-03-12T08:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f1f8f51_bafa2fc8",
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b242559_42b64dd3",
@@ -75,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad99e42_b3dc2191",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-03-12T08:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b242559_42b64dd3",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 0
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5931e16_3680f5a0",
@@ -88,6 +130,30 @@
       "writtenOn": "2022-03-02T07:40:59Z",
       "side": 1,
       "message": "dito",
+      "range": {
+        "startLine": 279,
+        "startChar": 0,
+        "endLine": 281,
+        "endChar": 0
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfe83f2_f9ffc257",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-03-12T08:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5931e16_3680f5a0",
       "range": {
         "startLine": 279,
         "startChar": 0,
@@ -145,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2b449b_1808fab1",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-03-12T08:10:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a231741a_53b65604",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 5
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63617e8_25a285bb",
@@ -158,6 +248,30 @@
       "writtenOn": "2022-03-02T07:40:59Z",
       "side": 1,
       "message": "this triggers the mInitialValues.isEmpty() check. Is it guaranteed that this never gets called twice?",
+      "range": {
+        "startLine": 648,
+        "startChar": 39,
+        "endLine": 648,
+        "endChar": 58
+      },
+      "revId": "9bf7566769a29b759c67d3035bf6ca349c68ff65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9f5d4a_73970496",
+        "filename": "services/core/java/com/android/server/pm/UserRestrictionsUtils.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-03-12T08:10:23Z",
+      "side": 1,
+      "message": "In this case the AmbientDisplayConfiguration would be recreated on each call, so the settings would be lost anyway. Hmm, I will update that variable name though.",
+      "parentUuid": "d63617e8_25a285bb",
       "range": {
         "startLine": 648,
         "startChar": 39,
