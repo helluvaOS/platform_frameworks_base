@@ -22,6 +22,30 @@
       },
       "revId": "78af4534a3711d2754f8b42340ff9f4a81f0a0aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a8ff1c_af85aebe",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-03-12T09:10:53Z",
+      "side": 1,
+      "message": "\u003eIs there any issue with including \u0027DOZE_QUICK_PICKUP_GESTURE\u0027?\nOr another suggestion on how to solve this without the risk of an user ending up in a state where they can\u0027t re-enable it themselves.",
+      "parentUuid": "c3292304_fc51fc4c",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "78af4534a3711d2754f8b42340ff9f4a81f0a0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
