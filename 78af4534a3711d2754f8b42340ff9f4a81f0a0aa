@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3292304_fc51fc4c",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1004882
+      },
+      "writtenOn": "2022-03-12T08:43:49Z",
+      "side": 1,
+      "message": "Hi beverlyt@,\n\nRegarding your previous comment in PS33, I needed to re-add this as it is required to for CTS b/204145453 which was fixed in:\n\n https://android.googlesource.com/platform/cts/+/81dbfe087c81abb18d106fef489eca27e5573f45%5E%21/#F0\n \nIs there any issue with including \u0027DOZE_QUICK_PICKUP_GESTURE\u0027?\n\nThanks",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "78af4534a3711d2754f8b42340ff9f4a81f0a0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
