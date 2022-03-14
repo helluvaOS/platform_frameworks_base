@@ -46,6 +46,30 @@
       },
       "revId": "78af4534a3711d2754f8b42340ff9f4a81f0a0aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b530b54_c93fd81d",
+        "filename": "core/java/android/hardware/display/AmbientDisplayConfiguration.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2022-03-14T01:36:41Z",
+      "side": 1,
+      "message": "The doze settings probably can be separated into two groups, one is user-configurable and the other one is not. The API can also change to #disableDozeSettings(boolean userConfigurableOnly) for different use cases.",
+      "parentUuid": "f2a8ff1c_af85aebe",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "78af4534a3711d2754f8b42340ff9f4a81f0a0aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
