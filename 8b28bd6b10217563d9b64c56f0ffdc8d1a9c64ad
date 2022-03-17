@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c815d9e_24328747",
+        "filename": "core/java/android/net/VpnProfileState.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-03-17T19:29:32Z",
+      "side": 1,
+      "message": "In a follow-up change: format to 100 chars long, rather than 80?",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 70
+      },
+      "revId": "8b28bd6b10217563d9b64c56f0ffdc8d1a9c64ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
