@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55391d6a_d2775b47",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-03-17T22:39:18Z",
+      "side": 1,
+      "message": "I think this should be startActivity(), shouldn\u0027t it?",
+      "range": {
+        "startLine": 706,
+        "startChar": 34,
+        "endLine": 706,
+        "endChar": 46
+      },
+      "revId": "421005d6ea08dac581cd216d6a37b4473ce6c5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d355ccd_7fdf7462",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-03-17T22:39:18Z",
+      "side": 1,
+      "message": "This will fire for VpnService(s) as well; that seems acceptable.",
+      "range": {
+        "startLine": 738,
+        "startChar": 39,
+        "endLine": 738,
+        "endChar": 80
+      },
+      "revId": "421005d6ea08dac581cd216d6a37b4473ce6c5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
