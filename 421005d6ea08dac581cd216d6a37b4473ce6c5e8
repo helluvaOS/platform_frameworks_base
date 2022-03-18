@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3c9ee8_c168d42f",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-03-18T02:36:13Z",
+      "side": 1,
+      "message": "Per offline discussed, the design is to let the VpnManager app has its own service and that service will register ACTION_VPN_MANAGER_EVENT.\nSystem will send this intent by startService().",
+      "parentUuid": "55391d6a_d2775b47",
+      "range": {
+        "startLine": 706,
+        "startChar": 34,
+        "endLine": 706,
+        "endChar": 46
+      },
+      "revId": "421005d6ea08dac581cd216d6a37b4473ce6c5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d355ccd_7fdf7462",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "574e0aab_34e7ca2c",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-03-18T02:36:13Z",
+      "side": 1,
+      "message": "Thanks for pointing this out.\nThis should be fine to send the intent to VpnService, but in fact, this intent is designed for VpnManager app.\nSo maybe we should have a way to prevent sending this intent to VpnService app.",
+      "parentUuid": "4d355ccd_7fdf7462",
+      "range": {
+        "startLine": 738,
+        "startChar": 39,
+        "endLine": 738,
+        "endChar": 80
+      },
+      "revId": "421005d6ea08dac581cd216d6a37b4473ce6c5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bce175d9_cfc22073",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-18T01:37:11Z",
       "side": 1,
       "message": "Missing semicolon :)",
+      "range": {
+        "startLine": 743,
+        "startChar": 82,
+        "endLine": 743,
+        "endChar": 83
+      },
+      "revId": "421005d6ea08dac581cd216d6a37b4473ce6c5e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5555541c_663ccc8d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-03-18T02:36:13Z",
+      "side": 1,
+      "message": "Oops!\n\nDone.",
+      "parentUuid": "bce175d9_cfc22073",
       "range": {
         "startLine": 743,
         "startChar": 82,
