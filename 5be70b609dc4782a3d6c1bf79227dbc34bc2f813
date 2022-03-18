@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a80639d_48667c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-03-18T05:21:41Z",
+      "side": 1,
+      "message": "LGTM; but should probably run it past Lorenzo; I don\u0027t have too much experience with intents.",
+      "revId": "5be70b609dc4782a3d6c1bf79227dbc34bc2f813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cbc1f4_fb6218a5",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-03-18T05:21:41Z",
+      "side": 1,
+      "message": "Just as an FYI: I generally find that if there is more than two, it\u0027s easier to read as a switch statement.\n\nBut no action needed here; this works.",
+      "range": {
+        "startLine": 700,
+        "startChar": 8,
+        "endLine": 700,
+        "endChar": 12
+      },
+      "revId": "5be70b609dc4782a3d6c1bf79227dbc34bc2f813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
