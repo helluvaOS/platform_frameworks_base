@@ -16,6 +16,144 @@
       "message": "Ready for your review.",
       "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610089ad_a2ea957d",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11700,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-22T17:39:10Z",
+      "side": 1,
+      "message": "what media projection?",
+      "range": {
+        "startLine": 11699,
+        "startChar": 72,
+        "endLine": 11700,
+        "endChar": 17
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89823d4a_43c09131",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11702,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-22T17:39:10Z",
+      "side": 1,
+      "message": "nit: after returning",
+      "range": {
+        "startLine": 11702,
+        "startChar": 10,
+        "endLine": 11702,
+        "endChar": 33
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277b27c6_469af939",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11703,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-22T17:39:10Z",
+      "side": 1,
+      "message": "have you confirmed that is accurate? I\u0027m not certain where the coordinate space starts from",
+      "range": {
+        "startLine": 11703,
+        "startChar": 28,
+        "endLine": 11703,
+        "endChar": 50
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc7a180_5e55571a",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25172,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-22T17:39:10Z",
+      "side": 1,
+      "message": "rephrase: the bottom half of a horizontal split screen",
+      "range": {
+        "startLine": 25171,
+        "startChar": 0,
+        "endLine": 25172,
+        "endChar": 27
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c25bc1_31259a45",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25174,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-22T17:39:10Z",
+      "side": 1,
+      "message": "what does this mean?\nAlso - I don\u0027t think two split screen examples are necessary",
+      "range": {
+        "startLine": 25174,
+        "startChar": 52,
+        "endLine": 25174,
+        "endChar": 61
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9d47eb_3acdbd6d",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25184,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-22T17:39:10Z",
+      "side": 1,
+      "message": "ditto here - please confirm this is accurate",
+      "range": {
+        "startLine": 25184,
+        "startChar": 28,
+        "endLine": 25184,
+        "endChar": 50
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
