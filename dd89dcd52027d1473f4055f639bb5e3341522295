@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10e3a8ae_497de3c2",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11700,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-22T22:55:24Z",
+      "side": 1,
+      "message": "I thought surfaces were always part of media projections (because that\u0027s where I learned about surfaces). Some research showed me how wrong that was.",
+      "parentUuid": "610089ad_a2ea957d",
+      "range": {
+        "startLine": 11699,
+        "startChar": 72,
+        "endLine": 11700,
+        "endChar": 17
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89823d4a_43c09131",
         "filename": "core/java/android/view/View.java",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-22T17:39:10Z",
       "side": 1,
       "message": "nit: after returning",
+      "range": {
+        "startLine": 11702,
+        "startChar": 10,
+        "endLine": 11702,
+        "endChar": 33
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532dcd4e_30a74ee9",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11702,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-22T22:55:24Z",
+      "side": 1,
+      "message": "Can\u0027t say \"After returning, the argument array contains . . .\" because that would mean the argument array is returning (although that\u0027s sort of true). How about \"After the method returns, . . .\"?",
+      "parentUuid": "89823d4a_43c09131",
       "range": {
         "startLine": 11702,
         "startChar": 10,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c99f81d_bb5d15f9",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11703,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-22T22:55:24Z",
+      "side": 1,
+      "message": "I was not able to directly work with a surface, but I did test getLocationInWindow, and I believe the statement is accurate in that case. Since getLocationInSurface calls getLocationInWindow (then possibly offsets the coodinates by the surface insets), I believe the coordinates apply to the starting and top edges of the view for getLocationInSurface.",
+      "parentUuid": "277b27c6_469af939",
+      "range": {
+        "startLine": 11703,
+        "startChar": 28,
+        "endLine": 11703,
+        "endChar": 50
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbc7a180_5e55571a",
         "filename": "core/java/android/view/View.java",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-22T17:39:10Z",
       "side": 1,
       "message": "rephrase: the bottom half of a horizontal split screen",
+      "range": {
+        "startLine": 25171,
+        "startChar": 0,
+        "endLine": 25172,
+        "endChar": 27
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15eb89c8_ef550f82",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25172,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-22T22:55:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc7a180_5e55571a",
       "range": {
         "startLine": 25171,
         "startChar": 0,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5581841d_7a9de93a",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25174,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-22T22:55:24Z",
+      "side": 1,
+      "message": "I was trying to refer to the typical right-hand window without using directions like left and right. Removed second example.",
+      "parentUuid": "66c25bc1_31259a45",
+      "range": {
+        "startLine": 25174,
+        "startChar": 52,
+        "endLine": 25174,
+        "endChar": 61
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef9d47eb_3acdbd6d",
         "filename": "core/java/android/view/View.java",
         "patchSetId": 2
@@ -146,6 +266,30 @@
       "writtenOn": "2022-03-22T17:39:10Z",
       "side": 1,
       "message": "ditto here - please confirm this is accurate",
+      "range": {
+        "startLine": 25184,
+        "startChar": 28,
+        "endLine": 25184,
+        "endChar": 50
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ef2d5a_9e9adb8f",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25184,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-22T22:55:24Z",
+      "side": 1,
+      "message": "Based on testing, I believe this is accurate.",
+      "parentUuid": "ef9d47eb_3acdbd6d",
       "range": {
         "startLine": 25184,
         "startChar": 28,
