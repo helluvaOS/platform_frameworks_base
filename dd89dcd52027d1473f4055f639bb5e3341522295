@@ -207,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e08f907_949444e8",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11703,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-28T16:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c99f81d_bb5d15f9",
+      "range": {
+        "startLine": 11703,
+        "startChar": 28,
+        "endLine": 11703,
+        "endChar": 50
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbc7a180_5e55571a",

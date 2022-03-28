@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4166de4b_d307c9ff",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 11703,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-28T16:37:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce8f641_c692028c",
+      "range": {
+        "startLine": 11703,
+        "startChar": 20,
+        "endLine": 11703,
+        "endChar": 27
+      },
+      "revId": "de35a62f36689e6abdfc59e1e3f9ac3e7eaa7074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2db935a0_9e41334a",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Revised. Yes, need to consider attached screens. But I think \"display\" is a little ambiguous; really want to get the idea of multiple hardware screens across. Current foldables have two screens, inside and outside. And really trying to address the Surface Duo situation. Some people might consider the two screens to be one display when spanned.",
       "parentUuid": "2db935a0_9e41334a",
+      "range": {
+        "startLine": 25175,
+        "startChar": 27,
+        "endLine": 25175,
+        "endChar": 50
+      },
+      "revId": "de35a62f36689e6abdfc59e1e3f9ac3e7eaa7074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535c3d13_15723763",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 25175,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-28T16:37:16Z",
+      "side": 1,
+      "message": "Those are good points. I noticed as well the API uses \u0027screen\u0027 in its name - so this is consistent as well.\n\nMaybe \"scenario\" instead of \"configuration\"? I find \"configuration\" is quite overloaded in the platform",
+      "parentUuid": "bea9a0ac_2a9aa743",
       "range": {
         "startLine": 25175,
         "startChar": 27,
