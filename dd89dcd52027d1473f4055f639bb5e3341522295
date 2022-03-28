@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644a0c17_e8da0068",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11700,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-28T11:18:46Z",
+      "side": 1,
+      "message": "Thank you for investigating, this really helps make the docs more thorough - since app developers will be in the same position of trying things out to understand/see what works.",
+      "parentUuid": "10e3a8ae_497de3c2",
+      "range": {
+        "startLine": 11699,
+        "startChar": 72,
+        "endLine": 11700,
+        "endChar": 17
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89823d4a_43c09131",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Can\u0027t say \"After returning, the argument array contains . . .\" because that would mean the argument array is returning (although that\u0027s sort of true). How about \"After the method returns, . . .\"?",
       "parentUuid": "89823d4a_43c09131",
+      "range": {
+        "startLine": 11702,
+        "startChar": 10,
+        "endLine": 11702,
+        "endChar": 33
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3b02c8_4c3a090f",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 11702,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-28T11:18:46Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "532dcd4e_30a74ee9",
       "range": {
         "startLine": 11702,
         "startChar": 10,
@@ -253,6 +301,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e99862_96855a9a",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25174,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-28T11:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5581841d_7a9de93a",
+      "range": {
+        "startLine": 25174,
+        "startChar": 52,
+        "endLine": 25174,
+        "endChar": 61
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef9d47eb_3acdbd6d",
@@ -290,6 +362,30 @@
       "side": 1,
       "message": "Based on testing, I believe this is accurate.",
       "parentUuid": "ef9d47eb_3acdbd6d",
+      "range": {
+        "startLine": 25184,
+        "startChar": 28,
+        "endLine": 25184,
+        "endChar": 50
+      },
+      "revId": "dd89dcd52027d1473f4055f639bb5e3341522295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ad0233_b5a7f4ab",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 25184,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-28T11:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ef2d5a_9e9adb8f",
       "range": {
         "startLine": 25184,
         "startChar": 28,
