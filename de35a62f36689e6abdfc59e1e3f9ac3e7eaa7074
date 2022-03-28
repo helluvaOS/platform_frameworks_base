@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fce8f641_c692028c",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 11703,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-28T15:47:53Z",
+      "side": 1,
+      "message": "Revised. Modified to remove any ambiguity.",
+      "parentUuid": "214a5970_c5497fac",
+      "range": {
+        "startLine": 11703,
+        "startChar": 20,
+        "endLine": 11703,
+        "endChar": 27
+      },
+      "revId": "de35a62f36689e6abdfc59e1e3f9ac3e7eaa7074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2db935a0_9e41334a",
         "filename": "core/java/android/view/View.java",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-28T11:26:07Z",
       "side": 1,
       "message": "nit: multiple display scenarios\n\nFor example, there may be an external display attached, or the device may be a foldable",
+      "range": {
+        "startLine": 25175,
+        "startChar": 27,
+        "endLine": 25175,
+        "endChar": 50
+      },
+      "revId": "de35a62f36689e6abdfc59e1e3f9ac3e7eaa7074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea9a0ac_2a9aa743",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 25175,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-28T15:47:53Z",
+      "side": 1,
+      "message": "Revised. Yes, need to consider attached screens. But I think \"display\" is a little ambiguous; really want to get the idea of multiple hardware screens across. Current foldables have two screens, inside and outside. And really trying to address the Surface Duo situation. Some people might consider the two screens to be one display when spanned.",
+      "parentUuid": "2db935a0_9e41334a",
       "range": {
         "startLine": 25175,
         "startChar": 27,
