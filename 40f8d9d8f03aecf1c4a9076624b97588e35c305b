@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce45c4c_7b61bb1f",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 11703,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-30T22:54:47Z",
+      "side": 1,
+      "message": "Revised.",
+      "parentUuid": "a6ecaff4_90c53b7e",
+      "range": {
+        "startLine": 11703,
+        "startChar": 56,
+        "endLine": 11703,
+        "endChar": 64
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98ab35e1_feed738e",
@@ -121,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "077ca376_d5a3f88c",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25203,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-30T22:54:47Z",
+      "side": 1,
+      "message": "Excellent point. Just tested RTL (which I should have done), and you are correct. Revised.",
+      "parentUuid": "d43264a6_b100d2e1",
+      "range": {
+        "startLine": 25203,
+        "startChar": 7,
+        "endLine": 25203,
+        "endChar": 15
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "472ca8d5_43d37e8b",
         "filename": "core/java/android/view/View.java",
         "patchSetId": 8
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "Same as above.",
       "parentUuid": "472ca8d5_43d37e8b",
+      "range": {
+        "startLine": 25204,
+        "startChar": 31,
+        "endLine": 25204,
+        "endChar": 39
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c93ab6_740b9970",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25204,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-30T22:54:47Z",
+      "side": 1,
+      "message": "Revised.",
+      "parentUuid": "11a287cd_170c3292",
       "range": {
         "startLine": 25204,
         "startChar": 31,
@@ -203,6 +275,30 @@
       "side": 1,
       "message": "Same as above.",
       "parentUuid": "3a81c119_7755994b",
+      "range": {
+        "startLine": 25207,
+        "startChar": 56,
+        "endLine": 25207,
+        "endChar": 64
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80954db7_070c9d9b",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25207,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-30T22:54:47Z",
+      "side": 1,
+      "message": "Revised.",
+      "parentUuid": "2060647e_4515421f",
       "range": {
         "startLine": 25207,
         "startChar": 56,
