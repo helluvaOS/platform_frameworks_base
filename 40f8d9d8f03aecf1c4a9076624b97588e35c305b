@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb32fbcd_18e4fa60",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 11703,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2022-03-30T22:06:09Z",
+      "side": 1,
+      "message": "left?",
+      "range": {
+        "startLine": 11703,
+        "startChar": 56,
+        "endLine": 11703,
+        "endChar": 64
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ab35e1_feed738e",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25203,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2022-03-30T22:06:09Z",
+      "side": 1,
+      "message": "left?",
+      "range": {
+        "startLine": 25203,
+        "startChar": 7,
+        "endLine": 25203,
+        "endChar": 15
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472ca8d5_43d37e8b",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25204,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2022-03-30T22:06:09Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 25204,
+        "startChar": 31,
+        "endLine": 25204,
+        "endChar": 39
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a81c119_7755994b",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25207,
+      "author": {
+        "id": 1038763
+      },
+      "writtenOn": "2022-03-30T22:06:09Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 25207,
+        "startChar": 56,
+        "endLine": 25207,
+        "endChar": 64
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
