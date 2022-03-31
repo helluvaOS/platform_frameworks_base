@@ -355,6 +355,30 @@
       },
       "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b23753_a5fe470e",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25207,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-03-31T14:33:29Z",
+      "side": 1,
+      "message": "Done. Revised getRawX(int) in [CL 2034083](https://android-review.googlesource.com/c/platform/frameworks/base/+/2034083).",
+      "parentUuid": "5eba125b_b7a72758",
+      "range": {
+        "startLine": 25207,
+        "startChar": 56,
+        "endLine": 25207,
+        "endChar": 64
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
