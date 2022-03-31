@@ -331,6 +331,30 @@
       },
       "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eba125b_b7a72758",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 25207,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-03-31T09:44:53Z",
+      "side": 1,
+      "message": "Jon - can you check that the other documentation changes are consistent about RTL as well?",
+      "parentUuid": "80954db7_070c9d9b",
+      "range": {
+        "startLine": 25207,
+        "startChar": 56,
+        "endLine": 25207,
+        "endChar": 64
+      },
+      "revId": "40f8d9d8f03aecf1c4a9076624b97588e35c305b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
