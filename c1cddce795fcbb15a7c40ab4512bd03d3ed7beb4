@@ -52,6 +52,24 @@
       "parentUuid": "11b47072_873eacdc",
       "revId": "c1cddce795fcbb15a7c40ab4512bd03d3ed7beb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b556cdc7_e7bc9fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-04-01T20:10:58Z",
+      "side": 1,
+      "message": "Will make the internal Gerrit CL and abandon this one. From my read of [Branching and Dr. No for TM](https://g3doc.corp.google.com/company/teams/android/releasing/android-t/branching.md?cl\u003dhead), tm-dev seems better since it\u0027s upstream and provides more coverage.",
+      "parentUuid": "d47379cb_64ae09d9",
+      "revId": "c1cddce795fcbb15a7c40ab4512bd03d3ed7beb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
