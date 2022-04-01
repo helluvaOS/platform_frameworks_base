@@ -34,6 +34,24 @@
       "parentUuid": "a7578180_d0ab3336",
       "revId": "c1cddce795fcbb15a7c40ab4512bd03d3ed7beb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47379cb_64ae09d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1840972
+      },
+      "writtenOn": "2022-04-01T08:10:42Z",
+      "side": 1,
+      "message": "Yeah, please make on internal gerrit. Please also check which branch this needs to go on for T - either tm-dev or tm-qpr-dev",
+      "parentUuid": "11b47072_873eacdc",
+      "revId": "c1cddce795fcbb15a7c40ab4512bd03d3ed7beb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
