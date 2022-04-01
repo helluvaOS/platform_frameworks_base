@@ -16,6 +16,24 @@
       "message": "Please resolve the merge conflict by rebasing, and resolving conflicts in the view",
       "revId": "c1cddce795fcbb15a7c40ab4512bd03d3ed7beb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b47072_873eacdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903265
+      },
+      "writtenOn": "2022-04-01T00:10:56Z",
+      "side": 1,
+      "message": "The conflict is with the internal repos, but I compared our three methods in aosp-master (before our edits) with git_master and git_tm-dev, and I don\u0027t see any differences. I don\u0027t see why this won\u0027t merge. Any ideas? Should I try recreating this CL on internal Gerrit?",
+      "parentUuid": "a7578180_d0ab3336",
+      "revId": "c1cddce795fcbb15a7c40ab4512bd03d3ed7beb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
