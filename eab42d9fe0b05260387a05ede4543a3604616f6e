@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d1d17f_3be95cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1940460
+      },
+      "writtenOn": "2022-04-05T12:03:30Z",
+      "side": 1,
+      "message": "Thank you for adding this. Regarding the side effects, perhaps tests can use http://robolectric.org/javadoc/4.3/org/robolectric/shadows/ShadowNetworkCapabilities.html to mock ConnectivityManager.",
+      "revId": "eab42d9fe0b05260387a05ede4543a3604616f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
