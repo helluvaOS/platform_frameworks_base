@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0433976_954e328a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-12T09:14:26Z",
+      "side": 1,
+      "message": "This CL should be merged with aosp/2059671 or be merged after merging aosp/2059671.",
+      "revId": "786202476b891bb98fc2d1f51614ab1e9f615d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
