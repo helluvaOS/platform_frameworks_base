@@ -16,6 +16,23 @@
       "message": "This CL should be merged with aosp/2059671 or be merged after merging aosp/2059671.",
       "revId": "786202476b891bb98fc2d1f51614ab1e9f615d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff305a2e_7937cc84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-12T09:16:44Z",
+      "side": 1,
+      "message": "Otherwise, there are some tests that may fail.",
+      "revId": "786202476b891bb98fc2d1f51614ab1e9f615d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
