@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1ef4d5_4a906604",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T00:33:01Z",
+      "side": 1,
+      "message": "Suggest \"Javadoc only changes\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 15
+      },
+      "revId": "c24aa70da70da9de5123f21f410e3c6e16388d75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "77849a75_a7c36ad7",
@@ -14,6 +37,29 @@
       "writtenOn": "2022-04-18T09:38:47Z",
       "side": 1,
       "message": "LGTM but defer to Ben see if the doc is also OK.",
+      "revId": "c24aa70da70da9de5123f21f410e3c6e16388d75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9713ffdb_4fafb4f5",
+        "filename": "core/java/android/net/VpnManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T00:33:01Z",
+      "side": 1,
+      "message": "Suggest using list/bullet:\n\n  \u003cp\u003eThis extra will be null if there was no underlying network at the time of the event, or the underlying network has no bearing on the event, as in the case of:\n  \u003cul\u003e\n    \u003cli\u003eCATEGORY_EVENT_DEACTIVATED_BY_USER\n    \u003cli\u003eCATEGORY_EVENT_ALWAYS_ON_STATE_CHANGED\n  \u003c/ul\u003e",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 46
+      },
       "revId": "c24aa70da70da9de5123f21f410e3c6e16388d75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
