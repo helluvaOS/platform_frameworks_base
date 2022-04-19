@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "528abf9e_94a29739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T16:55:25Z",
+      "side": 1,
+      "message": "Feel free to address as follow-up, at low-priority.",
+      "revId": "a15d0704365aa65b75137a3d5f42f2bd180857a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7068cd3_1c9871ae",
+        "filename": "core/java/android/net/VpnManager.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T16:55:25Z",
+      "side": 1,
+      "message": "Nit these should not have spaces, and the below too: See l.100-130.\n\n     * \u003cp\u003eThis extra will be null if there was no underlying network at the time of the event, or\n     * the underlying network has no bearing on the event, as in the case of:\n     * \u003cul\u003e\n     *   \u003cli\u003eCATEGORY_EVENT_DEACTIVATED_BY_USER\n     *   \u003cli\u003eCATEGORY_EVENT_ALWAYS_ON_STATE_CHANGED\n     * \u003c/ul\u003e",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 9
+      },
+      "revId": "a15d0704365aa65b75137a3d5f42f2bd180857a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
