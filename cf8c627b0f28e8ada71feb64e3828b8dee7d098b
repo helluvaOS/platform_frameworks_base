@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "facf6596_1b883e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T18:36:10Z",
+      "side": 1,
+      "message": "just found one or two other things.",
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766fac8b_3e2df582",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T18:36:10Z",
+      "side": 1,
+      "message": "Nit naming convention: Presumably this has to always be called in a locked context - Suggest sendEventToVpnManagerAppLocked",
+      "range": {
+        "startLine": 687,
+        "startChar": 20,
+        "endLine": 687,
+        "endChar": 44
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca8def0c_7c1524df",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T18:36:10Z",
+      "side": 1,
+      "message": "Nit timestamp usually means System.currentTimeMillis();\n\nThis is usually used in logging to make correlate against client or server logs.",
+      "range": {
+        "startLine": 699,
+        "startChar": 59,
+        "endLine": 699,
+        "endChar": 88
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0867827_0d4ad93a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-19T18:36:10Z",
+      "side": 1,
+      "message": "Is it possible that we\u0027re switching from the old to the new one directly, without going through legacy VPN?\n\nIf so, we\u0027ll need to notify both apps.",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 762,
+        "endChar": 87
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
