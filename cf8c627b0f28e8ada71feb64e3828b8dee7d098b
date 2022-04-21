@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a53a3a_7a1d8dc7",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-21T16:12:22Z",
+      "side": 1,
+      "message": "I made a change that let the caller prepares all the fields by itself, so this method won\u0027t access any fields which are guarded by VPN instance lock.",
+      "parentUuid": "766fac8b_3e2df582",
+      "range": {
+        "startLine": 687,
+        "startChar": 20,
+        "endLine": 687,
+        "endChar": 44
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7192f352_caeb9365",
@@ -113,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97324240_26a6c1b1",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-21T16:12:22Z",
+      "side": 1,
+      "message": "I just added some logs in Vpn.java and call Thread.sleep(5000) in onStartCommand() of my testing Vpn app.\nThe logs show that that the VPN thread won\u0027t be blocked by startService(), it returns immediately and won\u0027t wait for 5 seconds for onStartCommand() to wake up.\n\nSo I think it\u0027s safe to add synchronized for this method.\n\nIn the latest patch, I made a change that let the caller prepares all the fields by itself, so this method won\u0027t access any fields which are guarded by VPN instance lock.\n\n```\n04-21 15:13:50.820  1864  2470 D VpnTestLog: Enter sendEventToVpnManagerApp\n04-21 15:13:50.826  1864  2470 D VpnTestLog: Exit sendEventToVpnManagerApp\n04-21 15:13:50.836  4512  4512 D TestingVpnApp: onStartCommand: category \u003d android.net.category.EVENT_ALWAYS_ON_STATE_CHANGED\n04-21 15:13:50.837  4512  4512 D TestingVpnApp: onStartCommand: Start waiting for 5 seconds\n04-21 15:13:55.838  4512  4512 D TestingVpnApp: onStartCommand: Time\u0027s up!\n```",
+      "parentUuid": "ce460c6a_2a0a0816",
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca8def0c_7c1524df",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 13
@@ -158,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a4824d_36789320",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-21T16:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be8ee90_a0f39844",
+      "range": {
+        "startLine": 699,
+        "startChar": 59,
+        "endLine": 699,
+        "endChar": 88
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78630c7e_90083832",
@@ -181,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f01177_a93a673e",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-21T16:12:22Z",
+      "side": 1,
+      "message": "\u003e Perhaps there is some guarantee that is provided by code in VpnManagerService?\n\nYes, I think so.\nThis is the only way for Settings to change the VPN always-on(VpnManager#setAlwaysOnVpnPackageForUser() -\u003e VpnManagerService#setAlwaysOnVpnPackage() -\u003e Vpn#setAlwaysOnPackage()), so if there is any change in the future, we will know.",
+      "parentUuid": "78630c7e_90083832",
+      "range": {
+        "startLine": 745,
+        "startChar": 50,
+        "endLine": 745,
+        "endChar": 68
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0867827_0d4ad93a",
@@ -194,6 +284,30 @@
       "writtenOn": "2022-04-19T18:36:10Z",
       "side": 1,
       "message": "Is it possible that we\u0027re switching from the old to the new one directly, without going through legacy VPN?\n\nIf so, we\u0027ll need to notify both apps.",
+      "range": {
+        "startLine": 762,
+        "startChar": 0,
+        "endLine": 762,
+        "endChar": 87
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da389ae0_233fedf8",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-21T16:12:22Z",
+      "side": 1,
+      "message": "Good catch!\nI\u0027ll change the code to let the previous VPN app to know its VPN always-on is disabled.",
+      "parentUuid": "f0867827_0d4ad93a",
       "range": {
         "startLine": 762,
         "startChar": 0,
