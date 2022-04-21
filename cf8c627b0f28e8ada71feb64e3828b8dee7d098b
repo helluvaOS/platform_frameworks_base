@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd450f3_85357abb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-04-21T04:11:19Z",
+      "side": 1,
+      "message": "No tests?",
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766fac8b_3e2df582",
@@ -78,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce460c6a_2a0a0816",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-04-21T04:11:19Z",
+      "side": 1,
+      "message": "Is it safe simply to apply the synchronized modifier to the whole method? Or is it unsafe/risky to call startService with the lock held?\n\nThe caller of this method calls it with the lock held, so if it\u0027s not safe to call startService with the lock held, we might have to refactor the code.\n\nIf it is safe, we can just mark the method as synchronized.",
+      "parentUuid": "62b1027c_dec83a69",
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca8def0c_7c1524df",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 13
@@ -94,6 +129,53 @@
         "startChar": 59,
         "endLine": 699,
         "endChar": 88
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be8ee90_a0f39844",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-04-21T04:11:19Z",
+      "side": 1,
+      "message": "Yup, this is explicitly mentioned in the javadoc for the extra.",
+      "parentUuid": "ca8def0c_7c1524df",
+      "range": {
+        "startLine": 699,
+        "startChar": 59,
+        "endLine": 699,
+        "endChar": 88
+      },
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78630c7e_90083832",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-04-21T04:11:19Z",
+      "side": 1,
+      "message": "Is this guaranteed to happen in the future as well? We don\u0027t want to write code here that will break if Settings code changes in the future.\n\nPerhaps there is some guarantee that is provided by code in VpnManagerService?",
+      "range": {
+        "startLine": 745,
+        "startChar": 50,
+        "endLine": 745,
+        "endChar": 68
       },
       "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
