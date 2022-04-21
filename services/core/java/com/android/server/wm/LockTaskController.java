@@ -126,6 +126,10 @@ public class LockTaskController {
     /** Tag used for disabling of keyguard */
     private static final String LOCK_TASK_TAG = "Lock-to-App";
 
+    private static final ComponentName WIRELESS_EMERGENCY_ALERTS_COMPONENT =
+            ComponentName.createRelative("com.google.android.cellbroadcastreceiver",
+                    "com.android.cellbroadcastreceiver.CellBroadcastAlertDialog");
+
     /** Can't be put in lockTask mode. */
     static final int LOCK_TASK_AUTH_DONT_LOCK = 0;
     /** Can enter app pinning with user approval. Can never start over existing lockTask task. */
@@ -392,6 +396,10 @@ public class LockTaskController {
             return false;
         }
 
+        if (isWirelessEmergencyAlert(intent)) {
+            return false;
+        }
+
         return !(isTaskAuthAllowlisted(taskAuth) || mLockTaskModeTasks.isEmpty());
     }
 
@@ -422,6 +430,19 @@ public class LockTaskController {
             default:
         }
         return isPackageAllowlisted(userId, packageName);
+    }
+
+    private boolean isWirelessEmergencyAlert(Intent intent) {
+        if (intent == null) {
+            return false;
+        }
+
+        if (WIRELESS_EMERGENCY_ALERTS_COMPONENT.equals(intent.getComponent())) {
+            Slog.d(TAG_LOCKTASK, "wireless emergency alerts message");
+            return true;
+        }
+
+        return false;
     }
 
     private boolean isEmergencyCallIntent(Intent intent) {
