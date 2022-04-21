@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62b1027c_dec83a69",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 694,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-21T03:58:42Z",
+      "side": 1,
+      "message": "See https://android-review.googlesource.com/c/platform/frameworks/base/+/1899037/36/services/core/java/com/android/server/connectivity/Vpn.java#1101",
+      "parentUuid": "7192f352_caeb9365",
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca8def0c_7c1524df",
         "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
         "patchSetId": 13
