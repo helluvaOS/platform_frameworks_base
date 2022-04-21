@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "961c583e_d0791b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-21T17:47:38Z",
+      "side": 1,
+      "message": "Test in aosp/2070968.",
+      "parentUuid": "2bd450f3_85357abb",
+      "revId": "cf8c627b0f28e8ada71feb64e3828b8dee7d098b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "766fac8b_3e2df582",
