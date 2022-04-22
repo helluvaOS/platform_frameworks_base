@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8598ba_c6bbcd0d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-22T05:59:21Z",
+      "side": 1,
+      "message": "Can this basically be replaced with:\n\n```\nif (isVpnApp(oldPackage)) {\n    sendEventToVpnManagerApp(oldPackage, ...);\n}\n\nif (isVpnApp(newPackage)) {\n    sendEventToVpnManagerApp(newPackage, ...)\n}\n```\n\nThat would simplify the \"targetPackage\" logic, and we can at that point just rely on it sending to everyone that is a VpnManager",
+      "range": {
+        "startLine": 752,
+        "startChar": 0,
+        "endLine": 779,
+        "endChar": 50
+      },
+      "revId": "7a6fce9c2e93398c5229d0c2bb1319a764628ab0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
