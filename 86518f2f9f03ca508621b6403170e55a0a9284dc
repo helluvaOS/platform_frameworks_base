@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611e9900_2b9ca42f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-23T02:40:37Z",
+      "side": 1,
+      "message": "Just nits at this point. Should be a minor change. Should be one last revision, unless I\u0027m mistaken about the conditionals. Either way, we should be able to get this in monday.",
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1ce61a_1c1d6dfc",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-23T02:40:37Z",
+      "side": 1,
+      "message": "JFYI: If these are non-nested conditionals, there\u0027s no need for additional parentheses; it makes me think there\u0027s some order-dependent conditions.\n\nThe exception to that general rule of thumb is that if it makes it more readable (eg ternaries), then use it. But even there, that\u0027s technically an order dependency",
+      "range": {
+        "startLine": 719,
+        "startChar": 15,
+        "endLine": 719,
+        "endChar": 16
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf53be5b_5b0cf5aa",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-23T02:40:37Z",
+      "side": 1,
+      "message": "Is the old package guaranteed to be always on?\n\nDo we need to notify it here if it was not? Presumably they\u0027d get a separate REVOKED_BY_USER message?\n\nPerhaps:\n\n```\n// Only notify VPN apps that were already always-on, and only if the always-on provider changed, or the lockdown mode changed.\nshouldNotifyOldPkg \u003d isVpnApp(oldPackage) \u0026\u0026 mAlwaysOn \u0026\u0026 (lockdown !\u003d mLockdown || !Objects.equals(packageName, mPackage));\n\n// Also notify the new package if there was a provider change\nshouldNotifyNewPkg \u003d isVpnApp(packageName) \u0026\u0026 Objects.equals(packageName, mPackage)\n```",
+      "range": {
+        "startLine": 745,
+        "startChar": 8,
+        "endLine": 747,
+        "endChar": 52
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3ef36b_2f4b39e2",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-23T02:40:37Z",
+      "side": 1,
+      "message": "Is `packageName \u003d\u003d null || isVpnReplaces` basically `old package !\u003d new package`?",
+      "range": {
+        "startLine": 753,
+        "startChar": 15,
+        "endLine": 753,
+        "endChar": 79
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06109b4f_3b64bad6",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-23T02:40:37Z",
+      "side": 1,
+      "message": "But our condition below doesn\u0027t check lockdown mode changing?",
+      "range": {
+        "startLine": 760,
+        "startChar": 15,
+        "endLine": 760,
+        "endChar": 29
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
