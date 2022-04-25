@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf73f07_2c245b19",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-25T16:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f1ce61a_1c1d6dfc",
+      "range": {
+        "startLine": 719,
+        "startChar": 15,
+        "endLine": 719,
+        "endChar": 16
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf53be5b_5b0cf5aa",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-23T02:40:37Z",
       "side": 1,
       "message": "Is the old package guaranteed to be always on?\n\nDo we need to notify it here if it was not? Presumably they\u0027d get a separate REVOKED_BY_USER message?\n\nPerhaps:\n\n```\n// Only notify VPN apps that were already always-on, and only if the always-on provider changed, or the lockdown mode changed.\nshouldNotifyOldPkg \u003d isVpnApp(oldPackage) \u0026\u0026 mAlwaysOn \u0026\u0026 (lockdown !\u003d mLockdown || !Objects.equals(packageName, mPackage));\n\n// Also notify the new package if there was a provider change\nshouldNotifyNewPkg \u003d isVpnApp(packageName) \u0026\u0026 Objects.equals(packageName, mPackage)\n```",
+      "range": {
+        "startLine": 745,
+        "startChar": 8,
+        "endLine": 747,
+        "endChar": 52
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b71954_abb7bd1a",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-25T16:01:51Z",
+      "side": 1,
+      "message": "Good question!\nIt\u0027s not guaranteed that the old pacakge is always-on.\nSo we shouldn\u0027t send EVENT_ALWAYS_ON_STATE_CHANGED to the old package, but we will send EVENT_DEACTIVATED_BY_USER to the old pacakge.\n\nUpdated the design.",
+      "parentUuid": "bf53be5b_5b0cf5aa",
       "range": {
         "startLine": 745,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b20b4a_d033632d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-25T16:01:51Z",
+      "side": 1,
+      "message": "Yes, I think so.",
+      "parentUuid": "ac3ef36b_2f4b39e2",
+      "range": {
+        "startLine": 753,
+        "startChar": 15,
+        "endLine": 753,
+        "endChar": 79
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06109b4f_3b64bad6",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-04-23T02:40:37Z",
       "side": 1,
       "message": "But our condition below doesn\u0027t check lockdown mode changing?",
+      "range": {
+        "startLine": 760,
+        "startChar": 15,
+        "endLine": 760,
+        "endChar": 29
+      },
+      "revId": "86518f2f9f03ca508621b6403170e55a0a9284dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad872d2e_d7c2bba7",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 17
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1308163
+      },
+      "writtenOn": "2022-04-25T16:01:51Z",
+      "side": 1,
+      "message": "The idea is that if packageName is an app, then setAlwaysOnPackage() must be called since always-on is enabled, lockdown is changed or lockdownAllowlist is changed.\nSo the current design will also send CATEGORY_EVENT_ALWAYS_ON_STATE_CHANGED when lockdownAllowlist is changed.\nUpdated the design.",
+      "parentUuid": "06109b4f_3b64bad6",
       "range": {
         "startLine": 760,
         "startChar": 15,
