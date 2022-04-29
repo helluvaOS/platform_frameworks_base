@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731ff838_36a39d59",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-29T00:27:12Z",
+      "side": 1,
+      "message": "Let\u0027s move this into the actual if condition; it\u0027s less a \"should we notify\" and more of \"is notification enabled\"",
+      "range": {
+        "startLine": 756,
+        "startChar": 19,
+        "endLine": 756,
+        "endChar": 40
+      },
+      "revId": "b207afc0c17b5de136bf2b185a83af443d86aa4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d932f6a7_8168a719",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 21
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-04-29T00:27:12Z",
+      "side": 1,
+      "message": "move to here",
+      "range": {
+        "startLine": 770,
+        "startChar": 34,
+        "endLine": 770,
+        "endChar": 35
+      },
+      "revId": "b207afc0c17b5de136bf2b185a83af443d86aa4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
