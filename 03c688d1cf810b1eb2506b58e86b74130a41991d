@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e23976d_333f18b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-05-05T08:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f6ea40_3378600b",
+      "revId": "03c688d1cf810b1eb2506b58e86b74130a41991d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d3ac72f_c5447fea",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-01-25T13:12:20Z",
       "side": 1,
       "message": "Please also handle the case where this is null",
+      "range": {
+        "startLine": 573,
+        "startChar": 57,
+        "endLine": 573,
+        "endChar": 84
+      },
+      "revId": "03c688d1cf810b1eb2506b58e86b74130a41991d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23c4b07_d57de6f4",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDeviceAudioSystem.java",
+        "patchSetId": 11
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-05-05T08:27:06Z",
+      "side": 1,
+      "message": "getEncodings has a @NonNull, so this is guaranteed to be not null.",
+      "parentUuid": "8d3ac72f_c5447fea",
       "range": {
         "startLine": 573,
         "startChar": 57,
