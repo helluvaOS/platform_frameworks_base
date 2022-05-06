@@ -1033,6 +1033,7 @@ public class CachedBluetoothDevice implements Comparable<CachedBluetoothDevice> 
      * @param shortSummary {@code true} if need to return short version summary
      */
     public String getConnectionSummary(boolean shortSummary) {
+        Log.w(TAG, "getConnectionSummary " + shortSummary);
         boolean profileConnected = false;    // Updated as long as BluetoothProfile is connected
         boolean a2dpConnected = true;        // A2DP is connected
         boolean hfpConnected = true;         // HFP is connected
@@ -1077,6 +1078,9 @@ public class CachedBluetoothDevice implements Comparable<CachedBluetoothDevice> 
                 }
             }
         }
+
+        Log.w(TAG, "getConnectionSummary profileConnected: " + profileConnected
+                + " a2dpConnected: " + a2dpConnected + "hfpConnected: " + hfpConnected);
 
         String batteryLevelPercentageString = null;
         // Android framework should only set mBatteryLevel to valid range [0-100],
@@ -1131,15 +1135,20 @@ public class CachedBluetoothDevice implements Comparable<CachedBluetoothDevice> 
             }
         }
 
+        Log.w(TAG, "getConnectionSummary stringRes: " + stringRes);
+
         if (stringRes != R.string.bluetooth_pairing
                 || getBondState() == BluetoothDevice.BOND_BONDING) {
             if (isTwsBatteryAvailable(leftBattery, rightBattery)) {
                 return mContext.getString(stringRes, Utils.formatPercentage(leftBattery),
                         Utils.formatPercentage(rightBattery));
             } else {
+                Log.w(TAG, "getConnectionSummary mContext.getString = "
+                        + mContext.getString(stringRes, batteryLevelPercentageString));
                 return mContext.getString(stringRes, batteryLevelPercentageString);
             }
         } else {
+            Log.w(TAG, "getConnectionSummary returning null");
             return null;
         }
     }

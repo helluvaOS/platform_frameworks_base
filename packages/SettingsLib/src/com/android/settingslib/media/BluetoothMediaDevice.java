@@ -22,6 +22,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.media.MediaRoute2Info;
 import android.media.MediaRouter2Manager;
+import android.util.Log;
 
 import com.android.settingslib.R;
 import com.android.settingslib.bluetooth.BluetoothUtils;
@@ -50,6 +51,8 @@ public class BluetoothMediaDevice extends MediaDevice {
 
     @Override
     public String getSummary() {
+        Log.w(TAG, "getSummary isConnected: " + isConnected() + " isBusy = "
+                + mCachedDevice.isBusy() + " summary = " + mCachedDevice.getConnectionSummary());
         return isConnected() || mCachedDevice.isBusy()
                 ? mCachedDevice.getConnectionSummary()
                 : mContext.getString(R.string.bluetooth_disconnected);
