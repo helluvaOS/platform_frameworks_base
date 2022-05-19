@@ -58,7 +58,10 @@ import java.lang.ref.WeakReference;
  * </ul>
  *
  * <p>Use {@link #getJetPlayer()} to construct a JetPlayer instance. JetPlayer is a singleton class.
+ * 
+ * @deprecated Use {@link MediaPlayer} and MIDI files
  */
+@Deprecated
 public class JetPlayer
 {    
     //--------------------------------------------
