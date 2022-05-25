@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5143772_af213a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952721
+      },
+      "writtenOn": "2022-05-25T02:09:59Z",
+      "side": 1,
+      "message": "Hello, \n\nAs the LHDC(Low-Latency Hi-Definition Audio Codec) is getting popular,\n(provided by Savitech: https://www.savitech.co).\nWe hope we can submit the codec version (named LHDC V5) to the android open source project.\n\nTo upload the codec\u0027s relative source codes, we had also submitted them to several projects. \nBelow roughly describe total components we pushed,\nall commits shared the same Change-Id: I1bb75d17dcab2aea7835bb67abe671345604932e\n\n1. platform/manifest (branch: master)\nIn order to acquire a new project folder named \"platform/external/liblhdcv5\" for LHDC V5 shared library and wrapper.\n\n2. platform/frameworks/base: (branch: android12L-s1-release)\nTo add the LHDC V5 to bluetooth A2DP codec class.\n\n3. platform/packages/apps/Bluetooth: (branch: android12L-s1-release)\nTo add the LHDC V5 to configuration of bluetooth A2DP codecs.\n\n4. platform/packages/apps/Settings: (branch: android12L-s1-release)\nTo add the LHDC V5 to UI supports in bluetooth A2DP codec configuration.\n\n5. platform/system/bt: (branch: android12L-s1-release)\nTo add vendor source codes for LHDC V5.\n\n6. platform/hardware/interfaces: (branch: android12L-s1-release)\nTo make sample rate 192 KHz enabled in the audio path.\n\nPlease instruct us how make a go of it.\nThank you so much.",
+      "revId": "90756fd911a82f37ffb858304ee9e33d8fcaeca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
