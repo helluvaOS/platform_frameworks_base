@@ -671,6 +671,8 @@
     <string name="bluetooth_disable_absolute_volume">Disable absolute volume</string>
     <!-- Setting Checkbox title for enabling Bluetooth Gabeldorsche. [CHAR LIMIT=40] -->
     <string name="bluetooth_enable_gabeldorsche">Enable Gabeldorsche</string>
+    <!-- Setting Checkbox title for enabling Bluetooth LE Audio feature. [CHAR LIMIT=40] -->
+    <string name="bluetooth_enable_leaudio">Enable LE Audio</string>
 
     <!-- UI debug setting: Select Bluetooth AVRCP Version -->
     <string name="bluetooth_select_avrcp_version_string">Bluetooth AVRCP Version</string>
@@ -782,6 +784,9 @@
     <string name="bluetooth_disable_absolute_volume_summary">Disables the Bluetooth absolute volume feature in case of volume issues with remote devices such as unacceptably loud volume or lack of control.</string>
     <!-- Summary of checkbox for enabling Bluetooth Gabeldorche features [CHAR LIMIT=none] -->
     <string name="bluetooth_enable_gabeldorsche_summary">Enables the Bluetooth Gabeldorsche feature stack.</string>
+    <!-- Summary of checkbox for enabling Bluetooth le audio [CHAR LIMIT=none]-->
+    <string name="bluetooth_enable_leaudio_summary">Enables the Bluetooth LE Audio feature if this device supports le audio hardware capabilities.</string>
+
 
     <!-- Summary of checkbox for enabling Enhanced Connectivity features [CHAR LIMIT=NONE] -->
     <string name="enhanced_connectivity_summary">Enables the Enhanced Connectivity feature.</string>
