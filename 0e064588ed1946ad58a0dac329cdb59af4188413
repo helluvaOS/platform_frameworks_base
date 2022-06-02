@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0fd5e2_1b0fb487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414465
+      },
+      "writtenOn": "2022-06-02T18:51:46Z",
+      "side": 1,
+      "message": "Resolving. Please ignore. Outdated comment that I meant to merge into my in-line file comment.",
+      "parentUuid": "ecf22ba7_445bf401",
+      "revId": "0e064588ed1946ad58a0dac329cdb59af4188413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3be4a027_cf3a9c93",
