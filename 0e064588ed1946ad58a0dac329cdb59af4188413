@@ -16,6 +16,40 @@
       "message": "I don\u0027t think `SharedPrefreences` is the best way to do this, but it doesn\u0027t seem that bad to me.\n\nA better approach may be to serialize the results by index. So each result uses the index in the (sorted) domain set for the package as the key, and the collector transforms that index int -\u003e result int map into the correct result for the package, instead of doing it by host name key.\n\nThis could also still go over the size limit though, so it\u0027d need a pre-check for the sizing. The `SharedPreferences` approach is easier for now, so I\u0027m fine with it.",
       "revId": "0e064588ed1946ad58a0dac329cdb59af4188413",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf22ba7_445bf401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1414465
+      },
+      "writtenOn": "2022-06-02T18:46:42Z",
+      "side": 1,
+      "message": "Ah, wait, you need a clean up job to remove old files when the package is uninstalled from the device. Or otherwise it\u0027ll just grow in size forever as unique packages get installed.",
+      "revId": "0e064588ed1946ad58a0dac329cdb59af4188413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be4a027_cf3a9c93",
+        "filename": "packages/StatementService/src/com/android/statementservice/domain/worker/CollectV1Worker.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1414465
+      },
+      "writtenOn": "2022-06-02T18:46:42Z",
+      "side": 1,
+      "message": "Actually, you may need to run a delete here, not a clear. I think the file may remain, just left empty.\n\nIt may also be worth a clean up job to remove orphaned files, since these jobs can be canceled/interrupted, leaving a file on device if the package never runs again and is uninstalled or something. But this is probably an edge case not worth worrying about.",
+      "revId": "0e064588ed1946ad58a0dac329cdb59af4188413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
