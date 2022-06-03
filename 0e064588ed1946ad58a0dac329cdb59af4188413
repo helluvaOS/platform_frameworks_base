@@ -68,6 +68,24 @@
       "message": "Actually, you may need to run a delete here, not a clear. I think the file may remain, just left empty.\n\nIt may also be worth a clean up job to remove orphaned files, since these jobs can be canceled/interrupted, leaving a file on device if the package never runs again and is uninstalled or something. But this is probably an edge case not worth worrying about.",
       "revId": "0e064588ed1946ad58a0dac329cdb59af4188413",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a044193d_6c21376e",
+        "filename": "packages/StatementService/src/com/android/statementservice/domain/worker/CollectV1Worker.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1652709
+      },
+      "writtenOn": "2022-06-03T04:09:47Z",
+      "side": 1,
+      "message": "Have added delete operation after sp commit operation which makes sure sp file sync and can be deleted",
+      "parentUuid": "3be4a027_cf3a9c93",
+      "revId": "0e064588ed1946ad58a0dac329cdb59af4188413",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
