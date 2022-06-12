@@ -449,7 +449,7 @@ class ShortcutPackage extends ShortcutPackageItem {
 
         forceReplaceShortcutInner(newShortcut);
         if (isAppSearchEnabled()) {
-            mShortcutUser.mService.injectPostToHandler(() -> awaitInAppSearch("reportUsage",
+            mShortcutUser.mService.injectPostToHandlerWithLock(() -> awaitInAppSearch("reportUsage",
                     session -> {
                         final AndroidFuture<Boolean> future = new AndroidFuture<>();
                         session.reportUsage(

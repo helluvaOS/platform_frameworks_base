@@ -1731,6 +1731,14 @@ public class ShortcutService extends IShortcutService.Stub {
         mHandler.post(r);
     }
 
+    void injectPostToHandlerWithLock(Runnable r) {
+        injectPostToHandler(() -> {
+            synchronized (mLock) {
+                r.run();
+            }
+        });
+    }
+
     void injectRunOnNewThread(Runnable r) {
         new Thread(r).start();
     }
