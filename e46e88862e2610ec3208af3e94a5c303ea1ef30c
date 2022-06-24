@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5e6954_f477676b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2022-06-24T23:58:51Z",
+      "side": 1,
+      "message": "LGTM, but it\u0027s been a while since I\u0027ve stared at this code. Best to get +2 from someone more familiar with it.",
+      "revId": "e46e88862e2610ec3208af3e94a5c303ea1ef30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b033f4f2_12f0c6f3",
+        "filename": "services/core/java/com/android/server/locksettings/LockSettingsStorage.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1004017
+      },
+      "writtenOn": "2022-06-24T23:58:51Z",
+      "side": 1,
+      "message": "This deserves a comment if not an obvious oversight.",
+      "range": {
+        "startLine": 924,
+        "startChar": 12,
+        "endLine": 924,
+        "endChar": 20
+      },
+      "revId": "e46e88862e2610ec3208af3e94a5c303ea1ef30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
