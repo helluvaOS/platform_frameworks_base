@@ -784,6 +784,7 @@ public final class TvInputManagerService extends SystemService {
                 Slog.d(TAG, "unbindService(service=" + component + ")");
             }
             mContext.unbindService(serviceState.connection);
+            serviceState.bound = false;
             userState.serviceStateMap.remove(component);
         }
     }
@@ -919,6 +920,10 @@ public final class TvInputManagerService extends SystemService {
             serviceState.sessionTokens.remove(sessionToken);
         }
         updateServiceConnectionLocked(sessionState.componentName, userId);
+        if (serviceState.bound) {
+            mContext.unbindService(serviceState.connection);
+            serviceState.bound = false;
+        }
 
         // Log the end of watch.
         SomeArgs args = SomeArgs.obtain();
@@ -1553,6 +1558,21 @@ public final class TvInputManagerService extends SystemService {
                     // Also, add them to the session state map of the current service.
                     serviceState.sessionTokens.add(sessionToken);
 
+                    if (serviceState.isHardware) {
+                        if (DEBUG) {
+                            Slog.d(TAG,
+                                    "bindServiceAsUser(service=" + serviceState.component
+                                            + ", userId=" + userId + ")");
+                        }
+
+                        Intent i = new Intent(TvInputService.SERVICE_INTERFACE)
+                                           .setComponent(serviceState.component);
+                        serviceState.bound = mContext.bindServiceAsUser(i, serviceState.connection,
+                                Context.BIND_AUTO_CREATE
+                                        | Context.BIND_FOREGROUND_SERVICE_WHILE_AWAKE,
+                                new UserHandle(userId));
+                    }
+
                     if (serviceState.service != null) {
                         if (!createSessionInternalLocked(serviceState.service, sessionToken,
                                     resolvedUserId, tvAppAttributionSource)) {
@@ -1563,6 +1583,14 @@ public final class TvInputManagerService extends SystemService {
                     }
                     logTuneStateChanged(FrameworkStatsLog.TIF_TUNE_STATE_CHANGED__STATE__CREATED,
                             sessionState, inputState);
+
+                    if (serviceState.isHardware && serviceState.bound) {
+                        if (DEBUG) {
+                            Slog.d(TAG, "unbindService (component=" + serviceState.component + ")");
+                        }
+                        mContext.unbindService(serviceState.connection);
+                        serviceState.bound = false;
+                    }
                 }
             } finally {
                 Binder.restoreCallingIdentity(identity);
@@ -3146,6 +3174,11 @@ public final class TvInputManagerService extends SystemService {
                             Slog.e(TAG, "error in notifyHdmiDeviceAdded", e);
                         }
                     }
+                    if (DEBUG) {
+                        Slog.d(TAG, "unbindService (component=" + serviceState.component + ")");
+                    }
+                    mContext.unbindService(serviceState.connection);
+                    serviceState.bound = false;
                 }
             }
         }
@@ -3808,9 +3841,12 @@ public final class TvInputManagerService extends SystemService {
                 for (ServiceState serviceState : userState.serviceStateMap.values()) {
                     if (!serviceState.isHardware || serviceState.service == null) continue;
                     try {
+                        bindService(serviceState);
                         serviceState.service.notifyHardwareAdded(info);
                     } catch (RemoteException e) {
                         Slog.e(TAG, "error in notifyHardwareAdded", e);
+                    } finally {
+                        unbindService(serviceState);
                     }
                 }
             }
@@ -3824,9 +3860,12 @@ public final class TvInputManagerService extends SystemService {
                 for (ServiceState serviceState : userState.serviceStateMap.values()) {
                     if (!serviceState.isHardware || serviceState.service == null) continue;
                     try {
+                        bindService(serviceState);
                         serviceState.service.notifyHardwareRemoved(info);
                     } catch (RemoteException e) {
                         Slog.e(TAG, "error in notifyHardwareRemoved", e);
+                    } finally {
+                        unbindService(serviceState);
                     }
                 }
             }
@@ -3840,9 +3879,12 @@ public final class TvInputManagerService extends SystemService {
                 for (ServiceState serviceState : userState.serviceStateMap.values()) {
                     if (!serviceState.isHardware || serviceState.service == null) continue;
                     try {
+                        bindService(serviceState);
                         serviceState.service.notifyHdmiDeviceAdded(deviceInfo);
                     } catch (RemoteException e) {
                         Slog.e(TAG, "error in notifyHdmiDeviceAdded", e);
+                    } finally {
+                        unbindService(serviceState);
                     }
                 }
             }
@@ -3856,9 +3898,12 @@ public final class TvInputManagerService extends SystemService {
                 for (ServiceState serviceState : userState.serviceStateMap.values()) {
                     if (!serviceState.isHardware || serviceState.service == null) continue;
                     try {
+                        bindService(serviceState);
                         serviceState.service.notifyHdmiDeviceRemoved(deviceInfo);
                     } catch (RemoteException e) {
                         Slog.e(TAG, "error in notifyHdmiDeviceRemoved", e);
+                    } finally {
+                        unbindService(serviceState);
                     }
                 }
             }
@@ -3890,12 +3935,36 @@ public final class TvInputManagerService extends SystemService {
                 for (ServiceState serviceState : userState.serviceStateMap.values()) {
                     if (!serviceState.isHardware || serviceState.service == null) continue;
                     try {
+                        bindService(serviceState);
                         serviceState.service.notifyHdmiDeviceUpdated(deviceInfo);
                     } catch (RemoteException e) {
                         Slog.e(TAG, "error in notifyHdmiDeviceUpdated", e);
+                    } finally {
+                        unbindService(serviceState);
                     }
                 }
             }
+        }
+
+        private void bindService(ServiceState serviceState) {
+            if (DEBUG) {
+                Slog.d(TAG,
+                        "bindServiceAsUser(service=" + serviceState.component
+                                + ", userId=" + mCurrentUserId + ")");
+            }
+            Intent i = new Intent(TvInputService.SERVICE_INTERFACE)
+                               .setComponent(serviceState.component);
+            serviceState.bound = mContext.bindServiceAsUser(i, serviceState.connection,
+                    Context.BIND_AUTO_CREATE | Context.BIND_FOREGROUND_SERVICE_WHILE_AWAKE,
+                    new UserHandle(mCurrentUserId));
+        }
+
+        private void unbindService(ServiceState serviceState) {
+            if (DEBUG) {
+                Slog.d(TAG, "unbindService(service=" + serviceState.component + ")");
+            }
+            mContext.unbindService(serviceState.connection);
+            serviceState.bound = false;
         }
     }
 
