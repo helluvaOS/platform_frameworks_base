@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8dd647c_d392ae66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1053203
+      },
+      "writtenOn": "2022-06-27T22:09:02Z",
+      "side": 1,
+      "message": "Thanks for the change, Zhichao. Could you elaborate on what you meant by \"ObjectAnimator can\u0027t be ended due to nulltarget\"? Doesn\u0027t `animateValue` already check for null target and cancel the animation as needed?",
+      "revId": "b76cc046b70cdbe73f1584a2dddedbd0f0c62ebd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
