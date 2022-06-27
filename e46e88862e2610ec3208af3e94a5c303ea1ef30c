@@ -39,6 +39,30 @@
       },
       "revId": "e46e88862e2610ec3208af3e94a5c303ea1ef30c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4ede63_117243b9",
+        "filename": "services/core/java/com/android/server/locksettings/LockSettingsStorage.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-06-27T17:00:40Z",
+      "side": 1,
+      "message": "I think it\u0027s fairly self-explanatory, especially when taken in context with the improvement to the class comment the previous CL makes.",
+      "parentUuid": "b033f4f2_12f0c6f3",
+      "range": {
+        "startLine": 924,
+        "startChar": 12,
+        "endLine": 924,
+        "endChar": 20
+      },
+      "revId": "e46e88862e2610ec3208af3e94a5c303ea1ef30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
