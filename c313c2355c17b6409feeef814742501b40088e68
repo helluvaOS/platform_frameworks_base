@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8434dc22_a7b2128b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950557
+      },
+      "writtenOn": "2022-06-27T01:45:30Z",
+      "side": 1,
+      "message": "hi,\n\nis there any update?\n\nthanks.",
+      "revId": "c313c2355c17b6409feeef814742501b40088e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
