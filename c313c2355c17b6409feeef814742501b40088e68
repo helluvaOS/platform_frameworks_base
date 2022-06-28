@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0eb8cc1_cb0f2802",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2022-06-28T15:37:52Z",
+      "side": 1,
+      "message": "- I\u0027m okay with the basic idea, but I don\u0027t think we want to use a *persist* property. Using a persist property means we can\u0027t tell apart \"if the device booted into safe mode 100 times a year ago\", and \"if the device booted into safe 10 times today\". The former is really not important, but the later is.\n\nI\u0027d understand it more if it\u0027s a regular `sys.system_server` property.\n\n- We already have `sys.system_server.start_count` (which we increment in SystemServer.java), so having a non-persistent normal boot count is redundant anyway.\n\n- I\u0027m okay if you just increment `sys.system_server.start_count_safe_mode`. But if you do that, let\u0027s do it in `ActivityManagerService.enterSafeMode()`?",
+      "revId": "c313c2355c17b6409feeef814742501b40088e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af981323_af041586",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "hi,Mr ShukIa,\n\nhere is one new issue,and refer to it please.\n\nhttps://partnerissuetracker.corp.google.com/u/0/issues/237368172\n\n\nthanks very much.",
       "parentUuid": "af981323_af041586",
+      "revId": "c313c2355c17b6409feeef814742501b40088e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d518903d_31768d15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2022-06-28T15:37:52Z",
+      "side": 1,
+      "message": "You\u0027re supposed to add \"Bug: 237368172\" in the CL description.",
+      "parentUuid": "817ec2db_abfb65f0",
       "revId": "c313c2355c17b6409feeef814742501b40088e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
