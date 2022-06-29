@@ -16,6 +16,23 @@
       "message": "LGTM, but best to get +2 from someone more familiar with the code.",
       "revId": "e56bc2f5e9ab968720e2f575625ff8e797cf39d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa97adfc_ed003043",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2022-06-29T16:13:25Z",
+      "side": 1,
+      "message": "Hi Adrian, I see you wrote the cache logic here originally. Do you mind taking a look to see if this change is reasonable?",
+      "revId": "e56bc2f5e9ab968720e2f575625ff8e797cf39d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
