@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1d9f1d_136074f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2022-06-29T16:13:56Z",
+      "side": 1,
+      "message": "Hi Adrian, I see you wrote the cache logic here originally. Do you mind taking a look to see if this change is reasonable?",
+      "revId": "e46e88862e2610ec3208af3e94a5c303ea1ef30c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b033f4f2_12f0c6f3",
