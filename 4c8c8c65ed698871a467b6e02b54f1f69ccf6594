@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c95517_34b15975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-07-13T01:07:06Z",
+      "side": 1,
+      "message": "This and below CLs look good, but perhaps they should just be one big CL?\n\n",
+      "revId": "4c8c8c65ed698871a467b6e02b54f1f69ccf6594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
