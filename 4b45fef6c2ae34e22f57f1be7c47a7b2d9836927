@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60ba6f7_9bef1d30",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3364,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2022-07-13T01:11:44Z",
+      "side": 1,
+      "message": "Do these modify state that needs to be done atomically with the event?",
+      "range": {
+        "startLine": 3358,
+        "startChar": 0,
+        "endLine": 3364,
+        "endChar": 13
+      },
+      "revId": "4b45fef6c2ae34e22f57f1be7c47a7b2d9836927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
