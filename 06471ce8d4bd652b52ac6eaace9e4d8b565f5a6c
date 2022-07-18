@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab63f5fe_8bcbe700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2022-07-18T11:17:42Z",
+      "side": 1,
+      "message": "jfyi, core_jni_helper.h came from art folk and overlap with zygote owners. thanks",
+      "revId": "06471ce8d4bd652b52ac6eaace9e4d8b565f5a6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
