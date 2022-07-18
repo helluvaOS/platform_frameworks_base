@@ -87,6 +87,24 @@
       "parentUuid": "571c1361_ad09c7d5",
       "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0a6a8b9_cc6d0bd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010211
+      },
+      "writtenOn": "2022-07-18T23:45:15Z",
+      "side": 1,
+      "message": "My guess is that some path is triggering multiple animations to be removed (ie. removing another animation as a part of handling animation finished)?",
+      "parentUuid": "39cb42b3_b4d11265",
+      "revId": "fd14a6a5e6e452d2dee69c85af568c42352c4cd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
