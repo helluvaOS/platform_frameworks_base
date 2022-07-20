@@ -3584,6 +3584,23 @@ public class AudioService extends IAudioService.Stub
         }
     }
 
+    private void setLeAudioVolumeOnModeUpdate(int streamType, String requesterPackage) {
+        // Q. Is there any way to get the connected type of BLE?
+        int leAudioDevice = AudioSystem.DEVICE_OUT_BLE_HEADSET;
+
+        int newIndex = mStreamStates[streamType].getIndex(leAudioDevice);
+        int maxIndex = mStreamStates[streamType].getMaxIndex();
+
+        setStreamVolumeInt(mStreamVolumeAlias[streamType], newIndex, leAudioDevice, true,
+                requesterPackage, true /*hasModifyAudioSettings*/);
+
+        if (DEBUG_VOL) {
+            Log.d(TAG, "setBleVolumeOnModeUpdate postSetLeAudioVolumeIndex index="
+                    + newIndex + " maxIndex=" + maxIndex + " streamType=" + streamType);
+        }
+        mDeviceBroker.postSetLeAudioVolumeIndex(newIndex, maxIndex, streamType);
+    }
+
     private void setStreamVolume(int streamType, int index, int flags, String callingPackage,
             String caller, int uid, boolean hasModifyAudioSettings) {
         if (DEBUG_VOL) {
@@ -4914,6 +4931,10 @@ public class AudioService extends IAudioService.Stub
 
                 // change of mode may require volume to be re-applied on some devices
                 updateAbsVolumeMultiModeDevices(previousMode, mode);
+
+                // Forcefully set LE audio volume as a workaround, since the value of 'device'
+                // is not DEVICE_OUT_BLE_* even when BLE is connected.
+                setLeAudioVolumeOnModeUpdate(streamType, requesterPackage);
 
                 // when entering RINGTONE, IN_CALL or IN_COMMUNICATION mode, clear all SCO
                 // connections not started by the application changing the mode when pid changes
