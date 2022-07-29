@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cb692c_e320ebb5",
+        "filename": "services/core/java/com/android/server/hdmi/NewDeviceAction.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2022-07-29T12:47:08Z",
+      "side": 1,
+      "message": "This is related to my other comment. I expect that this if-statement is not required, always calling `updateCecDevice` should cover this.",
+      "parentUuid": "357434bd_51145674",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "87d5fa1a6ba41431e437bb47b01577e3d3f618b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "984130c5_8b82c3ff",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Looks okay to us, but we will have to test on this change first to see if everything is expected.",
       "parentUuid": "984130c5_8b82c3ff",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 83
+      },
+      "revId": "87d5fa1a6ba41431e437bb47b01577e3d3f618b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144950b6_228b4b01",
+        "filename": "services/core/java/com/android/server/hdmi/NewDeviceAction.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2022-07-29T12:47:08Z",
+      "side": 1,
+      "message": "Alright, please let me know the result of your test.",
+      "parentUuid": "6c816943_59214192",
       "range": {
         "startLine": 185,
         "startChar": 12,
