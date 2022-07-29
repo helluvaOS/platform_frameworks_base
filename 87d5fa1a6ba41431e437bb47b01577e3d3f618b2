@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "357434bd_51145674",
+        "filename": "services/core/java/com/android/server/hdmi/NewDeviceAction.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1501832
+      },
+      "writtenOn": "2022-07-29T09:51:27Z",
+      "side": 1,
+      "message": "NewDeviceAction is started on receiving \u003cReport physical address\u003e and calling handleReportPhysicalAddress() of HdmiCecLocalDeviceTv, regardless of what HdmiCecNetwork have done.",
+      "parentUuid": "62c23f95_788f48d2",
+      "range": {
+        "startLine": 181,
+        "startChar": 12,
+        "endLine": 182,
+        "endChar": 45
+      },
+      "revId": "87d5fa1a6ba41431e437bb47b01577e3d3f618b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "984130c5_8b82c3ff",
         "filename": "services/core/java/com/android/server/hdmi/NewDeviceAction.java",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-28T08:09:14Z",
       "side": 1,
       "message": "Maybe it\u0027s enough to always call `updateCecDevice`, instead of checking for the logical address? `updateCecDevice` also has some logic to check whether the listener was already invoked previously or not.",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 83
+      },
+      "revId": "87d5fa1a6ba41431e437bb47b01577e3d3f618b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c816943_59214192",
+        "filename": "services/core/java/com/android/server/hdmi/NewDeviceAction.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1501832
+      },
+      "writtenOn": "2022-07-29T09:51:27Z",
+      "side": 1,
+      "message": "Looks okay to us, but we will have to test on this change first to see if everything is expected.",
+      "parentUuid": "984130c5_8b82c3ff",
       "range": {
         "startLine": 185,
         "startChar": 12,
