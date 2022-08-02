@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdbd3bda_518fea1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1400304
+      },
+      "writtenOn": "2022-08-02T14:07:27Z",
+      "side": 1,
+      "message": "08-02 13:03:21.458 11563 12940 E InputManager-JNI: An exception was thrown by callback \u0027interceptKeyBeforeQueueing\u0027.\n08-02 13:03:21.464 11563 12940 E InputManager-JNI: java.lang.RuntimeException: Can\u0027t create handler inside thread Thread[Binder:11563_11,5,main] that has not called Looper.prepare()\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.os.Handler.\u003cinit\u003e(Handler.java:227)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.os.Handler.\u003cinit\u003e(Handler.java:129)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.app.Dialog.\u003cinit\u003e(Dialog.java:133)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.app.AlertDialog.\u003cinit\u003e(AlertDialog.java:204)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.app.AlertDialog$Builder.create(AlertDialog.java:1105)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.power.ShutdownThread.shutdownInner(ShutdownThread.java:191)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.power.ShutdownThread.shutdown(ShutdownThread.java:148)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.wm.WindowManagerService.shutdown(WindowManagerService.java:3284)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.policy.PhoneWindowManager.powerLongPress(PhoneWindowManager.java:1246)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.policy.PhoneWindowManager.interceptPowerKeyDown(PhoneWindowManager.java:973)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.policy.PhoneWindowManager.interceptKeyBeforeQueueing(PhoneWindowManager.java:3923)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.wm.InputManagerCallback.interceptKeyBeforeQueueing(InputManagerCallback.java:318)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.input.InputManagerService.interceptKeyBeforeQueueing(InputManagerService.java:2008)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.input.InputManagerService.nativeInjectInputEvent(Native Method)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.input.InputManagerService.injectInputEventInternal(InputManagerService.java:682)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at com.android.server.input.InputManagerService.injectInputEvent(InputManagerService.java:664)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.hardware.input.IInputManager$Stub.onTransact(IInputManager.java:430)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.os.Binder.execTransactInternal(Binder.java:1154)\n08-02 13:03:21.464 11563 12940 E InputManager-JNI:      at android.os.Binder.execTransact(Binder.java:1123)\n",
+      "revId": "f1208752e1c3ba0ff0395077a94ddd7a1f93ade9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
