@@ -984,6 +984,12 @@ public final class DataFailCause {
     // Device is unable to establish an IPSec tunnel with the ePDG for any reason
     // e.g authentication fail or certificate validation or DNS Resolution and timeout failure.
 
+    /**
+     * The requested service was rejected because of congestion in the network while accessing the
+     * IWLAN ePDG.
+     */
+    public static final int IWLAN_CONGESTION = 0x3C8C;
+
     /** IKE configuration error resulting in failure  */
     public static final int IWLAN_IKEV2_CONFIG_FAILURE = 0x4000;
     /**
