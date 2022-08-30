@@ -1894,6 +1894,17 @@ public final class ActiveServices {
                     ignoreForeground = true;
                 }
 
+                // Check permission
+                if (!ignoreForeground
+                        && !isPermissionGranted(Manifest.permission.START_FOREGROUND_SERVICE,
+                                r.app.getPid(), r.appInfo.uid)) {
+                    Slog.w(TAG,
+                            "Service.startForeground() not allowed due to permission: service "
+                                    + r.shortInstanceName);
+                    updateServiceForegroundLocked(psr, false);
+                    ignoreForeground = true;
+                }
+
                 if (!ignoreForeground) {
                     if (r.mStartForegroundCount == 0) {
                         /*

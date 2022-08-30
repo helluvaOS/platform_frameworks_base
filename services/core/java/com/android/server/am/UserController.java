@@ -848,7 +848,10 @@ class UserController implements Handler.Callback {
                             mBootCompleted = true;
                         }
                     }, 0, null, null,
-                    new String[]{android.Manifest.permission.RECEIVE_BOOT_COMPLETED},
+                    new String[]{
+                        android.Manifest.permission.RECEIVE_BOOT_COMPLETED,
+                        android.Manifest.permission.HANDLE_BOOT_COMPLETED
+                    },
                     AppOpsManager.OP_NONE,
                     getTemporaryAppAllowlistBroadcastOptions(REASON_BOOT_COMPLETED).toBundle(),
                     true, false, MY_PID, SYSTEM_UID, callingUid, callingPid, userId);

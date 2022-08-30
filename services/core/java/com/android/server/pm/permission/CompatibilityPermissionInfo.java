@@ -51,6 +51,11 @@ public class CompatibilityPermissionInfo {
      */
     public static final CompatibilityPermissionInfo[] COMPAT_PERMS =
             new CompatibilityPermissionInfo[]{
+                    // SDK version should be greater than CUR_DEVELOPMENT to apply to apks in apex
+                    new CompatibilityPermissionInfo(Manifest.permission.START_FOREGROUND_SERVICE,
+                            android.os.Build.VERSION_CODES.CUR_DEVELOPMENT + 1),
+                    new CompatibilityPermissionInfo(Manifest.permission.HANDLE_BOOT_COMPLETED,
+                            android.os.Build.VERSION_CODES.CUR_DEVELOPMENT + 1),
                     new CompatibilityPermissionInfo(Manifest.permission.POST_NOTIFICATIONS,
                             android.os.Build.VERSION_CODES.TIRAMISU),
                     new CompatibilityPermissionInfo(Manifest.permission.WRITE_EXTERNAL_STORAGE,

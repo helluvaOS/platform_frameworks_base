@@ -1725,6 +1725,36 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <!-- ====================================================================== -->
+    <!-- AUTORUN PERMISSIONS                                                    -->
+    <!-- ====================================================================== -->
+
+    <!-- Used for permissions that are associated with autorun
+    -->
+    <permission-group android:name="android.permission-group.AUTORUN"
+          android:icon="@drawable/ic_notifications_alerted"
+          android:label="@string/permgrouplab_autorun"
+          android:description="@string/permgroupdesc_autorun"
+          android:priority="850" />
+
+    <!-- Allows an app to start foreground service
+         <p>Protection level: dangerous
+    -->
+    <permission android:name="android.permission.START_FOREGROUND_SERVICE"
+                android:permissionGroup="android.permission-group.AUTORUN"
+                android:label="@string/permlab_startForegroundService"
+                android:description="@string/permdesc_startForegroundService"
+                android:protectionLevel="dangerous|instant" />
+
+    <!-- Allows an app to receive boot completed
+         <p>Protection level: dangerous
+    -->
+    <permission android:name="android.permission.HANDLE_BOOT_COMPLETED"
+                android:permissionGroup="android.permission-group.AUTORUN"
+                android:label="@string/permlab_handleBootCompleted"
+                android:description="@string/permdesc_handleBootCompleted"
+                android:protectionLevel="dangerous|instant" />
+
+    <!-- ====================================================================== -->
     <!-- REMOVED PERMISSIONS                                                    -->
     <!-- ====================================================================== -->
 

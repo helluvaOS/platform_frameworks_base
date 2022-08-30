@@ -206,6 +206,12 @@ public class PermissionManagerServiceImpl implements PermissionManagerServiceInt
     private static final List<String> NEARBY_DEVICES_PERMISSIONS = new ArrayList<>();
 
     /**
+     * All permissions that should be granted with the REVOKE_WHEN_REQUESTED flag, if they are
+     * implicitly added to a package
+     */
+    private static final List<String> IMPLICIT_GRANTED_PERMISSIONS = new ArrayList<>();
+
+    /**
      * All notification permissions.
      * Notification permission state is treated differently from other permissions. Notification
      * permission get the REVIEW_REQUIRED flag set for S- apps, or for T+ apps on updating to T or
@@ -237,6 +243,8 @@ public class PermissionManagerServiceImpl implements PermissionManagerServiceInt
         NEARBY_DEVICES_PERMISSIONS.add(Manifest.permission.BLUETOOTH_CONNECT);
         NEARBY_DEVICES_PERMISSIONS.add(Manifest.permission.BLUETOOTH_SCAN);
         NOTIFICATION_PERMISSIONS.add(Manifest.permission.POST_NOTIFICATIONS);
+        IMPLICIT_GRANTED_PERMISSIONS.add(Manifest.permission.START_FOREGROUND_SERVICE);
+        IMPLICIT_GRANTED_PERMISSIONS.add(Manifest.permission.HANDLE_BOOT_COMPLETED);
     }
 
     /** Set of source package names for Privileged Permission Allowlist */
@@ -3223,6 +3231,22 @@ public class PermissionManagerServiceImpl implements PermissionManagerServiceInt
                     inheritPermissionStateToNewImplicitPermissionLocked(sourcePerms, newPerm, ps,
                             pkg);
                 }
+            } else if (IMPLICIT_GRANTED_PERMISSIONS.contains(newPerm)
+                    && !origPs.hasPermissionState(newPerm)) {
+                Permission bp = mRegistry.getPermission(newPerm);
+                if (bp == null) {
+                    throw new IllegalStateException("Unknown new permission " + newPerm);
+                }
+                if ((ps.getPermissionState(newPerm).getFlags()
+                        & FLAG_PERMISSION_REVIEW_REQUIRED) != 0) {
+                    // No need to grant if review is required
+                    continue;
+                }
+                updatedUserIds = ArrayUtils.appendInt(updatedUserIds, userId);
+                ps.updatePermissionFlags(bp,
+                        FLAG_PERMISSION_REVOKE_WHEN_REQUESTED,
+                        FLAG_PERMISSION_REVOKE_WHEN_REQUESTED);
+                ps.grantPermission(bp);
             }
         }
 

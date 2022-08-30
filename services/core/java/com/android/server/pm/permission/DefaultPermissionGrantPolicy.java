@@ -388,6 +388,7 @@ final class DefaultPermissionGrantPolicy {
         grantPermissionsToSysComponentsAndPrivApps(pm, userId);
         grantDefaultSystemHandlerPermissions(pm, userId);
         grantSignatureAppsNotificationPermissions(pm, userId);
+        grantCompatibilityRuntimePermissions(pm, userId);
         grantDefaultPermissionExceptions(pm, userId);
 
         // Apply delayed state
@@ -407,6 +408,30 @@ final class DefaultPermissionGrantPolicy {
             grantRuntimePermissionsForSystemPackage(pm, userId, pkg, NOTIFICATION_PERMISSIONS);
         }
 
+    }
+
+    private void grantCompatibilityRuntimePermissions(PackageManagerWrapper pm, int userId) {
+        Log.i(TAG, "Granting compatibility runtime permissions to system apps for user "
+                + userId);
+        List<PackageInfo> packages = mContext.getPackageManager().getInstalledPackagesAsUser(
+                DEFAULT_PACKAGE_INFO_QUERY_FLAGS, UserHandle.USER_SYSTEM);
+        final Set<String> fgs_perms =
+                Collections.singleton(Manifest.permission.START_FOREGROUND_SERVICE);
+        final Set<String> hbc_perms =
+                Collections.singleton(Manifest.permission.HANDLE_BOOT_COMPLETED);
+        for (PackageInfo pkg : packages) {
+            if (pkg == null) {
+                continue;
+            }
+            if (ArrayUtils.contains(pkg.requestedPermissions,
+                    Manifest.permission.FOREGROUND_SERVICE)) {
+                grantRuntimePermissionsForSystemPackage(pm, userId, pkg, fgs_perms);
+            }
+            if (ArrayUtils.contains(pkg.requestedPermissions,
+                    Manifest.permission.RECEIVE_BOOT_COMPLETED)) {
+                grantRuntimePermissionsForSystemPackage(pm, userId, pkg, hbc_perms);
+            }
+        }
     }
 
     private void grantRuntimePermissionsForSystemPackage(PackageManagerWrapper pm,

@@ -6302,4 +6302,15 @@ ul.</string>
 
     <!-- Title for preference of the system default locale. [CHAR LIMIT=50]-->
     <string name="system_locale_title">System default</string>
+
+    <!-- AUTURON -->
+    <string name="permgrouplab_autorun">Autorun</string>
+    <string name="permgroupdesc_autorun">Autorun services</string>
+
+    <string name="permlab_startForegroundService">start foreground services</string>
+    <string name="permdesc_startForegroundService">Allows the app to start foreground services</string>
+
+    <string name="permlab_handleBootCompleted">run at startup</string>
+    <string name="permdesc_handleBootCompleted">Allows the app to start services at startup</string>
+    <!-- AUTURON -->
 </resources>
