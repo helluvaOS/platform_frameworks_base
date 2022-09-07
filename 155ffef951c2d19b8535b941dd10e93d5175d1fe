@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4032b534_1527652d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2022-09-07T19:58:36Z",
+      "side": 1,
+      "message": "Oh, right, it doesn\u0027t compile.\n`frameworks/base/core/java/android/app/ActivityThread.java:7840: error: unreported exception IOException; must be caught or declared to be thrown`\n\n@maco -- the method can only throw an ErrnoException. One way to do it is log `e2` but keep throwing `e`, which probably wouldn\u0027t be too bad. WDYT?",
+      "revId": "155ffef951c2d19b8535b941dd10e93d5175d1fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
