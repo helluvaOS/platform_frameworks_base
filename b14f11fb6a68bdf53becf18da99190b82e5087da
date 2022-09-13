@@ -16,6 +16,24 @@
       "message": "ptal？",
       "revId": "b14f11fb6a68bdf53becf18da99190b82e5087da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3781dfd3_30302793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2022-09-13T10:28:09Z",
+      "side": 1,
+      "message": "Sorry for the delay. I think Makoto\u0027s suggestion was to throw the original e, not ErrnoException with EIO. Can we do that?",
+      "parentUuid": "2ea09dcd_0ec68b7d",
+      "revId": "b14f11fb6a68bdf53becf18da99190b82e5087da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
