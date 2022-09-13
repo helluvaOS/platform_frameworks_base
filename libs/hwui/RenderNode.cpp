@@ -76,6 +76,9 @@ void RenderNode::setStagingDisplayList(DisplayList&& newData) {
 }
 
 void RenderNode::discardStagingDisplayList() {
+    std::cout << "RenderNode.discardStatingDisplayList JULIA IT GOT DISCARDED in "
+                 "discardStagingDisplayList"
+              << std::endl;
     setStagingDisplayList(DisplayList());
 }
 
@@ -369,6 +372,7 @@ void RenderNode::syncDisplayList(TreeObserver& observer, TreeInfo* info) {
     }
     deleteDisplayList(observer, info);
     mDisplayList = std::move(mStagingDisplayList);
+    std::cout << "JULIA SYNC DISPLAY LIST" << std::endl;
     if (mDisplayList) {
         WebViewSyncData syncData {
             .applyForceDark = info && !info->disableForceDark

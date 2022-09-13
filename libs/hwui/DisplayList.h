@@ -19,6 +19,7 @@
 #include "pipeline/skia/SkiaDisplayList.h"
 #include "canvas/CanvasOpBuffer.h"
 
+#include <iostream>
 #include <memory>
 #include <variant>
 
