@@ -52,6 +52,8 @@ public class BrightnessSynchronizer {
     private static final long WAIT_FOR_RESPONSE_MILLIS = 200;
 
     private static final int MSG_RUN_UPDATE = 1;
+    private static final int MSG_UPDATE_INT = 2;
+    private static final int MSG_UPDATE_FLOAT = 3;
 
     // The tolerance within which we consider brightness values approximately equal to eachother.
     // This value is approximately 1/3 of the smallest possible brightness value.
@@ -459,6 +461,12 @@ public class BrightnessSynchronizer {
                     }
                     runUpdate();
                     break;
+                case MSG_UPDATE_INT:
+                    handleBrightnessChangeInt(getScreenBrightnessInt());
+                    break;
+                case MSG_UPDATE_FLOAT:
+                    handleBrightnessChangeFloat(getScreenBrightnessFloat());
+                    break;
                 default:
                     super.handleMessage(msg);
             }
@@ -478,7 +486,8 @@ public class BrightnessSynchronizer {
 
             @Override
             public void onDisplayChanged(int displayId) {
-                handleBrightnessChangeFloat(getScreenBrightnessFloat());
+                mHandler.removeMessages(MSG_UPDATE_FLOAT);
+                mHandler.obtainMessage(MSG_UPDATE_FLOAT);
             }
         };
 
@@ -489,7 +498,8 @@ public class BrightnessSynchronizer {
                     return;
                 }
                 if (BRIGHTNESS_URI.equals(uri)) {
-                    handleBrightnessChangeInt(getScreenBrightnessInt());
+                    mHandler.removeMessages(MSG_UPDATE_INT);
+                    mHandler.obtainMessage(MSG_UPDATE_INT);
                 }
             }
         };
