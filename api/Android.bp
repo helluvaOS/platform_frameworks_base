@@ -38,9 +38,23 @@ bootstrap_go_package {
     pluginFor: ["soong_build"],
 }
 
+python_defaults {
+    name: "python3_version_defaults",
+    version: {
+        py2: {
+            enabled: false,
+        },
+        py3: {
+            enabled: true,
+            embedded_launcher: false,
+        },
+    },
+}
+
 python_binary_host {
     name: "api_versions_trimmer",
     srcs: ["api_versions_trimmer.py"],
+    defaults: ["python3_version_defaults"],
 }
 
 python_test_host {
@@ -50,6 +64,7 @@ python_test_host {
         "api_versions_trimmer_unittests.py",
         "api_versions_trimmer.py",
     ],
+    defaults: ["python3_version_defaults"],
     test_options: {
         unit_test: true,
     },
@@ -58,6 +73,7 @@ python_test_host {
 python_binary_host {
     name: "merge_annotation_zips",
     srcs: ["merge_annotation_zips.py"],
+    defaults: ["python3_version_defaults"],
 }
 
 python_test_host {
@@ -67,6 +83,7 @@ python_test_host {
         "merge_annotation_zips.py",
         "merge_annotation_zips_test.py",
     ],
+    defaults: ["python3_version_defaults"],
     test_options: {
         unit_test: true,
     },
