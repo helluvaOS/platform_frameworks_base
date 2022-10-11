@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e20f385_2ab5cb14",
+        "filename": "core/jni/android_util_Binder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-10-11T23:40:40Z",
+      "side": 1,
+      "message": "this is the main thing - I don\u0027t really like adding it here, but adding it in markForBinder denies when this problem happens elsewhere.\n\nDo you think it would be worth cleaning up all the clients? I can follow-up this, especially since it seems to be a test-only issue.",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 805,
+        "endChar": 9
+      },
+      "revId": "2705b4102db0fe009f50ca3c25b9fd651efedd20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
