@@ -46,6 +46,30 @@
       },
       "revId": "2705b4102db0fe009f50ca3c25b9fd651efedd20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c115736_88115cdd",
+        "filename": "core/jni/android_util_Binder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-10-12T01:00:48Z",
+      "side": 1,
+      "message": "Because this essentially represents a corrupted state only possible due to use of mockito. If this condition happens normally, we would like to keep the error condition. Though, there are other functions which can prevent it.\n\nI think the \u0027right\u0027 thing would be to land this CL, find all the tests which do this, rewrite to mock binders differently, but I probably won\u0027t do this here, given higher priority issues like b/243768096 which also require broad fixes across the platform.",
+      "parentUuid": "03aa3ca2_f6917812",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 805,
+        "endChar": 9
+      },
+      "revId": "2705b4102db0fe009f50ca3c25b9fd651efedd20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
