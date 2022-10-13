@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "867a2178_e00dd712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1970881
+      },
+      "writtenOn": "2022-10-13T10:14:52Z",
+      "side": 1,
+      "message": "In Multi Display mode, Lockscreen is screen during Boot-animation.\nAdded change to disable Keyguard presentation for Secondary display.",
+      "revId": "8ac1588b2cba594c825448363854cd918619cf20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
