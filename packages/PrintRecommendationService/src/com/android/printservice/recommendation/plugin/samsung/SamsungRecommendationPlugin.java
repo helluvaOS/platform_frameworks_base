@@ -29,10 +29,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class SamsungRecommendationPlugin implements PrintServicePlugin {
-    private static final Set<String> ALL_MDNS_SERVICES = new HashSet<String>() {{
-        addAll(PrinterFilterMopria.MOPRIA_MDNS_SERVICES);
-        addAll(PrinterFilterSamsung.SAMSUNG_MDNS_SERVICES);
-    }};
+    private static final Set<String> createAllMdnsServices() {
+        Set<String> result = new HashSet<String>();
+        result.addAll(PrinterFilterMopria.MOPRIA_MDNS_SERVICES);
+        result.addAll(PrinterFilterSamsung.SAMSUNG_MDNS_SERVICES);
+        return result;
+    }
+
+    private static final Set<String> ALL_MDNS_SERVICES = createAllMdnsServices();
 
     private final @NonNull Context mContext;
     private final @NonNull MDNSFilteredDiscovery mMDNSFilteredDiscovery;

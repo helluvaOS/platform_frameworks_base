@@ -1224,7 +1224,6 @@ public abstract class WallpaperService extends Service {
 
                     final DisplayCutout rawCutout = mInsetsState.getDisplayCutout();
                     final Rect visibleFrame = new Rect(mWinFrames.frame);
-                    visibleFrame.intersect(mInsetsState.getDisplayFrame());
                     WindowInsets windowInsets = mInsetsState.calculateInsets(visibleFrame,
                             null /* ignoringVisibilityState */, config.isScreenRound(),
                             false /* alwaysConsumeSystemBars */, mLayout.softInputMode,

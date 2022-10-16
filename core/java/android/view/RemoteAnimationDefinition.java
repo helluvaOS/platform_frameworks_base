@@ -199,8 +199,8 @@ public class RemoteAnimationDefinition implements Parcelable {
             return 0;
         }
 
-        private static final @android.annotation.NonNull Creator<RemoteAnimationAdapterEntry> CREATOR
-                = new Creator<RemoteAnimationAdapterEntry>() {
+        public static final @android.annotation.NonNull Parcelable.Creator<RemoteAnimationAdapterEntry> CREATOR
+                = new Parcelable.Creator<RemoteAnimationAdapterEntry>() {
 
             @Override
             public RemoteAnimationAdapterEntry createFromParcel(Parcel in) {

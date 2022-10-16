@@ -2473,6 +2473,7 @@ public class MediaPlayer extends PlayerBase
      *
      * @see android.media.MediaPlayer#getTrackInfo
      */
+    @SuppressWarnings("ParcelableCreator") // The creator needs to be pulic, which requires removing the @UnsupportedAppUsage
     static public class TrackInfo implements Parcelable {
         /**
          * Gets the track type.

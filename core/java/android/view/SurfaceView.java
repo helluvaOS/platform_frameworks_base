@@ -538,9 +538,6 @@ public class SurfaceView extends View implements ViewRootImpl.SurfaceChangedCall
     private void clearSurfaceViewPort(Canvas canvas) {
         if (mCornerRadius > 0f) {
             canvas.getClipBounds(mTmpRect);
-            if (mClipSurfaceToBounds && mClipBounds != null) {
-                mTmpRect.intersect(mClipBounds);
-            }
             canvas.punchHole(
                     mTmpRect.left,
                     mTmpRect.top,

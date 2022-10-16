@@ -851,7 +851,6 @@ public class ScreenshotView extends FrameLayout implements
         Rect r = new Rect(response.getBoundsInWindow());
         Rect windowInScreen = response.getWindowBounds();
         r.offset(windowInScreen.left, windowInScreen.top);
-        r.intersect(new Rect(0, 0, mDisplayMetrics.widthPixels, mDisplayMetrics.heightPixels));
         return r;
     }
 

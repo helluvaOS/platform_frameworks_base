@@ -379,8 +379,6 @@ class TaskPositioner implements IBinder.DeathRecipient {
         // Only allow to move in stable area so the target window won't be covered by system bar.
         // Though {@link Task#resolveOverrideConfiguration} should also avoid the case.
         mDisplayContent.getStableRect(mTmpRect);
-        // The task may be put in a limited display area.
-        mTmpRect.intersect(mTask.getRootTask().getParent().getBounds());
 
         int nX = (int) x;
         int nY = (int) y;

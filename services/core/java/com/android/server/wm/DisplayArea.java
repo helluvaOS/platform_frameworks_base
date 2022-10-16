@@ -497,7 +497,6 @@ public class DisplayArea<T extends WindowContainer> extends WindowContainer<T> {
         if (!overrideBounds.isEmpty() && (overrideAppBounds == null || overrideAppBounds.isEmpty())
                 && parentAppBounds != null && !parentAppBounds.isEmpty()) {
             final Rect appBounds = new Rect(overrideBounds);
-            appBounds.intersect(parentAppBounds);
             resolvedConfig.windowConfiguration.setAppBounds(appBounds);
         }
     }
@@ -527,9 +526,7 @@ public class DisplayArea<T extends WindowContainer> extends WindowContainer<T> {
             return;
         }
 
-        // Intersect with the display stable bounds to get the DisplayArea stable bounds.
         mDisplayContent.getStableRect(out);
-        out.intersect(getBounds());
     }
 
     @Override

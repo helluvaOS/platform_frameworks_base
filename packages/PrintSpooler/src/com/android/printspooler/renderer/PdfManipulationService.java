@@ -320,7 +320,6 @@ public final class PdfManipulationService extends Service {
                         cropBox.top = (int) (cropBox.top * scale + 0.5f);
                         cropBox.right = (int) (cropBox.right * scale + 0.5f);
                         cropBox.bottom = (int) (cropBox.bottom * scale + 0.5f);
-                        cropBox.intersect(mediaBox);
                         mEditor.setPageCropBox(i, cropBox);
                     }
 

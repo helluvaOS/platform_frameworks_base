@@ -135,9 +135,6 @@ public class WindowAnimationSpec implements AnimationSpec {
             }
         } else {
             mTmpRect.set(mRootTaskBounds);
-            if (tmp.transformation.hasClipRect()) {
-                mTmpRect.intersect(tmp.transformation.getClipRect());
-            }
             accountForExtension(tmp.transformation, mTmpRect);
             t.setWindowCrop(leash, mTmpRect);
             cropSet = true;

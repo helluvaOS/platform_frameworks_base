@@ -269,7 +269,6 @@ public class LegacySplitDisplayLayout {
                     tmpDL.width(), tmpDL.height(), dividerSize);
             Rect insettedDisplay = new Rect(rotatedDisplayRect);
             insettedDisplay.inset(tmpDL.stableInsets());
-            tmpRect.intersect(insettedDisplay);
             minWidth = Math.min(tmpRect.width(), minWidth);
         }
         return (int) (minWidth / dl.density());

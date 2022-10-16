@@ -2516,7 +2516,6 @@ public class DisplayPolicy {
         final InsetsSource source = state.peekSource(type);
         if (source != null) {
             tmpRect.set(source.getFrame());
-            tmpRect.intersect(sTmpDisplayCutoutSafe);
         }
         return tmpRect;
     }

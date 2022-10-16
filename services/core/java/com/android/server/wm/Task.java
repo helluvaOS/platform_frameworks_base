@@ -2111,15 +2111,6 @@ class Task extends TaskFragment {
                 ((float) newParentConfig.densityDpi) / DisplayMetrics.DENSITY_DEFAULT;
         final Rect parentBounds =
                 new Rect(newParentConfig.windowConfiguration.getBounds());
-        final DisplayContent display = getDisplayContent();
-        if (display != null) {
-            // If a freeform window moves below system bar, there is no way to move it again
-            // by touch. Because its caption is covered by system bar. So we exclude them
-            // from root task bounds. and then caption will be shown inside stable area.
-            final Rect stableBounds = new Rect();
-            display.getStableRect(stableBounds);
-            parentBounds.intersect(stableBounds);
-        }
 
         fitWithinBounds(outBounds, parentBounds,
                 (int) (density * WindowState.MINIMUM_VISIBLE_WIDTH_IN_DP),
@@ -2819,7 +2810,6 @@ class Task extends TaskFragment {
                 rootTask.getBounds(out);
             } else {
                 rootTask.getBounds(mTmpRect);
-                mTmpRect.intersect(getBounds());
                 out.set(mTmpRect);
             }
         } else {

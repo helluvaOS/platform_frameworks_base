@@ -52,8 +52,6 @@ public final class ExtensionHelper {
         int displayWidth = isSideRotation ? displayInfo.logicalHeight : displayInfo.logicalWidth;
         int displayHeight = isSideRotation ? displayInfo.logicalWidth : displayInfo.logicalHeight;
 
-        inOutRect.intersect(0, 0, displayWidth, displayHeight);
-
         rotateBounds(inOutRect, displayWidth, displayHeight, rotation);
     }
 
@@ -96,7 +94,6 @@ public final class ExtensionHelper {
             inOutRect.setEmpty();
             return;
         }
-        inOutRect.intersect(windowRect);
         inOutRect.offset(-windowRect.left, -windowRect.top);
     }
 

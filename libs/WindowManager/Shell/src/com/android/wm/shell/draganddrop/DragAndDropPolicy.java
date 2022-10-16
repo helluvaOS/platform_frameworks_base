@@ -163,8 +163,6 @@ public class DragAndDropPolicy {
             final Rect topOrLeftBounds = new Rect();
             final Rect bottomOrRightBounds = new Rect();
             mSplitScreen.getStageBounds(topOrLeftBounds, bottomOrRightBounds);
-            topOrLeftBounds.intersect(displayRegion);
-            bottomOrRightBounds.intersect(displayRegion);
 
             if (inLandscape) {
                 final Rect leftHitRegion = new Rect();

@@ -349,11 +349,9 @@ public abstract class CompatUIWindowManagerAbstract extends WindowlessWindowMana
         return mTaskConfig.windowConfiguration.getBounds();
     }
 
-    /** Returns the intersection between the task bounds and the display layout stable bounds. */
+    /** Returns the display layout stable bounds. */
     protected Rect getTaskStableBounds() {
-        final Rect result = new Rect(mStableBounds);
-        result.intersect(getTaskBounds());
-        return result;
+        return new Rect(mStableBounds);
     }
 
     /** Creates a {@link SurfaceControlViewHost} for this window manager. */

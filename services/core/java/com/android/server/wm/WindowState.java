@@ -1839,24 +1839,11 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
      */
     void getVisibleBounds(Rect bounds) {
         final Task task = getTask();
-        boolean intersectWithRootTaskBounds = task != null && task.cropWindowsToRootTaskBounds();
         bounds.setEmpty();
-        mTmpRect.setEmpty();
-        if (intersectWithRootTaskBounds) {
-            final Task rootTask = task.getRootTask();
-            if (rootTask != null) {
-                rootTask.getDimBounds(mTmpRect);
-            } else {
-                intersectWithRootTaskBounds = false;
-            }
-        }
 
         bounds.set(mWindowFrames.mFrame);
         bounds.inset(getInsetsStateWithVisibilityOverride().calculateVisibleInsets(
                 bounds, mAttrs.type, getWindowingMode(), mAttrs.softInputMode, mAttrs.flags));
-        if (intersectWithRootTaskBounds) {
-            bounds.intersect(mTmpRect);
-        }
     }
 
     public long getInputDispatchingTimeoutMillis() {
