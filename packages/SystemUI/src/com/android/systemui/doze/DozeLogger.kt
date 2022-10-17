@@ -20,14 +20,11 @@ import android.view.Display
 import com.android.systemui.doze.DozeLog.Reason
 import com.android.systemui.doze.DozeLog.reasonToString
 import com.android.systemui.log.LogBuffer
-import com.android.systemui.log.LogLevel.DEBUG
-import com.android.systemui.log.LogLevel.ERROR
-import com.android.systemui.log.LogLevel.INFO
+import com.android.systemui.log.LogLevel.*
 import com.android.systemui.log.dagger.DozeLog
 import com.android.systemui.statusbar.policy.DevicePostureController
 import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.util.*
 import javax.inject.Inject
 
 /** Interface for logging messages to the [DozeLog]. */
@@ -224,13 +221,17 @@ class DozeLogger @Inject constructor(
         })
     }
 
-    fun logPulseDropped(pulsePending: Boolean, state: DozeMachine.State, blocked: Boolean) {
+    fun logPulseDropped(pulsePending: Boolean, state: DozeMachine.State?, blocked: Boolean) {
         buffer.log(TAG, INFO, {
             bool1 = pulsePending
-            str1 = state.name
+            str1 = state?.name
             bool2 = blocked
         }, {
-            "Pulse dropped, pulsePending=$bool1 state=$str1 blocked=$bool2"
+            "Pulse dropped, pulsePending=$bool1 blocked=$bool2".plus(
+                str1?.let {
+                    " state=$str1"
+                } ?: ""
+            )
         })
     }
 
