@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d046662_a6ec6b1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1275415
+      },
+      "writtenOn": "2022-10-17T06:14:13Z",
+      "side": 1,
+      "message": "Hi Tsung-Mao, would you help me bypass this warning?",
+      "revId": "3b12be137d1686c45cdd084a714df2f81ebba9b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
