@@ -16,7 +16,6 @@ java_library {
     srcs: [
         "java/**/*.java",
         ":framework-jobscheduler-shared-srcs",
-        ":statslog-framework-java-gen", // FrameworkStatsLog.java
     ],
 
     libs: [
@@ -24,6 +23,9 @@ java_library {
         "framework",
         "services.core",
         "unsupportedappusage",
+    ],
+    static_libs: [
+        "com.android.util.expresslog",
     ],
 
     // Rename classes shared with the framework

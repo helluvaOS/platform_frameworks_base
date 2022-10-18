@@ -28,6 +28,7 @@ import android.util.IndentingPrintWriter;
 import android.util.Log;
 import android.util.Slog;
 import android.util.TimeUtils;
+import android.util.expresslog.Counter;
 import android.util.proto.ProtoOutputStream;
 
 import com.android.internal.annotations.VisibleForTesting;
@@ -241,6 +242,7 @@ public final class TimeController extends StateController {
                     nextExpiryTime = job.getLatestRunTimeElapsed();
                     nextExpiryUid = job.getSourceUid();
                     nextExpiryPackageName = job.getSourcePackageName();
+                    Counter.logIncrement("count.stability.job_scheduler.count_job_deadline");
                     break;
                 }
             }
