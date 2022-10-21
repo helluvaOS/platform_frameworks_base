@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec5cf0a_fd7e99c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895425
+      },
+      "writtenOn": "2022-10-21T13:16:34Z",
+      "side": 1,
+      "message": "This is created from https://r.android.com/2263401.\n\nI don\u0027t have the AOSP codebase downloaded, so I\u0027m not able to iterate on CLs and am just using the \"git source editor\" to re-upload small changes to CLs.\n\nPlease feel free to take over the CL if there\u0027s more code changes that could improve this CL. Thanks!",
+      "revId": "d02b84cee83082a160322df4ab5d663a51390a46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
