@@ -42,20 +42,22 @@ import android.os.Build;
 @SystemService(Context.NFC_SERVICE)
 public final class NfcManager {
     private final NfcAdapter mAdapter;
+    private final INfcAdapter mService;
 
     /**
      * @hide
      */
     @UnsupportedAppUsage(maxTargetSdk = Build.VERSION_CODES.P, trackingBug = 115609023)
-    public NfcManager(Context context) {
+    public NfcManager(Context context, INfcAdapter service) {
         NfcAdapter adapter;
+        mService = service;
         context = context.getApplicationContext();
         if (context == null) {
             throw new IllegalArgumentException(
                     "context not associated with any application (using a mock context?)");
         }
         try {
-            adapter = NfcAdapter.getNfcAdapter(context);
+            adapter = NfcAdapter.getNfcAdapter(context, service);
         } catch (UnsupportedOperationException e) {
             adapter = null;
         }
@@ -69,5 +71,16 @@ public final class NfcManager {
      */
     public NfcAdapter getDefaultAdapter() {
         return mAdapter;
+    }
+
+    /**
+     * Get the NFC Service for this device.
+     *
+     * @return the NFC Service
+     * @hide
+     */
+    @UnsupportedAppUsage
+    public INfcAdapter getNfcService() {
+        return mService;
     }
 }

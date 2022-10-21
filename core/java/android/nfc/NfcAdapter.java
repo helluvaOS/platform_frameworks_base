@@ -38,9 +38,7 @@ import android.nfc.tech.NfcF;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.IBinder;
 import android.os.RemoteException;
-import android.os.ServiceManager;
 import android.util.Log;
 
 import java.io.IOException;
@@ -557,16 +555,16 @@ public final class NfcAdapter {
      * @hide
      */
     @UnsupportedAppUsage
-    public static synchronized NfcAdapter getNfcAdapter(Context context) {
+    public static synchronized NfcAdapter getNfcAdapter(Context context, INfcAdapter service) {
         if (context == null) {
             if (sNullContextNfcAdapter == null) {
                 sNullContextNfcAdapter = new NfcAdapter(null);
             }
             return sNullContextNfcAdapter;
         }
+        sService = service;
         if (!sIsInitialized) {
-            PackageManager pm;
-            pm = context.getPackageManager();
+            PackageManager pm = context.getPackageManager();
             sHasNfcFeature = pm.hasSystemFeature(PackageManager.FEATURE_NFC);
             sHasBeamFeature = pm.hasSystemFeature(PackageManager.FEATURE_NFC_BEAM);
             boolean hasHceFeature =
@@ -575,11 +573,6 @@ public final class NfcAdapter {
             /* is this device meant to have NFC */
             if (!sHasNfcFeature && !hasHceFeature) {
                 Log.v(TAG, "this device does not have NFC support");
-                throw new UnsupportedOperationException();
-            }
-            sService = getServiceInterface();
-            if (sService == null) {
-                Log.e(TAG, "could not retrieve NFC service");
                 throw new UnsupportedOperationException();
             }
             if (sHasNfcFeature) {
@@ -616,13 +609,13 @@ public final class NfcAdapter {
     }
 
     /** get handle to NFC service interface */
-    private static INfcAdapter getServiceInterface() {
+    private static INfcAdapter getServiceInterface(Context context) {
         /* get a handle to NFC service */
-        IBinder b = ServiceManager.getService("nfc");
-        if (b == null) {
+        NfcManager manager = context.getSystemService(NfcManager.class);
+        if (manager == null) {
             return null;
         }
-        return INfcAdapter.Stub.asInterface(b);
+        return manager.getNfcService();
     }
 
     /**
@@ -648,13 +641,13 @@ public final class NfcAdapter {
                     "context not associated with any application (using a mock context?)");
         }
 
-        if (getServiceInterface() == null) {
+        if (getServiceInterface(context) == null) {
             // NFC is not available
             return null;
         }
 
         /* use getSystemService() for consistency */
-        NfcManager manager = (NfcManager) context.getSystemService(Context.NFC_SERVICE);
+        NfcManager manager = context.getSystemService(NfcManager.class);
         if (manager == null) {
             // NFC not available
             return null;
@@ -680,7 +673,7 @@ public final class NfcAdapter {
         Log.w(TAG, "WARNING: NfcAdapter.getDefaultAdapter() is deprecated, use " +
                 "NfcAdapter.getDefaultAdapter(Context) instead", new Exception());
 
-        return NfcAdapter.getNfcAdapter(null);
+        return NfcAdapter.getNfcAdapter(null, null);
     }
 
     NfcAdapter(Context context) {
@@ -771,7 +764,11 @@ public final class NfcAdapter {
     @UnsupportedAppUsage
     public void attemptDeadServiceRecovery(Exception e) {
         Log.e(TAG, "NFC service dead - attempting to recover", e);
-        INfcAdapter service = getServiceInterface();
+        if (mContext == null) {
+            Log.e(TAG, "a context is not available during service recovery");
+            return;
+        }
+        INfcAdapter service = getServiceInterface(mContext);
         if (service == null) {
             Log.e(TAG, "could not retrieve NFC service during service recovery");
             // nothing more can be done now, sService is still stale, we'll hit
