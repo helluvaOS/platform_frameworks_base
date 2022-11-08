@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb4b083_7e200adf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2022-11-08T19:18:32Z",
+      "side": 1,
+      "message": "As mentioned on another CL, none of existing APTX formats are listed in that file.",
+      "parentUuid": "676b391e_ebfde45d",
+      "revId": "52ea537ceff8d3fc4a9143ae6f8efba2285618de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ff62212_72d52692",
