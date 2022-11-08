@@ -141,6 +141,30 @@
       },
       "revId": "87d5fa1a6ba41431e437bb47b01577e3d3f618b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3abdea0_a899c846",
+        "filename": "services/core/java/com/android/server/hdmi/NewDeviceAction.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1501832
+      },
+      "writtenOn": "2022-11-08T08:48:31Z",
+      "side": 1,
+      "message": "We\u0027ve tested according to the suggestion. it should be okay to only call updateCecDevice.",
+      "parentUuid": "144950b6_228b4b01",
+      "range": {
+        "startLine": 185,
+        "startChar": 12,
+        "endLine": 185,
+        "endChar": 83
+      },
+      "revId": "87d5fa1a6ba41431e437bb47b01577e3d3f618b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
