@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "676b391e_ebfde45d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2022-11-08T18:32:17Z",
+      "side": 1,
+      "message": "Don\u0027t we need o update frameworks/base/core/jni/android_media_AudioFormat.h too?",
+      "revId": "52ea537ceff8d3fc4a9143ae6f8efba2285618de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ff62212_72d52692",
