@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b09c47_efb0bc32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2022-11-15T06:03:49Z",
+      "side": 1,
+      "message": "Change to the OWNERS file for FeatureFlagUtils LGTM, but for the changes to SettingsLib I think we should have one of the existing owners of SettingsLib approve this CL.",
+      "revId": "5492441390bf4fc81cd184b792b24f21bb33d43f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
