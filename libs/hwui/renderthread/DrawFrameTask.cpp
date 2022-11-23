@@ -294,6 +294,13 @@ DrawFrameTask::HintSessionWrapper::HintSessionWrapper(int32_t uiThreadId, int32_
     // DrawFrameTask code will always set a target duration before reporting actual durations.
     // So this is just a placeholder value that's never used.
     int64_t dummyTargetDurationNanos = 16666667;
+    // Judge the |mPreferredRateNanos| value in advance,
+    // which may reduce the binder once, because the isHalSupported function
+    // is also used in HintManagerService.BinderService#createHintSession to
+    // judge whether |mHintSessionPreferredRate| is equal to -1.
+    //
+    // see: frameworks/base/services/core/java/com/android/server/power/hint/
+    // HintManagerService.java -> BinderService#createHintSession
     mHintSession =
             gAPH_createSessionFn(manager, tids.data(), tids.size(), dummyTargetDurationNanos);
 }
