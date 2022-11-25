@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e24915_4a6a2d95",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2022-11-25T06:30:22Z",
+      "side": 1,
+      "message": "We should check both AIDL and HIDL service",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 25
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048828a4_a2a602c2",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2022-11-25T06:30:22Z",
+      "side": 1,
+      "message": "In case of exception we should return false and not try to get HIDL service.",
+      "range": {
+        "startLine": 760,
+        "startChar": 40,
+        "endLine": 760,
+        "endChar": 41
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf25bb7_bb46e75c",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2022-11-25T06:30:22Z",
+      "side": 1,
+      "message": "Should this be in else part?",
+      "range": {
+        "startLine": 824,
+        "startChar": 12,
+        "endLine": 844,
+        "endChar": 83
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bcca5c_da974bf5",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2022-11-25T06:30:22Z",
+      "side": 1,
+      "message": "calling HIDL provision is missing",
+      "range": {
+        "startLine": 1301,
+        "startChar": 0,
+        "endLine": 1301,
+        "endChar": 45
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86af55f8_9a47d3c8",
+        "filename": "media/java/android/media/MediaDescrambler.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2022-11-25T06:30:22Z",
+      "side": 1,
+      "message": "Seem unused",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
