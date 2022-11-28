@@ -16,6 +16,24 @@
       "message": "When would this change land? :)",
       "revId": "06345f24c642845bb96961fbb4995cecfa37be98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ee26e0_8ffd5459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042276
+      },
+      "writtenOn": "2022-11-28T18:09:57Z",
+      "side": 1,
+      "message": "Aha! I saw your email on chatty",
+      "parentUuid": "fef289d6_380eaca2",
+      "revId": "06345f24c642845bb96961fbb4995cecfa37be98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
