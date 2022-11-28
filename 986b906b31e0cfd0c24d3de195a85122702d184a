@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "734ff8db_da22aa13",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-11-28T06:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e24915_4a6a2d95",
+      "range": {
+        "startLine": 344,
+        "startChar": 12,
+        "endLine": 344,
+        "endChar": 25
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "048828a4_a2a602c2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-25T06:30:22Z",
       "side": 1,
       "message": "In case of exception we should return false and not try to get HIDL service.",
+      "range": {
+        "startLine": 760,
+        "startChar": 40,
+        "endLine": 760,
+        "endChar": 41
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba2bb4b_cc212fb2",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-11-28T06:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "048828a4_a2a602c2",
       "range": {
         "startLine": 760,
         "startChar": 40,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef40f6a2_86174e14",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-11-28T06:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcf25bb7_bb46e75c",
+      "range": {
+        "startLine": 824,
+        "startChar": 12,
+        "endLine": 844,
+        "endChar": 83
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0bcca5c_da974bf5",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17d188f_748e6d96",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-11-28T06:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0bcca5c_da974bf5",
+      "range": {
+        "startLine": 1301,
+        "startChar": 0,
+        "endLine": 1301,
+        "endChar": 45
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86af55f8_9a47d3c8",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-11-25T06:30:22Z",
       "side": 1,
       "message": "Seem unused",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "986b906b31e0cfd0c24d3de195a85122702d184a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875af86d_e922965e",
+        "filename": "media/java/android/media/MediaDescrambler.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-11-28T06:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86af55f8_9a47d3c8",
       "range": {
         "startLine": 44,
         "startChar": 0,
