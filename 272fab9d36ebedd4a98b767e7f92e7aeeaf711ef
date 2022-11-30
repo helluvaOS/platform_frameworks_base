@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aed163b_79231781",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2022-11-30T18:06:36Z",
+      "side": 1,
+      "message": "Thanks for looking. New PS coming up.",
+      "revId": "272fab9d36ebedd4a98b767e7f92e7aeeaf711ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66ddfeb7_185bf80c",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-11-17T20:26:41Z",
       "side": 1,
       "message": "Lost a word here?",
+      "range": {
+        "startLine": 125,
+        "startChar": 38,
+        "endLine": 125,
+        "endChar": 45
+      },
+      "revId": "272fab9d36ebedd4a98b767e7f92e7aeeaf711ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69eef3f8_b4fab94a",
+        "filename": "identity/java/android/security/identity/CredentialDataResult.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2022-11-30T18:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ddfeb7_185bf80c",
       "range": {
         "startLine": 125,
         "startChar": 38,
