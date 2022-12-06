@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e50a976_8275fe5f",
+        "filename": "core/api/current.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 18450,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2022-12-06T22:03:56Z",
+      "side": 1,
+      "message": "we shouldn\u0027t expose them.",
+      "range": {
+        "startLine": 18415,
+        "startChar": 0,
+        "endLine": 18450,
+        "endChar": 0
+      },
+      "revId": "28efd5e8f9721bfa7f1683103405839df456e61c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "944282f6_5abd9fcd",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2022-12-06T22:03:56Z",
+      "side": 1,
+      "message": "keep less modification as possible in our conversion CL.\nIf we can improve the performance, we may handle it in another CL.",
+      "parentUuid": "2090b0a6_9523b7cc",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d32e812_5f5262cf",
         "filename": "media/java/android/media/MediaCas.java",
         "patchSetId": 3
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "The earlier API used to return a status that would need to be converted to an exception if necessary. With AIDL, the generated Java method throws the exception.",
       "parentUuid": "3d32e812_5f5262cf",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5896bb5_b42c5931",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2022-12-06T22:03:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46cd03ee_ad637f02",
       "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "AIDL doesn\u0027t return an IHwBinder, but only an IBinder. I couldn\u0027t find a conversion from IBinder to IHwBinder. So, this method returns a null for AIDL.\n\nThis method also seems to be used only when setMediaCas (deprecated API) is used. We don\u0027t plan to support it with AIDL.",
       "parentUuid": "39413c3a_fb3db2f9",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47203503_0bcd0109",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2022-12-06T22:03:56Z",
+      "side": 1,
+      "message": "@devinmoore@google.com\nHi devinmoore,\ncan you provide comments for it ?",
+      "parentUuid": "dc0b1a3b_adab05e6",
       "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
