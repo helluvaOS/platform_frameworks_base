@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2090b0a6_9523b7cc",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-12-06T11:04:38Z",
+      "side": 1,
+      "message": "AIDL supports List, so this API would still change from earlier. Changing it to byte[] reduces the conversions, since it is always consumed and produced as a byte[].",
+      "parentUuid": "d5ab04da_f26edf1d",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d32e812_5f5262cf",
         "filename": "media/java/android/media/MediaCas.java",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-02T21:55:41Z",
       "side": 1,
       "message": "why do we not handle exception here like HIDL below ?",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cd03ee_ad637f02",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-12-06T11:04:38Z",
+      "side": 1,
+      "message": "The earlier API used to return a status that would need to be converted to an exception if necessary. With AIDL, the generated Java method throws the exception.",
+      "parentUuid": "3d32e812_5f5262cf",
       "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc0b1a3b_adab05e6",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-12-06T11:04:38Z",
+      "side": 1,
+      "message": "AIDL doesn\u0027t return an IHwBinder, but only an IBinder. I couldn\u0027t find a conversion from IBinder to IHwBinder. So, this method returns a null for AIDL.\n\nThis method also seems to be used only when setMediaCas (deprecated API) is used. We don\u0027t plan to support it with AIDL.",
+      "parentUuid": "39413c3a_fb3db2f9",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c2ece13_a60247d6",
         "filename": "media/java/android/media/MediaCas.java",
         "patchSetId": 3
@@ -65,6 +119,30 @@
       "writtenOn": "2022-12-02T21:55:41Z",
       "side": 1,
       "message": "mICasV10 ?",
+      "range": {
+        "startLine": 1138,
+        "startChar": 16,
+        "endLine": 1138,
+        "endChar": 24
+      },
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec122ad4_1c597542",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-12-06T11:04:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c2ece13_a60247d6",
       "range": {
         "startLine": 1138,
         "startChar": 16,
