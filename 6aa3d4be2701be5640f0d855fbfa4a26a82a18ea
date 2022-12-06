@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e92bf6b_9cd5e3ad",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-12-06T23:08:23Z",
+      "side": 1,
+      "message": "We can\u0027t return IHwBinder. My question is, why is this API needed? Could it be Object getUniqueKey? Or, is the IHwBinder used?",
+      "parentUuid": "47203503_0bcd0109",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c2ece13_a60247d6",
         "filename": "media/java/android/media/MediaCas.java",
         "patchSetId": 3
