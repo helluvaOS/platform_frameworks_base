@@ -16,6 +16,52 @@
       "message": "Adding jgarside@ for API as per b/241912053 - thanks in advance!",
       "revId": "982f87ded8cc300ab15f28bc78e92017ef7adff9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b51c03_745934f3",
+        "filename": "identity/java/android/security/identity/CredentialDataResult.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1670692
+      },
+      "writtenOn": "2022-12-07T10:48:23Z",
+      "side": 1,
+      "message": "Do we need a similar doc to the identity credential library (at most one of DeviceSignature and DeviceMac is implemented)?",
+      "range": {
+        "startLine": 128,
+        "startChar": 28,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "982f87ded8cc300ab15f28bc78e92017ef7adff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f403ddef_a95bc849",
+        "filename": "identity/java/android/security/identity/CredentialDataResult.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1670692
+      },
+      "writtenOn": "2022-12-07T10:48:23Z",
+      "side": 1,
+      "message": "Are we doing this, just so this is API safe (i.e. this can\u0027t be abstract without breaking things)?",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 47
+      },
+      "revId": "982f87ded8cc300ab15f28bc78e92017ef7adff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
