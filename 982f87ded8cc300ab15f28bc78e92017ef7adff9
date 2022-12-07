@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49d67a4_20801527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2022-12-07T23:23:32Z",
+      "side": 1,
+      "message": "Thanks for looking!",
+      "revId": "982f87ded8cc300ab15f28bc78e92017ef7adff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07b51c03_745934f3",
@@ -41,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b9f7305_4789a604",
+        "filename": "identity/java/android/security/identity/CredentialDataResult.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2022-12-07T23:23:32Z",
+      "side": 1,
+      "message": "Yep, the Identity Credential library we have on https://github.com/google/identity-credential already has this since they AndroidKeystore-backed implementation (used on devices where the Identity Credential platform API does not exist) only supports ECDSA, not MAC.",
+      "parentUuid": "07b51c03_745934f3",
+      "range": {
+        "startLine": 128,
+        "startChar": 28,
+        "endLine": 128,
+        "endChar": 46
+      },
+      "revId": "982f87ded8cc300ab15f28bc78e92017ef7adff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f403ddef_a95bc849",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-12-07T10:48:23Z",
       "side": 1,
       "message": "Are we doing this, just so this is API safe (i.e. this can\u0027t be abstract without breaking things)?",
+      "range": {
+        "startLine": 129,
+        "startChar": 18,
+        "endLine": 129,
+        "endChar": 47
+      },
+      "revId": "982f87ded8cc300ab15f28bc78e92017ef7adff9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c5ae32_d64b381b",
+        "filename": "identity/java/android/security/identity/CredentialDataResult.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2022-12-07T23:23:32Z",
+      "side": 1,
+      "message": "Yep, AFAIK it\u0027s the only way to add new methods to classes that are already abstract.",
+      "parentUuid": "f403ddef_a95bc849",
       "range": {
         "startLine": 129,
         "startChar": 18,
