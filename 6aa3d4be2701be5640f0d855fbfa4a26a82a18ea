@@ -234,6 +234,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba11fde5_aca4c289",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1443524
+      },
+      "writtenOn": "2022-12-07T22:04:14Z",
+      "side": 1,
+      "message": "The suggested change will touch many codes.\nIs it worth to do it for a deprecated MediaExtractor#setMediaCas ?\nI am toward to bypass it on AIDL HAL",
+      "parentUuid": "619cedf0_81bc7a76",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c2ece13_a60247d6",
         "filename": "media/java/android/media/MediaCas.java",
         "patchSetId": 3
