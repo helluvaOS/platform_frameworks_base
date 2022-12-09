@@ -650,6 +650,9 @@ public class NetworkManagementService extends INetworkManagementService.Stub {
         }
 
         @Override
+        public void onTcpConnectEvent(int netId, String ipAddr, int port, int uid) { }
+
+        @Override
         public int getInterfaceVersion() {
             return INetdUnsolicitedEventListener.VERSION;
         }
