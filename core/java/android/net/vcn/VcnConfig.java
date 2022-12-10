@@ -25,6 +25,7 @@ import static com.android.server.vcn.util.PersistableBundleUtils.INTEGER_SERIALI
 import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.Context;
+import android.net.NetworkCapabilities;
 import android.net.NetworkRequest;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -158,7 +159,6 @@ public final class VcnConfig implements Parcelable {
      * Retrieve the transports that need to be restricted by VCN.
      *
      * @see Builder#setRestrictedUnderlyingNetworkTransports(Set)
-     * @hide
      */
     @NonNull
     public Set<Integer> getRestrictedUnderlyingNetworkTransports() {
@@ -312,7 +312,6 @@ public final class VcnConfig implements Parcelable {
          *     NetworkCapabilities#TRANSPORT_WIFI} is marked restricted by default.
          * @return this {@link Builder} instance, for chaining
          * @throws IllegalArgumentException if the input contains unsupported transport types.
-         * @hide
          */
         @NonNull
         public Builder setRestrictedUnderlyingNetworkTransports(@NonNull Set<Integer> transports) {
