@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "797df726_50a050dc",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-12-14T17:53:07Z",
+      "side": 1,
+      "message": "As discussed, retaining this code. If we retain the earlier data type, we will still need byte[] to ArrayList\u003cByte\u003e conversion for the AIDL modules. This also restricts the conversion only to HIDL code.",
+      "parentUuid": "944282f6_5abd9fcd",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d32e812_5f5262cf",
@@ -246,6 +264,24 @@
       "side": 1,
       "message": "The suggested change will touch many codes.\nIs it worth to do it for a deprecated MediaExtractor#setMediaCas ?\nI am toward to bypass it on AIDL HAL",
       "parentUuid": "619cedf0_81bc7a76",
+      "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a44cb81_d4f3cb59",
+        "filename": "media/java/android/media/MediaCas.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-12-14T17:53:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba11fde5_aca4c289",
       "revId": "6aa3d4be2701be5640f0d855fbfa4a26a82a18ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
