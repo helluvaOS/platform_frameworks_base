@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c16c1c_492607eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1071150
+      },
+      "writtenOn": "2022-12-20T16:07:27Z",
+      "side": 1,
+      "message": "This is low priority, it\u0027s a drive-by CL based on the allocation failure in b/262916014. Naively, it looks straightforward to address here albeit at the expense of slightly less readability.",
+      "revId": "4efb646252c10d0193ecdf98dc6c2d22f7ed0be0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
