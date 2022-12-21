@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304e138e_e796a312",
+        "filename": "media/java/android/media/MediaDescrambler.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1927725
+      },
+      "writtenOn": "2022-12-21T02:11:58Z",
+      "side": 1,
+      "message": "null check for sessionId should be done before getting its length.",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 42
+      },
+      "revId": "30905b302ae6f4af0ab5457904aff3972f27e1ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
