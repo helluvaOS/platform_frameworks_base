@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2212969b_5073a70c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2023-01-04T18:37:26Z",
+      "side": 1,
+      "message": "The only presubmit failure here is unrelated: b/264258598\nCan we get Code-Review +2 and API-Review +2 for this CL?",
+      "revId": "cde2ff10ee6c6d7fd95d9caeebf8fa31ca2a0515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
