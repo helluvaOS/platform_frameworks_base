@@ -16,6 +16,24 @@
       "message": "Hi, could you please review this CL? thanks\nBTW the bug is reproducible on real devices and emulators, I verified this working on cuttlefish only, but the change looks pretty safe (to me)",
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a584447_d265cd14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951823
+      },
+      "writtenOn": "2023-01-04T11:24:43Z",
+      "side": 1,
+      "message": "I\u0027m on the input team, and don\u0027t know anything about this area. Maybe one of the [accessibility owners](https://cs.android.com/android/platform/superproject/+/master:frameworks/base/services/accessibility/OWNERS) should take a look.",
+      "parentUuid": "7d9da3b2_ceeef3fc",
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
