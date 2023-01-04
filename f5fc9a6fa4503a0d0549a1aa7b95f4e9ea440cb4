@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d9da3b2_ceeef3fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-01-04T10:55:46Z",
+      "side": 1,
+      "message": "Hi, could you please review this CL? thanks\nBTW the bug is reproducible on real devices and emulators, I verified this working on cuttlefish only, but the change looks pretty safe (to me)",
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
