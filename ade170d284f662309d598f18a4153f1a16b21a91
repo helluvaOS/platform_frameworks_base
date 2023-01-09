@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abff694c_4ac71c0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2023-01-09T22:48:49Z",
+      "side": 1,
+      "message": "I would have expected this was per-file or next to the existing permissions. This seems to add owners for other unrelated tests as well?",
+      "revId": "ade170d284f662309d598f18a4153f1a16b21a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
