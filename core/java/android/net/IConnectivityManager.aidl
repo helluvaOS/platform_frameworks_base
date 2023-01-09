@@ -117,6 +117,8 @@ interface IConnectivityManager
 
     ProxyInfo getProxyForNetwork(in Network nework);
 
+    void rebindPacService();
+
     boolean prepareVpn(String oldPackage, String newPackage, int userId);
 
     void setVpnPackageAuthorization(String packageName, int userId, int vpnType);

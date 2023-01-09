@@ -95,6 +95,8 @@ public class PacManager {
     private Handler mConnectivityHandler;
     private final int mProxyMessage;
 
+    private boolean mPacRebinding = false;
+
     /**
      * Used for locking when setting mProxyService and all references to mCurrentPac.
      */
@@ -111,7 +113,11 @@ public class PacManager {
         public void run() {
             String file;
             final Uri pacUrl = mPacUrl;
-            if (Uri.EMPTY.equals(pacUrl)) return;
+            Log.d(TAG, "[mPacDownloader]: RUNNING");
+            if (Uri.EMPTY.equals(mPacUrl)) {
+                Log.w(TAG, "[mPacDownloader]: mPacUrl EMPTY");
+                return;
+            }
             final int oldTag = TrafficStats.getAndSetThreadStatsTag(
                     TrafficStatsConstants.TAG_SYSTEM_PAC);
             try {
@@ -127,6 +133,9 @@ public class PacManager {
                     if (!file.equals(mCurrentPac)) {
                         setCurrentProxyScript(file);
                     }
+                    else {
+                        Log.w(TAG, "[mPacDownloader]: PAC_FILE_ALREADY_SET");
+                    }
                 }
                 mHasDownloaded = true;
                 sendProxyIfNeeded();
@@ -135,6 +144,26 @@ public class PacManager {
                 reschedule();
             }
         }
+    };
+
+    /**
+     * we can't rebind in the context of PacProxySelector. Instead, do it in another
+     * thread.  Ensure that we clear the mCurrentPac variable, but NOT mPacUrl.  This way,
+     * we can alert the ConnectivityManager to the PAC change needed for the system.
+     */
+    private Runnable mPacRebinder = new Runnable() {
+
+       @Override
+       public void run() {
+           Log.d(TAG, "[REBIND_THREAD]: v2");
+           synchronized (mProxyLock) {
+               unbind();
+               mHasSentBroadcast = false;
+               mHasDownloaded = true;
+               mCurrentPac = null;
+           }
+           bind();
+       }
     };
 
     private final Handler mNetThreadHandler;
@@ -153,6 +182,8 @@ public class PacManager {
         netThread.start();
         mNetThreadHandler = new Handler(netThread.getLooper());
 
+        mPacRebinding = false;
+
         mPacRefreshIntent = PendingIntent.getBroadcast(
                 context, 0, new Intent(ACTION_PAC_REFRESH), 0);
         context.registerReceiver(new PacRefreshIntentReceiver(),
@@ -169,6 +200,31 @@ public class PacManager {
     }
 
     /**
+     * We've been invoked by the PacProxySelector because PacService has either died
+     * completely, or has been restarted without a PAC file being set.  Rebinding resolves this.
+     * We do this by firing a thread that will do that.  We can't rebind in the context of
+     * PacProxySelector, otherwise we get socket exceptions (probably because PacProxySelector
+     * runs in the proxy service context, which we're taking down here.
+     */
+    public synchronized void rebindPacProxyService()
+    {
+        Log.d(TAG, "[rebindPacProxyService][mPacUrl]: " + mPacUrl.toString());
+        Log.d(TAG, "[rebindPacProxyService][mCurrentPac]: " + mCurrentPac);
+        getAlarmManager().cancel(mPacRefreshIntent);
+
+        if (!mPacRebinding)
+        {
+            mPacRebinding = true;
+            Log.d(TAG, "[rebindPacProxyService]: NEW_THREAD");
+            mNetThreadHandler.post(mPacRebinder);
+        }
+        else
+        {
+            Log.w(TAG, "[rebindPacProxyService]: ALREADY_REBIND");
+        }
+    }
+
+    /**
      * Updates the PAC Manager with current Proxy information. This is called by
      * the ProxyTracker directly before a broadcast takes place to allow
      * the PacManager to indicate that the broadcast should not be sent and the
@@ -181,6 +237,7 @@ public class PacManager {
         if (!Uri.EMPTY.equals(proxy.getPacFileUrl())) {
             if (proxy.getPacFileUrl().equals(mPacUrl) && (proxy.getPort() > 0)) {
                 // Allow to send broadcast, nothing to do.
+                Log.w(TAG, "[setCurrentProxyScriptUrl]: URL = mPacUrl");
                 return DO_SEND_BROADCAST;
             }
             mPacUrl = proxy.getPacFileUrl();
@@ -193,6 +250,7 @@ public class PacManager {
         } else {
             getAlarmManager().cancel(mPacRefreshIntent);
             synchronized (mProxyLock) {
+                Log.d(TAG, "[setCurrentProxyScriptUrl]: NULL");
                 mPacUrl = Uri.EMPTY;
                 mCurrentPac = null;
                 if (mProxyService != null) {
@@ -286,11 +344,18 @@ public class PacManager {
             return;
         }
         try {
+            Log.d(TAG, "[setCurrentProxyScript]: " + script);
             mProxyService.setPacFile(script);
             mCurrentPac = script;
         } catch (RemoteException e) {
             Log.e(TAG, "Unable to set PAC file", e);
         }
+        /* reset this to false at this point, even if setPacFile
+         * fails and throws an exception.  If it does, this means the Proxy
+         * or PacService is down once again, and we'll need to restart it again.
+         */
+        mPacRebinding = false;
+        Log.d(TAG, "[setCurrentProxyScript]: READY");
     }
 
     private void bind() {
@@ -298,9 +363,11 @@ public class PacManager {
             Log.e(TAG, "No context for binding");
             return;
         }
+        Log.d(TAG, "bind(PAC_SERVICE)");
         Intent intent = new Intent();
         intent.setClassName(PAC_PACKAGE, PAC_SERVICE);
         if ((mProxyConnection != null) && (mConnection != null)) {
+            Log.w(TAG, "bind[ALREADY_INIT]");
             // Already bound: no need to bind again, just download the new file.
             mNetThreadHandler.post(mPacDownloader);
             return;
@@ -309,6 +376,7 @@ public class PacManager {
             @Override
             public void onServiceDisconnected(ComponentName component) {
                 synchronized (mProxyLock) {
+                    Log.w(TAG, "onServiceDisconnected[PAC_SERVICE]");
                     mProxyService = null;
                 }
             }
@@ -345,6 +413,8 @@ public class PacManager {
         mProxyConnection = new ServiceConnection() {
             @Override
             public void onServiceDisconnected(ComponentName component) {
+                Log.w(TAG, "onServiceDisconnected[PROXY_SERVICE]: " + mLastPort);
+                rebindPacProxyService(); // have to restart it here
             }
 
             @Override
@@ -390,9 +460,11 @@ public class PacManager {
         }
         mProxyService = null;
         mLastPort = -1;
+        Log.d(TAG, "unbind[done]");
     }
 
     private void sendPacBroadcast(ProxyInfo proxy) {
+        Log.d(TAG, "[sendPacBroadcast]: " + proxy.toString());
         mConnectivityHandler.sendMessage(mConnectivityHandler.obtainMessage(mProxyMessage, proxy));
     }
 

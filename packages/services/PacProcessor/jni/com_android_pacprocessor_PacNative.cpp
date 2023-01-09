@@ -96,9 +96,13 @@ static jstring com_android_pacprocessor_PacNative_makeProxyRequestNativeLocked(J
         return NULL;
     }
 
+    /* Return NOPACSET so we can differentiate
+     * between a failure due to an un-set PAC file, which is a common
+     * issue we see in the field today.
+     */
     if (!pacSet) {
         ALOGW("Attempting to run PAC with no script set");
-        return NULL;
+        return string16ToJstring(env, u"NOPACSET");
     }
 
     std::unique_ptr<char16_t, decltype(&free)> result = std::unique_ptr<char16_t, decltype(&free)>(

@@ -4483,6 +4483,16 @@ public class ConnectivityService extends IConnectivityManager.Stub
         }
     }
 
+    /**
+     * Rebind PacService from PacProxySelector.  The PacService has
+     * died or is invalid, and this operation rectifies it.
+     * @hide
+     */
+    @Override
+    public void rebindPacService() {
+        mProxyTracker.rebindPacService();
+    }
+
     private static void log(String s) {
         Slog.d(TAG, s);
     }

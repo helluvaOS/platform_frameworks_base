@@ -224,6 +224,10 @@ public class ProxyTracker {
         }
     }
 
+    public void rebindPacService() {
+        mPacManager.rebindPacProxyService();
+    }
+
     /**
      * Sets the global proxy in memory. Also writes the values to the global settings of the device.
      *

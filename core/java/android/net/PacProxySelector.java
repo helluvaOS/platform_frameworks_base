@@ -33,6 +33,9 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
 
+import android.net.IConnectivityManager;
+import android.content.Context;
+
 /**
  * @hide
  */
@@ -41,6 +44,7 @@ public class PacProxySelector extends ProxySelector {
     public static final String PROXY_SERVICE = "com.android.net.IProxyService";
     private static final String SOCKS = "SOCKS ";
     private static final String PROXY = "PROXY ";
+    private static final String NOPACSET = "NOPACSET";
 
     private IProxyService mProxyService;
     private final List<Proxy> mDefaultList;
@@ -55,22 +59,53 @@ public class PacProxySelector extends ProxySelector {
         mDefaultList = Lists.newArrayList(java.net.Proxy.NO_PROXY);
     }
 
+    /**
+     * get an instance to ConnectivityManager in order
+     * to rebind/restart the PacService from the context of PacManager
+     */
+    private static IConnectivityManager getConnectivityService() {
+        return IConnectivityManager.Stub.asInterface(
+                ServiceManager.getService(Context.CONNECTIVITY_SERVICE));
+    }
+
+   /**
+    * instruct the ConnectivityManager to rebind the
+    * PacService and ProxyService, as the service has died and/or
+    * came back without the PacManager's knowledge, requiring it to
+    * re 'set' the PAC file for the PacProxySelector to work properly
+    */
+    private static void AlertPacManager()
+    {
+        try
+        {
+            getConnectivityService().rebindPacService();
+            Log.d(TAG, "[AlertPacManager]: SUCCESS");
+        }
+        catch (Exception e)
+        {
+            Log.e(TAG, "[AlertPacManager]: EXCEPTION");
+        }
+    }
+
     @Override
     public List<Proxy> select(URI uri) {
         if (mProxyService == null) {
+            Log.e(TAG, "[select]: NULL_PROXY");
             mProxyService = IProxyService.Stub.asInterface(
                     ServiceManager.getService(PROXY_SERVICE));
         }
         if (mProxyService == null) {
-            Log.e(TAG, "select: no proxy service return NO_PROXY");
+            Log.e(TAG, "[select]: NULL_PROXY_ALERT");
+            AlertPacManager();
             return Lists.newArrayList(java.net.Proxy.NO_PROXY);
         }
         String response = null;
         String urlString;
         try {
-            // Strip path and username/password from URI so it's not visible to PAC script. The
-            // path often contains credentials the app does not want exposed to a potentially
-            // malicious PAC script.
+            /* Strip path and username/password from URI so it's not visible to PAC script. The
+             * path often contains credentials the app does not want exposed to a potentially
+             * malicious PAC script.
+             */
             if (!"http".equalsIgnoreCase(uri.getScheme())) {
                 uri = new URI(uri.getScheme(), null, uri.getHost(), uri.getPort(), "/", null, null);
             }
@@ -83,9 +118,13 @@ public class PacProxySelector extends ProxySelector {
         try {
             response = mProxyService.resolvePacFile(uri.getHost(), urlString);
         } catch (Exception e) {
-            Log.e(TAG, "Error resolving PAC File", e);
+            e.printStackTrace();
+            Log.e(TAG, "[resolvePacFile]: EXCEPTION");
+            mProxyService = null;
+            AlertPacManager();
         }
         if (response == null) {
+            Log.e(TAG, "[select]: return NO_PROXY");
             return mDefaultList;
         }
 
@@ -109,7 +148,14 @@ public class PacProxySelector extends ProxySelector {
                 if (proxy != null) {
                     ret.add(proxy);
                 }
+            }else if (trimmed.startsWith(NOPACSET)) {
+                Log.e(TAG, "[parseResponse]: NOPACSET");
+                AlertPacManager();
             }
+            /* JNI will return NOPACSET instead of NULL in order
+             * to allow the PacProxySelector to alert the PacManager of
+             * the need to rebind the Proxy/PacService
+             */
         }
         if (ret.size() == 0) {
             ret.add(java.net.Proxy.NO_PROXY);
