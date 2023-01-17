@@ -133,6 +133,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c006a20_f4dc0b47",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1092253
+      },
+      "writtenOn": "2023-01-17T17:23:36Z",
+      "side": 1,
+      "message": "Is the issue that Chrome is doing something with rendering that is different from what the old code expects? It does appear as I read it to be trying to invalidate the entire tree, probably to force the node that previously had focus and the node receiving focus to rerender with the moved focus highlight.\n\nSo the change makes sense to me, but I\u0027m not an expert on the drawing code to know if we\u0027re taking on a lot more overhead as Ryan asks.",
+      "parentUuid": "6fbfda78_a0fd16cf",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
