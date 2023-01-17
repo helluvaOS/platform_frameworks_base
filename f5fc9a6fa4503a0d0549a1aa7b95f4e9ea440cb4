@@ -109,6 +109,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbfda78_a0fd16cf",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-01-17T11:47:08Z",
+      "side": 1,
+      "message": "every time we set accessibility focus - yes (the action is in the setAccessibilityFocus() method)\nwhich, from my perspective, is what we want, as changing focus usually means the focus rectangle to be rendered in a different place. And it seems this is what was already intended (removed `mAttachInfo.mThreadedRenderer.invalidateRoot();`)",
+      "parentUuid": "929bdd27_9dceaadd",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
