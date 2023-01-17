@@ -157,6 +157,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8403fa95_ae91d115",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-01-17T17:52:13Z",
+      "side": 1,
+      "message": "Chrome is not working with rendering directly, it emits events (https://source.chromium.org/chromium/chromium/src/+/main:content/public/android/java/src/org/chromium/content/browser/accessibility/WebContentsAccessibilityImpl.java;l\u003d1454;drc\u003d71630a0e336a703e21de9ebeb98a5abf84e8c96c) And it has not changed recently I believe. \n\nPS I\u0027ve added a hack and it will be invalidating the view (https://chromium-review.googlesource.com/c/chromium/src/+/4134847/3/content/public/android/java/src/org/chromium/content/browser/accessibility/WebContentsAccessibilityImpl.java#1458)",
+      "parentUuid": "2c006a20_f4dc0b47",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
