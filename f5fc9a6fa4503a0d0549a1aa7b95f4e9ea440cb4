@@ -229,6 +229,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05ed1c1_4ae032c6",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1472174
+      },
+      "writtenOn": "2023-01-18T16:17:39Z",
+      "side": 1,
+      "message": "When the view requestAccessibilityFocus, we also invalidate the view again to draw the accessibility. With this approach, we only redraw the dirty rect.\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/view/View.java;drc\u003ddcc45bdd207eab7ea9d4184671f4dcd9681012a3;l\u003d13744\n\nWith this change, we will render the whole window, is that correct ? I am curious why it doesn\u0027t work well. Maybe in some situation, the old code didn\u0027t work wll ?",
+      "parentUuid": "09576fea_cb762850",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
