@@ -181,6 +181,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e164740_4bd1669f",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1315793
+      },
+      "writtenOn": "2023-01-18T06:59:52Z",
+      "side": 1,
+      "message": "Another thinking, if `requestInvalidateRootRenderNode` + `invalidate`  is required to request drawing a11y focus, I\u0027d suggest to add a check to invoke the request only when the focus host and node changed as below pseudo codes so that we can avoid unnecessary invalidate calls if no focus change.\n\nAnd comment here which usecases (e.g. chrome) requires to do.\n\n```\nif (a11y_focus_changed) {\n   requestInvalideForDrawingA11yFocus();\n}\n```",
+      "parentUuid": "8403fa95_ae91d115",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
