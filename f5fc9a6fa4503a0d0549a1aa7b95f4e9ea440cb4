@@ -253,6 +253,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115c9292_a3735429",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-01-18T16:51:16Z",
+      "side": 1,
+      "message": "yes, one small clarification: the rect is invalidated on the view that contains its virtual node (ContentView in Chrome case)\nWhy it doesnt work: it is not enough to trigger the next render frame (even mAttachInfo.mThreadedRenderer.invalidateRoot() is not enough). Whether should it be? I dont know, from what I\u0027ve traced in ViewRootImpl it seems like not, the naming could suggest different and can be confusing though.",
+      "parentUuid": "e05ed1c1_4ae032c6",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
