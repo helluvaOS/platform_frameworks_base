@@ -205,6 +205,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09576fea_cb762850",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-01-18T09:29:34Z",
+      "side": 1,
+      "message": "it seems the focus change check is already done on another level, during drawing:\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/view/ViewRootImpl.java;l\u003d4631\n\nas for the `invalidate()` method, the only redundant work is setting the mDirty rect, which is checkув in the line above (the first link):\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/view/ViewRootImpl.java;l\u003d1983\n\nwhat if I just schedule another render frame directly (by calling scheduleTraversals())? relying on later checks to avoid unnecessary heavy work.",
+      "parentUuid": "3e164740_4bd1669f",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
