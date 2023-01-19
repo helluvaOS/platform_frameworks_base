@@ -277,6 +277,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758576da_3ee2b666",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1315793
+      },
+      "writtenOn": "2023-01-19T05:05:27Z",
+      "side": 1,
+      "message": "To @vykochko@google.com\n\n\u003e it seems the focus change check is already done on another level, during drawing:\n\nyeah, it would make more sense and clearer if this focus change result can be propogated to where you want to invalidate when the result is postive.\n\n\u003e what if I just schedule another render frame directly (by calling scheduleTraversals())? relying on later checks to avoid unnecessary heavy work.\n\ncalling `scheduleTraversals()` sounds reasonable to me, since we don\u0027t need to set the whold window as the dirty rect to do heavy things.\n\nAs a result, what I suggested the code will be like\n```\nif (progated_a11y_focus_changed) {\n  scheduleTraversals();\n}\n```\nwdyt ?",
+      "parentUuid": "115c9292_a3735429",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
