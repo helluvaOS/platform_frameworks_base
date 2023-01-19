@@ -301,6 +301,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12bd61a0_d911cf63",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-01-19T22:02:42Z",
+      "side": 1,
+      "message": "generally sounds reasonable, there is such a check on drawing (posted a link above) and I can try to pick it out and use it here as well \njust want to clarify, is it a protection against a misbehaving client? cause normally this event may be seen as human generated and thus it happens by the order of magnitude more rare compared to rendering (120FPS?:), this check is already performed on drawing which, I believe, secures the heaviest part and the check itself is not trivial (see getAccessibilityFocusedRect()). So the profit in general is not obvious to me, must be missing something.",
+      "parentUuid": "758576da_3ee2b666",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
