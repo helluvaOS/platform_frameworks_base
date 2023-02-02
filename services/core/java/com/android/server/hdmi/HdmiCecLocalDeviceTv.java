@@ -1315,6 +1315,8 @@ final class HdmiCecLocalDeviceTv extends HdmiCecLocalDevice {
         clearDeviceInfoList();
         getActiveSource().invalidate();
         setActivePath(Constants.INVALID_PHYSICAL_ADDRESS);
+        // Make sure the callback is called instantly or else it will be called 5 seconds later.
+        removeAllActions();
         checkIfPendingActionsCleared();
     }
 
