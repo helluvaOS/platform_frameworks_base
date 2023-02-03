@@ -306,6 +306,17 @@ public class BatteryManager {
     @SystemApi
     public static final int BATTERY_PROPERTY_FIRST_USAGE_DATE = 8;
 
+    /**
+     * Battery charging policy.
+     *
+     * <p class="note">
+     * The sender must hold the {@link android.Manifest.permission#BATTERY_STATS} permission.
+     *
+     * @hide
+     */
+    @SystemApi
+    public static final int BATTERY_PROPERTY_CHARGING_POLICY = 9;
+
     private final Context mContext;
     private final IBatteryStats mBatteryStats;
     private final IBatteryPropertiesRegistrar mBatteryPropertiesRegistrar;
@@ -363,6 +374,7 @@ public class BatteryManager {
             switch (id) {
                 case BatteryManager.BATTERY_PROPERTY_MANUFACTURING_DATE:
                 case BatteryManager.BATTERY_PROPERTY_FIRST_USAGE_DATE:
+                case BatteryManager.BATTERY_PROPERTY_CHARGING_POLICY:
                     mContext.enforceCallingOrSelfPermission(
                             android.Manifest.permission.BATTERY_STATS, null);
                     break;
