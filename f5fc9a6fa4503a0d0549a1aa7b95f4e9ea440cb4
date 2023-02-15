@@ -88,6 +88,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ced2864_7d01e593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315793
+      },
+      "writtenOn": "2023-02-15T05:16:32Z",
+      "side": 1,
+      "message": "Sorry for the late reply, commented as below.",
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "929bdd27_9dceaadd",
@@ -341,6 +358,30 @@
       "side": 1,
       "message": "@lumark@google.com, friendly ping",
       "parentUuid": "12bd61a0_d911cf63",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f168971d_b55ec323",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1315793
+      },
+      "writtenOn": "2023-02-15T05:16:32Z",
+      "side": 1,
+      "message": "yeah, after checked as you mentioned that scheduleTraverSals() could be ok that it\u0027s a one-shot schedule request and could be fine without additinal check before the schedule request since `ViewRootImpl#draw` will end up to check `getAccessibilityFocusedRect()` if `accessibilityFocusDirty` is required.\n\nTo me I\u0027m fine to use `scheduleTraverSals()` as it would be better than using `invalidate()` approach. \n\nSee if the original author @alanv@google.com has other thoughts for updating a11y focus rect.",
+      "parentUuid": "2165043b_671de688",
       "range": {
         "startLine": 5161,
         "startChar": 8,
