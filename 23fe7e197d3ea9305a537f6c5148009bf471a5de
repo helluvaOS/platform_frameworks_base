@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cd84d6_558d93cf",
+        "filename": "0001-AudioService-Add-makeLeAudioDeviceUnavailableLater.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002682
+      },
+      "writtenOn": "2023-02-16T18:20:44Z",
+      "side": 1,
+      "message": "enthusiastic \"git add .\" ? ;-)",
+      "revId": "23fe7e197d3ea9305a537f6c5148009bf471a5de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
