@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b5afcc_eefe5b88",
+        "filename": "core/java/android/os/Build.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-02-27T18:12:27Z",
+      "side": 1,
+      "message": "Nit: Replace with UNKNOWN here so it\u0027s clearer we return UNKNOWN.",
+      "range": {
+        "startLine": 1561,
+        "startChar": 79,
+        "endLine": 1561,
+        "endChar": 89
+      },
+      "revId": "39c723bd7054ec44ed61b4225e64d45bc8142e12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
