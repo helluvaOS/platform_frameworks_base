@@ -1682,6 +1682,7 @@ class TaskFragment extends WindowContainer<WindowContainer> {
             boolean pauseImmediately, boolean autoEnteringPip, String reason) {
         ProtoLog.v(WM_DEBUG_STATES, "Enqueueing pending pause: %s", prev);
         try {
+            prev.mPauseScheduled = true;
             EventLogTags.writeWmPauseActivity(prev.mUserId, System.identityHashCode(prev),
                     prev.shortComponentName, "userLeaving=" + userLeaving, reason);
 
@@ -1693,6 +1694,7 @@ class TaskFragment extends WindowContainer<WindowContainer> {
             Slog.w(TAG, "Exception thrown during pause", e);
             mPausingActivity = null;
             mLastPausedActivity = null;
+            prev.mPauseScheduled= false;
             mTaskSupervisor.mNoHistoryActivities.remove(prev);
         }
     }
@@ -1707,6 +1709,7 @@ class TaskFragment extends WindowContainer<WindowContainer> {
         ProtoLog.v(WM_DEBUG_STATES, "Complete pause: %s", prev);
 
         if (prev != null) {
+            prev.mPauseScheduled = false;
             prev.setWillCloseOrEnterPip(false);
             final boolean wasStopping = prev.isState(STOPPING);
             prev.setState(PAUSED, "completePausedLocked");
