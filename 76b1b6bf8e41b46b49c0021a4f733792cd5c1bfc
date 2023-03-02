@@ -16,6 +16,24 @@
       "message": "No bug linked to his; not clear what the context is.",
       "revId": "76b1b6bf8e41b46b49c0021a4f733792cd5c1bfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "702ad98c_6e0eeea7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1790000
+      },
+      "writtenOn": "2023-03-02T18:48:50Z",
+      "side": 1,
+      "message": "Sorry about it. The bug was removed when clicked \"Published Edit\" button.\n\nAdded a bug in the comment.",
+      "parentUuid": "342d3020_a9783bd1",
+      "revId": "76b1b6bf8e41b46b49c0021a4f733792cd5c1bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
