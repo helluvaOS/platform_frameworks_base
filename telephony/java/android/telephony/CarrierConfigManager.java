@@ -824,6 +824,14 @@ public class CarrierConfigManager {
             "carrier_cross_sim_ims_available_bool";
 
     /**
+     * Flag specifying whether Cross SIM over IMS should be available for carrier during Roaming.
+     * When {@code false} the carrier does not support cross SIM calling during roaming
+     * When {@code true} the carrier does support cross sim calling during roaming, where available
+     */
+    public static final String KEY_CARRIER_CROSS_SIM_IMS_ROAMING_AVAILABLE_BOOL =
+            "carrier_cross_sim_ims_roaming_available_bool";
+
+    /**
      * Flag specifying whether cross sim calling on opportunistic data is supported for carrier.
      * When {@code false} the carrier does not support cross sim calling on opportunistic data.
      * When {@code true} the carrier does support cross sim calling on opportunistic data.
@@ -8649,6 +8657,7 @@ public class CarrierConfigManager {
         sDefaults.putBoolean(KEY_VILTE_DATA_IS_METERED_BOOL, true);
         sDefaults.putBoolean(KEY_CARRIER_WFC_IMS_AVAILABLE_BOOL, false);
         sDefaults.putBoolean(KEY_CARRIER_CROSS_SIM_IMS_AVAILABLE_BOOL, false);
+        sDefaults.putBoolean(KEY_CARRIER_CROSS_SIM_IMS_ROAMING_AVAILABLE_BOOL, false);
         sDefaults.putBoolean(KEY_ENABLE_CROSS_SIM_CALLING_ON_OPPORTUNISTIC_DATA_BOOL, false);
         sDefaults.putBoolean(KEY_CARRIER_WFC_SUPPORTS_WIFI_ONLY_BOOL, false);
         sDefaults.putBoolean(KEY_CARRIER_DEFAULT_WFC_IMS_ENABLED_BOOL, false);
