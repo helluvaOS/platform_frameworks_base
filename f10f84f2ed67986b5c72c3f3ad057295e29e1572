@@ -22,6 +22,30 @@
       },
       "revId": "f10f84f2ed67986b5c72c3f3ad057295e29e1572",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312ff9af_216056ac",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4470,
+      "author": {
+        "id": 1790000
+      },
+      "writtenOn": "2023-03-06T20:06:25Z",
+      "side": 1,
+      "message": "1. The internationalization isn\u0027t a problem, since this will be local use only. Also, currently other OEMs embed these name and numbers on the SIM, and translation are never included. So internationalization is never expected, here also. This is already conveyed to OEMs/Carriers.\n\n2. Yes, doing it on a single line is best, but we never know which separator would be the bet here. Since service name can include any special character, that\u0027s opted for this 2 line pattern.\nhttps://docs.google.com/document/d/16Ku29SYyQ44zfixMVEoVBoSUBeBgT7jBsO06h7cwEvo/edit#heading\u003dh.os1baj16t05w\nThis format is already being used by some OEMs in their CarrierConfig, so it will be difficult to change.\n\n3. From user side, one of the carrier is trying to add to AOSP carrier config (aosp/2390854), but the tests are failing, since key is not added in CarrierConfig.\nFrom app side, we already use this in Google Contacts app which is currently internal. But we already have plans to provide this functionality in AOSP contacts app too, thus generalizing this behavior for Contacts app to provide this service numbers from CarrierConfig.\nhttp://go/aocs/android/platform/superproject/+/master:packages/apps/Contacts/src/com/android/contacts/;l\u003d1?q\u003dcontacts%2F\u0026sq\u003d\u0026ss\u003dandroid%2Fplatform%2Fsuperproject",
+      "parentUuid": "f72f05d1_2ab798b7",
+      "range": {
+        "startLine": 4467,
+        "startChar": 9,
+        "endLine": 4470,
+        "endChar": 29
+      },
+      "revId": "f10f84f2ed67986b5c72c3f3ad057295e29e1572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
