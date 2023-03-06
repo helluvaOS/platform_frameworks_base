@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72f05d1_2ab798b7",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4470,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2023-03-06T19:32:54Z",
+      "side": 1,
+      "message": "A few things:\n1. How do you account for internationalization?  The service names proposed here are not translatable.\n2. This format of name/number in separate lines is a bit awkward.  Although still not the best, the convention in here tends to be name|value with some kind of delimeter.\n3. Where is this used?  I don\u0027t see a CL linked to this topic which changes AOSP behavior in any way.  If this isn\u0027t used by the platform then it likely doesn\u0027t belong in carrier config.",
+      "range": {
+        "startLine": 4467,
+        "startChar": 9,
+        "endLine": 4470,
+        "endChar": 29
+      },
+      "revId": "f10f84f2ed67986b5c72c3f3ad057295e29e1572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
