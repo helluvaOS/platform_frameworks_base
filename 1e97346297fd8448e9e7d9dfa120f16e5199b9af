@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6676c1_ad9258db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f70197_d2abe7cd",
+      "range": {
+        "startLine": 9,
+        "startChar": 63,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240c97c2_cfb6ba6b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b9927a_1b45198b",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e0f69d0_fa2ca455",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-08T14:42:49Z",
       "side": 1,
       "message": "Change to:\nFor example, the value of Build.DEVICE on a Raven device running an AOSP build would be \u0027aosp_raven\u0027, but KeyMint was provisioned with the value \u0027raven\u0027.",
+      "range": {
+        "startLine": 10,
+        "startChar": 54,
+        "endLine": 12,
+        "endChar": 7
+      },
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e2f506_e0b6679e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e0f69d0_fa2ca455",
       "range": {
         "startLine": 10,
         "startChar": 54,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28188cd2_97455eb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a141ad_69937cca",
+      "range": {
+        "startLine": 14,
+        "startChar": 60,
+        "endLine": 14,
+        "endChar": 72
+      },
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad8038c_056e3000",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-03-08T14:42:49Z",
       "side": 1,
       "message": "Spacing before and after.",
+      "range": {
+        "startLine": 15,
+        "startChar": 16,
+        "endLine": 15,
+        "endChar": 35
+      },
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429d89a5_ec9bd5f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ad8038c_056e3000",
       "range": {
         "startLine": 15,
         "startChar": 16,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a0675f_7e0e374f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1072d69d_98818f90",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfbea94b_bc740842",
@@ -156,6 +300,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f55e8f_4c2bf7f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbea94b_bc740842",
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e8f498_3b3d9da5",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-03-08T14:42:49Z",
       "side": 1,
       "message": "Change to simply \"This\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 40,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "1e97346297fd8448e9e7d9dfa120f16e5199b9af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537b3638_a0006684",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-08T17:00:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e8f498_3b3d9da5",
       "range": {
         "startLine": 21,
         "startChar": 40,
