@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f91edffa_77b3bdea",
+        "filename": "core/java/android/os/Build.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-13T18:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4d4b2d_0e87fccc",
+      "revId": "af068715a44c00befe970429afe66e1ddd0e9619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac40e39b_63d6ffdf",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-13T15:58:32Z",
       "side": 1,
       "message": "nit: `getVendorDeviceIdProperty`\n\nhttps://source.android.com/docs/setup/contribute/code-style#treat-acronyms-as-words",
+      "range": {
+        "startLine": 1558,
+        "startChar": 26,
+        "endLine": 1558,
+        "endChar": 51
+      },
+      "revId": "af068715a44c00befe970429afe66e1ddd0e9619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe2d7f8_e4aa04f9",
+        "filename": "core/java/android/os/Build.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1896276
+      },
+      "writtenOn": "2023-03-13T18:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac40e39b_63d6ffdf",
       "range": {
         "startLine": 1558,
         "startChar": 26,
