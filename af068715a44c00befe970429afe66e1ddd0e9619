@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4d4b2d_0e87fccc",
+        "filename": "core/java/android/os/Build.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2023-03-13T15:58:32Z",
+      "side": 1,
+      "message": "Do not add `@UnsupportedAppUsage` to new fields / methods / classes.",
+      "revId": "af068715a44c00befe970429afe66e1ddd0e9619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac40e39b_63d6ffdf",
+        "filename": "core/java/android/os/Build.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 1558,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2023-03-13T15:58:32Z",
+      "side": 1,
+      "message": "nit: `getVendorDeviceIdProperty`\n\nhttps://source.android.com/docs/setup/contribute/code-style#treat-acronyms-as-words",
+      "range": {
+        "startLine": 1558,
+        "startChar": 26,
+        "endLine": 1558,
+        "endChar": 51
+      },
+      "revId": "af068715a44c00befe970429afe66e1ddd0e9619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
