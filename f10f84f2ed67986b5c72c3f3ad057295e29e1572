@@ -70,6 +70,30 @@
       },
       "revId": "f10f84f2ed67986b5c72c3f3ad057295e29e1572",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097e7e4f_868e9e69",
+        "filename": "telephony/java/android/telephony/CarrierConfigManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 4470,
+      "author": {
+        "id": 1056478
+      },
+      "writtenOn": "2023-03-14T18:49:52Z",
+      "side": 1,
+      "message": "Two potential ways to make this cleaner:\n1. Use a bundle key:\n\nKEY_CARRIER_SERVICE_DIALING_NUMBERS_BUNDLE, where the bundle has two sub keys keys: KEY_CARRIER_SERVICE_NAME_STRING_ARRAY, KEY_CARRIER_SERVICE_NUMBER_STRING_ARRAY\n\n2. Use two top level keys:\n\nKEY_CARRIER_SERVICE_NAME_STRING_ARRAY\nKEY_CARRIER_SERVICE_NUMBER_STRING_ARRAY\n\nAnd then there\u0027s the assumption the lengths have to match.",
+      "parentUuid": "3dd21783_52fbe4ff",
+      "range": {
+        "startLine": 4467,
+        "startChar": 9,
+        "endLine": 4470,
+        "endChar": 29
+      },
+      "revId": "f10f84f2ed67986b5c72c3f3ad057295e29e1572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
