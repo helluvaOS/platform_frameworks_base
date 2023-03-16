@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beef9237_8a7982ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-03-16T03:16:58Z",
+      "side": 1,
+      "message": "PTAL, I put both changes in the same topic for easy reference.\n\nTo fix the MockPermissionEnforcer internal test, I will have to first submit this change, fix the internal reference and then submit the AIDL compiler change.\n\nThanks",
+      "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
