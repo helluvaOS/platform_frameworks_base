@@ -486,6 +486,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e307d9_0864898b",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1315793
+      },
+      "writtenOn": "2023-03-19T03:32:37Z",
+      "side": 1,
+      "message": "Add @jreck@google.com for review\n\nHi John,\nCan you review this CL approach?\n\nCurrently Dmitry uses `requestInvalidateRootRenderNode` + `invalidate` to update a11y focus rendering on WebView as `mAttachInfo.mThreadedRenderer.invalidateRoot` seems may not update when popup a dialog then back to the WebView.\n\nMy suggest would prefer  `requestInvalidateRootRenderNode` + `scheduleTraversals` as `invadilate` is a heavy method, but still need you to review in case there is any better solution on ThreadedRenderer part.",
+      "parentUuid": "2e8966e0_ff4ab734",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
