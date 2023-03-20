@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f63627_b4f79af5",
+        "filename": "core/java/android/os/PermissionEnforcer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-03-20T23:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87db56a4_4d0f2fbd",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518d7aa4_8ee79c49",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85856cc1_b7ec5720",
+        "filename": "core/java/android/os/PermissionEnforcer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-03-20T23:16:19Z",
+      "side": 1,
+      "message": "This method helps with the mocking of the object (you only need to override one method to catch any or all variants). See for instance http://cs/android-internal/frameworks/base/services/tests/servicestests/src/com/android/server/net/NetworkManagementServiceTest.java;l\u003d121;rcl\u003d2a7fe2030a1c89481b57c1774edc8df7299f2d3d (which will need to be updated).",
+      "parentUuid": "518d7aa4_8ee79c49",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 5
+      },
+      "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7150c37_75c96592",
         "filename": "core/java/android/os/PermissionEnforcer.java",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-20T11:02:10Z",
       "side": 1,
       "message": "`permissionToOpCode` saves one lookup.",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a491a9e2_1fb8957c",
+        "filename": "core/java/android/os/PermissionEnforcer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2023-03-20T23:16:19Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "a7150c37_75c96592",
       "range": {
         "startLine": 92,
         "startChar": 26,
