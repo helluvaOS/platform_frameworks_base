@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cf963e_a942969e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1790000
+      },
+      "writtenOn": "2023-03-20T20:37:18Z",
+      "side": 1,
+      "message": "PTAL. Updated the usage to use two top level keys",
+      "revId": "fe3e4075c2d0625ba5b7065b8d40902172b19de3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
