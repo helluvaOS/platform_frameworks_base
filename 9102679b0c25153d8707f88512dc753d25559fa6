@@ -16,6 +16,75 @@
       "message": "PTAL, I put both changes in the same topic for easy reference.\n\nTo fix the MockPermissionEnforcer internal test, I will have to first submit this change, fix the internal reference and then submit the AIDL compiler change.\n\nThanks",
       "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87db56a4_4d0f2fbd",
+        "filename": "core/java/android/os/PermissionEnforcer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2023-03-20T11:02:10Z",
+      "side": 1,
+      "message": "`@SuppressWarnings(\"AndroidFrameworkClientSidePermissionCheck\")`",
+      "range": {
+        "startLine": 66,
+        "startChar": 18,
+        "endLine": 66,
+        "endChar": 33
+      },
+      "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518d7aa4_8ee79c49",
+        "filename": "core/java/android/os/PermissionEnforcer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2023-03-20T11:02:10Z",
+      "side": 1,
+      "message": "Do we need this method? Can we just use `Context.checkPermission()` that\u0027s called internally?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 71,
+        "endChar": 5
+      },
+      "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7150c37_75c96592",
+        "filename": "core/java/android/os/PermissionEnforcer.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1133744
+      },
+      "writtenOn": "2023-03-20T11:02:10Z",
+      "side": 1,
+      "message": "`permissionToOpCode` saves one lookup.",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 40
+      },
+      "revId": "9102679b0c25153d8707f88512dc753d25559fa6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
