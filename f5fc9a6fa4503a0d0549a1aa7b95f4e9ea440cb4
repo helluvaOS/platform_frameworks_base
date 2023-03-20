@@ -510,6 +510,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ca0392_d7b775f5",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2023-03-20T16:56:06Z",
+      "side": 1,
+      "message": "the change to `requestInvalidateRootRenderNode + invalidate` is correct, but is something guarding that we don\u0027t do anything if nothing actually changed? Should this be early returning if it was already the focused view?",
+      "parentUuid": "c7e307d9_0864898b",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
