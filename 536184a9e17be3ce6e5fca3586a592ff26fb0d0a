@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4202c0b5_61568952",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2023-03-21T19:29:29Z",
+      "side": 1,
+      "message": "This is the wrong tag, but you can take the line out altogether. I\u0027ll resolve the conflict internally.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "536184a9e17be3ce6e5fca3586a592ff26fb0d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9719ee18_e2ae75c8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
