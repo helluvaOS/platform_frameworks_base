@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0a80b3da_ea758528",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1396139
+      },
+      "writtenOn": "2023-03-21T05:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9129507_94e85e6a",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "b75ce704e50b298bb347fc717beb6f40fb283dc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a6d39fdb_68685afc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -59,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59874b25_288af639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396139
+      },
+      "writtenOn": "2023-03-21T05:48:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f9965316_ee02c890",
+      "revId": "b75ce704e50b298bb347fc717beb6f40fb283dc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "026266a7_97a5b23d",
@@ -82,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbec1d13_a333d68d",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobSchedulerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1396139
+      },
+      "writtenOn": "2023-03-21T05:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "026266a7_97a5b23d",
+      "range": {
+        "startLine": 904,
+        "startChar": 15,
+        "endLine": 905,
+        "endChar": 77
+      },
+      "revId": "b75ce704e50b298bb347fc717beb6f40fb283dc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8b937be_4d11ed83",
@@ -95,6 +161,30 @@
       "writtenOn": "2023-03-17T22:03:38Z",
       "side": 1,
       "message": "Use pkgUid",
+      "range": {
+        "startLine": 911,
+        "startChar": 63,
+        "endLine": 911,
+        "endChar": 66
+      },
+      "revId": "b75ce704e50b298bb347fc717beb6f40fb283dc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6afc849_fdb13ab4",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/JobSchedulerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1396139
+      },
+      "writtenOn": "2023-03-21T05:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8b937be_4d11ed83",
       "range": {
         "startLine": 911,
         "startChar": 63,
