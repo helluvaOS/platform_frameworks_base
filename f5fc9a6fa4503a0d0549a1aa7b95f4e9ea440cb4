@@ -654,6 +654,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c994c9_b915d882",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-03-21T15:14:45Z",
+      "side": 1,
+      "message": "thanks for explaining! \nI was going to add the a11y rect check before frame scheduling, but now I\u0027m not sure, why should `.mHardwareRenderer.invalidateRoot();` always be called by the a11y event?\n\n*let me know if you want to take it over, as I\u0027m not a real android-dev and may spend more time (yours as well) on stupid questions.",
+      "parentUuid": "9180f532_2afd7f79",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
