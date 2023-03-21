@@ -582,6 +582,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f293d2_340bef7c",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1983925
+      },
+      "writtenOn": "2023-03-21T14:24:15Z",
+      "side": 1,
+      "message": "not that I want a redraw, it just looked like \"not a concern\" originally [1] and I just fixed the original intent invalidating the whole view\nBut if a scheduled frame (even idle) is an issue, it may make sense to schedule the redraw [1] conditionally, like [2]. Not sure if it will work as is, need to restore the context and try. I can do this, again, if you think it makes sense, as it is hard for me to estimate the impact, taking into account non-trivial checks [2] and marginality of use cases where it may provide benefits.\n\n[1] https://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/view/ViewRootImpl.java;l\u003d5260\n[2] https://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/view/ViewRootImpl.java;l\u003d4720",
+      "parentUuid": "464fe9e7_6c85f97d",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
