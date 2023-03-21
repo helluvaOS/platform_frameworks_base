@@ -678,6 +678,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80b380d_e2dc3304",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2023-03-21T15:23:25Z",
+      "side": 1,
+      "message": "\u003e why should .mHardwareRenderer.invalidateRoot(); always be called by the a11y event?\n\ninvalidateRoot should also really only happen if the draw is going to change, but the \"heavy\" thing is doing a frame at all not updating the display list. All `invalidateRoot` does is say \"update the ViewRootImpl\u0027s display list _on the next frame_\" which overall is cheap since it\u0027s not forcing any meaningful work to happen. It\u0027s not actually asking for a frame to happen, it\u0027s just adding a tiny bit of overhead on the next frame if it didn\u0027t need to happen. But saying \"make a frame\" _is_ forcing meaningful work to happen is expensive if it didn\u0027t need to happen in the first place.\n\nAs in, scheduleTraversals is several orders of magnitude more work than invalidateRoot is, so it\u0027s a lot more important to avoid it if it didn\u0027t need to happen.",
+      "parentUuid": "12c994c9_b915d882",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
