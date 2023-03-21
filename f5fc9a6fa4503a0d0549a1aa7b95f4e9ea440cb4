@@ -606,6 +606,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de66bfc_16c15d1e",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2023-03-21T14:33:18Z",
+      "side": 1,
+      "message": "The existing `invalidateRoot()` doesn\u0027t (and never did) schedule a frame. That change was made in the shuffling of how to flag that we need to hit this path: https://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/view/ViewRootImpl.java;drc\u003dca58c605a2513f60c126791caca658e840331bcd;l\u003d4288 (specifically in this CL: https://googleplex-android-review.git.corp.google.com/c/platform/frameworks/base/+/504383 )\n\nIt was made independently \u0026 unrelated to when accessibility wants to trigger a frame at all, it assumed that was already being done correctly and was not an attempt to add that.\n\nSo if this is changing to invalidate/scheduleTraversals, then it needs to guard against no-ops before scheduling instead. Also there might be a regression somewhere else since this is otherwise unchanged since 2014.",
+      "parentUuid": "e5f293d2_340bef7c",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
