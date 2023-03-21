@@ -558,6 +558,30 @@
       },
       "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464fe9e7_6c85f97d",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 5162,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2023-03-21T13:20:01Z",
+      "side": 1,
+      "message": "\u003e there are guards in the draw method\n\nThat\u0027s too late, the frame has already been scheduled. The important part is avoiding the frame entirely, not marginally speeding up the frame that\u0027s already happening.\n\n\u003e the question is also regarding the scheduleTraversals, it seems enough to trigger rerendering, but it doesnt set the underlying view dirty as invalidate does. WDYT?\n\nThis is ViewRootImpl, there isn\u0027t an underlying \"view\". `invalidate()` just sets the dirty rect \u0026 then calls scheduleTraversals: https://source.corp.google.com/android-internal/frameworks/base/core/java/android/view/ViewRootImpl.java;l\u003d2056\n\nBut you want a redraw to happen, so invalidate() is the correct choice regardless.",
+      "parentUuid": "91cb8d91_6b6cebc9",
+      "range": {
+        "startLine": 5161,
+        "startChar": 8,
+        "endLine": 5162,
+        "endChar": 21
+      },
+      "revId": "f5fc9a6fa4503a0d0549a1aa7b95f4e9ea440cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
