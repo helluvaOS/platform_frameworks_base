@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed567fd_4372ec83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1396139
+      },
+      "writtenOn": "2023-03-22T02:07:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4202c0b5_61568952",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "536184a9e17be3ce6e5fca3586a592ff26fb0d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9719ee18_e2ae75c8",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-21T05:48:52Z",
       "side": 1,
       "message": "Hello,\n\nThanks for your reply. Please kindly help review it again.",
+      "revId": "536184a9e17be3ce6e5fca3586a592ff26fb0d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8154ab10_8531ffd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396139
+      },
+      "writtenOn": "2023-03-22T02:07:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9719ee18_e2ae75c8",
       "revId": "536184a9e17be3ce6e5fca3586a592ff26fb0d0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
