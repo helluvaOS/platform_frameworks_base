@@ -81,6 +81,23 @@
       "parentUuid": "9719ee18_e2ae75c8",
       "revId": "536184a9e17be3ce6e5fca3586a592ff26fb0d0a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3a1f4f_0538ecca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396139
+      },
+      "writtenOn": "2023-03-22T02:27:15Z",
+      "side": 1,
+      "message": "I can\u0027t submit automatically because of presubmit warnings, please help check if you can submit manually.",
+      "revId": "536184a9e17be3ce6e5fca3586a592ff26fb0d0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
