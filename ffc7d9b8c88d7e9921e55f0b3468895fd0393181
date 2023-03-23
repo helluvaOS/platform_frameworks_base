@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88985a59_dcda0521",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDevicePlayback.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2023-03-23T07:30:35Z",
+      "side": 1,
+      "message": "We shouldn\u0027t do this, as it will cause focus-stealing. Only the device that is already the active source should respond to the \u003cRequest Active Source\u003e message. It can happen that the OTT is interactive but another OTT is the active source. If we\u0027d merge this change, the OTT would steal focus from the active source whenever the TV sends an \u003cRequest Active Source\u003e message, which it can do on multiple occasions.\n\nI don\u0027t see a way to work around this issue for setups with this particular TV without breaking the behavior for all other setups with other TVs.",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 81
+      },
+      "revId": "ffc7d9b8c88d7e9921e55f0b3468895fd0393181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
