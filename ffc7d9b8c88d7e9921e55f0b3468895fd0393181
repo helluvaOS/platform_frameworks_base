@@ -63,6 +63,30 @@
       },
       "revId": "ffc7d9b8c88d7e9921e55f0b3468895fd0393181",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad6bee8_edc50355",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiCecLocalDevicePlayback.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1725686
+      },
+      "writtenOn": "2023-03-24T13:48:19Z",
+      "side": 1,
+      "message": "If it is the active source, I agree that it should respond. If it\u0027s not the active source, a \u003cRequest Active Source\u003e message shouldn\u0027t trigger the device to become active source. This is not the intention of the \u003cRequest Active Source\u003e message.",
+      "parentUuid": "a4a2ccb7_75d6e10e",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 81
+      },
+      "revId": "ffc7d9b8c88d7e9921e55f0b3468895fd0393181",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
