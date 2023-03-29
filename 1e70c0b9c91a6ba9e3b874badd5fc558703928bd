@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07209c4_c3e510b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1981835
+      },
+      "writtenOn": "2023-03-29T15:26:56Z",
+      "side": 1,
+      "message": "Hi. Could you please take a look on this CL. It changes default value for transcoding to false if HEVC decoder is not supported (persistent properties and device_config are still taken into account). We need to handle many devices (with and without HEVC support) and in our case user persistent properties are not scaling well. Since HEVC decoder is requiered for transcoding It seems to be reasonable that default configuration depends on its presence in the system. It would be really great if we could merge it to master. Thanks in advance",
+      "revId": "1e70c0b9c91a6ba9e3b874badd5fc558703928bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
