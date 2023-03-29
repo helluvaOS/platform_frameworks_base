@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6bfa15_d49daa8f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1092583
+      },
+      "writtenOn": "2023-03-29T21:10:03Z",
+      "side": 1,
+      "message": "Can you please why using getSystemAvailableFeatures() isn\u0027t reasonable? I don\u0027t full understand based on the commit text.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
