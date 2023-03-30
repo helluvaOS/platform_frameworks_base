@@ -22,6 +22,30 @@
       },
       "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a70eeec_94f96f9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1957790
+      },
+      "writtenOn": "2023-03-30T08:36:42Z",
+      "side": 1,
+      "message": "on my board or some other devices, if only one camera is connected, the cases in \u0027CameraBinderTest\u0027 will always get 2 camera counts by \u0027mUtils.getGuessedNumCameras\u0027, the reason is that both camera files exist on my board.(android.hardware.camera, front.xml,android.hardware.camera.xml).\nWill the count obtained by camera service be more accurate in these cases?",
+      "parentUuid": "bd6bfa15_d49daa8f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
