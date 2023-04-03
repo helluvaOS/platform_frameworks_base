@@ -70,6 +70,30 @@
       },
       "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dd7b61_7bfb9c0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1092583
+      },
+      "writtenOn": "2023-04-03T20:33:46Z",
+      "side": 1,
+      "message": "Are you able to pass SystemFeatureTest#testCameraFeatures() CTS test?",
+      "parentUuid": "ffe0ecd9_0f2db02f",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
