@@ -58,6 +58,11 @@ import java.text.NumberFormat;
 
 public class Utils {
 
+    /** Broadcast intent action when the location mode is about to change */
+    @VisibleForTesting
+    static final String CARRIER_DATA_COLLECTION_CONSENT =
+            "com.android.settings.location.CARRIER_DATA_COLLECTION_CONSENT";
+
     @VisibleForTesting
     static final String STORAGE_MANAGER_ENABLED_PROPERTY =
             "ro.storage_manager.enabled";
@@ -90,6 +95,12 @@ public class Utils {
                 userId);
 
         LocationManager locationManager = context.getSystemService(LocationManager.class);
+
+        if (enabled && !locationManager.isLocationEnabled()) {
+            // Location is being enabled, send the {@link CARRIER_DATA_COLLECTION_CONSENT} intent
+            sendEnableLocationConsentIntent(context, userId);
+        }
+
         locationManager.setLocationEnabledForUser(enabled, UserHandle.of(userId));
     }
 
@@ -622,5 +633,13 @@ public class Utils {
         VcnTransportInfo vcnTransportInfo =
                 (VcnTransportInfo) networkCapabilities.getTransportInfo();
         return vcnTransportInfo.getWifiInfo();
+    }
+
+    private static void sendEnableLocationConsentIntent(Context context, int userId) {
+        final Intent intent = new Intent(CARRIER_DATA_COLLECTION_CONSENT);
+        intent.addFlags(Intent.FLAG_RECEIVER_INCLUDE_BACKGROUND);
+        intent.addFlags(Intent.FLAG_RECEIVER_FOREGROUND);
+        context.sendBroadcastAsUser(intent, UserHandle.of(userId),
+                android.Manifest.permission.WRITE_SECURE_SETTINGS);
     }
 }
