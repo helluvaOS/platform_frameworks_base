@@ -46,6 +46,30 @@
       },
       "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe0ecd9_0f2db02f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1092583
+      },
+      "writtenOn": "2023-04-03T20:31:36Z",
+      "side": 1,
+      "message": "If you only have one front facing camera and no rear facing camera on the board, wouldn\u0027t it be more consistent if android.hardware.camera.xml doesn\u0027t exist on the device?\n\nThat way the PackageManager.hasSystemFeature() is consistent with getCameraIdList().",
+      "parentUuid": "6a70eeec_94f96f9a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
