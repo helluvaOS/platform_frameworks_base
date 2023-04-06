@@ -94,6 +94,30 @@
       },
       "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e77669_551c2896",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1957790
+      },
+      "writtenOn": "2023-04-06T06:40:09Z",
+      "side": 1,
+      "message": "ok, i understand what you said, seems our board is a demo board, not the final  official product, and i checked the cts SystemFeatureTest#testCameraFeatures() on our side, this case is marked as known issue in this case.\nI will drop this patch, thanks.",
+      "parentUuid": "68dd7b61_7bfb9c0d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "bfd6fb7375bf6bd50f8d0b824916b1fa97eaabae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
