@@ -4558,23 +4558,18 @@ public class Vpn {
         verifyCallingUidAndPackage(packageName);
         enforceNotRestrictedUser();
 
-        final long token = Binder.clearCallingIdentity();
-        try {
-            // If this profile is providing the current VPN, turn it off, disabling
-            // always-on as well if enabled.
-            if (isCurrentIkev2VpnLocked(packageName)) {
-                if (mAlwaysOn) {
-                    // Will transitively call prepareInternal(VpnConfig.LEGACY_VPN).
-                    setAlwaysOnPackage(null, false, null);
-                } else {
-                    prepareInternal(VpnConfig.LEGACY_VPN);
-                }
+        // If this profile is providing the current VPN, turn it off, disabling
+        // always-on as well if enabled.
+        if (isCurrentIkev2VpnLocked(packageName)) {
+            if (mAlwaysOn) {
+                // Will transitively call prepareInternal(VpnConfig.LEGACY_VPN).
+                setAlwaysOnPackage(null, false, null);
+            } else {
+                prepareInternal(VpnConfig.LEGACY_VPN);
             }
-
-            getVpnProfileStore().remove(getProfileNameForPackage(packageName));
-        } finally {
-            Binder.restoreCallingIdentity(token);
         }
+
+        getVpnProfileStore().remove(getProfileNameForPackage(packageName));
     }
 
     /**
