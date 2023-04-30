@@ -160,7 +160,7 @@ public final class AccessibilityGestureEvent implements Parcelable {
             int gestureId, int displayId, @NonNull List<MotionEvent> motionEvents) {
         mGestureId = gestureId;
         mDisplayId = displayId;
-        mMotionEvents.addAll(motionEvents);
+        mMotionEvents.addAll(motionEvents.stream().map(MotionEvent::copy).toList());
     }
 
     /** @hide */
