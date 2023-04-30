@@ -328,14 +328,16 @@ public abstract class GestureMatcher {
                                 + getStateSymbolicName(mTargetState));
             }
             mHandler.removeCallbacks(this);
+            recycleEvent();
         }
 
         public void post(
                 int state, long delay, MotionEvent event, MotionEvent rawEvent, int policyFlags) {
             mTargetState = state;
-            mEvent = event;
-            mRawEvent = rawEvent;
+            mEvent = event.copy();
+            mRawEvent = rawEvent.copy();
             mPolicyFlags = policyFlags;
+            mEventRecycled = false;
             mHandler.postDelayed(this, delay);
             if (DEBUG) {
                 Slog.d(
@@ -367,6 +369,17 @@ public abstract class GestureMatcher {
                                 + getStateSymbolicName(mTargetState));
             }
             setState(mTargetState, mEvent, mRawEvent, mPolicyFlags);
+            recycleEvent();
+        }
+
+        private void recycleEvent() {
+            if (mEvent == null || mRawEvent == null) {
+                return;
+            }
+            mEvent.recycle();
+            mRawEvent.recycle();
+            mEvent = null;
+            mRawEvent = null;
         }
     }
 
