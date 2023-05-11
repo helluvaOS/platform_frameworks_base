@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c5b1f4_5e9ee2be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1951823
+      },
+      "writtenOn": "2023-05-11T10:54:36Z",
+      "side": 1,
+      "message": "I\u0027m [an owner of this file](https://cs.android.com/android/platform/superproject/+/master:frameworks/base/core/java/android/view/OWNERS;l\u003d70;drc\u003df88238788846f6d85a05c4a303b20f820009bb6d) so I can review the input-related parts of it. This is not really an input-related change, so I\u0027m not qualified to review it. You might want to try adding someone from the [graphics-related OWNERS file](https://cs.android.com/android/platform/superproject/+/master:frameworks/base/graphics/java/android/graphics/OWNERS).",
+      "revId": "a6376ab4d1993cc40c001b3cc94190d17e10262b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
