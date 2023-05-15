@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2017 The Android Open Source Project
+ * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,8 +16,8 @@
 
 package com.android.server.oemlock;
 
+import android.annotation.NonNull;
 import android.annotation.Nullable;
-import android.content.Context;
 import android.hardware.oemlock.V1_0.IOemLock;
 import android.hardware.oemlock.V1_0.OemLockSecureStatus;
 import android.hardware.oemlock.V1_0.OemLockStatus;
@@ -27,28 +27,24 @@ import android.util.Slog;
 import java.util.ArrayList;
 import java.util.NoSuchElementException;
 
-/**
- * Uses the OEM lock HAL.
- */
-class VendorLock extends OemLock {
+class OemLockHidl extends OemLock {
     private static final String TAG = "OemLock";
 
-    private Context mContext;
-    private IOemLock mOemLock;
+    @NonNull
+    IOemLock mOemLock;
 
-    static IOemLock getOemLockHalService() {
+    static IOemLock getService() {
         try {
             return IOemLock.getService(/* retry */ true);
         } catch (NoSuchElementException e) {
-            Slog.i(TAG, "OemLock HAL not present on device");
+            Slog.i(TAG, "OemLock HIDL HAL isn't presented on device");
             return null;
         } catch (RemoteException e) {
             throw e.rethrowFromSystemServer();
         }
     }
 
-    VendorLock(Context context, IOemLock oemLock) {
-        mContext = context;
+    OemLockHidl(@NonNull IOemLock oemLock) {
         mOemLock = oemLock;
     }
 
