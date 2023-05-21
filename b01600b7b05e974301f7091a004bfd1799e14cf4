@@ -22,6 +22,30 @@
       },
       "revId": "b01600b7b05e974301f7091a004bfd1799e14cf4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79aba711_cab18376",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1964941
+      },
+      "writtenOn": "2023-05-21T07:32:21Z",
+      "side": 1,
+      "message": "Hello, unfortunately, there is no bug. I uploaded the fix from my local tree after noticing the issue.",
+      "parentUuid": "ec347540_84123eb6",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 1
+      },
+      "revId": "b01600b7b05e974301f7091a004bfd1799e14cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
