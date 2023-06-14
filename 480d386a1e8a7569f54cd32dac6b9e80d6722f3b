@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99638299_bc90cfcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1542950
+      },
+      "writtenOn": "2023-06-14T21:32:38Z",
+      "side": 1,
+      "message": "change lgtm but it looks like there\u0027s a lot of merge conflicts in the -plus-aosp branches. maybe it would be better to submit internally only?",
+      "revId": "480d386a1e8a7569f54cd32dac6b9e80d6722f3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
