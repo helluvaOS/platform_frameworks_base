@@ -406,7 +406,7 @@ public class PowerGroup {
         if (wakefulness == WAKEFULNESS_ASLEEP || quiescent) {
             return DisplayPowerRequest.POLICY_OFF;
         } else if (wakefulness == WAKEFULNESS_DOZING) {
-            if ((wakeLockSummary & WAKE_LOCK_DOZE) != 0) {
+            if ((wakeLockSummary & WAKE_LOCK_DOZE) != 0 && !isPoweringOnLocked()) {
                 return DisplayPowerRequest.POLICY_DOZE;
             }
             if (dozeAfterScreenOff) {

@@ -3508,6 +3508,9 @@ public final class PowerManagerService extends SystemService
                         Slog.w(TAG, "Screen on took " + latencyMs + " ms");
                     }
                 }
+                if (ready && displayReadyStateChanged && powerGroup.isPoweringOnLocked()) {
+                    powerGroup.setIsPoweringOnLocked(false);
+                }
             }
             mRequestWaitForNegativeProximity = false;
         }
