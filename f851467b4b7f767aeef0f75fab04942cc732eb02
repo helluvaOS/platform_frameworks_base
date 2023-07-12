@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f902d114_ce7432e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2023-07-12T16:56:06Z",
+      "side": 1,
+      "message": "Looks like the correct component ID:\nhttps://buganizer.corp.google.com/issues?q\u003dstatus:open%20componentid:1333694",
+      "revId": "f851467b4b7f767aeef0f75fab04942cc732eb02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
