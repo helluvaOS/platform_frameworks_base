@@ -51,6 +51,24 @@
       "parentUuid": "797b7974_cf2206c0",
       "revId": "e845ace4d6fa7b26ef37372080c26ab83c65bbab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c21618_be1bf521",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-07-13T03:22:50Z",
+      "side": 1,
+      "message": "spec variable is missing.\nI checked compile complete. \nplease check this",
+      "parentUuid": "ff036890_90faeb8d",
+      "revId": "e845ace4d6fa7b26ef37372080c26ab83c65bbab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
