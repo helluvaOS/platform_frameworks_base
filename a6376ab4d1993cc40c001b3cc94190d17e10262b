@@ -34,6 +34,29 @@
       "parentUuid": "18c5b1f4_5e9ee2be",
       "revId": "a6376ab4d1993cc40c001b3cc94190d17e10262b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23731022_2c83b7c3",
+        "filename": "core/java/android/view/View.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 16233,
+      "author": {
+        "id": 1060493
+      },
+      "writtenOn": "2023-07-17T20:16:01Z",
+      "side": 1,
+      "message": "This isn\u0027t the right fix. If there is a `StateListDrawable` with the `hovered` state, it should update the drawable.\n\nI\u0027m not sure why there is a blink when the drawable should remain the same.",
+      "range": {
+        "startLine": 16233,
+        "startChar": 0,
+        "endLine": 16233,
+        "endChar": 35
+      },
+      "revId": "a6376ab4d1993cc40c001b3cc94190d17e10262b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
