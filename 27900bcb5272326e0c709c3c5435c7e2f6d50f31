@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e78735_29bc6b47",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-07-19T11:35:30Z",
+      "side": 1,
+      "message": "This is where the wrapping key is loaded from Keystore.\n\nThe KeyEntryResponse parcelable (system/hardware/interfaces/keystore2/aidl/android/system/keystore2/KeyEntryResponse.aidl) contains `KeyMetadata` (system/hardware/interfaces/keystore2/aidl/android/system/keystore2/KeyMetadata.aidl) field, and the `KeyMetadata` field contains a list of Authorizations, one of which should be the MGF_DIGEST.\n\nThe check should be similar to:\nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/keystore/java/android/security/keystore2/AndroidKeyStoreRSACipherSpi.java;l\u003d291-300?q\u003dismgfdigest\n\n(In fact you can make this method package-protected and call it directly).",
+      "range": {
+        "startLine": 944,
+        "startChar": 12,
+        "endLine": 944,
+        "endChar": 58
+      },
+      "revId": "27900bcb5272326e0c709c3c5435c7e2f6d50f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
