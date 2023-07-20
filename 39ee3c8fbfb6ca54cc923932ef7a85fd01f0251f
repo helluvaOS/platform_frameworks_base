@@ -16,6 +16,23 @@
       "message": "Hello, please review this easter egg patch to be submitted into Android 11 branch.",
       "revId": "39ee3c8fbfb6ca54cc923932ef7a85fd01f0251f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5503137e_d96bab5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1209463
+      },
+      "writtenOn": "2023-07-20T23:47:24Z",
+      "side": 1,
+      "message": "Hi, CL needs code review vote from test owner. Thanks",
+      "revId": "39ee3c8fbfb6ca54cc923932ef7a85fd01f0251f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
