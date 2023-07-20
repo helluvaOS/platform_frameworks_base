@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d858340_93938661",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-07-20T08:35:36Z",
+      "side": 1,
+      "message": "Prevent insert KM_TAG_RSA_OAEP_MGF_DIGEST tag value SHA-1 duplicate,\nescape loop statement once condition matched.",
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
