@@ -286,9 +286,9 @@ public class KeyStore2 {
     public KeyStoreSecurityLevel getSecurityLevel(int securityLevel)
             throws KeyStoreException {
         return handleRemoteExceptionWithRetry((service) ->
-            new KeyStoreSecurityLevel(
-                    service.getSecurityLevel(securityLevel)
-            )
+                new KeyStoreSecurityLevel(
+                        service.getSecurityLevel(securityLevel)
+                )
         );
     }
 
