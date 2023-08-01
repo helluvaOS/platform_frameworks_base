@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589fa030_f96b10ef",
+        "filename": "services/accessibility/java/com/android/server/accessibility/gestures/TouchExplorer.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2023-08-01T22:42:00Z",
+      "side": 1,
+      "message": "```suggestion\n        // event stream.\n```",
+      "range": {
+        "startLine": 846,
+        "startChar": 11,
+        "endLine": 847,
+        "endChar": 18
+      },
+      "revId": "98db83b04bd3983858ddaa565a70a3dc0aa4e24f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
