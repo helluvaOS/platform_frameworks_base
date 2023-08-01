@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "436a98e1_c11c08cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1778340
+      },
+      "writtenOn": "2023-08-01T22:31:50Z",
+      "side": 1,
+      "message": "We have to merge them in main manually because of test cleanup changes anyway. I\u0027ll send those out shortly.",
+      "parentUuid": "36b29d9e_a0ac271d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "98ea69e43c6eef0fadfd53532adc58a1e8cf3770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44e35faf_1a52065d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-01T21:30:57Z",
       "side": 1,
       "message": "Nit: Android\u0027s \"Inclusive Language\" linter prefers terms like `validity` / `consistency` instead of sanity/sanity check, here \u0026 in commit message, and in the CTS change.",
+      "range": {
+        "startLine": 845,
+        "startChar": 80,
+        "endLine": 845,
+        "endChar": 86
+      },
+      "revId": "98ea69e43c6eef0fadfd53532adc58a1e8cf3770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ac675f3_b8812d0e",
+        "filename": "services/accessibility/java/com/android/server/accessibility/gestures/TouchExplorer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1778340
+      },
+      "writtenOn": "2023-08-01T22:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e35faf_1a52065d",
       "range": {
         "startLine": 845,
         "startChar": 80,
