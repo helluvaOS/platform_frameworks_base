@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b29d9e_a0ac271d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2023-08-01T21:30:57Z",
+      "side": 1,
+      "message": "This causes the change to skip merging into internal main, which means it\u0027ll get lost in the next Android release.\n\nFor this reason the release team prefers using the `Merged-In` tag, where we:\n1. Merge in internal main first.\n2. Update the AOSP change to use `Merged-In: XYZ` where XYZ is the `Change-Id` of the internal main change.\n\nThis causes the AOSP change to skip automerging any place where `XYZ` is already present.\n\nThe alternative is to manually cherrypick to internal main after merging AOSP, if you\u0027d prefer that. We just have to remember to merge it there \u0026 not let it get lost!",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "98ea69e43c6eef0fadfd53532adc58a1e8cf3770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e35faf_1a52065d",
+        "filename": "services/accessibility/java/com/android/server/accessibility/gestures/TouchExplorer.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2023-08-01T21:30:57Z",
+      "side": 1,
+      "message": "Nit: Android\u0027s \"Inclusive Language\" linter prefers terms like `validity` / `consistency` instead of sanity/sanity check, here \u0026 in commit message, and in the CTS change.",
+      "range": {
+        "startLine": 845,
+        "startChar": 80,
+        "endLine": 845,
+        "endChar": 86
+      },
+      "revId": "98ea69e43c6eef0fadfd53532adc58a1e8cf3770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
