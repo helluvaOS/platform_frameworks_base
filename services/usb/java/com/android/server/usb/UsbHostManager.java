@@ -69,6 +69,8 @@ public class UsbHostManager {
 
     // USB busses to exclude from USB host support
     private final String[] mHostDenyList;
+    // USB vid:pid to exclude from USB host support
+    private final String[] mHostVidPidDenyList;
 
     private final UsbAlsaManager mUsbAlsaManager;
     private final UsbPermissionManager mPermissionManager;
@@ -251,6 +253,8 @@ public class UsbHostManager {
 
         mHostDenyList = context.getResources().getStringArray(
                 com.android.internal.R.array.config_usbHostDenylist);
+        mHostVidPidDenyList = context.getResources().getStringArray(
+                com.android.internal.R.array.config_usbHostVidPidDenylist);
         mUsbAlsaManager = alsaManager;
         mPermissionManager = permissionManager;
         String deviceConnectionHandler = context.getResources().getString(
@@ -284,6 +288,22 @@ public class UsbHostManager {
         synchronized (mHandlerLock) {
             return mUsbDeviceConnectionHandler;
         }
+    }
+
+    private boolean isDenyListed(UsbDescriptorParser parser) {
+        int vid = 0;
+        int pid = 0;
+        UsbDeviceDescriptor deviceDescriptor = parser.getDeviceDescriptor();
+        if (deviceDescriptor != null) {
+            vid = deviceDescriptor.getVendorID();
+            pid = deviceDescriptor.getProductID();
+            String device = vid + ":" + pid;
+            int count = mHostVidPidDenyList.length;
+            for (int i = 0; i < count; i++) {
+                if (device.equals(mHostVidPidDenyList[i])) return true;
+            }
+        }
+        return false;
     }
 
     private boolean isDenyListed(String deviceAddress) {
@@ -387,6 +407,13 @@ public class UsbHostManager {
         UsbDescriptorParser parser = new UsbDescriptorParser(deviceAddress, descriptors);
         if (deviceClass == UsbConstants.USB_CLASS_PER_INTERFACE
                 && !checkUsbInterfacesDenyListed(parser)) {
+            return false;
+        }
+
+        if (isDenyListed(parser)) {
+            if (DEBUG) {
+                Slog.d(TAG, "device vid:pid is deny listed");
+            }
             return false;
         }
 
