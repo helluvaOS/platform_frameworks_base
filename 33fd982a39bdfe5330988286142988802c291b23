@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c988be38_fe7e25b7",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-08-08T13:02:21Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Lines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.\n\nAnalyzer Description: Validates that changes do not have prohibited expressions in them.\nOwner: ayeaye-team@google.com\n\nLines longer than 100 characters should be wrapped to improve readability; see https://source.android.com/setup/contribute/code-style#limit-line-length for more details. See go/ayeaye-long-lines for ayeaye-specific info.",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 107
+      },
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e30435_6c88bac7",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-08-08T13:02:21Z",
+      "side": 1,
+      "message": "Please document why is it necessary to check whether the digests are specified in the key spec, in addition to checking if the MGF_DIGEST tag is present.",
+      "range": {
+        "startLine": 975,
+        "startChar": 31,
+        "endLine": 975,
+        "endChar": 56
+      },
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf2e84a_c4fba0b9",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-08-08T13:02:21Z",
+      "side": 1,
+      "message": "Nit: Add a comment explaining that the default MGF1 digest is added because KeyMint only supports that for importWrappedKey.",
+      "range": {
+        "startLine": 978,
+        "startChar": 32,
+        "endLine": 978,
+        "endChar": 85
+      },
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d858340_93938661",
         "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
         "patchSetId": 6
@@ -31,6 +100,24 @@
       "writtenOn": "2023-07-20T08:35:36Z",
       "side": 1,
       "message": "Prevent insert KM_TAG_RSA_OAEP_MGF_DIGEST tag value SHA-1 duplicate,\nescape loop statement once condition matched.",
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd43d713_943400bb",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-08-08T13:02:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9d858340_93938661",
       "revId": "33fd982a39bdfe5330988286142988802c291b23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
