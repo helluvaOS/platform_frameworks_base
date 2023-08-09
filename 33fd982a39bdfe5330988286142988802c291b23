@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f618ca5_4ef5ae5c",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-08-09T07:03:36Z",
+      "side": 1,
+      "message": "Ok, I accpet.\nWill update",
+      "parentUuid": "c988be38_fe7e25b7",
+      "range": {
+        "startLine": 973,
+        "startChar": 0,
+        "endLine": 973,
+        "endChar": 107
+      },
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31e30435_6c88bac7",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc85c175_93fa8120",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-08-09T07:03:36Z",
+      "side": 1,
+      "message": "Actually this is meaningless.\nI always insert only DEFAULT_MGF1_DIGEST value and\ndigest values on spec do not use when insert KM_TAG_RSA_OAEP_MGF_DIGEST.\n\nSo I\u0027m going to remove this.",
+      "parentUuid": "31e30435_6c88bac7",
+      "range": {
+        "startLine": 975,
+        "startChar": 31,
+        "endLine": 975,
+        "endChar": 56
+      },
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf2e84a_c4fba0b9",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-08T13:02:21Z",
       "side": 1,
       "message": "Nit: Add a comment explaining that the default MGF1 digest is added because KeyMint only supports that for importWrappedKey.",
+      "range": {
+        "startLine": 978,
+        "startChar": 32,
+        "endLine": 978,
+        "endChar": 85
+      },
+      "revId": "33fd982a39bdfe5330988286142988802c291b23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7902627_575fd7b6",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-08-09T07:03:36Z",
+      "side": 1,
+      "message": "Ok, I will update comment.\nand if you have any recommend comment, please tell me after check.",
+      "parentUuid": "bdf2e84a_c4fba0b9",
       "range": {
         "startLine": 978,
         "startChar": 32,
