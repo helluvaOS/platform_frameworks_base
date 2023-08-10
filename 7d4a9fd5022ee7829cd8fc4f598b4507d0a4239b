@@ -16,6 +16,24 @@
       "message": "Where do I need to look to learn about \"cmd\"?",
       "revId": "7d4a9fd5022ee7829cd8fc4f598b4507d0a4239b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca74e685_178018d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2023-08-10T16:10:08Z",
+      "side": 1,
+      "message": "`frameworks/native/cmds/cmd/`, http://ag/787519, b/173124003\n\nIt has existed for years, and LockSettingsService has implemented `onShellCommand` for years as well.  So it works in AOSP main even though AOSP main is currently 1.5 years outdated.",
+      "parentUuid": "eb9cfe1b_b32b7abb",
+      "revId": "7d4a9fd5022ee7829cd8fc4f598b4507d0a4239b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
