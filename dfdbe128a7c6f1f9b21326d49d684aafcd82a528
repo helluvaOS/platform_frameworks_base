@@ -16,6 +16,24 @@
       "message": "This will potentially set multiple values for the MGF digest, which won\u0027t work -- the `importWrappedKey` operation needs to know exactly which (single) MGF digest should be used to decrypt the transport key.",
       "revId": "dfdbe128a7c6f1f9b21326d49d684aafcd82a528",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d5401a_2b96e3eb",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-08-11T06:05:28Z",
+      "side": 1,
+      "message": "Change to add digest SHA-1 only.\nbecause keyMint only supports SHA1 MGF1 digest for importWrappedKey.",
+      "parentUuid": "536d0628_22d819d5",
+      "revId": "dfdbe128a7c6f1f9b21326d49d684aafcd82a528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
