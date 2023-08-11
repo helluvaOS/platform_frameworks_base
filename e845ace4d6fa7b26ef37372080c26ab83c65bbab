@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa088a36_ee1e64b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-08-11T06:03:19Z",
+      "side": 1,
+      "message": "modified at Patchset4",
+      "parentUuid": "ea3b59ed_02922a56",
+      "revId": "e845ace4d6fa7b26ef37372080c26ab83c65bbab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "797b7974_cf2206c0",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "I believe it is necessary to check the key characteristics of the wrapping key: If the MGF_DIGEST tag is present  in the wrapping key\u0027s characteristics, it should be added to the args. If not, it should not be.\n\nThe reason is that the MGF_DIGEST tag should not be added to keys that were generated in a previous version of Android (that never added this tag). Adding the MGF_DIGEST tag without condition would lead to the operation failing (and the key effectively being unusable for importing).",
       "parentUuid": "51c21618_be1bf521",
+      "revId": "e845ace4d6fa7b26ef37372080c26ab83c65bbab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ff99cf_14e118b6",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 921,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-08-11T06:03:19Z",
+      "side": 1,
+      "message": "modified at Patchset6",
+      "parentUuid": "50fe63d5_045da5ef",
       "revId": "e845ace4d6fa7b26ef37372080c26ab83c65bbab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

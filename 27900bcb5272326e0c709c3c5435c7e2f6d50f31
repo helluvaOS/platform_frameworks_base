@@ -22,6 +22,30 @@
       },
       "revId": "27900bcb5272326e0c709c3c5435c7e2f6d50f31",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9818f0d_9b764c5f",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreSpi.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 944,
+      "author": {
+        "id": 2017645
+      },
+      "writtenOn": "2023-08-11T06:03:19Z",
+      "side": 1,
+      "message": "I changed check MGF_DIGEST tag on wrapping key refer to \nhttps://cs.android.com/android/platform/superproject/+/master:frameworks/base/keystore/java/android/security/keystore2/AndroidKeyStoreRSACipherSpi.java;l\u003d291-300?q\u003dismgfdigest",
+      "parentUuid": "96e78735_29bc6b47",
+      "range": {
+        "startLine": 944,
+        "startChar": 12,
+        "endLine": 944,
+        "endChar": 58
+      },
+      "revId": "27900bcb5272326e0c709c3c5435c7e2f6d50f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
