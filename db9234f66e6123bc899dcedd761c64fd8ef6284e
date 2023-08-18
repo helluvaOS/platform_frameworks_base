@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a48626_95e3a13b",
+        "filename": "services/core/jni/com_android_server_am_CachedAppOptimizer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2023-08-18T16:20:33Z",
+      "side": 1,
+      "message": "We can remove this one now too.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 50
+      },
+      "revId": "db9234f66e6123bc899dcedd761c64fd8ef6284e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
