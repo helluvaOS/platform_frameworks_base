@@ -22,6 +22,30 @@
       },
       "revId": "6092f45580fc9fc149d20b3a6a1fa6825e82a216",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1416dbf_43c0202d",
+        "filename": "tools/aapt/Utils.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2023-08-23T20:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a745176_29f02bfb",
+      "range": {
+        "startLine": 25,
+        "startChar": 42,
+        "endLine": 25,
+        "endChar": 68
+      },
+      "revId": "6092f45580fc9fc149d20b3a6a1fa6825e82a216",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
