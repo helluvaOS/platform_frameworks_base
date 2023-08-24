@@ -19,8 +19,12 @@ java_defaults {
     // Add java_aconfig_libraries to here to add them to the core framework
     srcs: [
         ":com.android.hardware.camera2-aconfig-java{.generated_srcjars}",
+<<<<<<< PATCH SET (d44e6a Add flags for new features)
+        ":com.android.hardware.input-aconfig-java{.generated_srcjars}",
+=======
         ":com.android.window.flags.window-aconfig-java{.generated_srcjars}",
         ":com.android.text.flags-aconfig-java{.generated_srcjars}",
+>>>>>>> BASE      (cc7212 Merge "Align OWNERS for /core/java/com/android/server/securi)
     ],
     // Add aconfig-annotations-lib as a dependency for the optimization
     libs: ["aconfig-annotations-lib"],
@@ -47,6 +51,18 @@ java_aconfig_library {
     defaults: ["framework-minus-apex-aconfig-java-defaults"],
 }
 
+<<<<<<< PATCH SET (d44e6a Add flags for new features)
+// Input
+aconfig_declarations {
+    name: "com.android.hardware.input.input-aconfig",
+    package: "com.android.hardware.input",
+    srcs: ["core/java/android/hardware/input/*.aconfig"],
+}
+
+java_aconfig_library {
+    name: "com.android.hardware.input-aconfig-java",
+    aconfig_declarations: "com.android.hardware.input.input-aconfig",
+=======
 // Window
 aconfig_declarations {
     name: "com.android.window.flags.window-aconfig",
@@ -70,5 +86,6 @@ aconfig_declarations {
 java_aconfig_library {
     name: "com.android.text.flags-aconfig-java",
     aconfig_declarations: "com.android.text.flags-aconfig",
+>>>>>>> BASE      (cc7212 Merge "Align OWNERS for /core/java/com/android/server/securi)
     defaults: ["framework-minus-apex-aconfig-java-defaults"],
 }
