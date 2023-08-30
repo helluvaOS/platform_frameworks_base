@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbd961c_b09aea23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1826738
+      },
+      "writtenOn": "2023-08-30T08:45:18Z",
+      "side": 1,
+      "message": "Landing empty location module upstream to avoid merge conflicts in AOSP-first modules that are dependent on it.",
+      "revId": "48edf3a7065cced8bd15a5a08140a9ac796e24d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
