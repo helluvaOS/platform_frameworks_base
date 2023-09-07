@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc6b206_776a1923",
+        "filename": "core/java/android/app/SystemServiceRegistry.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2023-09-07T18:07:43Z",
+      "side": 1,
+      "message": "Can we instead follow the pattern elsewhere in this file and get the service. If null return null else, pass as a constructor arg to the ContextHubManager? This appears to require an additional binder call to first check for the existence of the service, then the constructor of ContextHubManager makes the binder call to actually fetch the service.",
+      "range": {
+        "startLine": 1101,
+        "startChar": 35,
+        "endLine": 1101,
+        "endChar": 47
+      },
+      "revId": "4951aee4c1a8502856e655460b2fb25c23ee8cee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
