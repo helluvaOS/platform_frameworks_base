@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b21664_12a0d58b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175853
+      },
+      "writtenOn": "2023-09-08T15:31:22Z",
+      "side": 1,
+      "message": "Would be helpful if you could also verify this change works on a device supporting Context Hub.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 69
+      },
+      "revId": "4d8fe372832803e95b0a6a555b677674b0309359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
