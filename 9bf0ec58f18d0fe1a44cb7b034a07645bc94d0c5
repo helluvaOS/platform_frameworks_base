@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75b0a1b_ce20c29b",
+        "filename": "core/java/android/hardware/location/ContextHubManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1693933
+      },
+      "writtenOn": "2023-09-08T01:45:17Z",
+      "side": 0,
+      "message": "@arthuri@google.com I changed constructor of ContextHubManager as suggested by Patrick. PTAL",
+      "revId": "9bf0ec58f18d0fe1a44cb7b034a07645bc94d0c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
