@@ -22,6 +22,30 @@
       },
       "revId": "4d8fe372832803e95b0a6a555b677674b0309359",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc4fdc0_c8159256",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1693933
+      },
+      "writtenOn": "2023-09-11T09:59:07Z",
+      "side": 1,
+      "message": "Verified on Pixel 7 Pro (which does support CONTEXT_HUB) that I can get the non-null ContextHubManager from a testapp with \"Context.getSystemService(CONTEXTHUB_SERVICE)\".\n\n(I am surprised that CONTEXT_HUB is not available on cuttlefish",
+      "parentUuid": "15b21664_12a0d58b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 69
+      },
+      "revId": "4d8fe372832803e95b0a6a555b677674b0309359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
