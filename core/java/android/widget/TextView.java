@@ -226,6 +226,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -777,7 +778,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
     private ChangeWatcher mChangeWatcher;
 
     @UnsupportedAppUsage(trackingBug = 123769451)
-    private ArrayList<TextWatcher> mListeners;
+    private CopyOnWriteArrayList<TextWatcher> mListeners;
 
     // display attributes
     @UnsupportedAppUsage
@@ -10983,7 +10984,7 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
      */
     public void addTextChangedListener(TextWatcher watcher) {
         if (mListeners == null) {
-            mListeners = new ArrayList<TextWatcher>();
+            mListeners = new CopyOnWriteArrayList<>();
         }
 
         mListeners.add(watcher);
@@ -11006,10 +11007,8 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
 
     private void sendBeforeTextChanged(CharSequence text, int start, int before, int after) {
         if (mListeners != null) {
-            final ArrayList<TextWatcher> list = mListeners;
-            final int count = list.size();
-            for (int i = 0; i < count; i++) {
-                list.get(i).beforeTextChanged(text, start, before, after);
+            for (TextWatcher watcher : mListeners) {
+                if (watcher != null) watcher.beforeTextChanged(text, start, before, after);
             }
         }
 
@@ -11059,10 +11058,8 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
      */
     void sendOnTextChanged(CharSequence text, int start, int before, int after) {
         if (mListeners != null) {
-            final ArrayList<TextWatcher> list = mListeners;
-            final int count = list.size();
-            for (int i = 0; i < count; i++) {
-                list.get(i).onTextChanged(text, start, before, after);
+            for (TextWatcher watcher : mListeners) {
+                if (watcher != null) watcher.onTextChanged(text, start, before, after);
             }
         }
 
@@ -11075,10 +11072,8 @@ public class TextView extends View implements ViewTreeObserver.OnPreDrawListener
      */
     void sendAfterTextChanged(Editable text) {
         if (mListeners != null) {
-            final ArrayList<TextWatcher> list = mListeners;
-            final int count = list.size();
-            for (int i = 0; i < count; i++) {
-                list.get(i).afterTextChanged(text);
+            for (TextWatcher watcher : mListeners) {
+                if (watcher != null) watcher.afterTextChanged(text);
             }
         }
 
