@@ -16,6 +16,24 @@
       "message": "Missing information about the change from which this was CP\u0027d.",
       "revId": "94d5d4aa66c4346376fe799b598ba07bad6cf1bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c50db0_583ef41b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2023-09-15T12:17:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0510dbac_30bbb756",
+      "revId": "94d5d4aa66c4346376fe799b598ba07bad6cf1bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
