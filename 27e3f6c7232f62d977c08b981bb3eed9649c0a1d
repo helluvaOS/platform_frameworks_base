@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48301992_96b06804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1797538
+      },
+      "writtenOn": "2023-09-15T04:42:58Z",
+      "side": 1,
+      "message": "We cannot know why and where presubmit-verified failed because we don\u0027t have a permission to access the google build system.\nCould you please check it again?",
+      "revId": "27e3f6c7232f62d977c08b981bb3eed9649c0a1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
