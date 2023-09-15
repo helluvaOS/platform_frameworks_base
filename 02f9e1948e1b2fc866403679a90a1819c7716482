@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4f571ea_7dc225b9",
+        "filename": "services/core/java/com/android/server/pm/permission/PermissionManagerServiceImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3342,
+      "author": {
+        "id": 1351609
+      },
+      "writtenOn": "2023-09-15T01:43:34Z",
+      "side": 1,
+      "message": "Could you please re-order this to be the first `if`, similar to what you did for PMShellCommand?",
+      "revId": "02f9e1948e1b2fc866403679a90a1819c7716482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
