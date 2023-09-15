@@ -34,6 +34,24 @@
       "parentUuid": "b4f571ea_7dc225b9",
       "revId": "02f9e1948e1b2fc866403679a90a1819c7716482",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7d14a3_52740dee",
+        "filename": "services/core/java/com/android/server/pm/permission/PermissionManagerServiceImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3342,
+      "author": {
+        "id": 1351609
+      },
+      "writtenOn": "2023-09-15T01:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9efc7a2_50fbaa5a",
+      "revId": "02f9e1948e1b2fc866403679a90a1819c7716482",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
