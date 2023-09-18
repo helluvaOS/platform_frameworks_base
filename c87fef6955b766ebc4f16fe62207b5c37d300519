@@ -16,6 +16,23 @@
       "message": "Waiting review from Tiger as the relayout owner.",
       "revId": "c87fef6955b766ebc4f16fe62207b5c37d300519",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5c7568_ad0dd3a2",
+        "filename": "core/java/android/view/ViewRootImpl.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 8210,
+      "author": {
+        "id": 1348425
+      },
+      "writtenOn": "2023-09-18T08:50:18Z",
+      "side": 1,
+      "message": "Is merged configuration compatible? See: https://android.googlesource.com/platform/frameworks/base/+/dc715436018bad27ab3b5e6d851a52ff3b719670/core/java/android/view/ViewRootImpl.java#5466\n\nIt seems that CompatibilityInfo only applies to the global one. Can you verify that?",
+      "revId": "c87fef6955b766ebc4f16fe62207b5c37d300519",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
