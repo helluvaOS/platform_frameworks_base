@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24998b9f_d8d2f162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1650177
+      },
+      "writtenOn": "2023-09-18T02:09:10Z",
+      "side": 1,
+      "message": "Waiting review from Tiger as the relayout owner.",
+      "revId": "c87fef6955b766ebc4f16fe62207b5c37d300519",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
