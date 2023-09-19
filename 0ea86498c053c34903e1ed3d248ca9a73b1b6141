@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3658b96_9d298055",
+        "filename": "core/jni/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-19T21:37:23Z",
+      "side": 1,
+      "message": "I\u0027ve pulled that from the sc-layoutlib branch, for the sole purpose of keeping the files in sync.\nIt is my understanding we don\u0027t need this section of the build file, however since we know we need these constants below for RNG, we might as well sync that part and ensure we match the sc-layoutlib bp file.\n\nI\u0027ll remove it if you think it provides no value.",
+      "parentUuid": "424c43f0_da762a25",
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "372530d4_bd820298",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-19T20:41:48Z",
       "side": 1,
       "message": "In this branch you probably do not need `__RNG__`, since only RNG builds from this branch. We are not building LL from this branch.",
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcd56b87_8c02ce6e",
+        "filename": "core/jni/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-19T21:37:23Z",
+      "side": 1,
+      "message": "I think it would be nice to explicitly tag parts where we deviate from the sc-layoutlib code. Having an `__RNG__` define makes it self-documenting that we added some code just for RNG. I figure it could make it handy to grep through the changes later.\n\nI\u0027ll remove it if you think it provides no value.",
+      "parentUuid": "372530d4_bd820298",
       "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
