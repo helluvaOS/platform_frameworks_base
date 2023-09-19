@@ -111,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87192ee_392f03e0",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-19T22:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7161032a_15539864",
+      "range": {
+        "startLine": 965,
+        "startChar": 45,
+        "endLine": 965,
+        "endChar": 49
+      },
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f806142_17f41b10",
@@ -124,6 +148,30 @@
       "writtenOn": "2023-09-19T20:41:48Z",
       "side": 1,
       "message": "nit: drop the rng prefix",
+      "range": {
+        "startLine": 1026,
+        "startChar": 6,
+        "endLine": 1026,
+        "endChar": 27
+      },
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff81c92_b4a77c70",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-19T22:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f806142_17f41b10",
       "range": {
         "startLine": 1026,
         "startChar": 6,
