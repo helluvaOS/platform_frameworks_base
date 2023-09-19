@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "424c43f0_da762a25",
+        "filename": "core/jni/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-19T20:41:48Z",
+      "side": 1,
+      "message": "Just to double check, but are all of these definitions necessary?",
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372530d4_bd820298",
+        "filename": "core/jni/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-19T20:41:48Z",
+      "side": 1,
+      "message": "In this branch you probably do not need `__RNG__`, since only RNG builds from this branch. We are not building LL from this branch.",
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f806142_17f41b10",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-19T20:41:48Z",
+      "side": 1,
+      "message": "nit: drop the rng prefix",
+      "range": {
+        "startLine": 1026,
+        "startChar": 6,
+        "endLine": 1026,
+        "endChar": 27
+      },
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
