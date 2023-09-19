@@ -54,6 +54,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7161032a_15539864",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-19T20:44:07Z",
+      "side": 1,
+      "message": "can the RNG suffix be dropped here as well? If not, maybe call it Image_createSurfacePlanes_SurfaceImage?",
+      "range": {
+        "startLine": 965,
+        "startChar": 45,
+        "endLine": 965,
+        "endChar": 49
+      },
+      "revId": "0ea86498c053c34903e1ed3d248ca9a73b1b6141",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f806142_17f41b10",
         "filename": "media/jni/android_media_ImageReader.cpp",
         "patchSetId": 6
