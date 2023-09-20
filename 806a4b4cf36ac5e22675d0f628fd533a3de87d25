@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fb802a_4730392e",
+        "filename": "core/jni/LayoutlibLoader.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-20T21:38:01Z",
+      "side": 1,
+      "message": "This file does not need to be modified, we are not building LayoutLib on this branch",
+      "revId": "806a4b4cf36ac5e22675d0f628fd533a3de87d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f791ab_a0d23e2f",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-20T21:38:01Z",
+      "side": 1,
+      "message": "I\u0027d either drop this or use `#ifndef __ANDROID__`",
+      "revId": "806a4b4cf36ac5e22675d0f628fd533a3de87d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3be21ea_bb4249fe",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-20T21:38:01Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "806a4b4cf36ac5e22675d0f628fd533a3de87d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
