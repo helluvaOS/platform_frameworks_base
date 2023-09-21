@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b25950_6ebf0ade",
+        "filename": "core/jni/LayoutlibLoader.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-21T00:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fb802a_4730392e",
+      "revId": "806a4b4cf36ac5e22675d0f628fd533a3de87d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87f791ab_a0d23e2f",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "418f2f53_72bc4247",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-21T00:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f791ab_a0d23e2f",
+      "revId": "806a4b4cf36ac5e22675d0f628fd533a3de87d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3be21ea_bb4249fe",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-09-20T21:38:01Z",
       "side": 1,
       "message": "Same here",
+      "revId": "806a4b4cf36ac5e22675d0f628fd533a3de87d25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6374c9a_9ba948f8",
+        "filename": "media/jni/android_media_ImageReader.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-21T00:22:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3be21ea_bb4249fe",
       "revId": "806a4b4cf36ac5e22675d0f628fd533a3de87d25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
