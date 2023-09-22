@@ -22,6 +22,30 @@
       },
       "revId": "2e864a926a870268de84a86b79d48f388444f8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3145fec5_ae05929d",
+        "filename": "core/jni/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-22T18:57:56Z",
+      "side": 1,
+      "message": "That was the question from Patch 6, to which I replied:\n\nI\u0027ve pulled that from the sc-layoutlib branch, for the sole purpose of keeping the files in sync.\nIt is my understanding we don\u0027t need this section of the build file, however since we know we need these constants below for RNG, we might as well sync that part and ensure we match the sc-layoutlib bp file.\n\nI\u0027ll remove it if you think it provides no value.",
+      "parentUuid": "e531d3d4_54a0c6b0",
+      "range": {
+        "startLine": 325,
+        "startChar": 17,
+        "endLine": 325,
+        "endChar": 33
+      },
+      "revId": "2e864a926a870268de84a86b79d48f388444f8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
