@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e531d3d4_54a0c6b0",
+        "filename": "core/jni/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-09-22T18:27:25Z",
+      "side": 1,
+      "message": "nit: Is this used at all?",
+      "range": {
+        "startLine": 325,
+        "startChar": 17,
+        "endLine": 325,
+        "endChar": 33
+      },
+      "revId": "2e864a926a870268de84a86b79d48f388444f8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
