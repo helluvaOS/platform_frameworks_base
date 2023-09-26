@@ -46,6 +46,30 @@
       },
       "revId": "2e864a926a870268de84a86b79d48f388444f8e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b80a56f_f5fd71db",
+        "filename": "core/jni/Android.bp",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001100
+      },
+      "writtenOn": "2023-09-26T00:31:04Z",
+      "side": 1,
+      "message": "No objection so I\u0027ll keep this change to keep in sync with sc-layoutlib.",
+      "parentUuid": "3145fec5_ae05929d",
+      "range": {
+        "startLine": 325,
+        "startChar": 17,
+        "endLine": 325,
+        "endChar": 33
+      },
+      "revId": "2e864a926a870268de84a86b79d48f388444f8e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
