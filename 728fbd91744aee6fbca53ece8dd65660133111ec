@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf00c34_785de383",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-06T17:41:31Z",
+      "side": 1,
+      "message": "do you mean \"not installed\" here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c3637b_544f8b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-06T17:41:31Z",
+      "side": 1,
+      "message": "It seems to me that the old behavior should be the desired behavior. The move should fail if the calling user doesn\u0027t have the package installed. It doesn\u0027t make sense if a user can move the package even if the package isn\u0027t installed on the user. Could you explain your use case?",
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
