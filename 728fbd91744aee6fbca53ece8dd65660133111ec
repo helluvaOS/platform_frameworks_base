@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5664c432_6ee65ad1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-09T15:36:00Z",
+      "side": 1,
+      "message": "Maybe rephrase to e.g. \"This causes an issue where the package\nto be moved was not installed on the calling user, but will be installed for that user after the move.\"",
+      "parentUuid": "8194d2f1_3dd66765",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03c3637b_544f8b2e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -79,6 +103,47 @@
       "side": 1,
       "message": "Currently, this operation is not failing.\nThe precondition for this test case is that the package is installed for any other user other than `system user`.\nThe use case is whenever the user will execute `adb shell pm move-package \u003cpackage name\u003e \u003cUUID\u003e`, `UUID` being the UUID for adoptable storage, the app will get installed for the system user as well, where it was not installed earlier.\n(This will happens even if a process from a other user calls `PackageManager#movePackage`)",
       "parentUuid": "03c3637b_544f8b2e",
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038a7250_eb95cd83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-09T15:36:00Z",
+      "side": 1,
+      "message": "Makes sense. Thanks for the explanation. Could you update the commit message accordingly?",
+      "parentUuid": "4aa6def1_a7e1ea72",
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec94390e_c939b3d7",
+        "filename": "services/core/java/com/android/server/pm/MovePackageHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-09T15:36:00Z",
+      "side": 1,
+      "message": "Should it throw in this case? The move should fail if the package isn\u0027t installed on any user.",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 38
+      },
       "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
