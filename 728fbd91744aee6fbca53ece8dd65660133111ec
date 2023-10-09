@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "853128e5_e99cf2fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-09T17:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5664c432_6ee65ad1",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03c3637b_544f8b2e",
@@ -125,6 +149,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3d8d3e_fe6aac90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-09T17:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "038a7250_eb95cd83",
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec94390e_c939b3d7",
@@ -138,6 +180,30 @@
       "writtenOn": "2023-10-09T15:36:00Z",
       "side": 1,
       "message": "Should it throw in this case? The move should fail if the package isn\u0027t installed on any user.",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cef58de_121b492c",
+        "filename": "services/core/java/com/android/server/pm/MovePackageHelper.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-09T17:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec94390e_c939b3d7",
       "range": {
         "startLine": 96,
         "startChar": 12,
