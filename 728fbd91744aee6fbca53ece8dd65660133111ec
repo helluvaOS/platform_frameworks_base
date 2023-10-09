@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8194d2f1_3dd66765",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-09T05:39:20Z",
+      "side": 1,
+      "message": "I meant installed only.",
+      "parentUuid": "0cf00c34_785de383",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03c3637b_544f8b2e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2023-10-06T17:41:31Z",
       "side": 1,
       "message": "It seems to me that the old behavior should be the desired behavior. The move should fail if the calling user doesn\u0027t have the package installed. It doesn\u0027t make sense if a user can move the package even if the package isn\u0027t installed on the user. Could you explain your use case?",
+      "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa6def1_a7e1ea72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-09T05:39:20Z",
+      "side": 1,
+      "message": "Currently, this operation is not failing.\nThe precondition for this test case is that the package is installed for any other user other than `system user`.\nThe use case is whenever the user will execute `adb shell pm move-package \u003cpackage name\u003e \u003cUUID\u003e`, `UUID` being the UUID for adoptable storage, the app will get installed for the system user as well, where it was not installed earlier.\n(This will happens even if a process from a other user calls `PackageManager#movePackage`)",
+      "parentUuid": "03c3637b_544f8b2e",
       "revId": "728fbd91744aee6fbca53ece8dd65660133111ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
