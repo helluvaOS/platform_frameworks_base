@@ -3383,4 +3383,12 @@
     <string name="home_controls_dream_label">Home Controls</string>
     <!-- Description for home control panel [CHAR LIMIT=67] -->
     <string name="home_controls_dream_description">Quickly access your home controls as a screensaver</string>
+    <!-- Title of a dialog that asks the user if they want to turn on the "Adaptive brightness" feature -->
+    <string name="oled_max_brightness_dialog_title_txt">Turn on Adaptive brightness?</string>
+    <!-- Dialog body displayed when a user set the screen brightness level to maximum. -->
+    <string name="oled_max_brightness_dialog_body_txt">Continued use of a bright screen will affect the battery life.\n\nYou can increase that by turning on Adaptive brightness.</string>
+    <!-- Oled max brightness dialog no thanks button -->
+    <string name="oled_max_brightness_dialog_no_button_txt">No thanks</string>
+    <!-- Oled max brightness dialog go to Settings button -->
+    <string name="oled_max_brightness_dialog_yes_button_txt">Go to Settings</string>
 </resources>

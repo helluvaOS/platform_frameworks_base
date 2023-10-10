@@ -29,6 +29,7 @@ import com.android.systemui.dagger.qualifiers.Application;
 import com.android.systemui.dagger.qualifiers.Background;
 import com.android.systemui.dump.DumpManager;
 import com.android.systemui.flags.FeatureFlagsClassic;
+import com.android.systemui.settings.brightness.BrightnessController.OnMaxBrightnessCallback;
 
 import dagger.Binds;
 import dagger.Module;
@@ -81,6 +82,15 @@ public abstract class MultiUserUtilsModule {
             @Background Handler handler
     ) {
         return new DisplayTrackerImpl(displayManager, handler);
+    }
+
+    @SysUISingleton
+    @Provides
+    static OnMaxBrightnessCallback provideOnMaxBrightnessCallback(
+            Context context,
+            ActivityStarter activityStarter
+    ) {
+        return new MaxBrightnessDialogController(context, activityStarter);
     }
 
     @Binds

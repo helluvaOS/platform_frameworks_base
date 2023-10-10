@@ -1013,4 +1013,7 @@
 
     <!-- Whether volume panel should use the large screen layout or not -->
     <bool name="volume_panel_is_large_screen">false</bool>
+
+    <!-- Whether or not show max brightness dialog -->
+    <bool name="config_enableMaxBrightnessDialog">false</bool>
 </resources>
