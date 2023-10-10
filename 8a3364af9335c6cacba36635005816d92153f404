@@ -33,6 +33,29 @@
       "message": "Requesting someone to check for the failure for PreSubmit run",
       "revId": "8a3364af9335c6cacba36635005816d92153f404",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1051bd79_b38b96b4",
+        "filename": "services/core/java/com/android/server/pm/MovePackageHelper.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-10T17:46:29Z",
+      "side": 1,
+      "message": "This should be `MOVE_FAILED_DOESNT_EXIST` otherwise it breaks `testMovePackage_cannotDetectStubPkg()`",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 72
+      },
+      "revId": "8a3364af9335c6cacba36635005816d92153f404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
