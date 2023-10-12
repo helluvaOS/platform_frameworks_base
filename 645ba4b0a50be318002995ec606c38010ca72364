@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991eb854_06f8f247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456881
+      },
+      "writtenOn": "2023-10-12T13:52:22Z",
+      "side": 1,
+      "message": "+2 based on Chavi\u0027s approval offline",
+      "revId": "645ba4b0a50be318002995ec606c38010ca72364",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
