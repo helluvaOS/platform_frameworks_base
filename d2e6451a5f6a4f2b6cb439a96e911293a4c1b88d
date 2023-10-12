@@ -16,6 +16,24 @@
       "message": "nit: add `Merged-In` ?",
       "revId": "d2e6451a5f6a4f2b6cb439a96e911293a4c1b88d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f089831_bd186514",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1059872
+      },
+      "writtenOn": "2023-10-12T18:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeeb926b_4bea5b79",
+      "revId": "d2e6451a5f6a4f2b6cb439a96e911293a4c1b88d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
