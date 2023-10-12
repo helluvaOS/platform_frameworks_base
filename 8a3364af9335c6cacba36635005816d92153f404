@@ -80,6 +80,30 @@
       },
       "revId": "8a3364af9335c6cacba36635005816d92153f404",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28214f28_d018056a",
+        "filename": "services/core/java/com/android/server/pm/MovePackageHelper.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-12T12:31:00Z",
+      "side": 1,
+      "message": "I think the test case was failing as the the package was already installed in the target volume. Also, right now the test case is not required as we are considering to install the app for the previously installed user and since the entry point for this is from `Settings`, which has uses `android.uid.system`, so it will be visible to it anyway.",
+      "parentUuid": "92788047_d1d5e7e0",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 72
+      },
+      "revId": "8a3364af9335c6cacba36635005816d92153f404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
