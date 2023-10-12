@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d605147_f62bf533",
+        "filename": "core/java/android/hardware/biometrics/CryptoObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2023-10-12T15:17:59Z",
+      "side": 1,
+      "message": "Please add documentation to all constructors as requested by the bug http://b/304697130.",
+      "revId": "c597460a5006267af24e6bfc8d6a65f88cc15b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc99cb6b_3db3e089",
+        "filename": "core/java/android/hardware/biometrics/CryptoObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2023-10-12T15:17:59Z",
+      "side": 1,
+      "message": "Add documentation to this contructor.",
+      "revId": "c597460a5006267af24e6bfc8d6a65f88cc15b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fef3d9_99a31a72",
+        "filename": "core/java/android/hardware/biometrics/CryptoObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1047684
+      },
+      "writtenOn": "2023-10-12T15:17:59Z",
+      "side": 1,
+      "message": "KeyAgreement\n\nAlso, can you provide brief description about the KeyAgreement object, and how it should be used.",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 37
+      },
+      "revId": "c597460a5006267af24e6bfc8d6a65f88cc15b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
