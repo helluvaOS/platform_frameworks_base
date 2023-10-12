@@ -104,6 +104,30 @@
       },
       "revId": "8a3364af9335c6cacba36635005816d92153f404",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53acb73_272b0dd3",
+        "filename": "services/core/java/com/android/server/pm/MovePackageHelper.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-12T21:08:28Z",
+      "side": 1,
+      "message": "Hmm, looking at the intention of the test -- it tries to prevent one user from knowing if a package is installed on another user, using different approaches. Previously (before this CL), a user will get `MOVE_FAILED_DOESNT_EXIST` when trying to \"move\" the app, regardless if the app is installed on another user or not. Now, with this change, the user can know that an app is installed on another user by trying to \"move\" it and check if they get a \"MOVE_FAILED_INTERNAL_ERROR\" error. So I think we are leaking the package visibility across user here.\n\nTo maintain the old behavior, let\u0027s still keep the calling userId as a param and first check if the user has the app installed (the old filtering logic, which doesn\u0027t affect `android.uid.system`)? Once that check is passed, the userId can be changed to one of the users that already have this app installed. That should allow  the test to pass and still work for your situation. WDYT?",
+      "parentUuid": "28214f28_d018056a",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 72
+      },
+      "revId": "8a3364af9335c6cacba36635005816d92153f404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
