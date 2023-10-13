@@ -128,6 +128,30 @@
       },
       "revId": "8a3364af9335c6cacba36635005816d92153f404",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84839f92_82238f21",
+        "filename": "services/core/java/com/android/server/pm/MovePackageHelper.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-13T05:07:35Z",
+      "side": 1,
+      "message": "This seems correct. Changed the code to use previously installed user for the move.",
+      "parentUuid": "e53acb73_272b0dd3",
+      "range": {
+        "startLine": 96,
+        "startChar": 46,
+        "endLine": 96,
+        "endChar": 72
+      },
+      "revId": "8a3364af9335c6cacba36635005816d92153f404",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
