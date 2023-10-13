@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9cc573b_282c70ca",
+        "filename": "core/java/android/hardware/biometrics/CryptoObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1857230
+      },
+      "writtenOn": "2023-10-13T14:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d605147_f62bf533",
+      "revId": "c597460a5006267af24e6bfc8d6a65f88cc15b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc99cb6b_3db3e089",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd6df2f_02ee4aa1",
+        "filename": "core/java/android/hardware/biometrics/CryptoObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1857230
+      },
+      "writtenOn": "2023-10-13T14:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc99cb6b_3db3e089",
+      "revId": "c597460a5006267af24e6bfc8d6a65f88cc15b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80fef3d9_99a31a72",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-10-12T15:17:59Z",
       "side": 1,
       "message": "KeyAgreement\n\nAlso, can you provide brief description about the KeyAgreement object, and how it should be used.",
+      "range": {
+        "startLine": 118,
+        "startChar": 18,
+        "endLine": 118,
+        "endChar": 37
+      },
+      "revId": "c597460a5006267af24e6bfc8d6a65f88cc15b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "206d7972_1fe3a559",
+        "filename": "core/java/android/hardware/biometrics/CryptoObject.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1857230
+      },
+      "writtenOn": "2023-10-13T14:44:06Z",
+      "side": 1,
+      "message": "aosp/2784108 changes this to KeyAgreement. I will update this with a quick description.",
+      "parentUuid": "80fef3d9_99a31a72",
       "range": {
         "startLine": 118,
         "startChar": 18,
