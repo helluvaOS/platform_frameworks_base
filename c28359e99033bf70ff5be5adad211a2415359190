@@ -33,6 +33,23 @@
       "message": "Can someone help getting this merged?",
       "revId": "c28359e99033bf70ff5be5adad211a2415359190",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aac9656_f69d6655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2023-10-16T15:45:56Z",
+      "side": 1,
+      "message": "Requesting patb@ for another code review (two reviews are needed for aosp CLs)",
+      "revId": "c28359e99033bf70ff5be5adad211a2415359190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
