@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27261001_eb87e248",
+        "filename": "core/java/android/hardware/biometrics/CryptoObject.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-10-16T16:22:36Z",
+      "side": 1,
+      "message": "Nit: A more accurate description (that\u0027s not taken from Wikipedia) is that it\u0027s a protocol for two parties to agree on a shared secret using public key cryptography.",
+      "range": {
+        "startLine": 144,
+        "startChar": 31,
+        "endLine": 145,
+        "endChar": 29
+      },
+      "revId": "0d7242350a25fb23fac335d7dbd03415d23ff6f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
