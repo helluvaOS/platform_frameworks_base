@@ -16,6 +16,23 @@
       "message": "Can someone help with the PreSubmit failure?",
       "revId": "c28359e99033bf70ff5be5adad211a2415359190",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8867435e_9fc60d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-16T15:42:35Z",
+      "side": 1,
+      "message": "Can someone help getting this merged?",
+      "revId": "c28359e99033bf70ff5be5adad211a2415359190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
