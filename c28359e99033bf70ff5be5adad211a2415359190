@@ -50,6 +50,23 @@
       "message": "Requesting patb@ for another code review (two reviews are needed for aosp CLs)",
       "revId": "c28359e99033bf70ff5be5adad211a2415359190",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6edb6e91_b3dfeb7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2007917
+      },
+      "writtenOn": "2023-10-16T16:18:52Z",
+      "side": 1,
+      "message": "@schfan@google.com, @patb@google.com thanks for support on this 😊",
+      "revId": "c28359e99033bf70ff5be5adad211a2415359190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
