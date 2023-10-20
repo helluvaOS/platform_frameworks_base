@@ -41,6 +41,7 @@ cc_defaults {
     cpp_std: "experimental",
 
     cflags: [
+        "-DSK_DEBUG",
         "-DEGL_EGLEXT_PROTOTYPES",
         "-DGL_GLEXT_PROTOTYPES",
         "-DATRACE_TAG=ATRACE_TAG_VIEW",
