@@ -16,6 +16,23 @@
       "message": "CP of ag/23846965, please help review, thanks!",
       "revId": "fb804e40a751fee6ec531d1a2868af04609eee63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1c914e_1993d493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956242
+      },
+      "writtenOn": "2023-10-20T17:10:07Z",
+      "side": 1,
+      "message": "Common typo error was fixed in aosp/2798237, and the ErrorProne was caused by a lock resolving which not related with this CL cherry-pick.",
+      "revId": "fb804e40a751fee6ec531d1a2868af04609eee63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
