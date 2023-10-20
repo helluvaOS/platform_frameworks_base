@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8ee8f0_9eae06a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956242
+      },
+      "writtenOn": "2023-10-20T18:26:07Z",
+      "side": 1,
+      "message": "Common typo error was fixed in aosp/2798237, and the ErrorProne was caused by a lock resolving which not related with this CL cherry-pick.",
+      "revId": "749d4c6360a6b68c7ddbb877ead76306ce83367e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
