@@ -22,6 +22,30 @@
       },
       "revId": "dc672075990d0476c88af89b382f4974960ac6c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2911af19_e8e2e661",
+        "filename": "libs/hwui/jni/Paint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1935870
+      },
+      "writtenOn": "2023-11-07T02:59:52Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "853e5f42_4fbf870c",
+      "range": {
+        "startLine": 1082,
+        "startChar": 20,
+        "endLine": 1082,
+        "endChar": 39
+      },
+      "revId": "dc672075990d0476c88af89b382f4974960ac6c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
