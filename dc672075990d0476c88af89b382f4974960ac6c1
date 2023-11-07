@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853e5f42_4fbf870c",
+        "filename": "libs/hwui/jni/Paint.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-11-07T01:57:21Z",
+      "side": 0,
+      "message": "The method \u0027isElegantTextHeight\u0027 can\u0027t be removed, it is still used pre-V.",
+      "range": {
+        "startLine": 1082,
+        "startChar": 20,
+        "endLine": 1082,
+        "endChar": 39
+      },
+      "revId": "dc672075990d0476c88af89b382f4974960ac6c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
