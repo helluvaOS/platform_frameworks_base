@@ -106,6 +106,24 @@
       "parentUuid": "ff67474a_cab3e8cb",
       "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eedba4bc_9d17de38",
+        "filename": "libs/hwui/hwui/MinikinUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1935870
+      },
+      "writtenOn": "2023-11-08T22:05:43Z",
+      "side": 1,
+      "message": "Hi Michael, per our offline discussion, made the change correspondingly. The new `.so` file still makes the fix successful: https://screenshot.googleplex.com/6UwYJTX3mfmJQf7.png",
+      "parentUuid": "b2846b8f_3e52b63d",
+      "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
