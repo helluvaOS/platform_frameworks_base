@@ -52,6 +52,24 @@
       "parentUuid": "aaf98c24_92b7efa5",
       "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa66f505_415f3614",
+        "filename": "libs/hwui/hwui/MinikinUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-11-08T07:54:21Z",
+      "side": 1,
+      "message": "Hmm probably not, AndroidRuntime is in \u0027frameworks/base/core/jni\u0027\n\nJust to confirm, does `text_feature::deprecate_ui_fonts()` always return true in an RNG/host environment? Looking at FeatureFlags.h , it seems to be always true in a non-Android environment.",
+      "parentUuid": "4bafae4b_e0dda2fd",
+      "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
