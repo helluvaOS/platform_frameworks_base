@@ -88,6 +88,24 @@
       "parentUuid": "fa66f505_415f3614",
       "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2846b8f_3e52b63d",
+        "filename": "libs/hwui/hwui/MinikinUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-11-08T16:19:55Z",
+      "side": 1,
+      "message": "Where are you seeing the feature flag actually be used? Is it used in the Java framework? From the perspective of this native code, the feature flag logic is ifdef\u0027d out on host.",
+      "parentUuid": "ff67474a_cab3e8cb",
+      "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
