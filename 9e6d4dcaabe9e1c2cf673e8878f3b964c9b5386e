@@ -70,6 +70,24 @@
       "parentUuid": "4bafae4b_e0dda2fd",
       "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff67474a_cab3e8cb",
+        "filename": "libs/hwui/hwui/MinikinUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1935870
+      },
+      "writtenOn": "2023-11-08T08:41:35Z",
+      "side": 1,
+      "message": "Hi Michael, exactly, always true in non-Android environment. However, everything is still dependent on a flag `DEPRECATE_UI_FONT`, and whether the text height is elegant also depends on the flag `DEPRECATE_UI_FONT`. In the original change of Seigo in `git-main`, if the flag is true, the text height will be set as elegant; otherwise it would be set as Not Elegant.\n\nI believe that\u0027s why our tests run well (both below V and V), b/c the flag is not turned on.",
+      "parentUuid": "fa66f505_415f3614",
+      "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
