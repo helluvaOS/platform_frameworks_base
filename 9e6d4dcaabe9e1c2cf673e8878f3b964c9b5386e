@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a02b9f_78f92a85",
+        "filename": "libs/hwui/hwui/MinikinUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2023-11-08T06:53:50Z",
+      "side": 1,
+      "message": "Can this line be:\n\n    int robolectricApiLevel \u003d GetRobolectricApiLevel(env);\n    if (familyVariant.has_value() || robolectricApiLevel \u003c\u003d 34) {\n      minikinPaint.familyVariant \u003d familyVariant.value();\n    } else {\n      minikinPaint.familyVariant \u003d text_feature::deprecate_ui_fonts()\n                                             ? minikin::FamilyVariant::ELEGANT\n                                             : minikin::FamilyVariant::DEFAULT;\n    }\n\n\nThe reason is that `text_feature::deprecate_ui_fonts()` seems to always return true in a host environment.",
+      "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
