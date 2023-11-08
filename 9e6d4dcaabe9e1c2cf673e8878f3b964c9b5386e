@@ -16,6 +16,24 @@
       "message": "Can this line be:\n\n    int robolectricApiLevel \u003d GetRobolectricApiLevel(env);\n    if (familyVariant.has_value() || robolectricApiLevel \u003c\u003d 34) {\n      minikinPaint.familyVariant \u003d familyVariant.value();\n    } else {\n      minikinPaint.familyVariant \u003d text_feature::deprecate_ui_fonts()\n                                             ? minikin::FamilyVariant::ELEGANT\n                                             : minikin::FamilyVariant::DEFAULT;\n    }\n\n\nThe reason is that `text_feature::deprecate_ui_fonts()` seems to always return true in a host environment.",
       "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf98c24_92b7efa5",
+        "filename": "libs/hwui/hwui/MinikinUtils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1935870
+      },
+      "writtenOn": "2023-11-08T07:33:31Z",
+      "side": 1,
+      "message": "Hi Michael,\nLooks like the whole file is not quite `JNIEnv` related, and we do not really have an env for this purpose. I\u0027m wondering whether we need to add `JNIEnv` to these utils?",
+      "parentUuid": "52a02b9f_78f92a85",
+      "revId": "9e6d4dcaabe9e1c2cf673e8878f3b964c9b5386e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
