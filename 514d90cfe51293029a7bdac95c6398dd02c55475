@@ -16,6 +16,24 @@
       "message": "Will need someone from the ART team to chime in on this as I worry there\u0027s a deeper issue causing the IllegalStateException and by catching and just logging we end up with potentially more bugs that are difficult to root cause.\n\nThe error being thrown from the bug is:\n```\nAndroidRuntime: java.lang.IllegalStateException: Path \u0027/data/user/0/com.mszmapp.detective/files/./?\u0027 is not in normal form\n```\n\nPresumably this was a path created by the app? Is there something needed in art to ignore paths like this instead of throwing?",
       "revId": "514d90cfe51293029a7bdac95c6398dd02c55475",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71cf9f40_6b872b4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884045
+      },
+      "writtenOn": "2023-11-09T18:20:01Z",
+      "side": 1,
+      "message": "IllegalStateException is never expected on ART Service APIs and it\u0027s on purpose not to catch it. This is documented in the [javadoc](https://cs.android.com/android/platform/superproject/main/+/main:art/libartservice/service/java/com/android/server/art/ArtManagerLocal.java;l\u003d323;drc\u003da0023fb187b767364ad2e69e2998f7c3180c27ed).\n\nI think the bug that you are encountering is fixed by aosp/2779603, and the fix is in [Android U Mainline FRC 3.0](https://docs.partner.android.com/mainline/eap/beta/rel-note-frc3) and later trains.",
+      "parentUuid": "cb9c6d9b_4325ce8d",
+      "revId": "514d90cfe51293029a7bdac95c6398dd02c55475",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
