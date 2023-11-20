@@ -16,6 +16,23 @@
       "message": "cc\u0027ing anna, reviewer on the cl that introduced this regex.",
       "revId": "435fd71675f7e3233f8672aca57a9e4be69d3628",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ba19ff_550592fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535516
+      },
+      "writtenOn": "2023-11-20T23:18:19Z",
+      "side": 1,
+      "message": "It seems like this problem was also noticed in ag/25050015.",
+      "revId": "435fd71675f7e3233f8672aca57a9e4be69d3628",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
