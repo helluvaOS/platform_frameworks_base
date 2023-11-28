@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191c8e05_a8aece56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1087625
+      },
+      "writtenOn": "2023-11-28T02:29:13Z",
+      "side": 1,
+      "message": "Reference\tPresubmit\tDelta\tDelta (%)\tFile\n768.63 KiB\t768.71 KiB\t+80.00 B\t+0.01%\t/system/lib64/libandroid_servers.so\n45.28 KiB\t41.44 KiB\t-3.84 KiB\t-8.49%\t/system/lib64/libdrmframework_jni.so\n2.43 MiB\t2.34 MiB\t-90.55 KiB\t-3.64%\t/system/lib64/libandroid_runtime.so",
+      "revId": "0e4c14c929c51057713cbe4411f259037a1e1097",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
