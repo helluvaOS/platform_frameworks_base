@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e0709d_e1da1d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1891398
+      },
+      "writtenOn": "2023-11-30T11:37:59Z",
+      "side": 1,
+      "message": "Hi Henry, now the CL is rebased and it is ready for review.",
+      "revId": "c667d2e7bc847073e771803e7af68043248cf8bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
