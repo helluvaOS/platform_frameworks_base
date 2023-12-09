@@ -203,7 +203,8 @@ open class Universe(val namer: Namer, randomSeed: Long) : Simulator(randomSeed) 
 
             // Kepler's third law
             val period = sqrt(orbitRadius.pow(3f) / star.mass) * KEPLER_CONSTANT
-            val speed = 2f * PIf * orbitRadius / period
+            val direction = if (radius.toInt() % 2 == 0) 1f else -1f
+            val speed = 2f * PIf * orbitRadius / period * direction
 
             val p =
                 Planet(
