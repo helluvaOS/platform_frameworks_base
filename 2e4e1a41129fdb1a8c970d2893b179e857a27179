@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a62a74_9dcef8ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1929300
+      },
+      "writtenOn": "2023-12-11T10:57:17Z",
+      "side": 1,
+      "message": "The breakages caused by the previous CL (b/315304353) were fixed by b/288298466.\n\nLink to a passing test from abtd\nhttps://android-build.corp.google.com/builds/abtd/run/L77200030000686266",
+      "revId": "2e4e1a41129fdb1a8c970d2893b179e857a27179",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
