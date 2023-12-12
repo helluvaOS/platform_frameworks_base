@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a766a929_6379941c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1078064
+      },
+      "writtenOn": "2023-12-12T14:55:51Z",
+      "side": 1,
+      "message": "Thanks for the quick turnaround, let\u0027s hold off on submitting this until we conclude product discussions.",
+      "revId": "caed30212bd5f7b0661e2b732d9ae75febba6969",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
