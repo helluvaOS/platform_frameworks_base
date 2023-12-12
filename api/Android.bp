@@ -111,6 +111,14 @@ combined_apis {
         "service-rkp",
         "service-sdksandbox",
     ],
+    conditional_properties: [
+        {
+            namespace: "ANDROID",
+            bool_flag: "release_crashrecovery_module",
+            bootclasspath: ["framework-crashrecovery"],
+            system_server_classpath: ["service-crashrecovery"],
+        },
+    ],
 }
 
 genrule {
