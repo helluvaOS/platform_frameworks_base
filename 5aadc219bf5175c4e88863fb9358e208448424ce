@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b45e09_947b7ca9",
+        "filename": "core/java/android/net/vcn/VcnManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2023-12-19T23:37:44Z",
+      "side": 1,
+      "message": "Yes still true",
+      "parentUuid": "3f022c06_aa1848d7",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 90
+      },
+      "revId": "5aadc219bf5175c4e88863fb9358e208448424ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d92c19_176a8e52",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-15T22:28:24Z",
       "side": 1,
       "message": "Is this cancellationToken?",
+      "range": {
+        "startLine": 61,
+        "startChar": 49,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "5aadc219bf5175c4e88863fb9358e208448424ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6805fb5_1d159a52",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2023-12-19T23:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3d92c19_176a8e52",
       "range": {
         "startLine": 61,
         "startChar": 49,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37bf603_f84ca536",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2023-12-19T23:37:44Z",
+      "side": 1,
+      "message": "Yeah, the unit tests should have good coverage",
+      "parentUuid": "ff9480dd_d117ef54",
+      "range": {
+        "startLine": 237,
+        "startChar": 24,
+        "endLine": 237,
+        "endChar": 44
+      },
+      "revId": "5aadc219bf5175c4e88863fb9358e208448424ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54e3ab7b_40a70665",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-15T22:28:24Z",
       "side": 1,
       "message": "This might be your friend:\n\nhttps://docs.oracle.com/javase/8/docs/api/java/util/BitSet.html#valueOf-byte:A-",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 9
+      },
+      "revId": "5aadc219bf5175c4e88863fb9358e208448424ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41639de9_99e77f4b",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2023-12-19T23:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e3ab7b_40a70665",
       "range": {
         "startLine": 299,
         "startChar": 0,
