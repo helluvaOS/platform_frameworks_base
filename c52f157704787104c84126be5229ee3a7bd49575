@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2d056b_992380d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1623611
+      },
+      "writtenOn": "2023-12-19T04:45:45Z",
+      "side": 1,
+      "message": "Sorry for the second OWNERS review.  I made a mistake in the first commit.  This change the file-spec to all files that match \"*AnrTimer*\".",
+      "revId": "c52f157704787104c84126be5229ee3a7bd49575",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
