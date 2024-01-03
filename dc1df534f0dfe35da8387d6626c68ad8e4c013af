@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3ac856_ba772896",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "Is 10% conservative? Could we add an explanation as to why?",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e86a2b_e563f616",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "If we have a way to do this only when the device is in INTERACTIVE_MODE, then it should really be on a shorter interval - this will allow us to switch away faster.",
+      "range": {
+        "startLine": 58,
+        "startChar": 73,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d497cfc6_3dedd29f",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "Why?",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4045d36f_35e4f1f3",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "Question - why not have a start, and separately a stop? a toggle-style start/stop requires knowledge of the current state before doing anything.",
+      "range": {
+        "startLine": 138,
+        "startChar": 19,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229c8b41_c828edef",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "is this supposed to be inbound?",
+      "range": {
+        "startLine": 174,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efddd897_cf3db623",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "If we do anything with the INTERACTIVE state, then this will need to account for device going into doze",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643aa288_1e5d6c87",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "out of order?",
+      "range": {
+        "startLine": 254,
+        "startChar": 76,
+        "endLine": 254,
+        "endChar": 92
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d50e3d_76beeb1c",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "unncessary parens - math order of operations means that this doesn\u0027t matter.",
+      "range": {
+        "startLine": 284,
+        "startChar": 55,
+        "endLine": 284,
+        "endChar": 56
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124a9102_21c20ea5",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "this.getClass().getSimpleName() would also suffice; that uses polymorphism",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942512f0_1c11efd7",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-03T23:50:04Z",
+      "side": 1,
+      "message": "Does this need to call super.finalize()?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 9
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
