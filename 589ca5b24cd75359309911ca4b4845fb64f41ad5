@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de922d36_e005243f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2024-01-05T17:51:13Z",
+      "side": 1,
+      "message": "Please remove these tags",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4424a0_b9414df0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2024-01-05T17:51:13Z",
+      "side": 1,
+      "message": "Process.getRss() only reports, does not count AFAIKT. This patch simply adds shmem reporting in getRss() without affecting the way total_rss is reported. Please update this description because as is it\u0027s misleading. It creates an impression that reported total_rss is somehow affected by this change.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f08a528e_ba1fff2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2024-01-05T17:51:13Z",
+      "side": 1,
+      "message": "Format should be: `Bug: 318788245`",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894bbe12_3e2345d6",
+        "filename": "core/jni/android_util_Process.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2024-01-05T17:51:13Z",
+      "side": 1,
+      "message": "comment should be updated too",
+      "range": {
+        "startLine": 1137,
+        "startChar": 4,
+        "endLine": 1137,
+        "endChar": 30
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
