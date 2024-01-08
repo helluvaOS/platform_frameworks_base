@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b8fd78_5a7ee852",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1961582
+      },
+      "writtenOn": "2024-01-08T03:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de922d36_e005243f",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e4424a0_b9414df0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd782d9_19cc0ba5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1961582
+      },
+      "writtenOn": "2024-01-08T03:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4424a0_b9414df0",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f08a528e_ba1fff2b",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-05T17:51:13Z",
       "side": 1,
       "message": "Format should be: `Bug: 318788245`",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958f492c_70c822db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1961582
+      },
+      "writtenOn": "2024-01-08T03:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f08a528e_ba1fff2b",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-05T17:51:13Z",
       "side": 1,
       "message": "comment should be updated too",
+      "range": {
+        "startLine": 1137,
+        "startChar": 4,
+        "endLine": 1137,
+        "endChar": 30
+      },
+      "revId": "589ca5b24cd75359309911ca4b4845fb64f41ad5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795ad9a3_b3048cd0",
+        "filename": "core/jni/android_util_Process.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1961582
+      },
+      "writtenOn": "2024-01-08T03:41:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "894bbe12_3e2345d6",
       "range": {
         "startLine": 1137,
         "startChar": 4,
