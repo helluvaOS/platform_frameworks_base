@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb04567_c3abd0dc",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3ac856_ba772896",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 55,
+        "endChar": 21
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1e86a2b_e563f616",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-03T23:50:04Z",
       "side": 1,
       "message": "If we have a way to do this only when the device is in INTERACTIVE_MODE, then it should really be on a shorter interval - this will allow us to switch away faster.",
+      "range": {
+        "startLine": 58,
+        "startChar": 73,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1a2023_d8513a80",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "As discussed we will start from 20 seconds (also the interval for polling TCP stats in NetworkMonitor) and we can also change it from carrierconfig",
+      "parentUuid": "c1e86a2b_e563f616",
       "range": {
         "startLine": 58,
         "startChar": 73,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12913175_ca07a3f8",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "d497cfc6_3dedd29f",
+      "range": {
+        "startLine": 133,
+        "startChar": 21,
+        "endLine": 133,
+        "endChar": 33
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4045d36f_35e4f1f3",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-03T23:50:04Z",
       "side": 1,
       "message": "Question - why not have a start, and separately a stop? a toggle-style start/stop requires knowledge of the current state before doing anything.",
+      "range": {
+        "startLine": 138,
+        "startChar": 19,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a302c81a_75ecf93a",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4045d36f_35e4f1f3",
       "range": {
         "startLine": 138,
         "startChar": 19,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d46243a_022946e0",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229c8b41_c828edef",
+      "range": {
+        "startLine": 174,
+        "startChar": 24,
+        "endLine": 174,
+        "endChar": 26
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efddd897_cf3db623",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-01-03T23:50:04Z",
       "side": 1,
       "message": "If we do anything with the INTERACTIVE state, then this will need to account for device going into doze",
+      "range": {
+        "startLine": 207,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28dfcae8_1890fb9c",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efddd897_cf3db623",
       "range": {
         "startLine": 207,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70ebc584_6d70feeb",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643aa288_1e5d6c87",
+      "range": {
+        "startLine": 254,
+        "startChar": 76,
+        "endLine": 254,
+        "endChar": 92
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d50e3d_76beeb1c",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-01-03T23:50:04Z",
       "side": 1,
       "message": "unncessary parens - math order of operations means that this doesn\u0027t matter.",
+      "range": {
+        "startLine": 284,
+        "startChar": 55,
+        "endLine": 284,
+        "endChar": 56
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "319f4a5e_b7d4ce23",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d50e3d_76beeb1c",
       "range": {
         "startLine": 284,
         "startChar": 55,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "347e85f9_67d28984",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "124a9102_21c20ea5",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "942512f0_1c11efd7",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-01-03T23:50:04Z",
       "side": 1,
       "message": "Does this need to call super.finalize()?",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 9
+      },
+      "revId": "dc1df534f0dfe35da8387d6626c68ad8e4c013af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd26ab12_57fa67b6",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-08T21:18:51Z",
+      "side": 1,
+      "message": "Did some investigation and found two relevant info. (1) #finalize is deprecated in JDK18 and will be replaced by cleaners(introduced in JDK9). Android just moves to JDK 17 in last Feb.\n\n(2) At the same time it is strongly discouraged to rely on either finalizer or cleaner to do cleanup\n\nIn our case the purpose is to use CloseGuard to log a warning in the stacktrace. Also I did not find counterpart in the \"Cleaner\" world or any example using \"Cleaner\" in Android. I think there is no hurt to keep it.",
+      "parentUuid": "942512f0_1c11efd7",
       "range": {
         "startLine": 217,
         "startChar": 0,
