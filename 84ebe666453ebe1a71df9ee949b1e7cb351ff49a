@@ -16,6 +16,23 @@
       "message": "Just uploading as a suggested change, also to highlight the SystemConfig.java move and inconsistency in the related OWNERS file.",
       "revId": "84ebe666453ebe1a71df9ee949b1e7cb351ff49a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd146432_ade4e4a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2024-01-08T23:46:27Z",
+      "side": 1,
+      "message": "LGTM.\n\nDo you also want to add an explicit statement for frameworks/base/services/java/com/android/server/SystemConfigService.java ? You could add something like:\n\n\nper-file java/com/android/server/SystemConfigService.java \u003d file:/PACKAGE_MANAGER_OWNERS\n\nto frameworks/base/services/core/java/com/android/server/OWNERS .\n\nDoesn\u0027t need to be in this CL.",
+      "revId": "84ebe666453ebe1a71df9ee949b1e7cb351ff49a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
