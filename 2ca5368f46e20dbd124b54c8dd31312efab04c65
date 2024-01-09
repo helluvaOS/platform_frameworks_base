@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26d5a6ba_db325fcf",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1221725
+      },
+      "writtenOn": "2024-01-09T06:44:44Z",
+      "side": 1,
+      "message": "Double checking, and I suspect the answer is that this is working properly - what happens when the underlying network A fails this validation, is penalized, and then the VCN switches away to network B.\n\nI presume the packet loss detector continues noting that it is penalized? Will the cause problems the next time each network metric is polled and trigger a validation failure -\u003e penalization loop?",
+      "range": {
+        "startLine": 197,
+        "startChar": 16,
+        "endLine": 197,
+        "endChar": 20
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64a5a1c1_3b9521a7",
         "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
         "patchSetId": 14
