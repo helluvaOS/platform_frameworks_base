@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94abb3aa_f43c77c9",
+        "filename": "core/java/android/net/vcn/VcnManager.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "I found that at this point it would be cleaner if we listen for carrier config changes to do route-selection. Will make that change in the next CL when we integrate the metric monitor",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 90
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d41c7146_ecfcbf34",
@@ -14,6 +37,30 @@
       "writtenOn": "2024-01-09T06:30:01Z",
       "side": 1,
       "message": "Can this be final? esp if we\u0027re not listening for carrier config changes?",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040dc708_343529fb",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "We still need to update it, otherwise detectors for different networks might be using different interval and threshold.\n\nI found that at this point it would be cleaner if we listen for carrier config changes to do route-selection. Will make that change in the next CL when we integrate the metric monitor",
+      "parentUuid": "d41c7146_ecfcbf34",
       "range": {
         "startLine": 68,
         "startChar": 12,
@@ -47,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f19e396_0369c823",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "When a monitor is stopped, the mIsValidationFailed will be set to false, even though at that time the evaluator#IsPenalized might be true.\n\nIt does not really make sense to cache the validation result when a monitor is stopped.\n\nI also draft a state transition diagram for a network candidate https://docs.google.com/document/d/1Upe69NsP8XIQlq2fsTMiOjSivC3C58lnBWHkOE4LJn4/edit?tab\u003dt.0#heading\u003dh.rtnyl130kt7d",
+      "parentUuid": "26d5a6ba_db325fcf",
+      "range": {
+        "startLine": 197,
+        "startChar": 16,
+        "endLine": 197,
+        "endChar": 20
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a5a1c1_3b9521a7",
@@ -60,6 +131,30 @@
       "writtenOn": "2024-01-09T06:30:01Z",
       "side": 1,
       "message": "Optional: If we think ahead, are there other metrics that will be polling on a similar interval? If so, when we do decide to do those, it might be useful to consider batching them.\n\nSomething to think about for when we add a new metric hanging off the IpSecState (e.g. asymmetric packet detection)",
+      "range": {
+        "startLine": 226,
+        "startChar": 21,
+        "endLine": 226,
+        "endChar": 32
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607e25d4_9655acfe",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "That makes sense. Will think about when we add new metrics",
+      "parentUuid": "64a5a1c1_3b9521a7",
       "range": {
         "startLine": 226,
         "startChar": 21,
@@ -93,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "315a2383_dde3d0b2",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7466d66b_32b2121f",
+      "range": {
+        "startLine": 302,
+        "startChar": 69,
+        "endLine": 302,
+        "endChar": 98
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1dc54b1_f0ab9f3c",
@@ -106,6 +225,30 @@
       "writtenOn": "2024-01-09T06:30:01Z",
       "side": 1,
       "message": "Do all NetworkMetrics use IpSecTransform? or should this be a sub-layer of IpsecNetworkMetricMonitor or something similar?",
+      "range": {
+        "startLine": 55,
+        "startChar": 22,
+        "endLine": 55,
+        "endChar": 43
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d32b6a_3bc21af8",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "Moved to the subclasses.",
+      "parentUuid": "b1dc54b1_f0ab9f3c",
       "range": {
         "startLine": 55,
         "startChar": 22,
@@ -139,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bae340_774ab950",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "I don\u0027t think there is a case that we need to tell the difference between \"undetermined\" and \"validation passed\". I also draft a state transition diagram for a network candidate https://docs.google.com/document/d/1Upe69NsP8XIQlq2fsTMiOjSivC3C58lnBWHkOE4LJn4/edit?tab\u003dt.0#heading\u003dh.rtnyl130kt7d\n\nBut I did find that we should always notify the evaluator when a result is ready. Otherwise, when the metric failed again after the network has exited the penalty box, evaluator will not know it and thus cannot penalize the network again.",
+      "parentUuid": "c7301fa2_6d41be35",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 27
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b49b8e7_969922df",
@@ -152,6 +319,30 @@
       "writtenOn": "2024-01-09T06:30:01Z",
       "side": 1,
       "message": "this could be onSelectedUnderlyingNetworkChanged()",
+      "range": {
+        "startLine": 123,
+        "startChar": 28,
+        "endLine": 123,
+        "endChar": 64
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af24c1ef_f224013a",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b49b8e7_969922df",
       "range": {
         "startLine": 123,
         "startChar": 28,
@@ -185,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c89a68a_b06aa6f9",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65637702_89601f5d",
+      "range": {
+        "startLine": 130,
+        "startChar": 21,
+        "endLine": 130,
+        "endChar": 46
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a026eb91_01a90bc5",
@@ -198,6 +413,30 @@
       "writtenOn": "2024-01-09T06:30:01Z",
       "side": 1,
       "message": "OOoh, yeah, what happens here? Which do we track?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "revId": "2ca5368f46e20dbd124b54c8dd31312efab04c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8c1d35_6844031a",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 14
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T01:02:57Z",
+      "side": 1,
+      "message": "For the first version we will just monitor the last created transform. Maybe later we can monitor all the transforms as an optimizations.",
+      "parentUuid": "a026eb91_01a90bc5",
       "range": {
         "startLine": 143,
         "startChar": 0,
