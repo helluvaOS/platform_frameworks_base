@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "195de871_b55c7046",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/IpSecPacketLossDetector.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T23:24:34Z",
+      "side": 1,
+      "message": "It is checked in the super class",
+      "parentUuid": "df1e5e41_0b75e713",
+      "range": {
+        "startLine": 94,
+        "startChar": 20,
+        "endLine": 94,
+        "endChar": 39
+      },
+      "revId": "6af8dafdbcdd5ae96eb7e0c79d7fa4007190a79c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f053798_248f5c1a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-10T20:12:05Z",
       "side": 1,
       "message": "Nit these should also be renamed/flipped (isUnderlyingNetworkSelected \u003d\u003e isSelectedUnderlyingNetwork) together with the method name\n\nSuggest also looking around for any others that do the same thing",
+      "range": {
+        "startLine": 123,
+        "startChar": 12,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "6af8dafdbcdd5ae96eb7e0c79d7fa4007190a79c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96edf073_8baa1fa2",
+        "filename": "services/core/java/com/android/server/vcn/routeselection/NetworkMetricMonitor.java",
+        "patchSetId": 16
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-01-10T23:24:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f053798_248f5c1a",
       "range": {
         "startLine": 123,
         "startChar": 12,
