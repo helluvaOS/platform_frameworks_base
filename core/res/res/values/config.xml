@@ -6604,4 +6604,12 @@
     <!-- Enables or disables the "Share" action item shown in the context menu that appears upon
         long-pressing on selected text. Enabled by default. -->
     <bool name="config_textShareSupported">true</bool>
+
+    <!-- Array of symbolic names for keycode constants, for additional keys that should wake up the
+    device. Default is empty. -->
+    <string-array translatable="false" name="config_additionalWakeKeys">
+        <!-- Example:
+        <item>VOLUME_DOWN</item>
+        -->
+    </string-array>
 </resources>
