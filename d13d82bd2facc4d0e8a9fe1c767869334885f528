@@ -67,6 +67,24 @@
       "message": "Does this need to bypass the handler pattern in order to achieve the goal of this CL? Is changing the `mUserTracker`\u0027s executor alone enough to fix this timeout?\n\nIf this is not needed, it may be best to stick with the existing pattern here. Thanks!",
       "revId": "d13d82bd2facc4d0e8a9fe1c767869334885f528",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71498fd_2a54dfe4",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1970380
+      },
+      "writtenOn": "2024-01-23T09:45:12Z",
+      "side": 1,
+      "message": "Does this need to bypass the handler pattern in order to achieve the goal of this CL? \n\u003e\u003e Earlier Design, Usertracker callback executing on mainthread executor and this handler is a main thread handler. \nCurrent Design, Usertracker callback executing on Background executor and this main thread handler is no longer needed \n\nIs changing the mUserTracker\u0027s executor alone enough to fix this timeout?\n\u003e\u003e Yes, as UserTracker is maintaining CountDownLatch for all these callbacks",
+      "parentUuid": "ae39518f_60df1819",
+      "revId": "d13d82bd2facc4d0e8a9fe1c767869334885f528",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
