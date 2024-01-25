@@ -24,7 +24,9 @@ import com.android.internal.util.AnnotationValidations;
 import java.util.Objects;
 
 /**
- * An instances of this class represents a session of media playback.
+ * An instance of this class represents a session of media playback used to report playback metrics and events.
+ *
+ * Create a new instance using {@link MediaMetricsManager.createPlaybackSesion()}.
  */
 public final class PlaybackSession implements AutoCloseable {
     private final @NonNull String mId;
