@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12dcb526_64b07f1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1891398
+      },
+      "writtenOn": "2024-01-30T09:04:11Z",
+      "side": 1,
+      "message": "Hi Shuilong,\nIs it possible to open an issue on buganizer and discuss there? \nI\u0027m not sure how `mIsCecAvailable` affects the redirect key event flow.",
+      "revId": "cbc165e182e3d5d748bfef6062b893ac89134316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6db0d9ca_20f2cee5",
         "filename": "services/core/java/com/android/server/hdmi/HdmiControlService.java",
         "patchSetId": 5
