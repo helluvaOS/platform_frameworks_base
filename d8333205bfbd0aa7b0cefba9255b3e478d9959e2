@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239e3ccd_2e3eba81",
+        "filename": "packages/CrashRecovery/services/java/com/android/server/RescueParty.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1949655
+      },
+      "writtenOn": "2024-02-06T13:23:14Z",
+      "side": 1,
+      "message": "should we use constants from frameworks/base/core/java/android/os/Build.java instead of declaring them here?",
+      "range": {
+        "startLine": 122,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 58
+      },
+      "revId": "d8333205bfbd0aa7b0cefba9255b3e478d9959e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
