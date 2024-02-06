@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef63c07_6b4a3929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561740
+      },
+      "writtenOn": "2024-02-06T22:09:20Z",
+      "side": 1,
+      "message": "Hi Paul,\nI have created the buganizer to discuss this issue.\nhttps://partnerissuetracker.corp.google.com/issues/323557013",
+      "parentUuid": "12dcb526_64b07f1d",
+      "revId": "cbc165e182e3d5d748bfef6062b893ac89134316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6db0d9ca_20f2cee5",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-01-30T06:37:11Z",
       "side": 1,
       "message": "Hi,\nTo understand the flow better: \n`announceHdmiControlStatusChange` -\u003e `invokeHdmiControlStatusChangeListenerLocked` -\u003e `queryDisplayStatus` (with a callback to update mIsCecAvailable).",
+      "range": {
+        "startLine": 953,
+        "startChar": 40,
+        "endLine": 953,
+        "endChar": 71
+      },
+      "revId": "cbc165e182e3d5d748bfef6062b893ac89134316",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cbba37_b34f5777",
+        "filename": "services/core/java/com/android/server/hdmi/HdmiControlService.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1561740
+      },
+      "writtenOn": "2024-02-06T22:09:20Z",
+      "side": 1,
+      "message": "The flow seems to collect all existed listener, and send CEC command \u003cGIVE_DEVICE_POWER_STATUS\u003e to check the cec status of connected TV, and then call the listener to update the information, meanwhile update internal mIsCecAvailable value.",
+      "parentUuid": "6db0d9ca_20f2cee5",
       "range": {
         "startLine": 953,
         "startChar": 40,
