@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62564ee5_5d461618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061144
+      },
+      "writtenOn": "2024-02-09T19:12:46Z",
+      "side": 1,
+      "message": "LGTM, but this need to go into main, not master.",
+      "revId": "606b174d3f8414c7075a95fd88543f54d5d9bc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
