@@ -23678,8 +23678,6 @@ package android.media {
     field public static final String KEY_PRIORITY = "priority";
     field public static final String KEY_PROFILE = "profile";
     field public static final String KEY_PUSH_BLANK_BUFFERS_ON_STOP = "push-blank-buffers-on-shutdown";
-    field @FlaggedApi("android.media.codec.region_of_interest") public static final String KEY_QP_OFFSET_MAP = "qp-offset-map";
-    field @FlaggedApi("android.media.codec.region_of_interest") public static final String KEY_QP_OFFSET_RECTS = "qp-offset-rects";
     field public static final String KEY_QUALITY = "quality";
     field public static final String KEY_REPEAT_PREVIOUS_FRAME_AFTER = "repeat-previous-frame-after";
     field public static final String KEY_ROTATION = "rotation-degrees";
@@ -23773,6 +23771,7 @@ package android.media {
     ctor public MediaFormat.QpOffsetRect(int, int, int, int, int);
     method @NonNull public String flattenToString();
     method @NonNull public static String flattenToString(@NonNull java.util.List<android.media.MediaFormat.QpOffsetRect>);
+    field public static final String EMPTY_QPOFFSET_RECT = "0,0-0,0=0;";
     field public final int bottom;
     field public final int left;
     field public final int qpOffset;

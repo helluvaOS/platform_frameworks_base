@@ -2370,6 +2370,12 @@ final public class MediaCodec {
                 } else {
                     keys[i] = entry.getKey();
                     values[i] = entry.getValue();
+                    if (keys[i].equals(PARAMETER_KEY_QP_OFFSET_MAP) || keys[i].equals(
+                            PARAMETER_KEY_QP_OFFSET_RECTS)) {
+                        synchronized (mParamLock) {
+                            mRequestForRoiReset = true;
+                        }
+                    }
                 }
                 ++i;
             }
@@ -2896,6 +2902,7 @@ final public class MediaCodec {
             revalidateByteBuffer(mCachedInputBuffers, index, true /* input */);
             throw e;
         }
+        serviceRoiResetRequest();
     }
 
     /**
@@ -3242,6 +3249,7 @@ final public class MediaCodec {
             revalidateByteBuffer(mCachedInputBuffers, index, true /* input */);
             throw e;
         }
+        serviceRoiResetRequest();
     }
 
     private native final void native_queueSecureInputBuffer(
@@ -3759,6 +3767,7 @@ final public class MediaCodec {
                         mTuningKeys, mTuningValues);
             }
             clear();
+            serviceRoiResetRequest();
         }
 
         @NonNull QueueRequest clear() {
@@ -5020,6 +5029,11 @@ final public class MediaCodec {
                 }
                 keys[i] = "audio-hw-sync";
                 values[i] = AudioSystem.getAudioHwSyncForSession(sessionId);
+            } else if (key.equals(PARAMETER_KEY_QP_OFFSET_MAP) || key.equals(
+                    PARAMETER_KEY_QP_OFFSET_RECTS)) {
+                synchronized (mParamLock) {
+                    mRequestForRoiReset = true;
+                }
             } else {
                 keys[i] = key;
                 Object value = params.get(key);
@@ -5038,6 +5052,7 @@ final public class MediaCodec {
     }
 
     private final Map<Long, Bundle> mDeferredParamsList = new TreeMap<>();
+    private boolean mRequestForRoiReset;
     private final Object mParamLock = new Object();
 
     /**
@@ -5091,9 +5106,21 @@ final public class MediaCodec {
         return params;
     }
 
+    private void serviceRoiResetRequest() {
+        synchronized (mParamLock) {
+            if (mRequestForRoiReset) {
+                String[] keys = new String[]{PARAMETER_KEY_QP_OFFSET_RECTS};
+                Object[] values = new Object[]{MediaFormat.QpOffsetRect.EMPTY_QPOFFSET_RECT};
+                setParameters(keys, values);
+                mRequestForRoiReset = false;
+            }
+        }
+    }
+
     private void clearScheduledParamsList() {
         synchronized (mParamLock) {
             mDeferredParamsList.clear();
+            mRequestForRoiReset = false;
         }
     }
 

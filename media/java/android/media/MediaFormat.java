@@ -1446,10 +1446,11 @@ public final class MediaFormat {
      * If byte array size is too large or too small than the expected size, components may ignore
      * the configuration silently or return error.
      * <p>
-     * The scope of this key is throughout the encoding session until it is reconfigured during
-     * running state.
+     * The scope of this key is for the immediate frame and it is not propogated to future encoded
+     * frames.
      * <p>
      * This key is ignored if the encoder is operating in surface input mode.
+     * @hide
      */
     @FlaggedApi(FLAG_REGION_OF_INTEREST)
     public static final String KEY_QP_OFFSET_MAP = "qp-offset-map";
@@ -1479,8 +1480,8 @@ public final class MediaFormat {
      * If RoIs extend outside frame boundaries, components may ignore the configuration silently
      * or return error.
      * <p>
-     * The scope of this key is throughout the encoding session until it is reconfigured during
-     * running state.
+     * The scope of this key is for the immediate frame and it is not propogated to future encoded
+     * frames.
      * <p>
      * The maximum number of contours (rectangles) that can be specified for a given input frame
      * is device specific. Implementations will drop/ignore the rectangles that are beyond their
@@ -1489,6 +1490,7 @@ public final class MediaFormat {
      * rectangle's qp offset (earlier rectangle qp offset) will be used to quantize the LCU.
      * <p>
      * This key is ignored if the encoder is operating in surface input mode.
+     * @hide
      */
     @FlaggedApi(FLAG_REGION_OF_INTEREST)
     public static final String KEY_QP_OFFSET_RECTS = "qp-offset-rects";
@@ -1507,6 +1509,8 @@ public final class MediaFormat {
         public final int right;
         public final int bottom;
         public final int qpOffset;
+
+        public static final String EMPTY_QPOFFSET_RECT = "0,0-0,0=0;";
 
         /**
          * Create a new region of interest with the specified coordinates and qpOffset. Note: no
@@ -2155,6 +2159,10 @@ public final class MediaFormat {
      * present.
      */
     public final void removeFeature(@NonNull String name) {
+        if (name.equals(MediaCodecInfo.CodecCapabilities.FEATURE_Roi)) {
+            mMap.remove(KEY_QP_OFFSET_MAP);
+            mMap.remove(KEY_QP_OFFSET_RECTS);
+        }
         mMap.remove(KEY_FEATURE_ + name);
     }
 
@@ -2348,6 +2356,10 @@ public final class MediaFormat {
      */
     public void setFeatureEnabled(@NonNull String feature, boolean enabled) {
         setInteger(KEY_FEATURE_ + feature, enabled ? 1 : 0);
+        if (feature.equals(MediaCodecInfo.CodecCapabilities.FEATURE_Roi) && enabled
+                && !containsKey(KEY_QP_OFFSET_RECTS) && !containsKey(KEY_QP_OFFSET_MAP)) {
+            setString(KEY_QP_OFFSET_RECTS, new QpOffsetRect(0, 0, 0, 0, 0).flattenToString());
+        }
     }
 
     /**
