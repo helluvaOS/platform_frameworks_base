@@ -1529,6 +1529,10 @@ public final class MediaFormat {
             this.qpOffset = qpOffset;
         }
 
+        public QpOffsetRect() {
+            this.left = this.right = this.top = this.bottom = this.qpOffset = 0;
+        }
+
         /**
          * @return {@code true} if the rectangle is valid (left >= 0, left <= right,
          * top >= 0 and top <= bottom).
@@ -2374,6 +2378,9 @@ public final class MediaFormat {
      */
     public void setFeatureEnabled(@NonNull String feature, boolean enabled) {
         setInteger(KEY_FEATURE_ + feature, enabled ? 1 : 0);
+        if (feature.equals(MediaCodecInfo.CodecCapabilities.FEATURE_ROI) && enabled) {
+            setString(KEY_QP_OFFSET_RECTS_INFO, new QpOffsetRect().flattenToString());
+        }
     }
 
     /**

@@ -23769,6 +23769,7 @@ package android.media {
 
   @FlaggedApi("android.media.codec.region_of_interest") public static final class MediaFormat.QpOffsetRect {
     ctor public MediaFormat.QpOffsetRect(int, int, int, int, int);
+    ctor public MediaFormat.QpOffsetRect();
     method @NonNull public String flattenToString();
     method @NonNull public static String flattenToString(@NonNull java.util.List<android.media.MediaFormat.QpOffsetRect>);
     method public int height();
