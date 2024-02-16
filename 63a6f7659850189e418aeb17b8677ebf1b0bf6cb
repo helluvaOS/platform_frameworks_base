@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11271a56_dd9da90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947461
+      },
+      "writtenOn": "2024-02-16T13:15:45Z",
+      "side": 1,
+      "message": "This CL needs to wait ag/26265220",
+      "revId": "63a6f7659850189e418aeb17b8677ebf1b0bf6cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
