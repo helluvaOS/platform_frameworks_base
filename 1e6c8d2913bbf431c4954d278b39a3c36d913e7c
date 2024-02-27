@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5966a705_538af26a",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1000835
+      },
+      "writtenOn": "2024-02-27T10:17:32Z",
+      "side": 1,
+      "message": "The internal change has:\n\nandroid:featureFlag\u003d\"android.net.platform.flags.register_nsd_offload_engine\"\n\nhere. Can we put that in this CL as well? If it doesn\u0027t build, then no need.",
+      "range": {
+        "startLine": 2294,
+        "startChar": 44,
+        "endLine": 2294,
+        "endChar": 46
+      },
+      "revId": "1e6c8d2913bbf431c4954d278b39a3c36d913e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
