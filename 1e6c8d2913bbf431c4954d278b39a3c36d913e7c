@@ -22,6 +22,30 @@
       },
       "revId": "1e6c8d2913bbf431c4954d278b39a3c36d913e7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc428868_bf94c7d3",
+        "filename": "core/res/AndroidManifest.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1947461
+      },
+      "writtenOn": "2024-02-28T08:26:32Z",
+      "side": 1,
+      "message": "Just adding android:featureFlag\u003d\"android.net.platform.flags.register_nsd_offload_engine\" here made build failure\n```\nerror: attribute \u0027android:featureFlag\u0027 has flag \u0027android.net.platform.flags.register_nsd_offload_engine\u0027 not found in flags from --feature_flags parameter.\n```",
+      "parentUuid": "5966a705_538af26a",
+      "range": {
+        "startLine": 2294,
+        "startChar": 44,
+        "endLine": 2294,
+        "endChar": 46
+      },
+      "revId": "1e6c8d2913bbf431c4954d278b39a3c36d913e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
