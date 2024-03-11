@@ -16,6 +16,46 @@
       "message": "Requested API changes",
       "revId": "aea92cc48b8a214dc7c6ff21f6ce2983d9a39e81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744e51fc_1e538ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-11T22:53:13Z",
+      "side": 1,
+      "message": "This CL seems to be fixing things in an unmerged CL.  The fixes should be applied directly to the original CL instead of creating a new one.",
+      "revId": "aea92cc48b8a214dc7c6ff21f6ce2983d9a39e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf3aa12_e5eb88b4",
+        "filename": "core/java/android/os/storage/StorageManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 2974,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-03-11T22:53:13Z",
+      "side": 1,
+      "message": "These warnings will need to be phrased a bit differently, considering that this is indeed a public API, not an internal API.",
+      "range": {
+        "startLine": 2973,
+        "startChar": 7,
+        "endLine": 2974,
+        "endChar": 13
+      },
+      "revId": "aea92cc48b8a214dc7c6ff21f6ce2983d9a39e81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
