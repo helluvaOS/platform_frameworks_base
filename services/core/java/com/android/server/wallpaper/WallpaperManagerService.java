@@ -285,7 +285,7 @@ public class WallpaperManagerService extends IWallpaperManager.Stub
             }
 
             synchronized (mLock) {
-                notifyCallbacksLocked(wallpaper);
+                notifyCallbacksOnlyLocked(wallpaper);
 
                 if (!written || !needsUpdate) {
                     return;
@@ -331,6 +331,7 @@ public class WallpaperManagerService extends IWallpaperManager.Stub
                                 Slog.d(TAG, "publish system wallpaper changed!");
                             }
                             notifyWallpaperChanged(wallpaper);
+                            sendBroadCastLocked(wallpaper);
                         }
                     };
 
@@ -351,6 +352,7 @@ public class WallpaperManagerService extends IWallpaperManager.Stub
                                 Slog.d(TAG, "publish lock wallpaper changed!");
                             }
                             notifyWallpaperChanged(wallpaper);
+                            sendBroadCastLocked(wallpaper);
                         }
                     };
 
@@ -362,6 +364,7 @@ public class WallpaperManagerService extends IWallpaperManager.Stub
                     if (DEBUG) {
                         Slog.v(TAG, "Lock screen wallpaper changed to same as home");
                     }
+                    sendBroadCastLocked(wallpaper);
                     final WallpaperData lockedWallpaper = mLockWallpaperMap.get(
                             mWallpaper.userId);
                     if (lockedWallpaper != null) {
@@ -3316,6 +3319,11 @@ public class WallpaperManagerService extends IWallpaperManager.Stub
     }
 
     private void notifyCallbacksLocked(WallpaperData wallpaper) {
+        notifyCallbacksOnlyLocked(wallpaper);
+        sendBroadCastLocked(wallpaper);
+    }
+
+    private void notifyCallbacksOnlyLocked(WallpaperData wallpaper) {
         final int n = wallpaper.callbacks.beginBroadcast();
         for (int i = 0; i < n; i++) {
             try {
@@ -3328,7 +3336,9 @@ public class WallpaperManagerService extends IWallpaperManager.Stub
             }
         }
         wallpaper.callbacks.finishBroadcast();
+    }
 
+    private void sendBroadCastLocked(WallpaperData wallpaper) {
         final Intent intent = new Intent(Intent.ACTION_WALLPAPER_CHANGED);
         intent.putExtra(WallpaperManager.EXTRA_FROM_FOREGROUND_APP, wallpaper.fromForegroundApp);
         mContext.sendBroadcastAsUser(intent, new UserHandle(mCurrentUserId));
