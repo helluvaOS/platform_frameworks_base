@@ -38,10 +38,12 @@ import android.os.IBinder;
 import android.os.Message;
 import android.os.Process;
 import android.os.RemoteException;
+import android.os.SystemClock;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Slog;
 import android.view.Display;
+import android.view.KeyEvent;
 import android.view.MotionEvent;
 
 
@@ -475,6 +477,22 @@ class AccessibilityServiceConnection extends AbstractAccessibilityServiceConnect
                         Slog.e(LOG_TAG, "Error sending motion event injection failure to "
                                 + mServiceInterface, re);
                     }
+                }
+            }
+        }
+    }
+
+    @Override
+    public void dispatchKeyEvent(int keyCode) {
+        synchronized (mLock) {
+            if (mSecurityPolicy.canInjectKeys(this)) {
+                KeyEventDispatcher keyEventDispatcher = mSystemSupport.getKeyEventDispatcher();
+                if (keyEventDispatcher != null) {
+                    long currentTime = SystemClock.uptimeMillis();
+                    keyEventDispatcher.injectKeyEventToInputFilter(
+                        new KeyEvent(currentTime, currentTime, KeyEvent.ACTION_DOWN, keyCode, 0));
+                    keyEventDispatcher.injectKeyEventToInputFilter(
+                        new KeyEvent(currentTime, currentTime, KeyEvent.ACTION_UP, keyCode, 0));
                 }
             }
         }
