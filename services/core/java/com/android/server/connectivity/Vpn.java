@@ -1409,7 +1409,7 @@ public class Vpn {
 
     private static int getAppUid(final Context context, final String app, final int userId) {
         if (VpnConfig.LEGACY_VPN.equals(app)) {
-            return Process.myUid();
+            return Binder.getCallingUid();
         }
         PackageManager pm = context.getPackageManager();
         final long token = Binder.clearCallingIdentity();
