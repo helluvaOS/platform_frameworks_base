@@ -177,8 +177,10 @@ class BroadcastResponseStatsTracker {
                 long broadcastsSessionEndTimestampMs = 0;
                 // We only need to look at the broadcast events that occurred before
                 // this notification related event.
+                // b/330844354: The timestamp of broadcast event sometimes
+                // might be same as the notification event
                 while (dispatchTimestampsMs.size() > 0
-                        && dispatchTimestampsMs.peekFirst() < timestampMs) {
+                        && dispatchTimestampsMs.peekFirst() <= timestampMs) {
                     final long dispatchTimestampMs = dispatchTimestampsMs.peekFirst();
                     final long elapsedDurationMs = timestampMs - dispatchTimestampMs;
                     // Only increment the counts if the broadcast was sent not too long ago, as
