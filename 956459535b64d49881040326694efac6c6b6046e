@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a106f5cf_b4bc8e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-24T00:05:35Z",
+      "side": 1,
+      "message": "FYI, I\u0027m teeing up the first Android.bp changes.\nI decided to several instead of 1 for the first CL so we can see a small variety of uses.\n\nPlease see the migration plan for next steps.",
+      "revId": "956459535b64d49881040326694efac6c6b6046e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
