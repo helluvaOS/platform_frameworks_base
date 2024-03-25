@@ -50,6 +50,23 @@
       "message": "what have I done",
       "revId": "956459535b64d49881040326694efac6c6b6046e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca62eabc_85442d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-25T21:26:34Z",
+      "side": 1,
+      "message": "Hi, this is the first step in a migration of moving test options from TEST_MAPPING to Android.bp.\nPlease let me know if I should find a different OWNER to review.\nThanks.",
+      "revId": "956459535b64d49881040326694efac6c6b6046e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
