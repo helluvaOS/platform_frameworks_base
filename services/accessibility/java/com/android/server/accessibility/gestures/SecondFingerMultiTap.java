@@ -97,6 +97,9 @@ class SecondFingerMultiTap extends GestureMatcher {
             if (mCurrentTaps == mTargetTaps) {
                 // Done.
                 completeGesture(event, rawEvent, policyFlags);
+                // Clear the gesture so a user can perform multiple SecondFingerMultiTaps without
+                // lifting their other finger.
+                clear();
                 return;
             }
             // Needs more taps.
