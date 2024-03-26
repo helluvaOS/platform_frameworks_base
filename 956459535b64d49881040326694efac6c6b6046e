@@ -67,6 +67,46 @@
       "message": "Hi, this is the first step in a migration of moving test options from TEST_MAPPING to Android.bp.\nPlease let me know if I should find a different OWNER to review.\nThanks.",
       "revId": "956459535b64d49881040326694efac6c6b6046e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "668a7822_6549b6c7",
+        "filename": "services/tests/servicestests/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1076194
+      },
+      "writtenOn": "2024-03-26T02:57:27Z",
+      "side": 1,
+      "message": "Would like to see this standardized per discussion, but not a blocker for this CL.",
+      "revId": "956459535b64d49881040326694efac6c6b6046e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ad4baa_6ba55bd5",
+        "filename": "services/tests/servicestests/src/com/android/server/location/contexthub/TEST_MAPPING",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1076194
+      },
+      "writtenOn": "2024-03-26T02:57:27Z",
+      "side": 1,
+      "message": "Replace tabs with spaces\n\n```suggestion\n          // I believe this include annotation is preventing tests from being run\n          // as there are no matching tests with the Postsubmit annotation.\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 68
+      },
+      "revId": "956459535b64d49881040326694efac6c6b6046e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
