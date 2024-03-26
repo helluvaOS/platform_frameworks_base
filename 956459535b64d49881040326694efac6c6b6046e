@@ -71,6 +71,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e2741783_fb7bcf87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T03:51:53Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "956459535b64d49881040326694efac6c6b6046e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "668a7822_6549b6c7",
         "filename": "services/tests/servicestests/Android.bp",
         "patchSetId": 1
@@ -99,6 +116,30 @@
       "writtenOn": "2024-03-26T02:57:27Z",
       "side": 1,
       "message": "Replace tabs with spaces\n\n```suggestion\n          // I believe this include annotation is preventing tests from being run\n          // as there are no matching tests with the Postsubmit annotation.\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 68
+      },
+      "revId": "956459535b64d49881040326694efac6c6b6046e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34027e10_a17725f1",
+        "filename": "services/tests/servicestests/src/com/android/server/location/contexthub/TEST_MAPPING",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T03:51:53Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "12ad4baa_6ba55bd5",
       "range": {
         "startLine": 33,
         "startChar": 0,
