@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce80d31_0be85823",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T20:42:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6259f28c_3bf3f6d6",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "f74ed57e846fdc117e55c14231c6f31f6cedd6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abcb8cc_12b9098c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-26T18:30:12Z",
       "side": 1,
       "message": "Will this be mitigated with symlinks?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 71
+      },
+      "revId": "f74ed57e846fdc117e55c14231c6f31f6cedd6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70439a41_41d880c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T20:42:24Z",
+      "side": 1,
+      "message": "Half of it, definitely.\nDoing the build creates .jars in both .intermediates and testcases.  It would get rid of testcases.\nDepending on how I do symlinks, it would get rid of .intermediates.  \ni.e. I think it depends on new .mk files or not for picking up other boilerplate I need.",
+      "parentUuid": "5abcb8cc_12b9098c",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -70,6 +118,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a390d7_fd553c40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T20:42:24Z",
+      "side": 1,
+      "message": "No, I did stacked cl that will move this presubmit and assumed it was running there.  I didn\u0027t look for the test name in the output though.  I\u0027ll double check.\nThe SLO checker will verify it runs in postsubmit.",
+      "parentUuid": "d09f9be1_21bdd9f4",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 4
+      },
+      "revId": "f74ed57e846fdc117e55c14231c6f31f6cedd6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ba0605_e30e5535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T20:42:24Z",
+      "side": 1,
+      "message": "Thanks for review.\nI replied to the comments.\nI\u0027m not sure about ifthisthanthat.",
+      "revId": "f74ed57e846fdc117e55c14231c6f31f6cedd6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cbf95cd_8eaf13d2",
@@ -83,6 +172,30 @@
       "writtenOn": "2024-03-26T18:30:12Z",
       "side": 1,
       "message": "I\u0027m curious as to why you used a variable and not defaults. I\u0027m also wondering if we should have a \"presubmit_test_defaults\" that is on the \u0027Golden Path\u0027 and that all teams can use.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 17
+      },
+      "revId": "f74ed57e846fdc117e55c14231c6f31f6cedd6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf36392_2dca3bc3",
+        "filename": "services/tests/servicestests/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T20:42:24Z",
+      "side": 1,
+      "message": "Part of it is just trying things out.\nI also wanted it to explicit.\nBut most importantly, it wasn\u0027t defined on every test in test_mapping so the defaults would make it confusing when it is used and when it isn\u0027t.\nI could define FrameworksServiceTests_NO_FLAKES default but I have to list that in tests and it doesn\u0027t add much value there.\n\nBefore we have plans, my real preference would be a \"ignore_flakes\" property on the rules.",
+      "parentUuid": "3cbf95cd_8eaf13d2",
       "range": {
         "startLine": 259,
         "startChar": 0,
@@ -129,6 +242,30 @@
       "writtenOn": "2024-03-26T18:30:12Z",
       "side": 1,
       "message": "Could you please format following the Google style guide:\n\n```\nTODO(b/331020193): Move to presubmit early april 2024.\n```\n\nApplies to other comments.",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "f74ed57e846fdc117e55c14231c6f31f6cedd6f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ccea1cc_c06579cd",
+        "filename": "services/tests/servicestests/src/com/android/server/recoverysystem/TEST_MAPPING",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-03-26T20:42:24Z",
+      "side": 1,
+      "message": "Sorry, I\u0027ll do in future CLs, but this went in and will be cleaned up some in the next (stacked) CL in the migration to presubmit.",
+      "parentUuid": "c240d71f_d785d15a",
       "range": {
         "startLine": 17,
         "startChar": 11,
