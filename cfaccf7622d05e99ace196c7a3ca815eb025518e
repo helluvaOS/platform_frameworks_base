@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572586b1_3553e834",
+        "filename": "core/java/com/android/internal/pm/pkg/parsing/ParsingPackageUtils.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2024-03-27T21:36:19Z",
+      "side": 1,
+      "message": "nit: could you add a comment to explain that the signature parsing will be done later? Thanks!",
+      "range": {
+        "startLine": 418,
+        "startChar": 7,
+        "endLine": 418,
+        "endChar": 8
+      },
+      "revId": "cfaccf7622d05e99ace196c7a3ca815eb025518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
