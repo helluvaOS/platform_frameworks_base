@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035ae991_3e2aeba4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2024-04-08T08:25:13Z",
+      "side": 1,
+      "message": "Change this to something more informative; the git commit subject (first line) is frequently used to quickly skim through a list of commits.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ca6186_4f99801a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937565
+      },
+      "writtenOn": "2024-04-08T08:25:13Z",
+      "side": 1,
+      "message": "+1 for adding unit tests.\n\nI\u0027m happy with the change, but the commit message needs a minor improvement, and there\u0027s a treehugger warning about test ownership.",
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
