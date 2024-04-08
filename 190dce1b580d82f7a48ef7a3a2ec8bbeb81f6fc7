@@ -39,6 +39,46 @@
       "message": "+1 for adding unit tests.\n\nI\u0027m happy with the change, but the commit message needs a minor improvement, and there\u0027s a treehugger warning about test ownership.",
       "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761cd1c5_594dc276",
+        "filename": "api/coverage/tools/ExtractFlaggedApis.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2024-04-08T09:50:41Z",
+      "side": 1,
+      "message": "I would not bother with this filter. It adds no significant performance benefit and just complicates the code. I would move the `isNotEmpty()` check into `extractFlaggedApisFromClass`",
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b29d86d_16dd78a7",
+        "filename": "api/coverage/tools/ExtractFlaggedApisTest.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2024-04-08T09:50:41Z",
+      "side": 1,
+      "message": "I think you should fix this if you have time.\n\nPlease fix this WARNING reported by Build Warnings: \u0027exec(String!): Process!\u0027 is deprecated. Deprecated in Java\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    \u0027exec(String!): Process!\u0027 is deprecated. Deprecated in Java\n            val process \u003d Runtime.getRuntime().exec(command)\n                                               ^\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P72836852/targets/errorprone-trunk_staging, but may also be present on other builds.\n\nThis is a different branch than your cl originated on (it was automerged), and thus might better reflect the state of the code in the git_main branch.",
+      "range": {
+        "startLine": 68,
+        "startChar": 43,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
