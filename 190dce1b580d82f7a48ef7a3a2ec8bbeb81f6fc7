@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5423a594_c1592567",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1408266
+      },
+      "writtenOn": "2024-04-09T06:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "035ae991_3e2aeba4",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 8
+      },
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8ca6186_4f99801a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-08T08:25:13Z",
       "side": 1,
       "message": "+1 for adding unit tests.\n\nI\u0027m happy with the change, but the commit message needs a minor improvement, and there\u0027s a treehugger warning about test ownership.",
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "170e38f2_d052b43e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1408266
+      },
+      "writtenOn": "2024-04-09T06:13:33Z",
+      "side": 1,
+      "message": "The test ownership lint error can\u0027t be resolved soon. It basically says new tests must have owners configured in the Soong build file. According to go/new-android-ownership-model, we need to have a trendy team and be registered on Gantry. However, my team (Android code coverage) doesn\u0027t directly work on any Android product (platform, auto, etc.), we don\u0027t have a trendy team set up, and we are not registered on Gantry.\n\nI ran the unit test locally and it passed. Can I submit the .kt file only in this commit, and submit the test after I figure out how to set up ownership?\n\nOr is it possible to overwrite the lint vote?",
+      "parentUuid": "f8ca6186_4f99801a",
       "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a4dc564_e5d0922e",
+        "filename": "api/coverage/tools/ExtractFlaggedApis.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1408266
+      },
+      "writtenOn": "2024-04-09T06:13:33Z",
+      "side": 1,
+      "message": "Good point. I just realized the `isNotEmpty()` check is actually not needed, because `extractFlaggedApisFromClass` will immediately return if `methods` is empty.",
+      "parentUuid": "761cd1c5_594dc276",
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b29d86d_16dd78a7",
@@ -71,6 +131,30 @@
       "writtenOn": "2024-04-08T09:50:41Z",
       "side": 1,
       "message": "I think you should fix this if you have time.\n\nPlease fix this WARNING reported by Build Warnings: \u0027exec(String!): Process!\u0027 is deprecated. Deprecated in Java\n\nAnalyzer Description: Reports warnings that originate from build.log in the build artifacts.\nOwner: farivar@google.com\n\n    \u0027exec(String!): Process!\u0027 is deprecated. Deprecated in Java\n            val process \u003d Runtime.getRuntime().exec(command)\n                                               ^\n\nThis finding was found on https://android-build.googleplex.com/builds/build-details/P72836852/targets/errorprone-trunk_staging, but may also be present on other builds.\n\nThis is a different branch than your cl originated on (it was automerged), and thus might better reflect the state of the code in the git_main branch.",
+      "range": {
+        "startLine": 68,
+        "startChar": 43,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9db099_8b3133ad",
+        "filename": "api/coverage/tools/ExtractFlaggedApisTest.kt",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1408266
+      },
+      "writtenOn": "2024-04-09T06:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b29d86d_16dd78a7",
       "range": {
         "startLine": 68,
         "startChar": 43,
