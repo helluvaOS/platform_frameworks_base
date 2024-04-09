@@ -16,6 +16,24 @@
       "message": "It might be worth adding something like this as that would avoid setting the `classFlag` which is not particularly expensive but not trivial either:\n```suggestion\n    if (methods.isEmpty()) return\n    val classFlag \u003d\n```",
       "revId": "7b1645b0431a2a3027567f34fadad1fac6002044",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9639bcf_103666e8",
+        "filename": "api/coverage/tools/ExtractFlaggedApis.kt",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1408266
+      },
+      "writtenOn": "2024-04-09T21:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae66ac4_2796d878",
+      "revId": "7b1645b0431a2a3027567f34fadad1fac6002044",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
