@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29344c6d_beb7da96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2024-04-09T09:39:53Z",
+      "side": 1,
+      "message": "I think having the test is important. So, could you add that back in.\n\nIf you can\u0027t override the check using Lint+2 then you could always use `team: \"trendy_team_mainline_modularization\"` for now. I will look and see about adding a metalava team and then you can switch to using that. The most likely cause for failures in your tests are metalava changes after all.",
+      "parentUuid": "170e38f2_d052b43e",
+      "revId": "190dce1b580d82f7a48ef7a3a2ec8bbeb81f6fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "761cd1c5_594dc276",
         "filename": "api/coverage/tools/ExtractFlaggedApis.kt",
         "patchSetId": 2
