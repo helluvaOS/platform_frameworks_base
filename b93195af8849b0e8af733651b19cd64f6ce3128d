@@ -34,6 +34,29 @@
       "parentUuid": "580e1e88_58e90cd0",
       "revId": "b93195af8849b0e8af733651b19cd64f6ce3128d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c208133_e6c06bd1",
+        "filename": "libs/androidfw/ZipFileRO.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2024-04-12T19:47:53Z",
+      "side": 1,
+      "message": "nit: formatting\n```suggestion\n    if (pExtraFieldSize !\u003d nullptr) {\n```",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "b93195af8849b0e8af733651b19cd64f6ce3128d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
