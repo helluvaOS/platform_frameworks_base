@@ -57,6 +57,30 @@
       },
       "revId": "b93195af8849b0e8af733651b19cd64f6ce3128d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2f2e612_52a862ca",
+        "filename": "libs/androidfw/ZipFileRO.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-04-12T19:59:25Z",
+      "side": 1,
+      "message": "hey - I agree, but if possible, can we setup clang-format here or follow-up? It\u0027s sad to pay to run TH and add more delay for a space.",
+      "parentUuid": "7c208133_e6c06bd1",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 10
+      },
+      "revId": "b93195af8849b0e8af733651b19cd64f6ce3128d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
