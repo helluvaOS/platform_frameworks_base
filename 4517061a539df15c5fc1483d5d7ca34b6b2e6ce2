@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "801b9b51_5faba065",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardAbsKeyInputViewController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-12T02:08:23Z",
+      "side": 1,
+      "message": "This code actually already zeroized the `password` in all cases, as far as I can tell.  It still makes sense to switch to try-with-resources, but it would be helpful if the commit message described the change accurately.",
+      "range": {
+        "startLine": 208,
+        "startChar": 19,
+        "endLine": 208,
+        "endChar": 42
+      },
+      "revId": "4517061a539df15c5fc1483d5d7ca34b6b2e6ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af547843_0fd03981",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardAbsKeyInputViewController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-12T02:08:23Z",
+      "side": 1,
+      "message": "`final` is redundant on the resources used in try-with-resources",
+      "range": {
+        "startLine": 212,
+        "startChar": 13,
+        "endLine": 212,
+        "endChar": 18
+      },
+      "revId": "4517061a539df15c5fc1483d5d7ca34b6b2e6ce2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
