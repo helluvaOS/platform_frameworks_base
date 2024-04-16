@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101c0f4a_d7593cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1982145
+      },
+      "writtenOn": "2024-04-16T03:31:15Z",
+      "side": 1,
+      "message": "Hi, anyone can review TEST_MAPPING files, but just finding someone who has changed this one.\nI\u0027m implementing new features in Soong so we can specify options in Android.bp rather than test_mapping",
+      "revId": "17144a22a5f89428d0eef3967679d9955ca1fde3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
