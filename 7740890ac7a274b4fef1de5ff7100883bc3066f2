@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157bbdf9_b8cf1d48",
+        "filename": "libs/androidfw/fuzz/resourcefile_fuzzer/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958854
+      },
+      "writtenOn": "2024-04-17T15:08:14Z",
+      "side": 1,
+      "message": "I agree this should be fixed, but I think the feature team would be expected to be listed as the owners here\n\n____________\n\nPlease fix this WARNING reported by Android Ownership Lint: Ownership attribution is recommended for test targets. Target \u0027resourcefile_fuzzer\u0027 is missing an owner. Please refer to the ownership guidelines doc go/new-android-ownership-model for more information.\n\nAnalyzer Description: Validates test targets attribution.\nOwner: crumpet-eng@google.com\n\nOwnership attribution is recommended for test targets. Target \u0027resourcefile_fuzzer\u0027 is missing an owner. Please refer to the ownership guidelines doc go/new-android-ownership-model for more information.X\n\n_____________",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "7740890ac7a274b4fef1de5ff7100883bc3066f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e0a615_790e8197",
+        "filename": "libs/androidfw/fuzz/resourcefile_fuzzer/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958854
+      },
+      "writtenOn": "2024-04-17T15:08:14Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Bpfmt: This file is not formatted.\n\nAnalyzer Description: Formats Android.bp files.\nOwner: soong-team@google.com\n\nThis file is not formatted.\n\nRun `prebuilts/build-tools/linux-x86/bin/bpfmt -w {filename}` to format the file, or apply the suggested fix.",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "7740890ac7a274b4fef1de5ff7100883bc3066f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
