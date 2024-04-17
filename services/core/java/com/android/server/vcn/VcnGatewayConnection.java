@@ -2602,6 +2602,21 @@ public class VcnGatewayConnection extends StateMachine {
         mUnderlyingNetworkController.dump(pw);
         pw.println();
 
+        if (mIkeSession == null) {
+            pw.println("mIkeSession: null");
+        } else {
+            pw.println("mIkeSession:");
+            try {
+                // TODO: b/288599290: Ideally this code should gate the behavior by checking the
+                // com.android.ipsec.flags.dumpsys_api flag but that flag is not accessible
+                // right now. We should either update the code when the flag is accessible or remove
+                // try catch block after VIC SDK finalization
+                mIkeSession.dump(pw);
+            } catch (Exception e) {
+                // Do nothing when #dump throws. It means the API is not available
+            }
+        }
+
         pw.decreaseIndent();
     }
 
@@ -2904,6 +2919,11 @@ public class VcnGatewayConnection extends StateMachine {
         /** Sets the underlying network used by the IkeSession. */
         public void setNetwork(@NonNull Network network) {
             mImpl.setNetwork(network);
+        }
+
+        /** Dumps the state of the IkeSession */
+        public void dump(@NonNull IndentingPrintWriter pw) {
+            mImpl.dump(pw);
         }
     }
 
