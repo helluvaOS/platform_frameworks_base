@@ -22,6 +22,30 @@
       },
       "revId": "052fa688d1d215b47cd1cd168d0a8978b8c4c5f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc3a856_a606f055",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1764526
+      },
+      "writtenOn": "2024-04-18T02:03:19Z",
+      "side": 1,
+      "message": "The apex file is damaged, and apexd cannot verify this scenario. It can only be discovered during the PMS scanning phase.",
+      "parentUuid": "dbce9a4d_17dbd8e2",
+      "range": {
+        "startLine": 9,
+        "startChar": 54,
+        "endLine": 9,
+        "endChar": 90
+      },
+      "revId": "052fa688d1d215b47cd1cd168d0a8978b8c4c5f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
