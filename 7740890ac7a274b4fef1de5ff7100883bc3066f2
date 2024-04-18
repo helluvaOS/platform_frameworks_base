@@ -45,6 +45,54 @@
       },
       "revId": "7740890ac7a274b4fef1de5ff7100883bc3066f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78d9a24_ea7b84fd",
+        "filename": "libs/androidfw/fuzz/resourcefile_fuzzer/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1616561
+      },
+      "writtenOn": "2024-04-18T07:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157bbdf9_b8cf1d48",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "7740890ac7a274b4fef1de5ff7100883bc3066f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87b694e_cccc35f0",
+        "filename": "libs/androidfw/fuzz/resourcefile_fuzzer/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1616561
+      },
+      "writtenOn": "2024-04-18T07:29:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41e0a615_790e8197",
+      "range": {
+        "startLine": 0,
+        "startChar": 0,
+        "endLine": 0,
+        "endChar": 0
+      },
+      "revId": "7740890ac7a274b4fef1de5ff7100883bc3066f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
