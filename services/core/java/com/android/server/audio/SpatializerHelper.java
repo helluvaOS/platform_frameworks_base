@@ -705,7 +705,8 @@ public class SpatializerHelper {
         if (!isDeviceCompatibleWithSpatializationModes(ada)) {
             return;
         }
-        if (findSACompatibleDeviceStateForAudioDeviceAttributes(ada) == null) {
+        AdiDeviceState deviceState = findDeviceStateForAudioDeviceAttributes(ada);
+        if (deviceState == null) {
             // wireless device types should be canonical, but we translate to be sure.
             final int canonicalDeviceType = getCanonicalDeviceType(ada.getType(),
                     ada.getInternalType());
@@ -714,14 +715,16 @@ public class SpatializerHelper {
                         + ada);
                 return;
             }
-            final AdiDeviceState deviceState =
-                    new AdiDeviceState(canonicalDeviceType, ada.getInternalType(),
+            deviceState = new AdiDeviceState(canonicalDeviceType, ada.getInternalType(),
                             ada.getAddress());
-            initSAState(deviceState);
-            mDeviceBroker.addOrUpdateDeviceSAStateInInventory(deviceState);
-            mDeviceBroker.postPersistAudioDeviceSettings();
-            logDeviceState(deviceState, "addWirelessDeviceIfNew"); // may be updated later.
+            mDeviceBroker.addDeviceStateToInventory(deviceState);
+            mDeviceBroker.persistAudioDeviceSettings();
         }
+        // In AudioDeviceInventory, a deviceState corresponding to AudioDeviceAttributes
+        // may be created and its SA state is not initialized.
+        // So if the deviceState is found, we also need to initialize its SA state.
+        initSAState(deviceState);
+        logDeviceState(deviceState, "addWirelessDeviceIfNew"); // may be updated later.
     }
 
     //------------------------------------------------------
