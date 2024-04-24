@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0792930e_5ab5baf8",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardPatternViewController.java",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-24T23:30:04Z",
+      "side": 1,
+      "message": "Can you keep the same level of indentation here (8 spaces from start of mPendingLockCheck to start of mLockPatternUtils)?  It would make it easier to verify that nothing changed.",
+      "revId": "7e27d552930cba7aef3f3d9509e583dcd4325b46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
