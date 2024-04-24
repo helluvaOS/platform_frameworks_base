@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81be0a00_250cb63c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-04-24T21:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eb4d4b7_ecd31144",
+      "revId": "4450b072e683f3ac0793f45d70c4181a0842e915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01ab84e0_361a6b09",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081adcad_04111426",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardPatternViewController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-04-24T21:43:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ab84e0_361a6b09",
+      "range": {
+        "startLine": 128,
+        "startChar": 38,
+        "endLine": 128,
+        "endChar": 49
+      },
+      "revId": "4450b072e683f3ac0793f45d70c4181a0842e915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1579e749_e91b175f",
@@ -54,6 +96,30 @@
       "writtenOn": "2024-04-24T02:29:32Z",
       "side": 1,
       "message": "Maybe refactor the body of the `try` into a helper method to make it easier to read?  `checkPatternAsync()` or something.",
+      "range": {
+        "startLine": 129,
+        "startChar": 16,
+        "endLine": 129,
+        "endChar": 71
+      },
+      "revId": "4450b072e683f3ac0793f45d70c4181a0842e915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d343b74d_25a4de91",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardPatternViewController.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1954616
+      },
+      "writtenOn": "2024-04-24T21:43:44Z",
+      "side": 1,
+      "message": "Makes sense, good idea",
+      "parentUuid": "1579e749_e91b175f",
       "range": {
         "startLine": 129,
         "startChar": 16,
