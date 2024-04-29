@@ -1,0 +1,2 @@
+# Notifications team
+per-file notification_* = file:/packages/SystemUI/src/com/android/systemui/statusbar/notification/OWNERS
