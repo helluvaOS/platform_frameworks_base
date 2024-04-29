@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36aa2674_e1f6f0f8",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardAbsKeyInputViewController.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-29T15:46:34Z",
+      "side": 1,
+      "message": "Please avoid unnecessary whitespace changes, as they make the change more difficult to review.",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 58
+      },
+      "revId": "266828913d0eed32c2cec89f8e4b8bed7bd8518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8477a523_e17605c6",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardAbsKeyInputViewController.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-29T15:46:34Z",
+      "side": 1,
+      "message": "Please avoid unnecessary whitespace changes, as they make the change more difficult to review.",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 44
+      },
+      "revId": "266828913d0eed32c2cec89f8e4b8bed7bd8518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f7f3e6_a6c4e804",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardPatternViewController.java",
+        "patchSetId": 13
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-04-29T15:46:34Z",
+      "side": 1,
+      "message": "Please avoid unnecessary whitespace changes, as they make the change more difficult to review.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 43
+      },
+      "revId": "266828913d0eed32c2cec89f8e4b8bed7bd8518c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
