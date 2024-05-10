@@ -33,6 +33,29 @@
       "message": "Please file a bug with context and include it in the commit message as:\n```\nBug: \u003cissue-id\u003e\n```",
       "revId": "119e89d9e09ff845422f311bf31414b20af1abb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af490918_e3a59357",
+        "filename": "apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 5415,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-05-10T22:51:46Z",
+      "side": 1,
+      "message": "Please use `synchronized (this) {` inside the method for consistency with the file.",
+      "range": {
+        "startLine": 5415,
+        "startChar": 4,
+        "endLine": 5415,
+        "endChar": 16
+      },
+      "revId": "119e89d9e09ff845422f311bf31414b20af1abb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
