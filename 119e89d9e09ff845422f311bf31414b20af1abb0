@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12837cb_ca1bac5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2034140
+      },
+      "writtenOn": "2024-05-13T21:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc6eab0_deaa9042",
+      "revId": "119e89d9e09ff845422f311bf31414b20af1abb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af490918_e3a59357",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-05-10T22:51:46Z",
       "side": 1,
       "message": "Please use `synchronized (this) {` inside the method for consistency with the file.",
+      "range": {
+        "startLine": 5415,
+        "startChar": 4,
+        "endLine": 5415,
+        "endChar": 16
+      },
+      "revId": "119e89d9e09ff845422f311bf31414b20af1abb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16990130_72db29eb",
+        "filename": "apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 5415,
+      "author": {
+        "id": 2034140
+      },
+      "writtenOn": "2024-05-13T21:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af490918_e3a59357",
       "range": {
         "startLine": 5415,
         "startChar": 4,
