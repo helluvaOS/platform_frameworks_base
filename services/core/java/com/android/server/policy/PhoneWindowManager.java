@@ -18,6 +18,7 @@ package com.android.server.policy;
 
 import static android.Manifest.permission.INTERNAL_SYSTEM_WINDOW;
 import static android.Manifest.permission.OVERRIDE_SYSTEM_KEY_BEHAVIOR_IN_FOCUSED_WINDOW;
+import static android.Manifest.permission.OVERRIDE_EVERY_SYSTEM_KEY_BEHAVIOR_IN_FOCUSED_WINDOW;
 import static android.Manifest.permission.SYSTEM_ALERT_WINDOW;
 import static android.Manifest.permission.SYSTEM_APPLICATION_OVERLAY;
 import static android.app.AppOpsManager.OP_CREATE_ACCESSIBILITY_OVERLAY;
@@ -3359,7 +3360,14 @@ public class PhoneWindowManager implements WindowManagerPolicy {
                 return true;
             }
         }
-
+        final KeyInterceptionInfo info =
+                    mWindowManagerInternal.getKeyInterceptionInfoFromToken(focusedToken);
+        // If the focused app has the permission, let the app handle every key event.
+        if (info != null
+                && mButtonOverridePermissionChecker.canAppOverrideEverySystemKey(mContext,
+                        info.windowOwnerUid)) {
+            return false;
+        }
         switch (keyCode) {
             case KeyEvent.KEYCODE_HOME:
                 return handleHomeShortcuts(focusedToken, event);
@@ -6867,6 +6875,18 @@ public class PhoneWindowManager implements WindowManagerPolicy {
             return PermissionChecker.checkPermissionForDataDelivery(
                             context,
                             OVERRIDE_SYSTEM_KEY_BEHAVIOR_IN_FOCUSED_WINDOW,
+                            PID_UNKNOWN,
+                            uid,
+                            null,
+                            null,
+                            null)
+                    == PERMISSION_GRANTED;
+        }
+        // TODO(b/325930433): make it configurable in runtime like request/releasePointerCapture
+        boolean canAppOverrideEverySystemKey(Context context, int uid) {
+            return PermissionChecker.checkPermissionForDataDelivery(
+                            context,
+                            OVERRIDE_EVERY_SYSTEM_KEY_BEHAVIOR_IN_FOCUSED_WINDOW,
                             PID_UNKNOWN,
                             uid,
                             null,
