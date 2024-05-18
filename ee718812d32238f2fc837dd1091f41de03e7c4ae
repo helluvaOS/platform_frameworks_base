@@ -39,6 +39,30 @@
       },
       "revId": "ee718812d32238f2fc837dd1091f41de03e7c4ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3d0add_adeb2683",
+        "filename": "apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 5415,
+      "author": {
+        "id": 2034140
+      },
+      "writtenOn": "2024-05-18T21:35:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbaad436_a57a9e14",
+      "range": {
+        "startLine": 5415,
+        "startChar": 9,
+        "endLine": 5415,
+        "endChar": 34
+      },
+      "revId": "ee718812d32238f2fc837dd1091f41de03e7c4ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
