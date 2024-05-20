@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf646ff_68634600",
+        "filename": "apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 4961,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-05-20T03:10:16Z",
+      "side": 1,
+      "message": "Wait, why do you need to synchronize _everything_ in this `else` block?",
+      "range": {
+        "startLine": 4961,
+        "startChar": 0,
+        "endLine": 4961,
+        "endChar": 33
+      },
+      "revId": "c9a8de0ab4f573578af8397c0683e548c073d821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b11773_59f5fc9b",
+        "filename": "apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-05-20T03:10:16Z",
+      "side": 1,
+      "message": "Specifically this should be outside the synchronized block.",
+      "range": {
+        "startLine": 5001,
+        "startChar": 0,
+        "endLine": 5001,
+        "endChar": 80
+      },
+      "revId": "c9a8de0ab4f573578af8397c0683e548c073d821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c557a0_e8e21141",
+        "filename": "apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 5004,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-05-20T03:10:16Z",
+      "side": 1,
+      "message": "Just adding\n```\nsynchronized (this) {\n...\n}\n```\n\naround this should be enough for this bug?",
+      "range": {
+        "startLine": 5004,
+        "startChar": 20,
+        "endLine": 5004,
+        "endChar": 28
+      },
+      "revId": "c9a8de0ab4f573578af8397c0683e548c073d821",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
