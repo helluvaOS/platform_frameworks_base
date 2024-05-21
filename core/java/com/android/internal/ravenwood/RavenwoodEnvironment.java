@@ -52,4 +52,8 @@ public class RavenwoodEnvironment {
     public boolean isRunningOnRavenwood$ravenwood() {
         return true;
     }
+
+    public boolean testMethod$ravenwood() {
+        return true;
+    }
 }
