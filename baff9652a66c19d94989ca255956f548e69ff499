@@ -33,6 +33,24 @@
       "message": "@suprabh@google.com Can you help with getting this patch merged into mainline?",
       "revId": "baff9652a66c19d94989ca255956f548e69ff499",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "541d5c09_66a9c268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101726
+      },
+      "writtenOn": "2024-05-23T18:35:06Z",
+      "side": 1,
+      "message": "This is not a mainline module so it can\u0027t get merged to mainline.\n\nBut you need a vote from another reviewer to merge this.",
+      "parentUuid": "f48cd157_77c536ba",
+      "revId": "baff9652a66c19d94989ca255956f548e69ff499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
