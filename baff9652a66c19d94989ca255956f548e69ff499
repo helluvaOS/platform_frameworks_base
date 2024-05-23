@@ -68,6 +68,29 @@
       "message": "@varunshah@google.com @omakoto@google.com Can I get 1 more vote on this patch?",
       "revId": "baff9652a66c19d94989ca255956f548e69ff499",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb99c7a_ef7bef4d",
+        "filename": "apex/jobscheduler/service/java/com/android/server/DeviceIdleController.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 5418,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2024-05-23T21:19:52Z",
+      "side": 1,
+      "message": "Could you rename this to `dumpTempWhitelistScheduleLocked()`? `GuardedBy(\"this\")` isn\u0027t thoroughly used in this class yet, and the \"Locked\" suffix is a better signal here.",
+      "range": {
+        "startLine": 5418,
+        "startChar": 9,
+        "endLine": 5418,
+        "endChar": 34
+      },
+      "revId": "baff9652a66c19d94989ca255956f548e69ff499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
