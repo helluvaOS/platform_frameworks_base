@@ -1470,6 +1470,10 @@ public class Transitions implements RemoteCallable<Transitions>,
         public void setHomeTransitionListener(IHomeTransitionListener listener) {
             executeRemoteCallWithTaskPermission(mTransitions, "setHomeTransitionListener",
                     (transitions) -> {
+                        if (mTransitions == null) {
+                            Log.d(TAG, " home transition already invalidate!!!");
+                            return;
+                        }
                         transitions.mHomeTransitionObserver.setHomeTransitionListener(mTransitions,
                                 listener);
                     });
