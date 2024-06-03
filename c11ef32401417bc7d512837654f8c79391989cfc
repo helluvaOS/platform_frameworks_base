@@ -16,6 +16,41 @@
       "message": "Based on the crash log, the call is from `AnrController.lambda$dumpAnrStateAsync`, where there is a synchronized block already. Can you please check if your check out is missing that?",
       "revId": "c11ef32401417bc7d512837654f8c79391989cfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ee684f_5f0828a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1650177
+      },
+      "writtenOn": "2024-06-03T05:44:30Z",
+      "side": 1,
+      "message": "Acknowledged. Replied in bug that this is the `AccessibilityWindowsPopulator.mLock`.",
+      "parentUuid": "924bcad6_06b89d9f",
+      "revId": "c11ef32401417bc7d512837654f8c79391989cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89931aca_91e9779a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1650177
+      },
+      "writtenOn": "2024-06-03T05:44:30Z",
+      "side": 1,
+      "message": "Added reviewers from Accessibility team.",
+      "revId": "c11ef32401417bc7d512837654f8c79391989cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
