@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4fbefe_0126b907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3183690
+      },
+      "writtenOn": "2024-06-04T01:29:33Z",
+      "side": 1,
+      "message": "dumpAnrStateAsync is hold WMS.mGlobalLock,not the AccessibilityWindowsPopulator.mLock.This should protected by AccessibilityWindowsPopulator.mLock.\n71      private final WindowManagerService mService;\n72      private final AccessibilityController mAccessibilityController;\n73      @GuardedBy(\"mLock\")\n74      private final SparseArray\u003cList\u003cInputWindowHandle\u003e\u003e mInputWindowHandlesOnDisplays \u003d\n75              new SparseArray\u003c\u003e();\n76      @GuardedBy(\"mLock\")\n77      private final SparseArray\u003cMatrix\u003e mMagnificationSpecInverseMatrix \u003d new SparseArray\u003c\u003e();\n78      @GuardedBy(\"mLock\")\n79      private final SparseArray\u003cDisplayInfo\u003e mDisplayInfos \u003d new SparseArray\u003c\u003e();\n80      private final SparseArray\u003cMagnificationSpec\u003e mCurrentMagnificationSpec \u003d new SparseArray\u003c\u003e();\n81      @GuardedBy(\"mLock\")\n82      private final SparseArray\u003cMagnificationSpec\u003e mPreviousMagnificationSpec \u003d new SparseArray\u003c\u003e();\n83      @GuardedBy(\"mLock\")\n84      private final List\u003cInputWindowHandle\u003e mVisibleWindows \u003d new ArrayList\u003c\u003e();\n85      @GuardedBy(\"mLock\")\n86      private boolean mWindowsNotificationEnabled \u003d false;\n87      @GuardedBy(\"mLock\")\n88      private final Map\u003cIBinder, Matrix\u003e mWindowsTransformMatrixMap \u003d new HashMap\u003c\u003e();\n89      private final Object mLock \u003d new Object();",
+      "parentUuid": "924bcad6_06b89d9f",
+      "revId": "c11ef32401417bc7d512837654f8c79391989cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dff737d6_2a0c4d7a",
@@ -100,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "963849d5_b92f8fbe",
+        "filename": "services/core/java/com/android/server/wm/AccessibilityWindowsPopulator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 3183690
+      },
+      "writtenOn": "2024-06-04T01:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff737d6_2a0c4d7a",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 103
+      },
+      "revId": "c11ef32401417bc7d512837654f8c79391989cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38dab979_c9da24f2",
@@ -136,6 +178,30 @@
       "writtenOn": "2024-06-03T08:12:48Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "38dab979_c9da24f2",
+      "range": {
+        "startLine": 585,
+        "startChar": 0,
+        "endLine": 585,
+        "endChar": 102
+      },
+      "revId": "c11ef32401417bc7d512837654f8c79391989cfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b030f92_780f08d2",
+        "filename": "services/core/java/com/android/server/wm/AccessibilityWindowsPopulator.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 3183690
+      },
+      "writtenOn": "2024-06-04T01:29:33Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "38dab979_c9da24f2",
       "range": {
         "startLine": 585,
