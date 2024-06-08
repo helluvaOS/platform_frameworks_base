@@ -87,9 +87,9 @@ bool punchHoles(const char *filePath, const uint64_t offset,
     IF_ALOGD() {
         ALOGD("Total number of LOAD segments %zu", programHeaders.size());
 
-        ALOGD("Size before punching holes st_blocks: %" PRIu64
-              ", st_blksize: %d, st_size: %" PRIu64 "",
-              beforePunch.st_blocks, beforePunch.st_blksize,
+        ALOGD("Size before punching holes st_blocks: %" PRIu64 ", st_blksize: %d, st_size: %" PRIu64
+              "",
+              beforePunch.st_blocks, static_cast<int>(beforePunch.st_blksize),
               static_cast<uint64_t>(beforePunch.st_size));
     }
 
@@ -195,7 +195,7 @@ bool punchHoles(const char *filePath, const uint64_t offset,
         }
         ALOGD("Size after punching holes st_blocks: %" PRIu64 ", st_blksize: %d, st_size: %" PRIu64
               "",
-              afterPunch.st_blocks, afterPunch.st_blksize,
+              afterPunch.st_blocks, static_cast<int>(afterPunch.st_blksize),
               static_cast<uint64_t>(afterPunch.st_size));
     }
 
@@ -272,7 +272,7 @@ bool punchHolesInZip(const char *filePath, uint64_t offset, uint16_t extraFieldL
     IF_ALOGD() {
         ALOGD("Extra field length: %hu,  Size before punching holes st_blocks: %" PRIu64
               ", st_blksize: %d, st_size: %" PRIu64 "",
-              extraFieldLen, beforePunch.st_blocks, beforePunch.st_blksize,
+              extraFieldLen, beforePunch.st_blocks, static_cast<int>(beforePunch.st_blksize),
               static_cast<uint64_t>(beforePunch.st_size));
     }
 
@@ -347,7 +347,7 @@ bool punchHolesInZip(const char *filePath, uint64_t offset, uint16_t extraFieldL
         }
         ALOGD("punchHolesInApk:: Size after punching holes st_blocks: %" PRIu64
               ", st_blksize: %d, st_size: %" PRIu64 "",
-              afterPunch.st_blocks, afterPunch.st_blksize,
+              afterPunch.st_blocks, static_cast<int>(afterPunch.st_blksize),
               static_cast<uint64_t>(afterPunch.st_size));
     }
     return true;
