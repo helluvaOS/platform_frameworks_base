@@ -15,7 +15,6 @@
 //
 
 package {
-    default_team: "trendy_team_framework_accessibility",
     // See: http://go/android-license-faq
     // A large-scale-change added 'default_applicable_licenses' to import
     // all of the 'license_kinds' from "frameworks_base_license"
@@ -44,6 +43,7 @@ android_test {
         "apct-perftests-resources-manager-apps",
         "apct-perftests-utils",
         "collector-device-lib",
+        "conscrypt-tests-lib",
         "compatibility-device-util-axt",
         "junit",
         "junit-params",
