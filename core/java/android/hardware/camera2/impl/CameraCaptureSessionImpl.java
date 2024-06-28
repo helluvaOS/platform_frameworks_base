@@ -1012,6 +1012,11 @@ public class CameraCaptureSessionImpl extends CameraCaptureSession
                     return;
                 }
 
+                if (mClosed) {
+                    if (DEBUG) Log.v(TAG, mIdString + "Session drain complete, has closed");
+                    return;
+                }
+
                 // Final slow path: unconfigure the camera, no session has replaced us and
                 // everything is idle.
                 try {
