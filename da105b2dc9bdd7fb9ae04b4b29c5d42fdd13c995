@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fad9060_ad573570",
+        "filename": "libs/hwui/jni/android_graphics_HardwareRenderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1959907
+      },
+      "writtenOn": "2024-07-01T21:47:56Z",
+      "side": 1,
+      "message": "nit: These two if checks are a bit too close to each other, can we merge them?",
+      "revId": "da105b2dc9bdd7fb9ae04b4b29c5d42fdd13c995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
