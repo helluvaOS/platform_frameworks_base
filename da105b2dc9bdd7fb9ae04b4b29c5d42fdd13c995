@@ -16,6 +16,24 @@
       "message": "nit: These two if checks are a bit too close to each other, can we merge them?",
       "revId": "da105b2dc9bdd7fb9ae04b4b29c5d42fdd13c995",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ada060_09f9d8e9",
+        "filename": "libs/hwui/jni/android_graphics_HardwareRenderer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1396566
+      },
+      "writtenOn": "2024-07-01T21:53:03Z",
+      "side": 1,
+      "message": "Updated to use a ternary which is slightly more concise.",
+      "parentUuid": "5fad9060_ad573570",
+      "revId": "da105b2dc9bdd7fb9ae04b4b29c5d42fdd13c995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
