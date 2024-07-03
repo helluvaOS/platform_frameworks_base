@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "488a82d5_8808e310",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1039338
+      },
+      "writtenOn": "2024-07-03T09:48:57Z",
+      "side": 1,
+      "message": "Adam, I tweaked your suggestion a little. Let me know what you think.",
+      "revId": "4b988d55ecf9812eb8157ded62cc63d5887f3cc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
