@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3a20af_d138f562",
+        "filename": "config/dirty-image-objects",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1963262
+      },
+      "writtenOn": "2024-07-05T14:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebe6ef20_f91c4ff1",
+      "revId": "69f73b9fbe36c0a3c3541103ddc7cac04d2cfb89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbc57849_978e6b5a",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-07-03T09:13:06Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 127
+      },
+      "revId": "69f73b9fbe36c0a3c3541103ddc7cac04d2cfb89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5abcf4_14a9e058",
+        "filename": "config/dirty-image-objects",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1963262
+      },
+      "writtenOn": "2024-07-05T14:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc57849_978e6b5a",
       "range": {
         "startLine": 22,
         "startChar": 0,
