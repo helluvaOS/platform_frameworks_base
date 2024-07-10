@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.android.server.stats.pull;
+package com.android.internal.os;
 
-import static android.os.Process.PROC_OUT_STRING;
+import static android.os.Process.*;
 
 import android.annotation.Nullable;
 import android.os.Process;
@@ -23,6 +23,7 @@ import android.util.SparseArray;
 
 public final class ProcfsMemoryUtil {
     private static final int[] CMDLINE_OUT = new int[] { PROC_OUT_STRING };
+    private static final int[] OOM_SCORE_ADJ_OUT = new int[] { PROC_NEWLINE_TERM | PROC_OUT_LONG };
     private static final String[] STATUS_KEYS = new String[] {
             "Uid:",
             "VmHWM:",
@@ -60,6 +61,7 @@ public final class ProcfsMemoryUtil {
         snapshot.anonRssInKilobytes = (int) output[3];
         snapshot.rssShmemKilobytes = (int) output[4];
         snapshot.swapInKilobytes = (int) output[5];
+        snapshot.oomScoreAdj = readOomScoreAdjFromProcfs(pid);
         return snapshot;
     }
 
@@ -75,6 +77,21 @@ public final class ProcfsMemoryUtil {
             return "";
         }
         return cmdline[0];
+    }
+
+    /**
+     * Reads oom_score_adj of a process from procfs
+     *
+     * Returns content of /proc/pid/oom_score_adj. Defaults to 0 if
+     * reading from the file fails.
+     */
+    public static int readOomScoreAdjFromProcfs(int pid) {
+        long[] oom_score_adj = new long[1];
+        if (Process.readProcFile("/proc/" + pid + "/oom_score_adj",
+              OOM_SCORE_ADJ_OUT, null, oom_score_adj, null)) {
+            return (int)oom_score_adj[0];
+        }
+        return 0;
     }
 
     /**
@@ -100,6 +117,7 @@ public final class ProcfsMemoryUtil {
 
     public static final class MemorySnapshot {
         public int uid;
+        public int oomScoreAdj;
         public int rssHighWaterMarkInKilobytes;
         public int rssInKilobytes;
         public int anonRssInKilobytes;
@@ -109,7 +127,7 @@ public final class ProcfsMemoryUtil {
 
     /** Reads and parses selected entries of /proc/vmstat. */
     @Nullable
-    static VmStat readVmStat() {
+    public static VmStat readVmStat() {
         long[] vmstat = new long[VMSTAT_KEYS.length];
         vmstat[0] = -1;
         Process.readProcLines("/proc/vmstat", VMSTAT_KEYS, vmstat);
@@ -121,7 +139,7 @@ public final class ProcfsMemoryUtil {
         return result;
     }
 
-    static final class VmStat {
+    public static final class VmStat {
         public int oomKillCount;
     }
 }

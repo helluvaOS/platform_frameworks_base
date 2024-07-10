@@ -16,15 +16,23 @@
 
 package com.android.internal.os.logging;
 
+import android.app.Application;
+import android.os.Process;
+import android.util.Log;
 import android.view.WindowManager.LayoutParams;
 
+import com.android.internal.os.ProcfsMemoryUtil;
 import com.android.internal.util.FrameworkStatsLog;
+import java.util.Map;
+import libcore.util.NativeAllocationRegistry;
 
 /**
  * Used to wrap different logging calls in one, so that client side code base is clean and more
  * readable.
  */
 public class MetricsLoggerWrapper {
+
+    private static final String TAG = "MetricsLoggerWrapper";
 
     public static void logAppOverlayEnter(int uid, String packageName, boolean changed, int type, boolean usingAlertWindow) {
         if (changed) {
@@ -48,5 +56,44 @@ public class MetricsLoggerWrapper {
                         false, FrameworkStatsLog.OVERLAY_STATE_CHANGED__STATE__EXITED);
             }
         }
+    }
+
+    public static void logPostGcMemorySnapshot() {
+        int pid = Process.myPid();
+        String processName = Application.getProcessName();
+        Map<Class, NativeAllocationRegistry.Metrics> metrics = NativeAllocationRegistry.getMetrics();
+        int nMetrics = metrics.size();
+
+        String[] classNames = new String[nMetrics];
+        long[] countMalloced = new long[nMetrics];
+        long[] countNonmalloced = new long[nMetrics];
+        long[] bytesMalloced = new long[nMetrics];
+        long[] bytesNonmalloced = new long[nMetrics];
+
+        int i = 0;
+        for (Class cls : metrics.keySet()) {
+            NativeAllocationRegistry.Metrics m = metrics.get(cls);
+            classNames[i] = cls.getName();
+            countMalloced[i] = m.countMalloced;
+            bytesMalloced[i] = m.bytesMalloced;
+            countNonmalloced[i] = m.countNonmalloced;
+            bytesNonmalloced[i] = m.bytesNonmalloced;
+            i++;
+        }
+
+        ProcfsMemoryUtil.MemorySnapshot m = ProcfsMemoryUtil.readMemorySnapshotFromProcfs(pid);
+        int oom_score_adj = ProcfsMemoryUtil.readOomScoreAdjFromProcfs(pid);
+        FrameworkStatsLog.write(FrameworkStatsLog.POSTGC_MEMORY_SNAPSHOT,
+            m.uid, processName, pid,
+            oom_score_adj,
+            m.rssInKilobytes,
+            m.anonRssInKilobytes,
+            m.swapInKilobytes,
+            m.anonRssInKilobytes + m.swapInKilobytes,
+            classNames,
+            countMalloced,
+            bytesMalloced,
+            countNonmalloced,
+            bytesNonmalloced);
     }
 }
