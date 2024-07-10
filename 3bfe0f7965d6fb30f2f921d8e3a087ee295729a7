@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07387c1d_4ac51193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3401774
+      },
+      "writtenOn": "2024-07-10T06:32:10Z",
+      "side": 1,
+      "message": "Removing reviewer in favor of an internal change.",
+      "revId": "3bfe0f7965d6fb30f2f921d8e3a087ee295729a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
