@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db7cdbd_582da6c4",
+        "filename": "core/java/android/view/SyncRtSurfaceTransactionApplier.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1348425
+      },
+      "writtenOn": "2024-07-12T07:49:48Z",
+      "side": 1,
+      "message": "I am wondering why the surface will be invalid. Maybe we should prevent that instead?",
+      "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
