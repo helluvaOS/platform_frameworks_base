@@ -88,6 +88,24 @@
       "parentUuid": "836bf975_2a1e2edb",
       "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d238ca6_546213cc",
+        "filename": "core/java/android/view/SyncRtSurfaceTransactionApplier.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1650177
+      },
+      "writtenOn": "2024-07-16T03:34:16Z",
+      "side": 1,
+      "message": "Can you please try with a build newer than 12020349 (AQ3A.240626.002)?",
+      "parentUuid": "b04cf527_0809f44b",
+      "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
