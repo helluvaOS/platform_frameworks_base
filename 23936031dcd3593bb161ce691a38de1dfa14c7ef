@@ -34,6 +34,24 @@
       "parentUuid": "5db7cdbd_582da6c4",
       "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c2448a_098a8299",
+        "filename": "core/java/android/view/SyncRtSurfaceTransactionApplier.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1650177
+      },
+      "writtenOn": "2024-07-16T02:29:43Z",
+      "side": 1,
+      "message": "Please check the bug comment: the crash message looks like a bug that have been fixed. Please try the latest build, or share a bugreport.\n\n\u003e the surface of StatusBar insetanimation is destoryed before animaiton is ready running, and the applyParams function is public , parameters should be validated such as null pointer risk.\n\nIt shouldn\u0027t reach such state. This change will fix the NPE, but will likely hide the root cause.",
+      "parentUuid": "c6cdfbbe_66b53124",
+      "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
