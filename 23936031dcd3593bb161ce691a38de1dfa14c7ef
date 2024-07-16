@@ -52,6 +52,24 @@
       "parentUuid": "c6cdfbbe_66b53124",
       "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "836bf975_2a1e2edb",
+        "filename": "core/java/android/view/SyncRtSurfaceTransactionApplier.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3503685
+      },
+      "writtenOn": "2024-07-16T03:02:21Z",
+      "side": 1,
+      "message": "bugreport and recording video is upload to the issue. and help analysis the root cause.",
+      "parentUuid": "39c2448a_098a8299",
+      "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
