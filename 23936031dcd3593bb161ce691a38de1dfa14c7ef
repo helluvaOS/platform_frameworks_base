@@ -70,6 +70,24 @@
       "parentUuid": "39c2448a_098a8299",
       "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04cf527_0809f44b",
+        "filename": "core/java/android/view/SyncRtSurfaceTransactionApplier.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3503685
+      },
+      "writtenOn": "2024-07-16T03:03:54Z",
+      "side": 1,
+      "message": "https://issuetracker.google.com/issues/350780014",
+      "parentUuid": "836bf975_2a1e2edb",
+      "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
