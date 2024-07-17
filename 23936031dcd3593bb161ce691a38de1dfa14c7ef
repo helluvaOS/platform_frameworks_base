@@ -124,6 +124,24 @@
       "parentUuid": "9d238ca6_546213cc",
       "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "404df350_05220d43",
+        "filename": "core/java/android/view/SyncRtSurfaceTransactionApplier.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1650177
+      },
+      "writtenOn": "2024-07-17T06:23:00Z",
+      "side": 1,
+      "message": "The issue should have been fixed. Please let us know if you observe the same issue again after 12020349 (AQ3A.240626.002).",
+      "parentUuid": "0399ccb9_1cbaf74b",
+      "revId": "23936031dcd3593bb161ce691a38de1dfa14c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
