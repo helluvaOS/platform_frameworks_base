@@ -68,6 +68,17 @@ type CombinedApis struct {
 	properties CombinedApisProperties
 }
 
+type fakeBazelModule struct {
+	*Bazel_module
+}
+
+fu myfunc() ""
+:
+
+;;;
+
+
+
 func init() {
 	registerBuildComponents(android.InitRegistrationContext)
 }
