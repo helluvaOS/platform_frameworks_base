@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85cf34c7_28036716",
+        "filename": "apct-tests/perftests/core/src/android/conscrypt/conscrypt/ClientSocketPerfTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-07-31T08:39:08Z",
+      "side": 1,
+      "message": "Include bug number - 351034205",
+      "fixSuggestions": [
+        {
+          "fixId": "d8bc7f98_6e4c6aa9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "apct-tests/perftests/core/src/android/conscrypt/conscrypt/ClientSocketPerfTest.java",
+              "range": {
+                "startLine": 46,
+                "startChar": 0,
+                "endLine": 46,
+                "endChar": 0
+              },
+              "replacement": "import org.junit.Ignore;\n"
+            },
+            {
+              "path": "apct-tests/perftests/core/src/android/conscrypt/conscrypt/ClientSocketPerfTest.java",
+              "range": {
+                "startLine": 199,
+                "startChar": 0,
+                "endLine": 200,
+                "endChar": 0
+              },
+              "replacement": "    @Ignore(\"b/351034205\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e9e02c6cd0f03c035b3f068034a7faef60e3918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5011869d_71cd9a9b",
+        "filename": "apct-tests/perftests/core/src/android/conscrypt/conscrypt/ServerSocketPerfTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1863710
+      },
+      "writtenOn": "2024-07-31T08:39:08Z",
+      "side": 1,
+      "message": "Add bug number - 351034205",
+      "fixSuggestions": [
+        {
+          "fixId": "ed5da197_ddf97ee9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "apct-tests/perftests/core/src/android/conscrypt/conscrypt/ServerSocketPerfTest.java",
+              "range": {
+                "startLine": 204,
+                "startChar": 0,
+                "endLine": 205,
+                "endChar": 0
+              },
+              "replacement": "    @Ignore(\"b/351034205\")\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2e9e02c6cd0f03c035b3f068034a7faef60e3918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
