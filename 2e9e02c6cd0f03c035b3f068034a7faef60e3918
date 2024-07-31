@@ -46,6 +46,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9a49dd_949fa00a",
+        "filename": "apct-tests/perftests/core/src/android/conscrypt/conscrypt/ClientSocketPerfTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2024-07-31T08:39:49Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "85cf34c7_28036716",
+      "revId": "2e9e02c6cd0f03c035b3f068034a7faef60e3918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5011869d_71cd9a9b",
@@ -77,6 +95,24 @@
           ]
         }
       ],
+      "revId": "2e9e02c6cd0f03c035b3f068034a7faef60e3918",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2167fcda_2ffd2e32",
+        "filename": "apct-tests/perftests/core/src/android/conscrypt/conscrypt/ServerSocketPerfTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1893966
+      },
+      "writtenOn": "2024-07-31T08:39:49Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5011869d_71cd9a9b",
       "revId": "2e9e02c6cd0f03c035b3f068034a7faef60e3918",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
