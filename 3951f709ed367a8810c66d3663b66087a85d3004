@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f797f3f_3e37433f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1963262
+      },
+      "writtenOn": "2024-08-07T18:18:17Z",
+      "side": 1,
+      "message": "Hi Hans, could you please take a look while Nicolas is OOO?",
+      "revId": "3951f709ed367a8810c66d3663b66087a85d3004",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
