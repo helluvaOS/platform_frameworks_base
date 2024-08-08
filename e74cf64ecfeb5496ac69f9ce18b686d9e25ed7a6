@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d21f0a4_1ae26c24",
+        "filename": "packages/SystemUI/src/com/android/keyguard/KeyguardSecurityContainerController.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1568592
+      },
+      "writtenOn": "2024-08-08T14:04:13Z",
+      "side": 0,
+      "message": "Perhaps I\u0027m wrong, but the calls to `updateConstraints` are still protected. This flag is protecting some work that was testing landscape bouncers on phones but never shipped because it had known issues.",
+      "fixSuggestions": [
+        {
+          "fixId": "a6ad01a7_4f3d6a9a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "packages/SystemUI/src/com/android/keyguard/KeyguardSecurityContainerController.java",
+              "range": {
+                "startLine": 387,
+                "startChar": 0,
+                "endLine": 389,
+                "endChar": 0
+              },
+              "replacement": "                    if (mKeyguardStateController.isKeyguardScreenRotationAllowed()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e74cf64ecfeb5496ac69f9ce18b686d9e25ed7a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
