@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c621ddc2_5c163504",
+        "filename": "services/core/java/com/android/server/stats/pull/StatsPullAtomService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1947461
+      },
+      "writtenOn": "2024-08-13T04:10:58Z",
+      "side": 1,
+      "message": "nits: Do we expect most entries create new row?",
+      "range": {
+        "startLine": 1346,
+        "startChar": 35,
+        "endLine": 1346,
+        "endChar": 49
+      },
+      "revId": "fdca5ea952e7a9393f8bbb815f128a1c2ce188fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
