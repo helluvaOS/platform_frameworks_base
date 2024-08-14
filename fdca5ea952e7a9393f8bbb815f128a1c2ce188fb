@@ -22,6 +22,30 @@
       },
       "revId": "fdca5ea952e7a9393f8bbb815f128a1c2ce188fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae42d09d_45307cd2",
+        "filename": "services/core/java/com/android/server/stats/pull/StatsPullAtomService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2024-08-14T02:10:49Z",
+      "side": 1,
+      "message": "Yes, the input is from statsA - statsB, where all items in stats have distinct keys. So each of them are expected to have a new row.",
+      "parentUuid": "c621ddc2_5c163504",
+      "range": {
+        "startLine": 1346,
+        "startChar": 35,
+        "endLine": 1346,
+        "endChar": 49
+      },
+      "revId": "fdca5ea952e7a9393f8bbb815f128a1c2ce188fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
