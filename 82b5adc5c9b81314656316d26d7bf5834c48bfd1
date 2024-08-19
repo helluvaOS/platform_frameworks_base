@@ -16,6 +16,41 @@
       "message": "Hi google team,\n\nCould you please help to review this change?\n\nThanks.",
       "revId": "82b5adc5c9b81314656316d26d7bf5834c48bfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916a317a_89e618ab",
+        "filename": "services/core/java/com/android/server/display/PersistentDataStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1936915
+      },
+      "writtenOn": "2024-08-19T14:38:06Z",
+      "side": 1,
+      "message": "Thank you for spotting this bug. It\u0027s not necessary to write into the file every time the brightness changes, we can just do it once, when we disable auto-brightness.\n\nWe\u0027ll fix this bug internally and the fix will be available in the future release.",
+      "fixSuggestions": [
+        {
+          "fixId": "d2bd9b67_e010cd7f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/display/PersistentDataStore.java",
+              "range": {
+                "startLine": 320,
+                "startChar": 0,
+                "endLine": 321,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "82b5adc5c9b81314656316d26d7bf5834c48bfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
