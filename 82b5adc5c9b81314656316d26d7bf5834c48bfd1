@@ -51,6 +51,24 @@
       ],
       "revId": "82b5adc5c9b81314656316d26d7bf5834c48bfd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1126bb64_5d33a34f",
+        "filename": "services/core/java/com/android/server/display/PersistentDataStore.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 2015495
+      },
+      "writtenOn": "2024-08-20T09:44:46Z",
+      "side": 1,
+      "message": "Ok, got it, thanks for your reply.",
+      "parentUuid": "916a317a_89e618ab",
+      "revId": "82b5adc5c9b81314656316d26d7bf5834c48bfd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
