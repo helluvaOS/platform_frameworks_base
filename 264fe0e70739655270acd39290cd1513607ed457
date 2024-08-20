@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0902b7c0_4b6faecd",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2024-08-20T11:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09070b40_aa0f2703",
+      "revId": "264fe0e70739655270acd39290cd1513607ed457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c90cac3c_7da8798b",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af480537_aaefbdfa",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2024-08-20T11:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c90cac3c_7da8798b",
+      "revId": "264fe0e70739655270acd39290cd1513607ed457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "226b3da8_790b981d",
@@ -48,6 +84,30 @@
       "writtenOn": "2024-08-20T07:09:41Z",
       "side": 1,
       "message": "If the auto devices don\u0027t support telephony, you should also do the null check for TelephonyManager.",
+      "range": {
+        "startLine": 3362,
+        "startChar": 46,
+        "endLine": 3362,
+        "endChar": 63
+      },
+      "revId": "264fe0e70739655270acd39290cd1513607ed457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40060921_4d555663",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1135107
+      },
+      "writtenOn": "2024-08-20T11:07:21Z",
+      "side": 1,
+      "message": "While it\u0027s a good thing to check for nulls coming out of getSystemService, TelephonyManager is initialized unconditionally - see http://shortn/_r4NcrvMBgx\n\nI can make this fix if you feel strongly about it though.",
+      "parentUuid": "226b3da8_790b981d",
       "range": {
         "startLine": 3362,
         "startChar": 46,
