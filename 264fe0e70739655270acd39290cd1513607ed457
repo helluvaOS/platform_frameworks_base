@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09070b40_aa0f2703",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2024-08-20T07:09:41Z",
+      "side": 1,
+      "message": "Add a comment to describe under what conditions the CarrierConfigManager will be null.",
+      "revId": "264fe0e70739655270acd39290cd1513607ed457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90cac3c_7da8798b",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2024-08-20T07:09:41Z",
+      "side": 1,
+      "message": "According to the TelephonyFrameworkInitializer, the CarrierConfigManager will be null if the device doesn\u0027t support TELEPHONY_SUBSCRIPTION. So I think you don\u0027t need to do the subId check below, but return null directly.\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:frameworks/base/telephony/java/android/telephony/TelephonyFrameworkInitializer.java;l\u003d83-88",
+      "revId": "264fe0e70739655270acd39290cd1513607ed457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226b3da8_790b981d",
+        "filename": "services/core/java/com/android/server/connectivity/Vpn.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3362,
+      "author": {
+        "id": 1308473
+      },
+      "writtenOn": "2024-08-20T07:09:41Z",
+      "side": 1,
+      "message": "If the auto devices don\u0027t support telephony, you should also do the null check for TelephonyManager.",
+      "range": {
+        "startLine": 3362,
+        "startChar": 46,
+        "endLine": 3362,
+        "endChar": 63
+      },
+      "revId": "264fe0e70739655270acd39290cd1513607ed457",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
