@@ -16,6 +16,29 @@
       "message": "Please help review. Thanks!",
       "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb03314_2d71bc80",
+        "filename": "core/java/android/app/AppOpsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10142,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-08-21T23:15:23Z",
+      "side": 1,
+      "message": "you may want to assert that this is \u003e\u003d sizePosition",
+      "range": {
+        "startLine": 10142,
+        "startChar": 18,
+        "endLine": 10142,
+        "endChar": 33
+      },
+      "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
