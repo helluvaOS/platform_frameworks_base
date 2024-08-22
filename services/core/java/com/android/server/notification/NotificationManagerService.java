@@ -2523,6 +2523,7 @@ public class NotificationManagerService extends SystemService {
 
         mAccessibilityManager =
                 (AccessibilityManager) getContext().getSystemService(Context.ACCESSIBILITY_SERVICE);
+        mWindowManagerInternal = LocalServices.getService(WindowManagerInternal.class);
         mAm = am;
         mAtm = atm;
         mAtm.setBackgroundActivityStartCallback(new NotificationTrampolineCallback());
@@ -3055,7 +3056,6 @@ public class NotificationManagerService extends SystemService {
             // Grab our optional AudioService
             mAudioManager = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
             mAudioManagerInternal = getLocalService(AudioManagerInternal.class);
-            mWindowManagerInternal = LocalServices.getService(WindowManagerInternal.class);
             mKeyguardManager = getContext().getSystemService(KeyguardManager.class);
             mZenModeHelper.onSystemReady();
             RoleObserver roleObserver = new RoleObserver(getContext(),
