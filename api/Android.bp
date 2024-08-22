@@ -92,6 +92,13 @@ combined_apis {
         "framework-pdf",
         "framework-permission",
         "framework-permission-s",
+<<<<<<< HEAD   (e5337e Merge "Added new framework-pdf jar inside MediaProvider modu)
+||||||| BASE
+        "framework-profiling",
+=======
+        "framework-profiling",
+        "framework-photopicker",
+>>>>>>> CHANGE (348c82 Add new framework-photopicker inside MediaProvider module)
         "framework-scheduling",
         "framework-sdkextensions",
         "framework-statsd",
