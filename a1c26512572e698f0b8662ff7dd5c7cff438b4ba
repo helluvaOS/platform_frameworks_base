@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c796e3f_ced0c03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1817772
+      },
+      "writtenOn": "2024-08-23T14:13:59Z",
+      "side": 1,
+      "message": "@romainguy@google.com hi, can you review this patch? thanks",
+      "revId": "a1c26512572e698f0b8662ff7dd5c7cff438b4ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
