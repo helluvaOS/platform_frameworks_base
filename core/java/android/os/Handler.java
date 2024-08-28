@@ -433,7 +433,7 @@ public class Handler {
      *         looper processing the message queue is exiting.
      */
     public final boolean post(@NonNull Runnable r) {
-       return  sendMessageDelayed(getPostMessage(r), 0);
+        return sendMessageDelayed(getPostMessage(r).markIsPostRunnableMessage(), 0);
     }
     
     /**
@@ -455,7 +455,7 @@ public class Handler {
      *         occurs then the message will be dropped.
      */
     public final boolean postAtTime(@NonNull Runnable r, long uptimeMillis) {
-        return sendMessageAtTime(getPostMessage(r), uptimeMillis);
+        return sendMessageAtTime(getPostMessage(r).markIsPostRunnableMessage(), uptimeMillis);
     }
     
     /**
@@ -482,7 +482,8 @@ public class Handler {
      */
     public final boolean postAtTime(
             @NonNull Runnable r, @Nullable Object token, long uptimeMillis) {
-        return sendMessageAtTime(getPostMessage(r, token), uptimeMillis);
+        return sendMessageAtTime(
+                getPostMessage(r, token).markIsPostRunnableMessage(), uptimeMillis);
     }
     
     /**
@@ -505,7 +506,7 @@ public class Handler {
      *         occurs then the message will be dropped.
      */
     public final boolean postDelayed(@NonNull Runnable r, long delayMillis) {
-        return sendMessageDelayed(getPostMessage(r), delayMillis);
+        return sendMessageDelayed(getPostMessage(r).markIsPostRunnableMessage(), delayMillis);
     }
     
     /** @hide */
@@ -536,7 +537,8 @@ public class Handler {
      */
     public final boolean postDelayed(
             @NonNull Runnable r, @Nullable Object token, long delayMillis) {
-        return sendMessageDelayed(getPostMessage(r, token), delayMillis);
+        return sendMessageDelayed(
+                getPostMessage(r, token).markIsPostRunnableMessage(), delayMillis);
     }
 
     /**
@@ -555,7 +557,7 @@ public class Handler {
      *         looper processing the message queue is exiting.
      */
     public final boolean postAtFrontOfQueue(@NonNull Runnable r) {
-        return sendMessageAtFrontOfQueue(getPostMessage(r));
+        return sendMessageAtFrontOfQueue(getPostMessage(r).markIsPostRunnableMessage());
     }
 
     /**

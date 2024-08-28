@@ -111,6 +111,12 @@ public final class Message implements Parcelable {
     /** If set message is asynchronous */
     /*package*/ static final int FLAG_ASYNCHRONOUS = 1 << 1;
 
+    /** If set message is post by android.os.Handler#post(java.lang.Runnable) or some similar api
+     * This flag is set when a Runnable message is created by
+     * android.os.Handler#getPostMessage(java.lang.Runnable), this is in order to fix post
+     * runnable message all remove by android.os.Handler#removeMessages(0)*/
+    /*package*/ static final int FLAG_POST_RUNNABLE = 1 << 2;
+
     /** Flags to clear in the copyFrom method */
     /*package*/ static final int FLAGS_TO_CLEAR_ON_COPY_FROM = FLAG_IN_USE;
 
@@ -524,6 +530,19 @@ public final class Message implements Parcelable {
     @UnsupportedAppUsage
     /*package*/ void markInUse() {
         flags |= FLAG_IN_USE;
+    }
+
+    /** @hide */
+    @UnsupportedAppUsage
+    /*package*/ Message markIsPostRunnableMessage() {
+        flags |= FLAG_POST_RUNNABLE;
+        return this;
+    }
+
+    /** @hide */
+    @UnsupportedAppUsage
+    boolean isPostRunnableMessage() {
+        return ((flags & FLAG_POST_RUNNABLE) == FLAG_POST_RUNNABLE);
     }
 
     /** Constructor (but the preferred way to get a Message is to call {@link #obtain() Message.obtain()}).

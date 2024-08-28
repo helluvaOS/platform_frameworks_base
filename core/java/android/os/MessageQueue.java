@@ -778,7 +778,7 @@ public final class MessageQueue {
 
             // Remove all messages at front.
             while (p != null && p.target == h && p.what == what
-                   && (object == null || p.obj == object)) {
+                    && (object == null || p.obj == object) && !p.isPostRunnableMessage()) {
                 Message n = p.next;
                 mMessages = n;
                 if (p.isAsynchronous()) {
@@ -797,7 +797,7 @@ public final class MessageQueue {
                 Message n = p.next;
                 if (n != null) {
                     if (n.target == h && n.what == what
-                        && (object == null || n.obj == object)) {
+                            && (object == null || n.obj == object) && !n.isPostRunnableMessage()) {
                         Message nn = n.next;
                         if (n.isAsynchronous()) {
                             mAsyncMessageCount--;
@@ -825,7 +825,7 @@ public final class MessageQueue {
 
             // Remove all messages at front.
             while (p != null && p.target == h && p.what == what
-                   && (object == null || object.equals(p.obj))) {
+                    && (object == null || object.equals(p.obj)) && !p.isPostRunnableMessage()) {
                 Message n = p.next;
                 mMessages = n;
                 if (p.isAsynchronous()) {
@@ -844,7 +844,8 @@ public final class MessageQueue {
                 Message n = p.next;
                 if (n != null) {
                     if (n.target == h && n.what == what
-                        && (object == null || object.equals(n.obj))) {
+                            && (object == null || object.equals(n.obj))
+                            && !n.isPostRunnableMessage()) {
                         Message nn = n.next;
                         if (n.isAsynchronous()) {
                             mAsyncMessageCount--;
