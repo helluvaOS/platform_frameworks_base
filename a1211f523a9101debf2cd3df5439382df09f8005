@@ -106,6 +106,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c35439_9ec3e554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-09-05T22:42:45Z",
+      "side": 1,
+      "message": "Hi, I think the issues were an unrelated issue. It appears okay now.",
+      "parentUuid": "18277e63_63b5e57f",
+      "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb03314_2d71bc80",
@@ -119,6 +137,30 @@
       "writtenOn": "2024-08-21T23:15:23Z",
       "side": 1,
       "message": "you may want to assert that this is \u003e\u003d sizePosition",
+      "range": {
+        "startLine": 10142,
+        "startChar": 18,
+        "endLine": 10142,
+        "endChar": 33
+      },
+      "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7958a0c9_9f037eac",
+        "filename": "core/java/android/app/AppOpsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10142,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-09-05T22:42:45Z",
+      "side": 1,
+      "message": "Can you validate this as well?",
+      "parentUuid": "4eb03314_2d71bc80",
       "range": {
         "startLine": 10142,
         "startChar": 18,
