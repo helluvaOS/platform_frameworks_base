@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae57b1a8_a268eaab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1240085
+      },
+      "writtenOn": "2024-09-12T23:28:00Z",
+      "side": 1,
+      "message": "Maybe Wilson understands this better, but the commit messages doesn\u0027t seem to make sense?\n\nIf the activity is stopping, then it either already has content (and thus doesn\u0027t need a starting window) or it is being stopped before showing up (eg. aborted) so we shouldn\u0027t really show anything?",
+      "revId": "6faec4e84964ebec74ea691a122f7123e13dedca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
