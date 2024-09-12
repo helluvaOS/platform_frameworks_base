@@ -312,13 +312,21 @@ class AvatarPhotoController {
     }
 
     private void saveBitmapToFile(Bitmap bitmap, File file) {
+        OutputStream os = null;
         try {
-            OutputStream os = new FileOutputStream(file);
+            os = new FileOutputStream(file);
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, os);
             os.flush();
-            os.close();
         } catch (IOException e) {
             Log.e(TAG, "Cannot create temp file", e);
+        } finally {
+            if (os != null) {
+                try {
+                    os.close();
+                } catch (IOException e) {
+                    Log.e(TAG, "Error closing output stream", e);
+                }
+           }
         }
     }
 
