@@ -169,6 +169,30 @@
       },
       "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31444f37_c8e86308",
+        "filename": "core/java/android/app/AppOpsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10142,
+      "author": {
+        "id": 1902133
+      },
+      "writtenOn": "2024-09-12T07:28:54Z",
+      "side": 1,
+      "message": "Throw exception or just assert?\nI think it may not be necessary, because the parcel is not passed to any other method any more. All writing of it could be seen here.",
+      "parentUuid": "7958a0c9_9f037eac",
+      "range": {
+        "startLine": 10142,
+        "startChar": 18,
+        "endLine": 10142,
+        "endChar": 33
+      },
+      "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
