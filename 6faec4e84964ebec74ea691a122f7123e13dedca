@@ -16,6 +16,24 @@
       "message": "Maybe Wilson understands this better, but the commit messages doesn\u0027t seem to make sense?\n\nIf the activity is stopping, then it either already has content (and thus doesn\u0027t need a starting window) or it is being stopped before showing up (eg. aborted) so we shouldn\u0027t really show anything?",
       "revId": "6faec4e84964ebec74ea691a122f7123e13dedca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58107c41_d48d23f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366584
+      },
+      "writtenOn": "2024-09-13T03:00:00Z",
+      "side": 1,
+      "message": "yeah I don\u0027t think that make sense, app should stop rendering only after onStop called.\n\nFrom the issue\u0027s description, it\u0027s more like we should ensure the drawing state correct in system server?",
+      "parentUuid": "ae57b1a8_a268eaab",
+      "revId": "6faec4e84964ebec74ea691a122f7123e13dedca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
