@@ -34,6 +34,24 @@
       "parentUuid": "ae57b1a8_a268eaab",
       "revId": "6faec4e84964ebec74ea691a122f7123e13dedca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac13f794_5c46aa3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1894608
+      },
+      "writtenOn": "2024-09-13T06:24:15Z",
+      "side": 1,
+      "message": "Yes, if the Activity is stopping, you should not rely on onStopped to destroy the surface at this time. This timing is too uncontrollable. Do you need to determine in the system server if the app is stopping, and set the drawing state to NO SURFACE?",
+      "parentUuid": "58107c41_d48d23f7",
+      "revId": "6faec4e84964ebec74ea691a122f7123e13dedca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
