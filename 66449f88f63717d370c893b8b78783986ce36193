@@ -50,6 +50,29 @@
       "message": "Hi AOSP team, can you help me to review? thank you!",
       "revId": "66449f88f63717d370c893b8b78783986ce36193",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6456179e_84494750",
+        "filename": "services/core/java/com/android/server/audio/AudioDeviceBroker.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2024-09-16T13:10:38Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right way of solving this.\nIf there is now a missing call to updateCommunicationRoute() before calling setCommunicationRouteForClient() after the BT SCO audio state has checked to DISCONNECT, we must fix this.",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 418,
+        "endChar": 50
+      },
+      "revId": "66449f88f63717d370c893b8b78783986ce36193",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
