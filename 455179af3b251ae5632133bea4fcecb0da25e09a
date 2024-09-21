@@ -16,6 +16,24 @@
       "message": "Hi, \n\nWe are aware that this gnssCallStopBeforeSetPositionMode flag may cause increased location accuracy or location outage for a few seconds when the interval changes rapidly for some GNSS chipset vendors. This flag has been removed in 24Q4 release and the change will go to the AOSP main branch soon.\n\nThis issue exists in 24Q2 and 24Q3 releases. You can consider setting the flag as false on your devices to avoid this issue.\n\nThanks,\nYu-Han",
       "revId": "455179af3b251ae5632133bea4fcecb0da25e09a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d026a318_54e461b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896715
+      },
+      "writtenOn": "2024-09-21T03:21:25Z",
+      "side": 1,
+      "message": "Got it, thanks for your reply.",
+      "parentUuid": "3252dd96_75d961c0",
+      "revId": "455179af3b251ae5632133bea4fcecb0da25e09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
