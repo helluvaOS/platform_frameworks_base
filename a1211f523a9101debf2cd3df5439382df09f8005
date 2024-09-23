@@ -126,6 +126,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a35eb85a_82806041",
+        "filename": "core/java/android/app/AppOpsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 3131,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-09-23T20:13:25Z",
+      "side": 1,
+      "message": "right here, Nate! Can you help get this through?",
+      "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4eb03314_2d71bc80",
         "filename": "core/java/android/app/AppOpsManager.java",
         "patchSetId": 1
@@ -208,6 +225,30 @@
       "writtenOn": "2024-09-23T18:19:50Z",
       "side": 1,
       "message": "Where is this DEBUGGING_LOGGING_TAG defined?",
+      "range": {
+        "startLine": 10162,
+        "startChar": 8,
+        "endLine": 10162,
+        "endChar": 73
+      },
+      "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6348f536_b9bd81b0",
+        "filename": "core/java/android/app/AppOpsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10162,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-09-23T20:13:25Z",
+      "side": 1,
+      "message": "We should remove the log anyway, but Nate, can you help drive this through?",
+      "parentUuid": "8e9c3463_1bb2b1a7",
       "range": {
         "startLine": 10162,
         "startChar": 8,
