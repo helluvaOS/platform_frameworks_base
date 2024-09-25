@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4ab62a7f_a33edaad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965996
+      },
+      "writtenOn": "2024-09-25T10:35:32Z",
+      "side": 1,
+      "message": "Thanks. Split it into two files",
+      "parentUuid": "e7155632_479d8bff",
+      "revId": "6ac22de145076dcbffd4a787432ab2dea36bc283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "20caf9f5_8d049440",
         "filename": "boot/boot-profile.txt",
         "patchSetId": 12
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-24T14:10:06Z",
       "side": 1,
       "message": "This file is really old - last updated in 2019. Admittedly beside the point here, but is there a story for keeping it somewhat up-to-date?",
+      "revId": "6ac22de145076dcbffd4a787432ab2dea36bc283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d2640c_5188cc4c",
+        "filename": "boot/boot-profile.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965996
+      },
+      "writtenOn": "2024-09-25T10:35:32Z",
+      "side": 1,
+      "message": "I have discussed before with Nicolas regarding updating this file and it seems not worth the time, since this is a backup list of methods to compile in order if signing fails, which is still good enough as a fallback!",
+      "parentUuid": "20caf9f5_8d049440",
       "revId": "6ac22de145076dcbffd4a787432ab2dea36bc283",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
