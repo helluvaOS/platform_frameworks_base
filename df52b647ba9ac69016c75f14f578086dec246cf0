@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59b354b_ee82ff6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1006497
+      },
+      "writtenOn": "2024-09-25T15:30:57Z",
+      "side": 1,
+      "message": "LGTM but would like someone else from ART to +2.",
+      "revId": "df52b647ba9ac69016c75f14f578086dec246cf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
