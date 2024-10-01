@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7690bec_6f714ce9",
+        "filename": "core/java/android/content/Context.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4754,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-10-01T10:12:52Z",
+      "side": 1,
+      "message": "Does this need a doc comment?",
+      "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b685b0_0b78250a",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-10-01T10:12:52Z",
+      "side": 1,
+      "message": "Is it worth double-checking that `result.domain` is indeed `GRANT` ?",
+      "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7426ea0e_6d2fef85",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-10-01T10:12:52Z",
+      "side": 1,
+      "message": "Are these two methods basically the same as `android.security.keystore2.AndroidKeyStoreSpi.toCertificate[s]`?",
+      "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
