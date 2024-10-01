@@ -4751,6 +4751,9 @@ public abstract class Context {
      */
     public static final String SENSOR_PRIVACY_SERVICE = "sensor_privacy";
 
+    @FlaggedApi(android.security.Flags.FLAG_KEYSTORE_GRANT_API)
+    public static final String KEYSTORE_SERVICE = "keystore";
+
     /**
      * Use with {@link #getSystemService(String)} to retrieve a {@link
      * android.os.storage.StorageManager} for accessing system storage
