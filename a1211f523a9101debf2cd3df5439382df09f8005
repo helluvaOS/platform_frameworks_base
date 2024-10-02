@@ -230,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec40d368_a4d3ba47",
+        "filename": "core/java/android/app/AppOpsManager.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 10142,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2024-10-02T18:11:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31444f37_c8e86308",
+      "range": {
+        "startLine": 10142,
+        "startChar": 18,
+        "endLine": 10142,
+        "endChar": 33
+      },
+      "revId": "a1211f523a9101debf2cd3df5439382df09f8005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e9c3463_1bb2b1a7",
