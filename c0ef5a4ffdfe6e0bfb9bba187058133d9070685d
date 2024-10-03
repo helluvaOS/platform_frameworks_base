@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "801e0280_5d6769cf",
+        "filename": "core/java/android/content/Context.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 4754,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-03T04:15:41Z",
+      "side": 1,
+      "message": "Thanks for catching this! I have included a Javadoc for this new constant.",
+      "parentUuid": "c7690bec_6f714ce9",
+      "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44b685b0_0b78250a",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbaeae2a_a85ccc55",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-03T04:15:41Z",
+      "side": 1,
+      "message": "This is a good point, Keystore has done such a great job of calling out errors that I was lax with the error handling on the manager side, but I think we should include this check as well as a null result check to be safe. I did add new tests to verify both `grantKeyAccess` and `revokeKeyAccess` throw an Exception when an alias for a key that doesn\u0027t exist is provided so I\u0027m not sure under what circumstances these cases may be hit; let me know if the `ERROR_INTERNAL_SYSTEM_ERROR` and the exception messages sound ok to you.",
+      "parentUuid": "44b685b0_0b78250a",
+      "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7426ea0e_6d2fef85",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-10-01T10:12:52Z",
       "side": 1,
       "message": "Are these two methods basically the same as `android.security.keystore2.AndroidKeyStoreSpi.toCertificate[s]`?",
+      "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373d03c8_4991e598",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-03T04:15:41Z",
+      "side": 1,
+      "message": "Good catch, they are very similar methods. At first I had considered exposing the methods in the SPI, although since they were only a couple lines long and I needed the additional error handling either in the utility methods or the caller, I did create my own here. Let me know if you think it makes more sense to expose the SPI methods, and I can move the error handling to the caller.",
+      "parentUuid": "7426ea0e_6d2fef85",
       "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
