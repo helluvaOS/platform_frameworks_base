@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "549e0d3f_b95ceb31",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-10-03T06:08:51Z",
+      "side": 1,
+      "message": "Yeah, I can\u0027t immediately think of a way to hit either of the error arms, but thanks for adding them -- they\u0027ll make investigation easier if anyone introduces a Keystore bug in this area in future.",
+      "parentUuid": "dbaeae2a_a85ccc55",
+      "revId": "c0ef5a4ffdfe6e0bfb9bba187058133d9070685d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7426ea0e_6d2fef85",
         "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
         "patchSetId": 3
