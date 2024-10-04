@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bc2c64_a8cee896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221112
+      },
+      "writtenOn": "2024-10-04T07:06:55Z",
+      "side": 1,
+      "message": "since the other ones are not dependent on this, let\u0027s remove the Bug",
+      "revId": "a4e9b53f37b00a1f373bf4ad4d3288e953b5950f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
