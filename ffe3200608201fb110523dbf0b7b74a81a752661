@@ -16,6 +16,139 @@
       "message": "Thanks for the review!",
       "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b791ff2f_13feeab3",
+        "filename": "core/java/android/app/SystemServiceRegistry.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-04T17:18:39Z",
+      "side": 1,
+      "message": "should you flag this code?",
+      "range": {
+        "startLine": 704,
+        "startChar": 8,
+        "endLine": 704,
+        "endChar": 23
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581de3b7_9a61d0e2",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-04T17:18:39Z",
+      "side": 1,
+      "message": "`owned by the calling app`? not sure if we want to expose the concept of namespace in public doc.",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 54
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9032ebd4_66a1622a",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-04T17:18:39Z",
+      "side": 1,
+      "message": "What\u0027s the lifecycle if this ID? is it usable/stable across reboots and can the caller app persist it?",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98ee000_724eb15e",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-04T17:18:39Z",
+      "side": 1,
+      "message": "is it possible to revoke all grants of the given alias easily, or to query which grants are currently being given out? I\u0027m trying to think about how a calling app can get its key grants into a known state (i.e. key A should be granted to app 1 and app 2 and no one else) without needing to track which grants it has given out previously.",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ea82db_ea30c093",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-04T17:18:39Z",
+      "side": 1,
+      "message": "So is this for symmetric key only? why is this nullable by the two other getters below NonNull?",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b399387e_0376475d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "keystore/java/android/security/keystore/KeyStoreManager.java",
+              "range": {
+                "startLine": 133,
+                "startChar": 0,
+                "endLine": 135,
+                "endChar": 0
+              },
+              "replacement": "     * @return the {@link Key} that was shared with the app or null if no shared symmetric key\n     * exists with the provided {@code id}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
