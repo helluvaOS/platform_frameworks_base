@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b381bc13_a0e36494",
+        "filename": "core/java/android/app/SystemServiceRegistry.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T03:35:44Z",
+      "side": 1,
+      "message": "Thanks for catching this! I moved this near the bottom with similar flag checks; according to the nearby comment, only a read-only flag can be checked before the call to registerService, so I added the check inside the `CachedServiceFetcher` as mentioned in that comment.",
+      "parentUuid": "b791ff2f_13feeab3",
+      "range": {
+        "startLine": 704,
+        "startChar": 8,
+        "endLine": 704,
+        "endChar": 23
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "581de3b7_9a61d0e2",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-04T17:18:39Z",
       "side": 1,
       "message": "`owned by the calling app`? not sure if we want to expose the concept of namespace in public doc.",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 54
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef63747_04019973",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T03:35:44Z",
+      "side": 1,
+      "message": "Good point, I have modified the comment with your suggestion.",
+      "parentUuid": "581de3b7_9a61d0e2",
       "range": {
         "startLine": 84,
         "startChar": 32,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6340382_a22c72c4",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T03:35:44Z",
+      "side": 1,
+      "message": "I\u0027ve added a couple additional sentences to the documentation to indicate that this supports both `SecretKey` and `PrivateKey` and that the ID will persist across reboots for the life of the key or until access is revoked. Let me know if the updates address your concerns or if additional info should be included.",
+      "parentUuid": "9032ebd4_66a1622a",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a98ee000_724eb15e",
         "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
         "patchSetId": 5
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-04T17:18:39Z",
       "side": 1,
       "message": "is it possible to revoke all grants of the given alias easily, or to query which grants are currently being given out? I\u0027m trying to think about how a calling app can get its key grants into a known state (i.e. key A should be granted to app 1 and app 2 and no one else) without needing to track which grants it has given out previously.",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b48bff5_7442616d",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T03:35:44Z",
+      "side": 1,
+      "message": "A query by alias sounds reasonable that returns a `List` of UIDs to which access has been granted. For the revoke, both a revoke for an alias as well as across all keys could make sense, although a revoke by alias seems like a better fit to revoke all access without needing to maintain / query the granted UIDs.\n\n@jbires@google.com and @drysdale@google.com, do you have any thoughts on this one? I\u0027m not sure about the details of how the grants are stored in KeyStore; would it be possible to query for the active grants by alias or revoke all grants for an alias?",
+      "parentUuid": "a98ee000_724eb15e",
       "range": {
         "startLine": 123,
         "startChar": 16,
@@ -147,6 +243,30 @@
           ]
         }
       ],
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b7e4ea_914eca94",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T03:35:44Z",
+      "side": 1,
+      "message": "This method was intended to remain consistent with the base `KeyStore#getKey` method that returns either a symmetric or asymmetric key, and the caller would cast it to the appropriate `SecretKey` or `PrivateKey` based on the type of key that was granted. Similar to the `getKey` method, this method does return null if no granted key exists, but the other two return NonNull since the provider must first identify the requested key before it can obtain the KeyPair or certificate chain. This does deviate from the behavior of the corresponding `getEntry` and `getCertificateChain` from the base KeyStore class. Do you think these methods should catch the `UnrecoverableKeyException` and all return null if no key with the provided ID has been granted as opposed to having this behavior difference?\n\n@jbires@google.com and @drysdale@google.com for any thoughts as well.",
+      "parentUuid": "51ea82db_ea30c093",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 20
+      },
       "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
