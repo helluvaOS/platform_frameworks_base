@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8535a461_d2739715",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2024-10-08T04:35:59Z",
+      "side": 1,
+      "message": "Realistically it may make more sense to just delete the key in a lot of cases. As a caller, if I\u0027ve handed out access to a signing key that I want to revoke, I\u0027d rather just revoke trust for that key on my backend and discard the key entirely. Then I\u0027d generate and grant a new key and distribute it to the parties that should have access.\n\nI don\u0027t feel particularly opposed to offering a blanket \"revoke-all\" or \"list grants\" either, though. I\u0027m just not sure which use cases would realistically motivate using it.\n\nAs an aside, if an app is uninstalled, but had a key granted to it, does the uninstall hook clear any grants given to that UID (just thinking about an attacker rotating through the UID space to get access to another app\u0027s grants). I can\u0027t recall the behavior off the top of my head.",
+      "parentUuid": "4b48bff5_7442616d",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51ea82db_ea30c093",
         "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
         "patchSetId": 5

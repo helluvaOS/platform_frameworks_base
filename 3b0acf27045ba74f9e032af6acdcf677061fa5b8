@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55ae155b_ac43d3eb",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2024-10-08T04:35:59Z",
+      "side": 1,
+      "message": "Nit: Is there a reason to have this and the next error statement at level `w` instead of `e`?",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "3b0acf27045ba74f9e032af6acdcf677061fa5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff7d8fb_e8214829",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2024-10-08T04:35:59Z",
+      "side": 1,
+      "message": "Nit: This typo was carried forward from the copy paste.",
+      "range": {
+        "startLine": 369,
+        "startChar": 16,
+        "endLine": 369,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "64a766ec_c556c5e4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+              "range": {
+                "startLine": 339,
+                "startChar": 0,
+                "endLine": 340,
+                "endChar": 0
+              },
+              "replacement": "     * Loads an AndroidKeyStoreKey from the AndroidKeyStore backend.\n"
+            },
+            {
+              "path": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+              "range": {
+                "startLine": 369,
+                "startChar": 0,
+                "endLine": 370,
+                "endChar": 0
+              },
+              "replacement": "     * Loads an AndroidKeyStoreKey from the AndroidKeyStore backend.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3b0acf27045ba74f9e032af6acdcf677061fa5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
