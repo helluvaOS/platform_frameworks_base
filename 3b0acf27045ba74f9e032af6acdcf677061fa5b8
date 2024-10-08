@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f702b5dd_df0a01dd",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T16:57:18Z",
+      "side": 1,
+      "message": "Thanks for calling this out. I was debating whether these were worth an error log, but given a non-existent `alias` should result in an exception and there\u0027s no reason for a result to be outside the grant domain, I agree error makes more sense. I\u0027ve also updated the rest of the logs to use `e` as well.",
+      "parentUuid": "55ae155b_ac43d3eb",
+      "range": {
+        "startLine": 106,
+        "startChar": 16,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "3b0acf27045ba74f9e032af6acdcf677061fa5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff7d8fb_e8214829",
@@ -71,6 +95,30 @@
           ]
         }
       ],
+      "revId": "3b0acf27045ba74f9e032af6acdcf677061fa5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c26f4ef_25fd93a1",
+        "filename": "keystore/java/android/security/keystore2/AndroidKeyStoreProvider.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T16:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff7d8fb_e8214829",
+      "range": {
+        "startLine": 369,
+        "startChar": 16,
+        "endLine": 369,
+        "endChar": 19
+      },
       "revId": "3b0acf27045ba74f9e032af6acdcf677061fa5b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

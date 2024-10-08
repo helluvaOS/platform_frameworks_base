@@ -232,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c399ecef_662fc307",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-08T16:57:18Z",
+      "side": 1,
+      "message": "I agree with Max, once access to a key has been granted to other apps, I would expect the key to be deleted rather than those grants revoked. But I don\u0027t have any strong opinions on that and would be willing to add the APIs in a follow-up CL if there are use cases for them. @drysdale@google.com do you have any thoughts on this?",
+      "parentUuid": "8535a461_d2739715",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51ea82db_ea30c093",
         "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
         "patchSetId": 5
