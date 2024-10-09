@@ -16,6 +16,24 @@
       "message": "clearAllRecords  and clearServices can combine in clearServiceList function and channelListId + all record flag define in bundle?",
       "revId": "45534927ac99c62cd1a4cbb86bf68aeff970a88a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72ed9cc_83613f4c",
+        "filename": "media/java/android/media/tv/scan/IScanSession.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2024-10-09T18:00:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ce4b07d_3da248c7",
+      "revId": "45534927ac99c62cd1a4cbb86bf68aeff970a88a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

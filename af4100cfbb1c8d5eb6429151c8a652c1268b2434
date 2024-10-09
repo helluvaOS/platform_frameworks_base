@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9f571d_20781057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2024-10-09T18:00:46Z",
+      "side": 1,
+      "message": "Hi Lingbin, please review the updated changes 😊",
+      "revId": "af4100cfbb1c8d5eb6429151c8a652c1268b2434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
