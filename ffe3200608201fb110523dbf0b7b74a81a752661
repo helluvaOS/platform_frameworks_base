@@ -365,6 +365,30 @@
       },
       "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e94b96_98dd9c1f",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-09T20:12:10Z",
+      "side": 1,
+      "message": "@rubinxu@google.com I started a change to make all of the accessor APIs `@Nullable` to remain consistent with the base KeyStore APIs, but this then results in `getGrantedCertificateChainFromId` returning null instead of an empty collection which goes against API Guideline `6.20. Prefer non-Nullable (e.g. @NonNull) return types for containers`. Instead of consistency with the base KeyStore APIs, would it make more sense for `getGrantedKeyFromId` to be `@NonNull` and throw the same `UnrecoverableKeyException` that is thrown by the other two `getGranted...` APIs when the provided `id` does not correspond to a valid key grant ID?",
+      "parentUuid": "392842e9_eafcac39",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 20
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
