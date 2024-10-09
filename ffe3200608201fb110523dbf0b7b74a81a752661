@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "750aa2d5_32779cd1",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-10-09T12:24:41Z",
+      "side": 1,
+      "message": "+1 to Max\u0027s points.\n\n\u003e if an app is uninstalled, but had a key granted to it, does the uninstall hook clear any grants given to that UID\n\nIt should but it doesn\u0027t appear to.  Raised b/372415590 to fix.",
+      "parentUuid": "c399ecef_662fc307",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51ea82db_ea30c093",
         "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
         "patchSetId": 5
@@ -309,6 +333,30 @@
       "side": 1,
       "message": "This method was intended to remain consistent with the base `KeyStore#getKey` method that returns either a symmetric or asymmetric key, and the caller would cast it to the appropriate `SecretKey` or `PrivateKey` based on the type of key that was granted. Similar to the `getKey` method, this method does return null if no granted key exists, but the other two return NonNull since the provider must first identify the requested key before it can obtain the KeyPair or certificate chain. This does deviate from the behavior of the corresponding `getEntry` and `getCertificateChain` from the base KeyStore class. Do you think these methods should catch the `UnrecoverableKeyException` and all return null if no key with the provided ID has been granted as opposed to having this behavior difference?\n\n@jbires@google.com and @drysdale@google.com for any thoughts as well.",
       "parentUuid": "51ea82db_ea30c093",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 20
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392842e9_eafcac39",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-10-09T12:24:41Z",
+      "side": 1,
+      "message": "Consistency with the existing API seems reasonable to me, but I don\u0027t really speak Java so I\u0027d defer to others.",
+      "parentUuid": "12b7e4ea_914eca94",
       "range": {
         "startLine": 143,
         "startChar": 12,

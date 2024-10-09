@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94afaf37_4faf3176",
+        "filename": "core/java/android/security/flags.aconfig",
+        "patchSetId": 8
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2024-10-09T12:24:41Z",
+      "side": 1,
+      "message": "What does AFL stand for?",
+      "revId": "11a4c0e11fd011e6b90e94957a2accf6eb9a845b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
