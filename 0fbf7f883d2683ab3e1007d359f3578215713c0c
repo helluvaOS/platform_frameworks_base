@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea94302_1cadb2db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2024-10-09T21:34:01Z",
+      "side": 1,
+      "message": "PS2 adds an INFO message as suggested in a comment on b/372499066, and also makes this file use Slogf since it is easier to use.",
+      "revId": "0fbf7f883d2683ab3e1007d359f3578215713c0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
