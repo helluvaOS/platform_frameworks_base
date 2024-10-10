@@ -1,0 +1,3 @@
+service secure_element /system/bin/secure_element_service
+    class early_hal
+    user nobody
