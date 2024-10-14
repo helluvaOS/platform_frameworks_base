@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7301185a_a5b5022f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060104
+      },
+      "writtenOn": "2024-10-14T15:11:42Z",
+      "side": 1,
+      "message": "I discussed with Abu (CC\u0027ed) earlier and we think it should work to leave the existing Gantry workflow as the flag should make the deadline anyway (even without the shorter soak time as a bug).\n\nI\u0027m not sure what (if anything) would change if we submit this but it seems best to avoid the churn of changing it unless this kind of update is known to be handled well? But we should use this on flags for bug fixes in the future.",
+      "revId": "b96f3988561061d579570a6f102bdef9b13d9727",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
