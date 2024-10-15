@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b3e695_4c9750ec",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-15T10:53:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b6340382_a22c72c4",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a98ee000_724eb15e",
@@ -326,6 +350,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "854863f1_3474462e",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-15T10:53:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "951b1996_d87ad4b9",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51ea82db_ea30c093",
@@ -453,6 +501,30 @@
       "side": 1,
       "message": "I have updated `getGrantedKeyFromid` with the `@NonNull` annotation to maintain consistency with the other APIs in this class; now if an ID that has not been granted to the caller is provided, all of the `getGranted...` accessor methods will throw an `UnrecoverableKeyException`. Let me know if this sounds ok along with the documentation update to indicate `getGrantedKeyFromId` can return either a `SecretKey` or `PrivateKey` similar to `KeyStore#getKey`.",
       "parentUuid": "07e94b96_98dd9c1f",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 20
+      },
+      "revId": "ffe3200608201fb110523dbf0b7b74a81a752661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d259fd_b822894d",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-15T10:53:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d273692a_8d004409",
       "range": {
         "startLine": 143,
         "startChar": 12,

@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64414d9e_f296e7a1",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-15T10:53:06Z",
+      "side": 1,
+      "message": "I see we already have java.security.KeyStore and now you are adding java.security.KeyStoreManager. How do you see these two being different? \n\n1. should this class be merged into KeyStore?\nOR 2. should we rename this class into something more specific, like GrantedkeyManager or KeyGrantManager?\nOR 3. should this class remain as is, and what\u0027s the reasoning?\n\nSorry for the last-minute question.",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "27944df41685d9ba53cf009e5443289a1d4e5d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7eb5a2_9fa569a2",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-15T10:53:06Z",
+      "side": 1,
+      "message": "Can this also throw UnrecoverableKeyException to be consistent with the getters?",
+      "range": {
+        "startLine": 95,
+        "startChar": 33,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "27944df41685d9ba53cf009e5443289a1d4e5d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b1c140_04d15052",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-15T10:53:06Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 124,
+        "startChar": 33,
+        "endLine": 124,
+        "endChar": 68
+      },
+      "revId": "27944df41685d9ba53cf009e5443289a1d4e5d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
