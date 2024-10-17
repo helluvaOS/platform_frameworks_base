@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39aef605_5ea55cb6",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2024-10-17T01:50:12Z",
+      "side": 1,
+      "message": "I think it\u0027s likely that other functionality will get rolled into this framework class for non-JCA conforming features. It makes sense to keep it at the wider `KeyStoreManager` name IMO.",
+      "parentUuid": "01647f6e_ab2a7022",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "27944df41685d9ba53cf009e5443289a1d4e5d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9a7eb5a2_9fa569a2",
         "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
         "patchSetId": 9
