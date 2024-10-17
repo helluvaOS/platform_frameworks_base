@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "888945f3_cd2c8713",
+        "filename": "keystore/java/android/security/keystore/KeyStoreManager.java",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1059499
+      },
+      "writtenOn": "2024-10-17T16:56:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39aef605_5ea55cb6",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 28
+      },
+      "revId": "27944df41685d9ba53cf009e5443289a1d4e5d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a7eb5a2_9fa569a2",
