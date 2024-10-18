@@ -78,6 +78,24 @@
       ],
       "revId": "5b6be839f65b0e27c3a429c5fdc4b56724fef9bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cb139e_97ad9c01",
+        "filename": "core/java/android/app/SystemServiceRegistry.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-18T17:16:09Z",
+      "side": 1,
+      "message": "Thanks for catching this! Originally the manager was going to use the context, but that has since been refactored out. I have modified this to use the suggested `StaticServiceFetcher`.",
+      "parentUuid": "3572c750_f04e2630",
+      "revId": "5b6be839f65b0e27c3a429c5fdc4b56724fef9bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
