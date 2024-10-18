@@ -33,6 +33,51 @@
       "message": "Hi @omakoto@google.com, this CL is adding a new `KeyStoreManager` to invoke methods exposed through the [IKeyStoreService](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:system/hardware/interfaces/keystore2/aidl/android/system/keystore2/IKeystoreService.aidl). Currently the manager is only exposing grant related APIs, but we expect to add additional APIs to this manager in the future for service methods that do not fit within the JCA. If you have a moment, can you provide an owner\u0027s approval for the changes to the SystemServiceRegistry? Thanks!",
       "revId": "5b6be839f65b0e27c3a429c5fdc4b56724fef9bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3572c750_f04e2630",
+        "filename": "core/java/android/app/SystemServiceRegistry.java",
+        "patchSetId": 10
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1003801
+      },
+      "writtenOn": "2024-10-18T16:54:33Z",
+      "side": 1,
+      "message": "If the manager doesn\u0027t depend on the context, you should use StaticServiceFetcher instead of CachedServiceFetcher. CachedServiceFetcher tries to cache the manager instance for each context (assuming the manager refers to the conext), which is a waste for this.",
+      "fixSuggestions": [
+        {
+          "fixId": "d4ce92be_9533bbce",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/app/SystemServiceRegistry.java",
+              "range": {
+                "startLine": 1675,
+                "startChar": 0,
+                "endLine": 1677,
+                "endChar": 0
+              },
+              "replacement": "                    public KeyStoreManager createService(ContextImpl ctx) {\n"
+            },
+            {
+              "path": "core/java/android/app/SystemServiceRegistry.java",
+              "range": {
+                "startLine": 1678,
+                "startChar": 0,
+                "endLine": 1679,
+                "endChar": 0
+              },
+              "replacement": "                            return null;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5b6be839f65b0e27c3a429c5fdc4b56724fef9bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
