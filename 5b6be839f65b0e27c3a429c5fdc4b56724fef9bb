@@ -16,6 +16,23 @@
       "message": "Hi @michaelwr@google.com, this CL is adding a new `KeyStoreManager` to invoke methods exposed through the [IKeyStoreService](https://cs.android.com/android/platform/superproject/main/+/main:system/hardware/interfaces/keystore2/aidl/android/system/keystore2/IKeystoreService.aidl). Currently the manager is only exposing grant related APIs, but we expect to add additional APIs to this manager in the future for service methods that do not fit within the JCA. If you have a moment, can you provide an owner\u0027s approval for the changes to the SystemServiceRegistry? Thanks!",
       "revId": "5b6be839f65b0e27c3a429c5fdc4b56724fef9bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7cbea9_6fe84326",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1294681
+      },
+      "writtenOn": "2024-10-18T16:48:51Z",
+      "side": 1,
+      "message": "Hi @omakoto@google.com, this CL is adding a new `KeyStoreManager` to invoke methods exposed through the [IKeyStoreService](https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:system/hardware/interfaces/keystore2/aidl/android/system/keystore2/IKeystoreService.aidl). Currently the manager is only exposing grant related APIs, but we expect to add additional APIs to this manager in the future for service methods that do not fit within the JCA. If you have a moment, can you provide an owner\u0027s approval for the changes to the SystemServiceRegistry? Thanks!",
+      "revId": "5b6be839f65b0e27c3a429c5fdc4b56724fef9bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
