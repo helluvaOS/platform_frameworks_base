@@ -91,6 +91,8 @@ class MobileIconCarrierIdOverridesImpl : MobileIconCarrierIdOverrides {
          * https://android.googlesource.com/platform/packages/providers/TelephonyProvider/+/master/assets/latest_carrier_id/carrier_list.textpb
          */
         private val MAPPING = mapOf(
+            // 850 == NTT DOCOMO
+            850 to R.array.carrierId_850_iconOverrides,
             // 2032 == Xfinity Mobile
             2032 to R.array.carrierId_2032_iconOverrides,
         )

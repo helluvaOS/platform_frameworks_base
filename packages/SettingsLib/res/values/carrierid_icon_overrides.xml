@@ -25,6 +25,10 @@
         2. The entries are (NetworkType, drawable ID) pairs
         3. Add this array's ID to the MAPPING field of MobileIconCarrierIdOverrides.kt
     -->
+    <array name="carrierId_850_iconOverrides">
+        <item>4G</item>
+        <item>@drawable/ic_4g_plus_mobiledata</item>
+    </array>
     <array name="carrierId_2032_iconOverrides">
         <item>5G_PLUS</item>
         <item>@drawable/ic_5g_plus_mobiledata_default</item>
