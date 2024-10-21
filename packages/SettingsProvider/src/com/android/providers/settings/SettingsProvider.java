@@ -839,6 +839,27 @@ public class SettingsProvider extends ContentProvider {
     }
 
     @Nullable
+    private Uri getCacheUri(String setting, int userId) {
+        int actualCacheOwner;
+        // Redirect cache to parent if ringtone setting is owned by profile parent
+        synchronized (mLock) {
+            actualCacheOwner = resolveOwningUserIdForSystemSettingLocked(userId, setting);
+        }
+
+        if (Settings.System.RINGTONE.equals(setting)) {
+            return ContentProvider.maybeAddUserId(Settings.System.RINGTONE_CACHE_URI,
+                    actualCacheOwner);
+        } else if (Settings.System.NOTIFICATION_SOUND.equals(setting)) {
+            return ContentProvider.maybeAddUserId(Settings.System.NOTIFICATION_SOUND_CACHE_URI,
+                    actualCacheOwner);
+        } else if (Settings.System.ALARM_ALERT.equals(setting)) {
+            return ContentProvider.maybeAddUserId(Settings.System.ALARM_ALERT_CACHE_URI,
+                    actualCacheOwner);
+        }
+        return null;
+    }
+
+    @Nullable
     private File getCacheFile(String setting, int userId) {
         int actualCacheOwner;
         // Redirect cache to parent if ringtone setting is owned by profile parent
@@ -853,26 +874,40 @@ public class SettingsProvider extends ContentProvider {
         return cacheFile;
     }
 
-
     /**
-     * Try opening the given ringtone locally first, but failover to
+     * Try to Cache the setted ringtone to the cache locally first, but failover to
      * {@link IRingtonePlayer} if we can't access it directly. Typically, happens
-     * when process doesn't hold {@link android.Manifest.permission#READ_EXTERNAL_STORAGE}.
+     * when setting an external ringtone, due to system server is forbidden to
+     * access the external(fuse) storage.
      */
-    private static InputStream openRingtone(Context context, Uri uri) throws IOException {
-        final ContentResolver resolver = context.getContentResolver();
-        try {
-            return resolver.openInputStream(uri);
-        } catch (SecurityException | IOException e) {
-            Log.w(LOG_TAG, "Failed to open directly; attempting failover: " + e);
-            final IRingtonePlayer player = context.getSystemService(AudioManager.class)
-                    .getRingtonePlayer();
-            try {
-                return new ParcelFileDescriptor.AutoCloseInputStream(player.openRingtone(uri));
-            } catch (Exception e2) {
-                throw new IOException(e2);
-            }
+    private void cacheRingtone(@NonNull String setting, @NonNull Uri uri, int userId) {
+        final File cacheFile = getCacheFile(setting, userId);
+        final Uri cacheUri = getCacheUri(setting, userId);
+
+        if (cacheFile == null || cacheUri == null) {
+            return;
         }
+
+        Binder.withCleanCallingIdentity(() -> {
+            try (InputStream in = getContext().getContentResolver().openInputStream(uri);
+                    OutputStream out = new FileOutputStream(cacheFile)) {
+                FileUtils.copy(in, out);
+            } catch (SecurityException | IOException e) {
+                // There maybe no permission to read the file, failover to
+                // Remote ringtone player to cache the ringtone.
+                Slog.i(LOG_TAG, "Failed to open directly: " + uri + "; attempting failover: " + e);
+
+                try {
+                    final IRingtonePlayer player = getContext().getSystemService(AudioManager.class)
+                            .getRingtonePlayer();
+                    player.cacheRingtone(uri, cacheUri);
+                } catch (Exception e2) {
+                  Slog.w(LOG_TAG, "Failed to cache ringtone via Remote ringtone player: " + e2);
+                }
+            } catch (Exception e3) {
+                Slog.w(LOG_TAG, "Failed to cache ringtone: " + e3);
+            }
+        });
     }
 
     private File getRingtoneCacheDir(int userId) {
@@ -2037,17 +2072,9 @@ public class SettingsProvider extends ContentProvider {
 
         if ((operation == MUTATION_OPERATION_INSERT || operation == MUTATION_OPERATION_UPDATE)
                 && cacheFile != null && value != null) {
-            final Uri ringtoneUri = Uri.parse(value);
             // Stream selected ringtone into cache, so it's available for playback
             // when CE storage is still locked
-            Binder.withCleanCallingIdentity(() -> {
-                try (InputStream in = openRingtone(getContext(), ringtoneUri);
-                         OutputStream out = new FileOutputStream(cacheFile)) {
-                    FileUtils.copy(in, out);
-                } catch (IOException e) {
-                    Slog.w(LOG_TAG, "Failed to cache ringtone: " + e);
-                }
-            });
+            cacheRingtone(name, Uri.parse(value), callingUserId);
         }
         return true;
     }

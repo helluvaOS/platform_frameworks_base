@@ -17,6 +17,7 @@
 package com.android.systemui.media;
 
 import android.annotation.Nullable;
+import android.content.ContentProvider;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.pm.PackageManager.NameNotFoundException;
@@ -28,6 +29,7 @@ import android.media.Ringtone;
 import android.media.VolumeShaper;
 import android.net.Uri;
 import android.os.Binder;
+import android.os.FileUtils;
 import android.os.IBinder;
 import android.os.ParcelFileDescriptor;
 import android.os.Process;
@@ -41,6 +43,8 @@ import com.android.systemui.CoreStartable;
 import com.android.systemui.dagger.SysUISingleton;
 
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.util.HashMap;
 
@@ -220,7 +224,13 @@ public class RingtonePlayer implements CoreStartable {
             // Only open the requested Uri if it's a well-known ringtone or
             // other sound from the platform media store, otherwise this opens
             // up arbitrary access to any file on external storage.
-            if (uri.toString().startsWith(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI.toString())) {
+            Uri uriWithoutUserId = ContentProvider.getUriWithoutUserId(uri);
+            if (uriWithoutUserId.toString().startsWith(
+                    MediaStore.Audio.Media.getContentUri(
+                            MediaStore.VOLUME_EXTERNAL).toString())
+                    || uriWithoutUserId.toString().startsWith(
+                            MediaStore.Audio.Media.getContentUri(
+                                    MediaStore.VOLUME_EXTERNAL_PRIMARY).toString())) {
                 try (Cursor c = resolver.query(uri, new String[] {
                         MediaStore.Audio.AudioColumns.IS_RINGTONE,
                         MediaStore.Audio.AudioColumns.IS_ALARM,
@@ -237,6 +247,46 @@ public class RingtonePlayer implements CoreStartable {
                     }
                 }
             }
+            throw new SecurityException("Uri is not ringtone, alarm, or notification: " + uri);
+        }
+
+        @Override
+        public void cacheRingtone(Uri uri, Uri cacheUri) {
+            final UserHandle user = Binder.getCallingUserHandle();
+            final ContentResolver resolver = getContextForUser(user).getContentResolver();
+
+            // Only cache the requested Uri if it's a well-known ringtone or
+            // other sound from the platform media store, otherwise this cache
+            // up arbitrary access to any file on external storage.
+            Uri uriWithoutUserId = ContentProvider.getUriWithoutUserId(uri);
+            if (uriWithoutUserId.toString().startsWith(
+                    MediaStore.Audio.Media.getContentUri(
+                            MediaStore.VOLUME_EXTERNAL).toString())
+                    || uriWithoutUserId.toString().startsWith(
+                            MediaStore.Audio.Media.getContentUri(
+                                    MediaStore.VOLUME_EXTERNAL_PRIMARY).toString())) {
+
+                try (Cursor c = resolver.query(uri, new String[] {
+                        MediaStore.Audio.AudioColumns.IS_RINGTONE,
+                        MediaStore.Audio.AudioColumns.IS_ALARM,
+                        MediaStore.Audio.AudioColumns.IS_NOTIFICATION
+                }, null, null, null)) {
+                    if (c.moveToFirst()) {
+                        if (c.getInt(0) != 0 || c.getInt(1) != 0 || c.getInt(2) != 0) {
+                            try (InputStream in = resolver.openInputStream(uri);
+                                    OutputStream out = resolver.openOutputStream(cacheUri, "wt")) {
+                                FileUtils.copy(in, out);
+                                return;
+                            } catch (Exception e) {
+                                Log.w(TAG, "Failed to cache ringtone:" + uri + " to:"
+                                        + cacheUri + ", exception: ", e);
+                                throw new SecurityException(e);
+                            }
+                        }
+                    }
+                }
+            }
+
             throw new SecurityException("Uri is not ringtone, alarm, or notification: " + uri);
         }
     };
