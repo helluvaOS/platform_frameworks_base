@@ -165,3 +165,11 @@ flag {
     description: "Enabling security log for nfc state change"
     bug: "319934052"
 }
+
+flag {
+    name: "nfc_check_passed_in_package"
+    is_exported: true
+    namespace: "nfc"
+    description: "Enable checking package name in nfc service"
+    bug: "364020298"
+}
