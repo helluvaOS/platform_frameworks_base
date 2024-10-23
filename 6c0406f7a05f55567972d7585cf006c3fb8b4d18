@@ -34,6 +34,24 @@
       "parentUuid": "9b54d1de_d0c19c00",
       "revId": "6c0406f7a05f55567972d7585cf006c3fb8b4d18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c96454e_a2bd5088",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3353839
+      },
+      "writtenOn": "2024-10-23T20:33:07Z",
+      "side": 1,
+      "message": "Got it. Thanks for the information.",
+      "parentUuid": "5921c904_4bf23355",
+      "revId": "6c0406f7a05f55567972d7585cf006c3fb8b4d18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
