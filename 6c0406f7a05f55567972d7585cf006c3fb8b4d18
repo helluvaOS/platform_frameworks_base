@@ -16,6 +16,24 @@
       "message": "what about /system_dlkm/etc/NOTICE.xml.gz ?",
       "revId": "6c0406f7a05f55567972d7585cf006c3fb8b4d18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5921c904_4bf23355",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2024-10-23T17:37:13Z",
+      "side": 1,
+      "message": "`system_dlkm` did not exist at that time.\n\nhttps://r.android.com/3315925",
+      "parentUuid": "9b54d1de_d0c19c00",
+      "revId": "6c0406f7a05f55567972d7585cf006c3fb8b4d18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
