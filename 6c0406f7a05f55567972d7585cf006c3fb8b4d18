@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b54d1de_d0c19c00",
+        "filename": "packages/SettingsLib/src/com/android/settingslib/license/LicenseHtmlLoaderCompat.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 3381359
+      },
+      "writtenOn": "2024-10-23T10:45:24Z",
+      "side": 1,
+      "message": "what about /system_dlkm/etc/NOTICE.xml.gz ?",
+      "revId": "6c0406f7a05f55567972d7585cf006c3fb8b4d18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
