@@ -397,12 +397,28 @@ public interface IBinder {
         @interface State {
         }
 
+        /**
+         * Represents the frozen state of a binder object.
+         *
+         * In this state, the system has stopped execution for the process hosting the object.
+         * The process cannot respond to binder transactions.
+         */
         int STATE_FROZEN = 0;
+
+        /**
+         * Represents the unfrozen state of a binder object.
+         *
+         * In this state, the process hosting the object can execute and is not restricted
+         * by the freezer from using the CPU or responding to binder transactions.
+         */
         int STATE_UNFROZEN = 1;
 
         /**
          * Interface for receiving a callback when the process hosting an IBinder
          * has changed its frozen state.
+         *
+         * Called from a binder thread.
+         *
          * @param who The IBinder whose hosting process has changed state.
          * @param state The latest state.
          */
