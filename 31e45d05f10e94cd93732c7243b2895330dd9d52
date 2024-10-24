@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f45731_5a7895bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "for satellite",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964695f8_d64f704c",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "mRestrictBackgroundAppSatelliteDataAccess",
+      "range": {
+        "startLine": 542,
+        "startChar": 20,
+        "endLine": 542,
+        "endChar": 54
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f702d95_89ec61f9",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "does it have uids from all users?",
+      "range": {
+        "startLine": 896,
+        "startChar": 21,
+        "endLine": 896,
+        "endChar": 30
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c055ff0d_9e8d760c",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "use isUidExemptFromBackgroundRestrictions instead",
+      "range": {
+        "startLine": 897,
+        "startChar": 14,
+        "endLine": 898,
+        "endChar": 86
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01033c8_77e67ac0",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "do you need lock for access this or copy and then access",
+      "range": {
+        "startLine": 896,
+        "startChar": 7,
+        "endLine": 901,
+        "endChar": 9
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136a1c3c_f796772a",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 905,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "this should be dumped in dumpsys also that means probably you need lock",
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70298cab_c9158fc3",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "nit remove extra line",
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d05ec935_4f563db1",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "just check isUidExemptFromBackgroundRestrictions if false remove..",
+      "range": {
+        "startLine": 927,
+        "startChar": 16,
+        "endLine": 928,
+        "endChar": 77
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5044fa98_da97d52e",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "you can update the class variable here and return boolean and assign directly to force update",
+      "range": {
+        "startLine": 974,
+        "startChar": 7,
+        "endLine": 982,
+        "endChar": 57
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dd1167_629bc888",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1112039
+      },
+      "writtenOn": "2024-10-24T19:54:52Z",
+      "side": 1,
+      "message": "you should register for registerBestMatchingNetworkCallback \n\nNetworkRequest request \u003d new NetworkRequest.Builder()\n        .addCapability(NET_CAPABILITY_INTERNET)\n        .removeCapability(NET_CAPABILITY_NOT_BANDWIDTH_CONSTRAINED)\n        .build();\n        \n        \n        \n        and listen for onCapabilities change",
+      "range": {
+        "startLine": 1409,
+        "startChar": 12,
+        "endLine": 1418,
+        "endChar": 88
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
