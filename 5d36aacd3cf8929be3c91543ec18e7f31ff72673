@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a936e4_a6f6ea6f",
+        "filename": "services/core/java/com/android/server/wm/TransitionController.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1240085
+      },
+      "writtenOn": "2024-10-25T22:29:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the context is? This change seems disconnected from the linked bug.\n\nIn either case, if this `lastWc` is part of the next transition, it should already be collected there and in it\u0027s sync-set.\n\nIf a container is not being properly collected, then we should figure out why that is and fix that. This logic here is a bit arbitrary and seems like it can include unrelated windows into unsuspecting transitions.",
+      "range": {
+        "startLine": 935,
+        "startChar": 19,
+        "endLine": 936,
+        "endChar": 60
+      },
+      "revId": "5d36aacd3cf8929be3c91543ec18e7f31ff72673",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
