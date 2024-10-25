@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65df70d8_569e3cad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3334649
+      },
+      "writtenOn": "2024-10-25T19:15:53Z",
+      "side": 1,
+      "message": "Hi Marc, nice to see you again.\nWe facing two major use cases with all media / audio source we have:\n- A media source have 2 audio players (sessions, or whatever is a proper definition), this are Bluetooth and SXM, both have player for user 0 and user 10 (if 10 is foreground user). While SXM is complete black box to us, Bluetooth mostly use Android\u0027s implementation. In various cases, when one of these sources is active and Projection app (CarPlay or Android Auto) is in action with Prompts, Navigation, Phone Call, etc ... after the Projection action there is a wrong Media Button receiver assigned.\n- Same as previous one but after Projection action there is only one audio player, associated with user 0. This is purely SXM case. And at this point we can\u0027t find a root cause. There is no documentation as to the UID of the Media Session matching audio player\u0027s one.\n\nThe purpose of this change is to minimize the impact of such cases. We can\u0027t fix the second case but we can address the first one.\n\nTo answer this question:\nCan you explain how your fix is taking advantage of this change here? I try to identify the case where updateMediaButtonSessionIfNeeded() doesn\u0027t pick the first active UID and should pick the second active UID, but instead wrongly picks a non-active UID session on index\u003d1.\n\nIn case of SXM and Bluetooth there are 2 audio players, the first one is always user 0 and since the current logic stops when the first active picked up, as it is user 0, it doesn\u0027t match the uid of the media session and media buttons session assigned to next available one, which is not necessarily the second one from the same media source, typically it\u0027s previous media source, and media buttons goes to that one. From user point of view it looks like - pressing media buttons, which steering wheel controls are, forces the previous media source to react, which is unexpected.",
+      "parentUuid": "531cc958_e6466b89",
+      "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f34776b_a7b6900f",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d33c1e_1d0f23cf",
+        "filename": "services/core/java/com/android/server/media/AudioPlayerStateMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 3334649
+      },
+      "writtenOn": "2024-10-25T19:15:53Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6f34776b_a7b6900f",
+      "range": {
+        "startLine": 277,
+        "startChar": 20,
+        "endLine": 277,
+        "endChar": 99
+      },
       "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
