@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531cc958_e6466b89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074378
+      },
+      "writtenOn": "2024-10-25T17:41:20Z",
+      "side": 1,
+      "message": "Thanks Yurii! \n\nI added some comments regarding the change and to get a better understanding of the actual code path this is about. I\u0027m aware of a use case with a paused app that doesn\u0027t becomes Media Button Session because, when paused it doesn\u0027t start play when receiving an transitive focus loss back. I\u0027m not sure I bring this together with this change exactly, probably because I miss some details. See comments also.",
+      "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f34776b_a7b6900f",
+        "filename": "services/core/java/com/android/server/media/AudioPlayerStateMonitor.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1074378
+      },
+      "writtenOn": "2024-10-25T17:41:20Z",
+      "side": 1,
+      "message": "I understand this code collects all active UIDs, removes them from the sorted list and insert the collected list at the beginning of the sorted list. After this change, all active UIDs are at the head of the list followed by inactive UIDs. Before this change only the first active was copied to the first element.\n\nCan you explain how your fix is taking advantage of this change here? I try to identify the case where `updateMediaButtonSessionIfNeeded()` doesn\u0027t pick the first active UID and should pick the second active UID, but instead wrongly picks a non-active UID session on index\u003d1. \n\nIn such a case moving more active UID would forward here would make sense I think, but I do no understand how this state comes to existence.\n\nPlease also see my comment in the other file. I figure I don\u0027t yet exactly know what scenario/code path this change is supposed to fix.",
+      "range": {
+        "startLine": 277,
+        "startChar": 20,
+        "endLine": 277,
+        "endChar": 99
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "fb432e0f_5e6df8eb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/media/AudioPlayerStateMonitor.java",
+              "range": {
+                "startLine": 277,
+                "startChar": 0,
+                "endLine": 278,
+                "endChar": 0
+              },
+              "replacement": "                    // Create a list to hold active UIDs found in sorted audio playback client UIDs.\n                    // After this change, all active UIDs are at the head of the sorted list.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1632b66c_ce239cb1",
+        "filename": "services/core/java/com/android/server/media/MediaSessionStack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1074378
+      },
+      "writtenOn": "2024-10-25T17:41:20Z",
+      "side": 1,
+      "message": "the return value of this method is nullable, and before this change, this method always returned a session that has the same `uid` as the `uid` passed in as an argument or null (see javadoc also). L168 for instance calls this method with exactly that intention to change the media button session to another session of the same uid. It feels like preferable to keep it this way. \n\nI think I understand the intention of the fallback, but the fallback logic should belong elsewhere, so we don\u0027t change that consistent uid contract of this method. The logic should be at a code site where we are certain that changing to another uid is intentional I think. I guess  `updateMediaButtonSessionIfNeeded()` may be a candidate, but I\u0027m not exactly sure about the code path we are talking about which brings me to the next question.\n\nYour CL description says: \"This change enhances the handling of media sessions by considering scenarios where multiple audio clients can exist for a single media session.\"\n\nCan you clarify the scenario with these two clients with the same uid? I\u0027m unsure I understand the details of the scenario you want to enable and in what states the audio clients of the involved sessions/UIDs are.",
+      "range": {
+        "startLine": 252,
+        "startChar": 35,
+        "endLine": 252,
+        "endChar": 66
+      },
+      "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
