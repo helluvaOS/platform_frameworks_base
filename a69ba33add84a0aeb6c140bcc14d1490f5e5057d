@@ -122,6 +122,30 @@
       },
       "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1abbf9f6_d5b10b91",
+        "filename": "services/core/java/com/android/server/media/MediaSessionStack.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 3334649
+      },
+      "writtenOn": "2024-10-25T19:31:06Z",
+      "side": 1,
+      "message": "The is a case of SXM before CarPlay brings Siri foreground, I use \"$ adb shell dumpsys media_session\":\n\n  Sessions Stack - have 5 sessions:\n    SXMMediaPlayback com.siriusxm.ford.uiapp/SXMMediaPlayback (userId\u003d10)\n      ownerPid\u003d4904, ownerUid\u003d1010406, userId\u003d10\n      package\u003dcom.siriusxm.ford.uiapp\n      ...\n    CarPlay_media_session com.ford.carplay/CarPlay_media_session (userId\u003d10)\n      ownerPid\u003d4541, ownerUid\u003d1010309, userId\u003d10\n      ...\n  ...\n  Audio playback (lastly played comes first)\n  uid\u003d10306 packages\u003dcom.siriusxm.aaos.pal \n  uid\u003d1010406 packages\u003dcom.siriusxm.ford.uiapp\n\nAfter Siri finished its prompt, SXM is playing and:\n\n  Media button session is com.ford.carplay/CarPlay_media_session (userId\u003d10)\n  Sessions Stack - have 4 sessions:\n    SXMMediaPlayback com.siriusxm.ford.uiapp/SXMMediaPlayback (userId\u003d10)\n      ownerPid\u003d4904, ownerUid\u003d1010406, userId\u003d10\n  ...\n  Audio playback (lastly played comes first)\n  uid\u003d1010309 packages\u003dcom.ford.carplay \n  uid\u003d10306 packages\u003dcom.siriusxm.aaos.pal\n  \nAt this point, we are not even sure this is expected behavior.\nWe can\u0027t confirm or negate it. The second player with proper uid is gone.\nSame issue is with Bluetooth Media App, however, the second player with a foreground uid is there, we just need to re-arrange it, to put foreground.",
+      "parentUuid": "1632b66c_ce239cb1",
+      "range": {
+        "startLine": 252,
+        "startChar": 35,
+        "endLine": 252,
+        "endChar": 66
+      },
+      "revId": "a69ba33add84a0aeb6c140bcc14d1490f5e5057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
