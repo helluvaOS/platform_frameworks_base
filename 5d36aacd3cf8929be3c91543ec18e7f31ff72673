@@ -22,6 +22,30 @@
       },
       "revId": "5d36aacd3cf8929be3c91543ec18e7f31ff72673",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8a6748_6f559524",
+        "filename": "services/core/java/com/android/server/wm/TransitionController.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1904881
+      },
+      "writtenOn": "2024-10-26T11:21:30Z",
+      "side": 1,
+      "message": "This problem scenario is that during the process of quickly executing the exit animation of the application, before animation A is finished, the user quickly triggers the opening animation of the same application, resulting in the application being mistakenly set to the visible state directly during the process of recalculating the visibility through the ensureActivitiesVisible method when animation A is finished. When animation B starts, the application is set to invisible again and the next opening animation is executed. In this process, there is no problem with the logic of each stage itself, but the screen flashing problem is caused by the abnormal timing. Of course, if you have a better modification plan, it would be even better.",
+      "parentUuid": "02a936e4_a6f6ea6f",
+      "range": {
+        "startLine": 935,
+        "startChar": 19,
+        "endLine": 936,
+        "endChar": 60
+      },
+      "revId": "5d36aacd3cf8929be3c91543ec18e7f31ff72673",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
