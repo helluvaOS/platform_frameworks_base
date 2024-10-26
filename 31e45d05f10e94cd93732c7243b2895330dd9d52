@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "743161ab_728feff8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1886547
+      },
+      "writtenOn": "2024-10-26T18:10:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "12f45731_5a7895bd",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18d06b2_22deafd6",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-24T19:54:52Z",
       "side": 1,
       "message": "mRestrictBackgroundAppSatelliteDataAccess",
+      "range": {
+        "startLine": 542,
+        "startChar": 20,
+        "endLine": 542,
+        "endChar": 54
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66eadf7c_3bb5f6fd",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1886547
+      },
+      "writtenOn": "2024-10-26T18:10:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "964695f8_d64f704c",
       "range": {
         "startLine": 542,
         "startChar": 20,
@@ -100,6 +148,30 @@
       "writtenOn": "2024-10-24T19:54:52Z",
       "side": 1,
       "message": "use isUidExemptFromBackgroundRestrictions instead",
+      "range": {
+        "startLine": 897,
+        "startChar": 14,
+        "endLine": 898,
+        "endChar": 86
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535ed799_efbf147a",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1886547
+      },
+      "writtenOn": "2024-10-26T18:10:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c055ff0d_9e8d760c",
       "range": {
         "startLine": 897,
         "startChar": 14,
@@ -167,6 +239,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d31d49_012adade",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1886547
+      },
+      "writtenOn": "2024-10-26T18:10:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "70298cab_c9158fc3",
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d05ec935_4f563db1",
@@ -180,6 +270,30 @@
       "writtenOn": "2024-10-24T19:54:52Z",
       "side": 1,
       "message": "just check isUidExemptFromBackgroundRestrictions if false remove..",
+      "range": {
+        "startLine": 927,
+        "startChar": 16,
+        "endLine": 928,
+        "endChar": 77
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cfe1b9_5886d7b2",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1886547
+      },
+      "writtenOn": "2024-10-26T18:10:34Z",
+      "side": 1,
+      "message": "isProcStateAllowedNetworkWhileBackground() used in isUidExemptFromBackgroundRestrictions() is different from mentioned isProcStateAllowedWhileOnRestrictBackground(uidState) which is used to check if uid belongs to foreground uid",
+      "parentUuid": "d05ec935_4f563db1",
       "range": {
         "startLine": 927,
         "startChar": 16,
@@ -213,6 +327,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1ef098_55ee819d",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1886547
+      },
+      "writtenOn": "2024-10-26T18:10:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5044fa98_da97d52e",
+      "range": {
+        "startLine": 974,
+        "startChar": 7,
+        "endLine": 982,
+        "endChar": 57
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6dd1167_629bc888",
@@ -226,6 +364,30 @@
       "writtenOn": "2024-10-24T19:54:52Z",
       "side": 1,
       "message": "you should register for registerBestMatchingNetworkCallback \n\nNetworkRequest request \u003d new NetworkRequest.Builder()\n        .addCapability(NET_CAPABILITY_INTERNET)\n        .removeCapability(NET_CAPABILITY_NOT_BANDWIDTH_CONSTRAINED)\n        .build();\n        \n        \n        \n        and listen for onCapabilities change",
+      "range": {
+        "startLine": 1409,
+        "startChar": 12,
+        "endLine": 1418,
+        "endChar": 88
+      },
+      "revId": "31e45d05f10e94cd93732c7243b2895330dd9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea01d20_35d7d88c",
+        "filename": "services/core/java/com/android/server/net/NetworkPolicyManagerService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1886547
+      },
+      "writtenOn": "2024-10-26T18:10:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6dd1167_629bc888",
       "range": {
         "startLine": 1409,
         "startChar": 12,
