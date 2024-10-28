@@ -46,6 +46,30 @@
       },
       "revId": "5d36aacd3cf8929be3c91543ec18e7f31ff72673",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21c652bf_d76cbff1",
+        "filename": "services/core/java/com/android/server/wm/TransitionController.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1240085
+      },
+      "writtenOn": "2024-10-28T18:55:22Z",
+      "side": 1,
+      "message": "Do you have video/winscope of the \"screen flashing problem\" in the bug? I couldn\u0027t find it since the bug seems to have many topics.\n\nWhat *should* happen is the following:\n```\n(1) close Anim start\n |    (2) reopen app and make transit\n |     |    (3) force-end close-Anim (finishTransit)\n |     |    (4) start open-Anim\n |     |     |\n-+-----+-----+---\u003e\n```\n\nDuring (2), WM should think the app is going invisible-\u003evisible and make a transition with that. Then shell-side receives this transition at (3) and will try to \"merge\" into the \"close Anim\" (by calling Handler.`mergeAnimation`). The default behavior is to just \"jump to the end\" (so app will disappear) and then start (4) playing the open animation.\n\nIf you wanted to \"intercept\" the close animation part-way, you can do that by implementing `mergeAnimation` to take over the \"open\" transition instead of just \"jump-to-end\".\n\nIf the flicker you have is a different thing, then I\u0027d have to look at video/winscope to better understand the problem.",
+      "parentUuid": "2d8a6748_6f559524",
+      "range": {
+        "startLine": 935,
+        "startChar": 19,
+        "endLine": 936,
+        "endChar": 60
+      },
+      "revId": "5d36aacd3cf8929be3c91543ec18e7f31ff72673",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
