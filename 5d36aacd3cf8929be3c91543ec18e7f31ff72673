@@ -70,6 +70,30 @@
       },
       "revId": "5d36aacd3cf8929be3c91543ec18e7f31ff72673",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11719ba1_b1e3ae6b",
+        "filename": "services/core/java/com/android/server/wm/TransitionController.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1904881
+      },
+      "writtenOn": "2024-10-29T08:57:51Z",
+      "side": 1,
+      "message": "link issue:https://partnerissuetracker.corp.google.com/issues/375080913\nIn the attachment of this question, I have uploaded the latest winscop and bugreport\n\nYes, we have reached a consensus on the communication of the scene, but in step three, animation two is not ready yet, so the merge operation will not be performed.\n\nI added some logs locally, and the full analysis is posted on the issue",
+      "parentUuid": "21c652bf_d76cbff1",
+      "range": {
+        "startLine": 935,
+        "startChar": 19,
+        "endLine": 936,
+        "endChar": 60
+      },
+      "revId": "5d36aacd3cf8929be3c91543ec18e7f31ff72673",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
