@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b12d91_2eddd879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960915
+      },
+      "writtenOn": "2024-10-29T03:38:27Z",
+      "side": 1,
+      "message": "@sudheersai@google.com\n\nThis seems a generic security issue related to intent broadcasting, is there any way for system to prevent such cases happen instead of handling specifically in receiver?",
+      "revId": "a13e8266c6692f2caae1bc3c3f9600613060e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
