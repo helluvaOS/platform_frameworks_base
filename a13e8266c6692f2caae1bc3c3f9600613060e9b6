@@ -34,6 +34,65 @@
       "parentUuid": "75b12d91_2eddd879",
       "revId": "a13e8266c6692f2caae1bc3c3f9600613060e9b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463911ff_ebb9dccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2024-10-29T04:44:47Z",
+      "side": 1,
+      "message": "@guanxin@google.com: See previous discussions at http://b/375569842 and http://b/369064801.",
+      "parentUuid": "ef0e7058_5de66682",
+      "revId": "a13e8266c6692f2caae1bc3c3f9600613060e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98042058_4aeeaa88",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/controllers/BackgroundJobsController.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2024-10-29T04:44:47Z",
+      "side": 1,
+      "message": "It is unnecessary for all the services to log this. I\u0027d suggest removing this.",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 54
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bee9f361_b4a3ee85",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "apex/jobscheduler/service/java/com/android/server/job/controllers/BackgroundJobsController.java",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": "                Slog.e(TAG, \"There are no actions in the intent\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "a13e8266c6692f2caae1bc3c3f9600613060e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
