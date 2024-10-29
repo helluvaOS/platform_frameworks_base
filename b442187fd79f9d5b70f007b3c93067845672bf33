@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71460e8a_e12efcc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-10-29T18:27:22Z",
+      "side": 1,
+      "message": "`garbageCollectAndWriteVcnConfigsLocked` is called in the `synchronized (mLock){}` block",
+      "revId": "b442187fd79f9d5b70f007b3c93067845672bf33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
