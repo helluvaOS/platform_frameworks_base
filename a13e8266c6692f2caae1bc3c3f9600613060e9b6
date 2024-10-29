@@ -16,6 +16,24 @@
       "message": "@sudheersai@google.com\n\nThis seems a generic security issue related to intent broadcasting, is there any way for system to prevent such cases happen instead of handling specifically in receiver?",
       "revId": "a13e8266c6692f2caae1bc3c3f9600613060e9b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0e7058_5de66682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950860
+      },
+      "writtenOn": "2024-10-29T04:28:27Z",
+      "side": 1,
+      "message": "Android15 Safer intents can solve this issue, but the feature is not enabled.\nhttps://developer.android.com/about/versions/15/behavior-changes-15#safer-intents",
+      "parentUuid": "75b12d91_2eddd879",
+      "revId": "a13e8266c6692f2caae1bc3c3f9600613060e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
