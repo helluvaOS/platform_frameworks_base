@@ -40,6 +40,30 @@
       ],
       "revId": "3385c3959e905cb08004aedb432bb468fd0eda4a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191b3754_57df224b",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/controllers/BackgroundJobsController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1950860
+      },
+      "writtenOn": "2024-10-29T05:05:06Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "36efd6f5_805cfa1b",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 66
+      },
+      "revId": "3385c3959e905cb08004aedb432bb468fd0eda4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
