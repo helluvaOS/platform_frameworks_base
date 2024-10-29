@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36efd6f5_805cfa1b",
+        "filename": "apex/jobscheduler/service/java/com/android/server/job/controllers/BackgroundJobsController.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2024-10-29T04:57:19Z",
+      "side": 1,
+      "message": "Same as https://r.android.com/3322497. It is unnecessary for all the services to log this. I\u0027d suggest removing this.",
+      "range": {
+        "startLine": 89,
+        "startChar": 16,
+        "endLine": 89,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "47e61ca4_8e56607b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "apex/jobscheduler/service/java/com/android/server/job/controllers/BackgroundJobsController.java",
+              "range": {
+                "startLine": 89,
+                "startChar": 0,
+                "endLine": 90,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "3385c3959e905cb08004aedb432bb468fd0eda4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
