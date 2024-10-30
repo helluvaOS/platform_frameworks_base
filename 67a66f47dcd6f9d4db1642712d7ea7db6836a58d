@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99d947f_4c0ac554",
+        "filename": "services/core/java/com/android/server/vcn/TelephonySubscriptionTracker.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1060151
+      },
+      "writtenOn": "2024-10-30T20:20:32Z",
+      "side": 1,
+      "message": "Why not ArraySet#addAll()?",
+      "range": {
+        "startLine": 444,
+        "startChar": 26,
+        "endLine": 444,
+        "endChar": 29
+      },
+      "revId": "67a66f47dcd6f9d4db1642712d7ea7db6836a58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
