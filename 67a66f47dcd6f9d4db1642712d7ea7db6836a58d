@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca9c3e1_c4d202bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-10-30T21:36:37Z",
+      "side": 1,
+      "message": "garbageCollectAndWriteVcnConfigsLocked is called in the synchronized (mLock){} block and thus protects `final Set\u003cParcelUuid\u003e subGroups \u003d mLastSnapshot.getAllSubscriptionGroups();`",
+      "revId": "67a66f47dcd6f9d4db1642712d7ea7db6836a58d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b99d947f_4c0ac554",
