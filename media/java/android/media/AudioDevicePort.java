@@ -56,12 +56,14 @@ public class AudioDevicePort extends AudioPort {
                 /* gains= */ null,
                 type,
                 address,
+                /* speakerLayoutChannelMask= */ 0,
                 /* encapsulationModes= */ null,
                 /* encapsulationMetadataTypes= */ null);
     }
 
     private final int mType;
     private final String mAddress;
+    private final int mSpeakerLayoutChannelMask;
     private final int[] mEncapsulationModes;
     private final int[] mEncapsulationMetadataTypes;
 
@@ -81,7 +83,8 @@ public class AudioDevicePort extends AudioPort {
     }
 
     AudioDevicePort(AudioHandle handle, String deviceName, List<AudioProfile> profiles,
-            AudioGain[] gains, int type, String address, int[] encapsulationModes,
+            AudioGain[] gains, int type, String address, int speakerChannelMask,
+            int[] encapsulationModes,
             @AudioTrack.EncapsulationMetadataType int[] encapsulationMetadataTypes,
             List<AudioDescriptor> descriptors) {
         super(handle,
@@ -89,6 +92,7 @@ public class AudioDevicePort extends AudioPort {
                 deviceName, profiles, gains, descriptors);
         mType = type;
         mAddress = address;
+        mSpeakerChannelMask = speakerChannelMask;
         mEncapsulationModes = encapsulationModes;
         mEncapsulationMetadataTypes = encapsulationMetadataTypes;
     }
@@ -117,6 +121,14 @@ public class AudioDevicePort extends AudioPort {
      */
     public String address() {
         return mAddress;
+    }
+
+    /**
+     * Get the channel mask representing the physical output speaker layout of
+     * the device.
+     */
+    public int speakerLayoutChannelMask() {
+        return mSpeakerLayoutChannelMask;
     }
 
     /**
