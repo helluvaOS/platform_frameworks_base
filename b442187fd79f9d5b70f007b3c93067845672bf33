@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c9388a_d49aac4e",
+        "filename": "services/core/java/com/android/server/VcnManagementService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-10-30T18:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f49c4fa_93405347",
+      "range": {
+        "startLine": 893,
+        "startChar": 54,
+        "endLine": 893,
+        "endChar": 56
+      },
+      "revId": "b442187fd79f9d5b70f007b3c93067845672bf33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "607cd16b_24e6066f",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-30T01:03:35Z",
       "side": 1,
       "message": "Can you iterate over mSubIdInfoMap.values() rather than the entry set?\n\nIn fact, could this be as easy as:\n\nreturn new ArraySet\u003cParcelUuid\u003e().addAll(mSubIdInfoMap.values());",
+      "range": {
+        "startLine": 443,
+        "startChar": 74,
+        "endLine": 443,
+        "endChar": 82
+      },
+      "revId": "b442187fd79f9d5b70f007b3c93067845672bf33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b05fece_66918467",
+        "filename": "services/core/java/com/android/server/vcn/TelephonySubscriptionTracker.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1297255
+      },
+      "writtenOn": "2024-10-30T18:27:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "607cd16b_24e6066f",
       "range": {
         "startLine": 443,
         "startChar": 74,
