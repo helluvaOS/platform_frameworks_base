@@ -29,7 +29,7 @@ genrule_defaults {
     name: "framework-minus-apex.ravenwood-base_defaults",
     tools: ["hoststubgen"],
     srcs: [
-        ":framework-minus-apex-for-host",
+        ":framework-minus-apex-for-ravenwood",
         ":ravenwood-common-policies",
         ":ravenwood-framework-policies",
         ":ravenwood-standard-options",
@@ -46,7 +46,7 @@ framework_minus_apex_cmd = "$(location hoststubgen) " +
     "@$(location :ravenwood-standard-options) " +
     "--debug-log $(location hoststubgen_framework-minus-apex.log) " +
     "--out-jar $(location ravenwood.jar) " +
-    "--in-jar $(location :framework-minus-apex-for-host) " +
+    "--in-jar $(location :framework-minus-apex-for-ravenwood) " +
     "--policy-override-file $(location :ravenwood-common-policies) " +
     "--policy-override-file $(location :ravenwood-framework-policies) " +
     "--annotation-allowed-classes-file $(location :ravenwood-annotation-allowed-classes) "
@@ -236,6 +236,68 @@ java_library {
         "services.core.ravenwood",
     ],
     jarjar_rules: ":ravenwood-services-jarjar-rules",
+}
+
+///////////////////////////////////
+// libart
+///////////////////////////////////
+
+filegroup {
+    name: "core-libart-ravenwood-policies",
+    srcs: [
+        "texts/ravenwood-core-libart-policies.txt",
+    ],
+    visibility: ["//visibility:private"],
+}
+
+java_genrule {
+    name: "core-libart.ravenwood-base",
+    tools: ["hoststubgen"],
+    cmd: "$(location hoststubgen) " +
+        "@$(location :ravenwood-standard-options) " +
+
+        "--debug-log $(location core-libart.log) " +
+        "--stats-file $(location core-libart_stats.csv) " +
+        "--supported-api-list-file $(location core-libart_apis.csv) " +
+        "--gen-keep-all-file $(location core-libart_keep_all.txt) " +
+        "--gen-input-dump-file $(location core-libart_dump.txt) " +
+
+        "--out-impl-jar $(location ravenwood.jar) " +
+        "--in-jar $(location :core-libart-for-host-for-ravenwood{.jar}) " +
+
+        "--policy-override-file $(location :ravenwood-common-policies) " +
+        "--policy-override-file $(location :core-libart-ravenwood-policies) ",
+    srcs: [
+        ":core-libart-for-host-for-ravenwood{.jar}",
+
+        ":ravenwood-common-policies",
+        ":core-libart-ravenwood-policies",
+        ":ravenwood-standard-options",
+    ],
+    out: [
+        "ravenwood.jar",
+
+        // Following files are created just as FYI.
+        "core-libart_keep_all.txt",
+        "core-libart_dump.txt",
+
+        "core-libart.log",
+        "core-libart_stats.csv",
+        "core-libart_apis.csv",
+    ],
+    visibility: ["//visibility:private"],
+}
+
+java_genrule {
+    name: "core-libart.ravenwood",
+    defaults: ["ravenwood-internal-only-visibility-genrule"],
+    cmd: "cp $(in) $(out)",
+    srcs: [
+        ":core-libart.ravenwood-base{ravenwood.jar}",
+    ],
+    out: [
+        "core-libart.ravenwood.jar",
+    ],
 }
 
 ///////////////

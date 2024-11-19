@@ -323,10 +323,16 @@ sh_test_host {
         ":framework-minus-apex.ravenwood-base_all{hoststubgen_framework-minus-apex_apis.csv}",
         ":framework-minus-apex.ravenwood-base_all{hoststubgen_framework-minus-apex_keep_all.txt}",
         ":framework-minus-apex.ravenwood-base_all{hoststubgen_framework-minus-apex_dump.txt}",
+
         ":services.core.ravenwood-base{hoststubgen_services.core_stats.csv}",
         ":services.core.ravenwood-base{hoststubgen_services.core_apis.csv}",
         ":services.core.ravenwood-base{hoststubgen_services.core_keep_all.txt}",
         ":services.core.ravenwood-base{hoststubgen_services.core_dump.txt}",
+
+        ":core-libart.ravenwood-base{core-libart_stats.csv}",
+        ":core-libart.ravenwood-base{core-libart_apis.csv}",
+        ":core-libart.ravenwood-base{core-libart_keep_all.txt}",
+        ":core-libart.ravenwood-base{core-libart_dump.txt}",
 
         ":framework-configinfrastructure.ravenwood-base{framework-configinfrastructure_stats.csv}",
         ":framework-configinfrastructure.ravenwood-base{framework-configinfrastructure_apis.csv}",
@@ -622,7 +628,7 @@ java_library {
 java_library {
     name: "z00-all-updatable-modules-system-stubs",
     installable: false,
-    static_libs: ["all-updatable-modules-system-stubs-for-host"],
+    static_libs: ["all-updatable-modules-system-stubs-for-ravenwood"],
     visibility: ["//visibility:private"],
 }
 
@@ -646,6 +652,8 @@ android_ravenwood_libgroup {
         "core-icu4j-for-host.ravenwood",
         "icu4j-icudata-jarjar",
         "icu4j-icutzdata-jarjar",
+
+        "core-libart.ravenwood",
 
         // DeviceConfig
         "framework-configinfrastructure.ravenwood",
