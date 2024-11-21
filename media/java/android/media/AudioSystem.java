@@ -706,6 +706,43 @@ public class AudioSystem
         }
     }
 
+    // all accesses must be synchronized (AudioSystem.class)
+    private static AudioServerReadyCallback sAudioServerReadyCallback;
+
+    /** @hide
+     * Informs about new audio server instance.
+     */
+    public interface AudioServerReadyCallback
+    {
+        void onAudioServerReady(int audioServerInstanceId);
+    };
+
+    /**
+     * @hide
+     * Registers a callback to be invoked when an error occurs.
+     * @param cb the callback to run
+     */
+    @UnsupportedAppUsage
+    public static void setAudioServerReadyCallback(AudioServerReadyCallback cb)
+    {
+        synchronized (AudioSystem.class) {
+            sAudioServerReadyCallback = cb;
+            native_register_audio_server_ready_callback();
+        }
+    }
+
+    @UnsupportedAppUsage
+    private static void audioServerReadyCallbackFromNative(int instanceId)
+    {
+        AudioServerReadyCallback callback;
+        synchronized (AudioSystem.class) {
+            callback = sAudioServerReadyCallback;
+        }
+        if (callback != null) {
+            callback.onAudioServerReady(instanceId);
+        }
+    }
+
     /**
      * @hide
      * Handles events from the audio policy manager about dynamic audio policies

@@ -552,6 +552,21 @@ android_media_AudioSystem_error_callback(status_t err)
     env->DeleteLocalRef(clazz);
 }
 
+static void android_media_AudioSystem_audio_server_ready_callback(int audioServerInstanceId) {
+    JNIEnv *env = AndroidRuntime::getJNIEnv();
+    if (env == NULL) {
+        return;
+    }
+
+    jclass clazz = env->FindClass(kClassPathName);
+
+    env->CallStaticVoidMethod(clazz,
+                              env->GetStaticMethodID(clazz, "audioServerReadyCallbackFromNative",
+                                                     "(I)V"),
+                              audioServerInstanceId);
+    env->DeleteLocalRef(clazz);
+}
+
 static void
 android_media_AudioSystem_dyn_policy_callback(int event, String8 regId, int val)
 {
@@ -2075,6 +2090,11 @@ android_media_AudioSystem_registerRoutingCallback(JNIEnv *env, jobject thiz)
 static void android_media_AudioSystem_registerVolRangeInitReqCallback(JNIEnv *env, jobject thiz)
 {
     AudioSystem::setVolInitReqCallback(android_media_AudioSystem_vol_range_init_req_callback);
+}
+
+static void android_media_AudioSystem_registerAudioServerReadyCallback(JNIEnv *env, jobject thiz) {
+    ALOGE("android_media_AudioSystem_registerAudioServerReadyCallback");
+    AudioSystem::setAudioServerReadyCallback(android_media_AudioSystem_audio_server_ready_callback);
 }
 
 void javaAudioFormatToNativeAudioConfig(JNIEnv *env, audio_config_t *nConfig,

@@ -718,7 +718,24 @@ public class AudioService extends IAudioService.Stub
     */
     protected static final int DEFAULT_VOL_STREAM_NO_PLAYBACK = AudioSystem.STREAM_MUSIC;
 
-    private final AudioSystem.ErrorCallback mAudioSystemCallback = new AudioSystem.ErrorCallback() {
+    private final AudioSystem.AudioServerReadyCallback mAudioSystemCallback = new AudioSystem.AudioServerReadyCallback() {
+        public void onAudioServerReady(int instanceId) {
+            Log.e(TAG, "lmerta onAudioServerReady with instanceId: " + instanceId);
+            if (mRecordMonitor != null) {
+                mRecordMonitor.onAudioServerDied();
+            }
+            // Notify the playback monitor that the audio server has died
+            if (mPlaybackMonitor != null) {
+                mPlaybackMonitor.onAudioServerDied();
+            }
+            sendMsg(mAudioHandler, MSG_AUDIO_SERVER_DIED,
+                    SENDMSG_NOOP, 0, 0, null, 0);
+            sendMsg(mAudioHandler, MSG_DISPATCH_AUDIO_SERVER_STATE,
+                    SENDMSG_QUEUE, 0, 0, null, 0);
+        }
+    };
+
+    private final AudioSystem.ErrorCallback mAudioSystemCallback2 = new AudioSystem.ErrorCallback() {
         public void onError(int error) {
             switch (error) {
                 case AudioSystem.AUDIO_STATUS_SERVER_DIED:
@@ -1442,7 +1459,9 @@ public class AudioService extends IAudioService.Stub
         mSoundDoseHelper = new SoundDoseHelper(this, mContext, mAudioHandler, mSettings,
                 mVolumeController);
 
-        AudioSystem.setErrorCallback(mAudioSystemCallback);
+        Slog.e(TAG, "lmerta setAudioServerReadyCallback");
+        AudioSystem.setAudioServerReadyCallback(mAudioSystemCallback);
+        AudioSystem.setErrorCallback(mAudioSystemCallback2);
 
         updateAudioHalPids();
 
@@ -14153,6 +14172,7 @@ public class AudioService extends IAudioService.Stub
                 for (AudioMix mix : mMixes) {
                     mix.setVirtualDeviceId(mAttributionSource.getDeviceId());
                 }
+                mAudioSystem.registerPolicyMixes(mMixes, false);
                 return mAudioSystem.registerPolicyMixes(mMixes, true);
             } finally {
                 Binder.restoreCallingIdentity(identity);
