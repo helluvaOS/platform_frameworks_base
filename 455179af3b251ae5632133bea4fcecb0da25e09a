@@ -51,6 +51,24 @@
       "message": "Hi, yuhan\n\nIf I directly set the gnss_call_stop_before_set_position_mode in the following two files to false, will it introduce XTS problems?\n\naconfig/next/android.location.flags/gnss_call_stop_before_set_position_mode_flag_values.textproto\naconfig/trunk/android.location.flags/gnss_call_stop_before_set_position_mode_flag_values.textproto\n\nThanks,\nrunxi",
       "revId": "455179af3b251ae5632133bea4fcecb0da25e09a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1f3147_0e19a0d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896715
+      },
+      "writtenOn": "2024-11-21T06:15:14Z",
+      "side": 1,
+      "message": "\u003e Hi, yuhan\n\u003e \n\u003e If I directly set the gnss_call_stop_before_set_position_mode in the following two files to false, will it introduce XTS problems?\n\u003e \n\u003e aconfig/next/android.location.flags/gnss_call_stop_before_set_position_mode_flag_values.textproto\n\u003e aconfig/trunk/android.location.flags/gnss_call_stop_before_set_position_mode_flag_values.textproto\n\u003e \n\u003e Thanks,\n\u003e runxi",
+      "parentUuid": "31b89080_3acfa6ec",
+      "revId": "455179af3b251ae5632133bea4fcecb0da25e09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
