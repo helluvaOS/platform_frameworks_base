@@ -37,7 +37,8 @@ public final class ResourcePressureUtil {
     private static final List<String> PSI_FILES = Arrays.asList(
             PSI_ROOT + "/memory",
             PSI_ROOT + "/cpu",
-            PSI_ROOT + "/io"
+            PSI_ROOT + "/io",
+            "/proc/swaps"
     );
 
     private static String readResourcePsiState(String filePath) {
