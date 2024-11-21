@@ -69,6 +69,24 @@
       "parentUuid": "31b89080_3acfa6ec",
       "revId": "455179af3b251ae5632133bea4fcecb0da25e09a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5092ac1f_8d94dd68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1358281
+      },
+      "writtenOn": "2024-11-21T17:50:24Z",
+      "side": 1,
+      "message": "No, I don\u0027t think this flag would affect any xTS test.",
+      "parentUuid": "cb1f3147_0e19a0d6",
+      "revId": "455179af3b251ae5632133bea4fcecb0da25e09a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
