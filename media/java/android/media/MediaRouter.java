@@ -516,12 +516,15 @@ public class MediaRouter {
                 if (route.isDefault() || route.isBluetooth()) {
                     continue;
                 }
-                if (globalRouteId != null) {
+                if (globalRouteId != null && globalRouteCount != 0) {
                     for (int j = 0; j < globalRouteCount; j++) {
                         MediaRouterClientState.RouteInfo globalRoute = globalRoutes.get(j);
                         if (globalRouteId.equals(globalRoute.id)) {
                             continue outer; // found
                         }
+                    }
+                    if (DEBUG) {
+                        Log.d(TAG, "removeRouteStatic : route=" + route);
                     }
                     // not found
                     removeRouteStatic(route);
@@ -1576,7 +1579,8 @@ public class MediaRouter {
                 | ROUTE_TYPE_REMOTE_DISPLAY;
         newRoute.mVolumeHandling = RouteInfo.PLAYBACK_VOLUME_FIXED;
         newRoute.mPlaybackType = RouteInfo.PLAYBACK_TYPE_REMOTE;
-
+        newRoute.mGlobalRouteId = sStatic.mResources.getString(
+                R.string.default_audio_route_id);
         newRoute.setRealStatusCode(getWifiDisplayStatusCode(display, wfdStatus));
         newRoute.mEnabled = isWifiDisplayEnabled(display, wfdStatus);
         newRoute.mName = display.getFriendlyDisplayName();
