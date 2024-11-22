@@ -66,7 +66,7 @@ public final class RavenwoodRunnerState {
     }
 
     public void enterRavenwoodRule(RavenwoodRule rule) {
-        RavenwoodRuntimeEnvironmentController.setSystemProperties(rule.mSystemProperties);
+        RavenwoodRuntimeEnvironmentController.setSystemProperties(rule.mProperties);
     }
 
     public void exitRavenwoodRule(RavenwoodRule rule) {
