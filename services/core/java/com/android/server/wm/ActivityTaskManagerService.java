@@ -1549,8 +1549,8 @@ public class ActivityTaskManagerService extends IActivityTaskManager.Stub {
                     .execute();
 
             final ActivityRecord started = outActivity[0];
-            final IAppTask appTask = started == null ? null :
-                    new AppTaskImpl(this, started.getTask().mTaskId, callingUid);
+            final IAppTask appTask = (started == null ||started.getTask() == null) ?
+                    null : new AppTaskImpl(this, started.getTask().mTaskId, callingUid);
             return appTask;
         }
     }
