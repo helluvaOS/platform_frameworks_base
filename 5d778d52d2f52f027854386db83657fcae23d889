@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b83880c_fe184fc3",
+        "filename": "nfc/java/android/nfc/NfcOemExtension.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2024-12-03T22:24:44Z",
+      "side": 1,
+      "message": "Also, can you provide me the list of expected values for each of these fields to properly document it?",
+      "range": {
+        "startLine": 961,
+        "startChar": 47,
+        "endLine": 962,
+        "endChar": 84
+      },
+      "revId": "5d778d52d2f52f027854386db83657fcae23d889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
