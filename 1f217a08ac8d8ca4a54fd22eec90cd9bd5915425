@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c425b3_726ef541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074459
+      },
+      "writtenOn": "2024-12-03T22:12:52Z",
+      "side": 1,
+      "message": "arach: Can you let me know if all of these fields are being used by your clients or can we expose a subset of these that are needed to be changed by the apps?",
+      "revId": "1f217a08ac8d8ca4a54fd22eec90cd9bd5915425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
