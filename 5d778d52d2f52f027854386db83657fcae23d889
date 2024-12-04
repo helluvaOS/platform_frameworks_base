@@ -22,6 +22,30 @@
       },
       "revId": "5d778d52d2f52f027854386db83657fcae23d889",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d293955_b7b52663",
+        "filename": "nfc/java/android/nfc/NfcOemExtension.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1151328
+      },
+      "writtenOn": "2024-12-04T10:43:03Z",
+      "side": 1,
+      "message": "All these fields are defined by Nfc-Forum : \n- bitFrameSdd \u003d Bit Frame SDD value to be sent in Byte 1 of SENS_RES.\n- platformConfig \u003d Platform Configuration value to be sent in Byte 2 of SENS_RES.\n- selinfo \u003d This value is used to generate SEL_RES (as defined in Digital Protocol Technical Specification)\n- nfcid1 \u003d NFCID1 (uid) as defined in [Digital] (4,7 or 10 Octets)\n- rats \u003d RATS Response Interface Byte TB(1) (defined in [DIGITAL]).\n- histBytes \u003d Historical Bytes (only applicable for Type 4A Tag) (defined in [DIGITAL]).",
+      "parentUuid": "0b83880c_fe184fc3",
+      "range": {
+        "startLine": 961,
+        "startChar": 47,
+        "endLine": 962,
+        "endChar": 84
+      },
+      "revId": "5d778d52d2f52f027854386db83657fcae23d889",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
