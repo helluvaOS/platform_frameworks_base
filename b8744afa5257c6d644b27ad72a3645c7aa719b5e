@@ -50,6 +50,30 @@
       ],
       "revId": "b8744afa5257c6d644b27ad72a3645c7aa719b5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3789c767_9868e00b",
+        "filename": "services/core/java/com/android/server/wm/ActivityServiceConnectionsHolder.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1320563
+      },
+      "writtenOn": "2024-12-09T04:22:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6ff1c3a7_96e59589",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "revId": "b8744afa5257c6d644b27ad72a3645c7aa719b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
