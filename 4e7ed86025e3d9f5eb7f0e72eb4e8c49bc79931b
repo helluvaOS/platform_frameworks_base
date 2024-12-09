@@ -98,6 +98,54 @@
       ],
       "revId": "4e7ed86025e3d9f5eb7f0e72eb4e8c49bc79931b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3925b009_344f94b0",
+        "filename": "packages/Shell/src/com/android/shell/BugreportProgressService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1246512
+      },
+      "writtenOn": "2024-12-09T07:29:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34bb6929_41d82af6",
+      "range": {
+        "startLine": 797,
+        "startChar": 0,
+        "endLine": 797,
+        "endChar": 56
+      },
+      "revId": "4e7ed86025e3d9f5eb7f0e72eb4e8c49bc79931b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acca8961_a0ea428b",
+        "filename": "packages/Shell/src/com/android/shell/BugreportProgressService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1246512
+      },
+      "writtenOn": "2024-12-09T07:29:16Z",
+      "side": 1,
+      "message": "We got problems that we dropped changes that changed the state of the screenshot button, this caused tests to fail.\nSo we decided to not drop updates here, let it be handled by framework instead.",
+      "parentUuid": "d5bc012b_adbfc3bb",
+      "range": {
+        "startLine": 797,
+        "startChar": 36,
+        "endLine": 797,
+        "endChar": 50
+      },
+      "revId": "4e7ed86025e3d9f5eb7f0e72eb4e8c49bc79931b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
