@@ -16,6 +16,24 @@
       "message": "The tests work on our internal branch.\n\nWhen checking out aosp_android-15.0.0_r4/AP3A.241105.007 and testing on Pixel 7 Pro the tests seems to be totally broken for:\natest-dev com.android.shell.BugreportReceiverTest\n\nThe tests are failing even without this patch. With this patch the things seems to work a bit better, but keep getting errors like:\n                                                                                                                                     \n[16/18] com.android.shell.BugreportReceiverTest#testBugreportFinished_withWarningShowAgain: FAILED (8.111s)\n                                                                                                                                     \nSTACKTRACE:                                                                                                                          \njunit.framework.AssertionFailedError: object with text \u0027(Screenshot\u0027) not visible yet\n        at junit.framework.Assert.fail(Assert.java:50)                                                                               \n        at junit.framework.Assert.assertTrue(Assert.java:20)\n        at com.android.shell.UiBot.getObject(UiBot.java:141)\n        at com.android.shell.BugreportReceiverTest.getScreenshotButton(BugreportReceiverTest.java:914)\n        at com.android.shell.BugreportReceiverTest.waitForScreenshotButtonEnabled(BugreportReceiverTest.java:927)\n        at com.android.shell.BugreportReceiverTest.bugreportFinishedWithWarningTest(BugreportReceiverTest.java:494)\n        at com.android.shell.BugreportReceiverTest.testBugreportFinished_withWarningShowAgain(BugreportReceiverTest.java:477)",
       "revId": "cff62d9350d2ee32c475a27980164b519f58d403",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d8e1ef_ce5771c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1246512
+      },
+      "writtenOn": "2024-12-09T14:25:52Z",
+      "side": 1,
+      "message": "Setting above comment to unresolved.",
+      "parentUuid": "f03edf6f_cd205fb3",
+      "revId": "cff62d9350d2ee32c475a27980164b519f58d403",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
