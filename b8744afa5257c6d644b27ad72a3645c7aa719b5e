@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff1c3a7_96e59589",
+        "filename": "services/core/java/com/android/server/wm/ActivityServiceConnectionsHolder.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1320563
+      },
+      "writtenOn": "2024-12-09T02:42:21Z",
+      "side": 1,
+      "message": "Prefer\n```\nsynchronized (mActivity) {\n    return String.valueOf(mConnections);\n}\n```\nAccording to https://stackoverflow.com/questions/50012164/should-tostring-ever-return-null",
+      "range": {
+        "startLine": 145,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 20
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3bf15c07_f5f156c3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/wm/ActivityServiceConnectionsHolder.java",
+              "range": {
+                "startLine": 146,
+                "startChar": 0,
+                "endLine": 149,
+                "endChar": 0
+              },
+              "replacement": "            return String.valueOf(mConnections);\n"
+            },
+            {
+              "path": "services/core/java/com/android/server/wm/ActivityServiceConnectionsHolder.java",
+              "range": {
+                "startLine": 150,
+                "startChar": 0,
+                "endLine": 151,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "b8744afa5257c6d644b27ad72a3645c7aa719b5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
