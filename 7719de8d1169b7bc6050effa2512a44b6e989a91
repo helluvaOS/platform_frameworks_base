@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a0b77c_5f2e382b",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 17911,
+      "author": {
+        "id": 1888886
+      },
+      "writtenOn": "2024-12-18T03:52:09Z",
+      "side": 1,
+      "message": "nitpick add \u0027 \u0027 before \u0027\u003d\u0027",
+      "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345fee85_985620c3",
+        "filename": "packages/SettingsProvider/res/values/defaults.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1888886
+      },
+      "writtenOn": "2024-12-18T03:52:09Z",
+      "side": 1,
+      "message": "please set it to 0 by default to keep existing behaviour",
+      "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fbdee2_9d2cda1a",
+        "filename": "services/core/java/com/android/server/policy/PhoneWindowManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3014,
+      "author": {
+        "id": 1888886
+      },
+      "writtenOn": "2024-12-18T03:52:09Z",
+      "side": 1,
+      "message": "condition is already boolean, \" ? true : false;\" can be removed",
+      "fixSuggestions": [
+        {
+          "fixId": "9c4fa623_40fae54b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/policy/PhoneWindowManager.java",
+              "range": {
+                "startLine": 3014,
+                "startChar": 0,
+                "endLine": 3015,
+                "endChar": 0
+              },
+              "replacement": "                    Settings.Global.ENABLE_COMBO_KEY, 1) !\u003d 0;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
