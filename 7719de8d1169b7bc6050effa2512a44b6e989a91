@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c4cbed_505cdd83",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 17911,
+      "author": {
+        "id": 1934584
+      },
+      "writtenOn": "2024-12-18T07:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a0b77c_5f2e382b",
+      "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "345fee85_985620c3",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-18T03:52:09Z",
       "side": 1,
       "message": "please set it to 0 by default to keep existing behaviour",
+      "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5481e82_0a342c5e",
+        "filename": "packages/SettingsProvider/res/values/defaults.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1934584
+      },
+      "writtenOn": "2024-12-18T07:20:28Z",
+      "side": 1,
+      "message": "enable_combo_key set to 1 is existing behaviour",
+      "parentUuid": "345fee85_985620c3",
       "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -66,6 +102,24 @@
           ]
         }
       ],
+      "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae6d943_507ee6ec",
+        "filename": "services/core/java/com/android/server/policy/PhoneWindowManager.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 3014,
+      "author": {
+        "id": 1934584
+      },
+      "writtenOn": "2024-12-18T07:20:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fbdee2_9d2cda1a",
       "revId": "7719de8d1169b7bc6050effa2512a44b6e989a91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
