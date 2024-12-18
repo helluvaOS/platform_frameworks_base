@@ -31,6 +31,7 @@ import static org.mockito.Mockito.when;
 import android.app.PendingIntent;
 import android.app.role.RoleManager;
 import android.content.Intent;
+import android.os.UserHandle;
 import android.service.quickaccesswallet.GetWalletCardsRequest;
 import android.service.quickaccesswallet.QuickAccessWalletClient;
 import android.testing.TestableLooper;
@@ -92,6 +93,7 @@ public class QuickAccessWalletControllerTest extends SysuiTestCase {
         when(mQuickAccessWalletClient.isWalletServiceAvailable()).thenReturn(true);
         when(mQuickAccessWalletClient.isWalletFeatureAvailable()).thenReturn(true);
         when(mQuickAccessWalletClient.isWalletFeatureAvailableWhenDeviceLocked()).thenReturn(true);
+        when(mQuickAccessWalletClient.getUser()).thenReturn(UserHandle.of(0));
         mClock.setElapsedRealtime(100L);
 
         doAnswer(invocation -> {
@@ -256,7 +258,8 @@ public class QuickAccessWalletControllerTest extends SysuiTestCase {
     public void getQuickAccessUiIntent_noCards_noPendingIntent_startsWalletActivity() {
         mController.startQuickAccessUiIntent(mActivityStarter, mAnimationController, false);
         verify(mActivityStarter).postStartActivityDismissingKeyguard(mIntentCaptor.capture(), eq(0),
-                any(ActivityTransitionAnimator.Controller.class));
+                any(ActivityTransitionAnimator.Controller.class), eq(null),
+                eq(UserHandle.of(0)));
         Intent intent = mIntentCaptor.getValue();
         assertEquals(intent.getAction(), Intent.ACTION_VIEW);
         assertEquals(
