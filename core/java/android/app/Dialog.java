@@ -532,7 +532,7 @@ public class Dialog implements DialogInterface, Window.Callback,
      * @return Window The current window, or null if the activity is not
      *         visual.
      */
-    public @Nullable Window getWindow() {
+    public @NonNull Window getWindow() {
         return mWindow;
     }
 
