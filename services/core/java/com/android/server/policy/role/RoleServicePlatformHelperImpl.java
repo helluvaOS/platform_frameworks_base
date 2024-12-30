@@ -338,8 +338,11 @@ public class RoleServicePlatformHelperImpl implements RoleServicePlatformHelper 
                     dataOutputStream.writeUTF(disabledComponents.valueAt(i));
                 }
 
-                for (final Signature signature : pkg.getSigningDetails().getSignatures()) {
-                    dataOutputStream.write(signature.toByteArray());
+                final Signature[] signatures = pkg.getSigningDetails().getSignatures();
+                if (signatures != null) {
+                    for (final Signature signature : signatures) {
+                        dataOutputStream.write(signature.toByteArray());
+                    }
                 }
             } catch (IOException e) {
                 // Never happens for MessageDigestOutputStream and DataOutputStream.
