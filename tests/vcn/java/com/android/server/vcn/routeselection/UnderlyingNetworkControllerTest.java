@@ -30,6 +30,7 @@ import static com.android.server.vcn.routeselection.NetworkPriorityClassifier.WI
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.any;
@@ -64,6 +65,7 @@ import android.telephony.CarrierConfigManager;
 import android.telephony.SubscriptionInfo;
 import android.telephony.TelephonyManager;
 import android.util.ArraySet;
+import android.util.IndentingPrintWriter;
 
 import com.android.server.vcn.TelephonySubscriptionTracker.TelephonySubscriptionSnapshot;
 import com.android.server.vcn.VcnContext;
@@ -82,6 +84,8 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.mockito.Spy;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -892,5 +896,16 @@ public class UnderlyingNetworkControllerTest {
         final UnderlyingNetworkEvaluator evaluator =
                 bringupNetworkAndGetEvaluator(cb, CBS_NETWORK_CAPABILITIES, networkTemplates);
         verifyNeverSelectNetwork(evaluator);
+    }
+
+    @Test
+    public void testDump() throws Exception {
+        final StringWriter stringWriter = new StringWriter();
+        final IndentingPrintWriter pw =
+                new IndentingPrintWriter(new PrintWriter(stringWriter), "| ");
+
+        mUnderlyingNetworkController.dump(pw);
+
+        assertTrue(stringWriter.toString().length() > 0);
     }
 }
