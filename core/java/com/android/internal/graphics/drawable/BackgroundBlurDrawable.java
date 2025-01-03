@@ -107,6 +107,9 @@ public final class BackgroundBlurDrawable extends Drawable {
         if (mRectPath.isEmpty() || !isVisible() || getAlpha() == 0) {
             return;
         }
+        if (!canvas.isHardwareAccelerated()) {
+            return;
+        }
 
         canvas.drawPath(mRectPath, mPaint);
         canvas.drawRenderNode(mRenderNode);
