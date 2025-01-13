@@ -16,6 +16,29 @@
       "message": "Hi Jared, do you think you could take a look at this change before I get the code owners\u0027 review? I wanted to make sure I was reasoning about the synchronized parts correctly. Thank you!",
       "revId": "f9a17aa9411e7b250b1e1d1027b7e38e836ef321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355eb94d_dd8e7664",
+        "filename": "services/core/java/com/android/server/SystemConfig.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1064003
+      },
+      "writtenOn": "2025-01-13T18:35:39Z",
+      "side": 1,
+      "message": "Hmm, are there any order-dependent reads and queries where we intentionally process partitions in a certain order? I know there\u0027s some behavior with system feature addition/removal where the results could change depending on which partition gets read first or last.\n\nThe alternative, which avoids any kind of synchronization, is that each `readPermission()` call gets its own writable data structure with the various permission arrays, and we \"merge\" all of the results in the same order at the end on a single thread.",
+      "range": {
+        "startLine": 826,
+        "startChar": 12,
+        "endLine": 826,
+        "endChar": 27
+      },
+      "revId": "f9a17aa9411e7b250b1e1d1027b7e38e836ef321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
