@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c73fe3_3b6a02ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1757736
+      },
+      "writtenOn": "2025-01-13T17:56:56Z",
+      "side": 1,
+      "message": "Hi Jared, do you think you could take a look at this change before I get the code owners\u0027 review? I wanted to make sure I was reasoning about the synchronized parts correctly. Thank you!",
+      "revId": "f9a17aa9411e7b250b1e1d1027b7e38e836ef321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
