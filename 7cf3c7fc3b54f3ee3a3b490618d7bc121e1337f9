@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fb1bbc_0f31004e",
+        "filename": "services/core/java/com/android/server/wm/TaskPersister.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1320563
+      },
+      "writtenOn": "2025-01-14T01:43:38Z",
+      "side": 1,
+      "message": "This can be try-resource?",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 250,
+        "endChar": 62
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "526494a9_cec0c104",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "services/core/java/com/android/server/wm/TaskPersister.java",
+              "range": {
+                "startLine": 248,
+                "startChar": 0,
+                "endLine": 251,
+                "endChar": 0
+              },
+              "replacement": "        try (BufferedReader reader \u003d new BufferedReader(new FileReader(file))) {\n"
+            },
+            {
+              "path": "services/core/java/com/android/server/wm/TaskPersister.java",
+              "range": {
+                "startLine": 260,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7cf3c7fc3b54f3ee3a3b490618d7bc121e1337f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
