@@ -39,6 +39,30 @@
       },
       "revId": "f9a17aa9411e7b250b1e1d1027b7e38e836ef321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd2751e_7d46d3fa",
+        "filename": "services/core/java/com/android/server/SystemConfig.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1757736
+      },
+      "writtenOn": "2025-01-16T20:27:42Z",
+      "side": 1,
+      "message": "\u003e are there any order-dependent reads and queries where we intentionally process partitions in a certain order?\n\nAFAICT the only section that\u0027s called out as being intentionally ordered is the platform file (platform.xml), but the concern with the order of additions+removals of features is definitely valid.\n\n\u003e we \"merge\" all of the results in the same order at the end on a single thread.\n\nI had toyed with a similar collect-results-at-end approach but was doing it per-package-collection which was super messy; making a separate data structure to hold everything first makes sense. I\u0027ll give this a try, thanks!",
+      "parentUuid": "355eb94d_dd8e7664",
+      "range": {
+        "startLine": 826,
+        "startChar": 12,
+        "endLine": 826,
+        "endChar": 27
+      },
+      "revId": "f9a17aa9411e7b250b1e1d1027b7e38e836ef321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
