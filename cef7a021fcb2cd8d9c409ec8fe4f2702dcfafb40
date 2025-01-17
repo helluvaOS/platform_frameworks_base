@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7987eaf6_4e9493b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2025-01-17T23:22:18Z",
+      "side": 1,
+      "message": "Note - +2 is needed for me to run tests here. Please do see other comment issue. There is no performance issue, but I\u0027m marking performance as -2 for my own visibility to check what you say in the other comment, thanks!]",
+      "revId": "cef7a021fcb2cd8d9c409ec8fe4f2702dcfafb40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39949380_db9e11ac",
+        "filename": "core/jni/android_util_Binder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2025-01-17T23:22:18Z",
+      "side": 1,
+      "message": "If \u0027extension\u0027 \u003d\u003d nullptr, we should not set this to true? Alternatively, we can get rid of \u0027mHasExtension\u0027 and always call \u0027getExtension\u0027 above, or is that too slow?\n\nIf you want to keep it simple with the current logic, for clarity, how about s/mHasExtension/mSetExtensionCalled/ so it\u0027s called what it is directly. Thanks!",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 29
+      },
+      "revId": "cef7a021fcb2cd8d9c409ec8fe4f2702dcfafb40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
