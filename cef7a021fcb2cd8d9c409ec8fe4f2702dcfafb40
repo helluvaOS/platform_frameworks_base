@@ -39,6 +39,30 @@
       },
       "revId": "cef7a021fcb2cd8d9c409ec8fe4f2702dcfafb40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae93e7e6_02d0109a",
+        "filename": "core/jni/android_util_Binder.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1949205
+      },
+      "writtenOn": "2025-01-21T08:09:37Z",
+      "side": 1,
+      "message": "Yes, in the scenario where no extension has been set, calling getExtension on it will affect the running efficiency. We set a mHasExtension variable here based on this consideration.\nFor simplicity, we think it may be better to rename this variable to mSetExtensionCalled. Because for the solution with \"extension\u003d\u003dnullptr\" judgment, the meaning of mHasExtension may still be unclear, such as in the scenario of repeated settings. If a non-null extension is set first, and then a null extension is set, then the meaning of mHasExtension is inconsistent with the actual one. In order not to complicate a simple problem, it may be better to rename it to mSetExtensionCalled.",
+      "parentUuid": "39949380_db9e11ac",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 29
+      },
+      "revId": "cef7a021fcb2cd8d9c409ec8fe4f2702dcfafb40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
