@@ -80,6 +80,7 @@ system_optimized_java_defaults {
                     // Note that this proguard config is very conservative, only shrinking the
                     // permission subpackage to prune unused jarjar'ed Kotlin dependencies.
                     proguard_flags_files: ["proguard_permission.flags"],
+                    proguard_compatibility: true,
                 },
                 // Explicitly configure R8 to preserve debug info, as this path should
                 // really only allow stripping of permission-specific code and deps.
