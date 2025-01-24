@@ -201,6 +201,10 @@ public class UsbPortManager implements IBinder.DeathRecipient {
     }
 
     private void updateContaminantNotification() {
+        if (mNotificationManager == null) {
+            return;
+        }
+
         PortInfo currentPortInfo = null;
         Resources r = mContext.getResources();
         int contaminantStatus = UsbPortStatus.CONTAMINANT_DETECTION_NOT_DETECTED;
