@@ -40,6 +40,30 @@
       ],
       "revId": "014b2baf6733e5fe5feb0f7c0c6b9955ab49c2b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec60620_c5bda242",
+        "filename": "media/jni/android_media_MediaCodec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2025-01-29T19:46:35Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "37b17800_49d4f64d",
+      "range": {
+        "startLine": 3151,
+        "startChar": 12,
+        "endLine": 3151,
+        "endChar": 63
+      },
+      "revId": "014b2baf6733e5fe5feb0f7c0c6b9955ab49c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
