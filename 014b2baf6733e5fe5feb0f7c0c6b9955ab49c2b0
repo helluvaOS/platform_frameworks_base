@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37b17800_49d4f64d",
+        "filename": "media/jni/android_media_MediaCodec.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1156740
+      },
+      "writtenOn": "2025-01-29T18:56:19Z",
+      "side": 1,
+      "message": "Do we need a trace here?",
+      "range": {
+        "startLine": 3151,
+        "startChar": 12,
+        "endLine": 3151,
+        "endChar": 63
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "30594f96_f07a90de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "media/jni/android_media_MediaCodec.cpp",
+              "range": {
+                "startLine": 3155,
+                "startChar": 0,
+                "endLine": 3155,
+                "endChar": 0
+              },
+              "replacement": "    ScopedTrace trace(ATRACE_TAG, \"MediaCodec::queueHardwareBuffer#jni\");\n"
+            }
+          ]
+        }
+      ],
+      "revId": "014b2baf6733e5fe5feb0f7c0c6b9955ab49c2b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
