@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce669530_e24f1fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327199
+      },
+      "writtenOn": "2025-01-30T08:19:51Z",
+      "side": 1,
+      "message": "Lorenzo, can you please help take a look at this? Looks like you are the only owner of proguard.proguard (?). Thanks.",
+      "revId": "d5442060d4b0205ad78e46a62786a0d882effc2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
