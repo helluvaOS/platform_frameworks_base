@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7265b5e_13073c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1583551
+      },
+      "writtenOn": "2025-02-10T19:58:27Z",
+      "side": 1,
+      "message": "This will complete the rollout of using java_genrule_combiner to the remaining release configs.  I\u0027ll plan to submit this sometime this week.",
+      "revId": "c69bea1465761ab3f4080b6757284d3381c18f9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
