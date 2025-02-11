@@ -52,6 +52,8 @@ cc_library_shared_for_libandroid_runtime {
         "-Wno-unused-parameter",
         "-Wunused",
         "-Wunreachable-code",
+
+        "-fexceptions",
     ],
 
     cppflags: ["-Wno-conversion-null"],
