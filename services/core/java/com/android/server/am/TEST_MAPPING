@@ -1,25 +1,7 @@
 {
   "presubmit": [
     {
-      "name": "CtsAppTestCases",
-      "options": [
-        { "include-filter": "android.app.cts.TaskDescriptionTest" },
-        { "include-filter": "android.app.cts.ActivityManagerTest" },
-        { "include-filter": "android.app.cts.ActivityManagerProcessStateTest" },
-        { "include-filter": "android.app.cts.ServiceTest" },
-        { "include-filter": "android.app.cts.ActivityManagerFgsBgStartTest" },
-        { "include-filter": "android.app.cts.ForceStopTest" },
-        {
-          "include-annotation": "android.platform.test.annotations.Presubmit"
-        },
-        {
-          "exclude-annotation": "androidx.test.filters.LargeTest"
-        },
-        {
-          "exclude-annotation": "androidx.test.filters.FlakyTest"
-        },
-        { "exclude-annotation": "org.junit.Ignore" }
-      ]
+      "name": "CtsAppTestCases_android_server_am_Presubmit"
     },
     {
       "name": "CtsAppFgsTestCases_pm_Presubmit"
@@ -69,26 +51,13 @@
       "name": "CtsAppDataIsolationHostTestCases"
     },
     {
-      "name": "CtsAppTestCases",
-      "options": [
-        { "include-filter": "android.app.cts.TaskDescriptionTest" },
-        { "include-filter": "android.app.cts.ActivityManagerTest" },
-        { "include-filter": "android.app.cts.ActivityManagerProcessStateTest" },
-        { "include-filter": "android.app.cts.ServiceTest" },
-        { "include-filter": "android.app.cts.ActivityManagerFgsBgStartTest" }
-      ]
+      "name": "CtsAppTestCases_android_server_am"
     },
     {
       "name": "CtsStatsdAtomHostTestCases_appexit_appexithosttest"
     },
     {
-      "name": "CtsContentTestCases",
-      "options": [
-        { "include-filter": "android.content.cts.BroadcastReceiverTest" },
-        { "exclude-annotation": "androidx.test.filters.LargeTest" },
-        { "exclude-annotation": "androidx.test.filters.FlakyTest" },
-        { "exclude-annotation": "org.junit.Ignore" }
-      ]
+      "name": "CtsContentTestCases_cts_broadcastreceivertest_NoLarge"
     }
   ]
 }
