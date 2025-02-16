@@ -94,6 +94,7 @@ class MenuViewLayerController implements IAccessibilityFloatingMenu {
         params.setFitInsetsTypes(0);
         params.layoutInDisplayCutoutMode =
                 WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        params.setTitle("AccessibilityFloatingMenu");
         return params;
     }
 }
