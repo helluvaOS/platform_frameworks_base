@@ -1442,6 +1442,7 @@ public class AppOpsService extends IAppOpsService.Stub {
 
     // The callback method from AppOpsUidStateTracker
     private void onUidStateChanged(int uid, int state, boolean foregroundModeMayChange) {
+        String[] uidPackageNames = getPackagesForUid(uid);
         synchronized (this) {
             if (state == UID_STATE_NONEXISTENT) {
                 onUidProcessDeathLocked(uid);
@@ -1469,7 +1470,6 @@ public class AppOpsService extends IAppOpsService.Stub {
                 for (int i = 0; i < uidForegroundOps.size(); i++) {
                     foregroundOps.put(uidForegroundOps.keyAt(i), true);
                 }
-                String[] uidPackageNames = getPackagesForUid(uid);
 
                 int userId = UserHandle.getUserId(uid);
                 for (String packageName : uidPackageNames) {
