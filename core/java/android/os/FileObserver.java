@@ -142,6 +142,11 @@ public abstract class FileObserver {
         }
 
         public void stopWatching(int[] descriptors) {
+            synchronized (mRealObservers) {
+                for (int wfd: descriptors) {
+                    mRealObservers.delete(wfd);
+                }
+            }
             stopWatching(m_fd, descriptors);
         }
 
