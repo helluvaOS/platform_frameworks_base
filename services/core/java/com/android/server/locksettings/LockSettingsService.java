@@ -289,6 +289,7 @@ public class LockSettingsService extends ILockSettings.Stub {
     private final SynchronizedStrongAuthTracker mStrongAuthTracker;
     private final BiometricDeferredQueue mBiometricDeferredQueue;
     private final LongSparseArray<byte[]> mGatekeeperPasswords;
+    private final SoftwareRateLimiter mSoftwareRateLimiter;
 
     private final NotificationManager mNotificationManager;
     protected final UserManager mUserManager;
@@ -673,6 +674,34 @@ public class LockSettingsService extends ILockSettings.Stub {
         }
     }
 
+    private class SoftwareRateLimiterInjector implements SoftwareRateLimiter.Injector {
+
+        @Override
+        public int readFailureCounter(long protectorId, int userId) {
+            return mSpManager.readFailureCounter(protectorId, userId);
+        }
+
+        @Override
+        public void writeFailureCounter(int numFailures, long protectorId, int userId) {
+            mSpManager.writeFailureCounter(numFailures, protectorId, userId);
+        }
+
+        @Override
+        public long getTimeInMonotonicMillis() {
+            return System.nanoTime() / 1000000;
+        }
+
+        @Override
+        public void removeCallbacksAndMessages(Object token) {
+            Handler.getMain().removeCallbacksAndMessages(token);
+        }
+
+        @Override
+        public void postDelayed(Runnable runnable, Object token, long delayMillis) {
+            Handler.getMain().postDelayed(runnable, token, delayMillis);
+        }
+    }
+
     public LockSettingsService(Context context) {
         this(new Injector(context));
     }
@@ -687,6 +716,7 @@ public class LockSettingsService extends ILockSettings.Stub {
         mHandler = injector.getHandler(injector.getServiceThread());
         mStrongAuth = injector.getStrongAuth();
         mActivityManager = injector.getActivityManager();
+        mSoftwareRateLimiter = new SoftwareRateLimiter(new SoftwareRateLimiterInjector());
 
         IntentFilter filter = new IntentFilter();
         filter.addAction(Intent.ACTION_USER_STARTING);
@@ -2449,7 +2479,24 @@ public class LockSettingsService extends ILockSettings.Stub {
                 return response;
             }
 
-            long protectorId = getCurrentLskfBasedProtectorId(userId);
+            final long protectorId = getCurrentLskfBasedProtectorId(userId);
+            if (android.security.Flags.newLockscreenRatelimiting()) {
+                SoftwareRateLimiterResult res = mSoftwareRateLimiter.apply(credential, protectorId,
+                        userId);
+                switch (res.code) {
+                    case CONTINUE_TO_HARDWARE:
+                        break;
+                    case RATE_LIMITED:
+                        return VerifyCredentialResponse.fromTimeout(res.remainingMillis);
+                    case NO_MORE_GUESSES:
+                        // This should be changed to a use distinct response code.
+                        return VerifyCredentialResponse.fromTimeout(Integer.MAX_VALUE);
+                    case TOO_SHORT:
+                    case DUPLICATE_WRONG_GUESS:
+                    default:
+                        return VerifyCredentialResponse.fromError();
+                }
+            }
             authResult = mSpManager.unlockLskfBasedProtector(
                     getGateKeeperService(), protectorId, credential, userId, progressCallback);
             response = authResult.gkResponse;
@@ -2461,9 +2508,16 @@ public class LockSettingsService extends ILockSettings.Stub {
                         return VerifyCredentialResponse.ERROR;
                     }
                 }
+                if (android.security.Flags.newLockscreenRatelimiting()) {
+                    mSoftwareRateLimiter.reportSuccess(protectorId, userId);
+                }
                 // credential has matched
                 mBiometricDeferredQueue.addPendingLockoutResetForUser(userId,
                         authResult.syntheticPassword.deriveGkPassword());
+            } else {
+                if (android.security.Flags.newLockscreenRatelimiting()) {
+                    mSoftwareRateLimiter.reportFailure(credential, protectorId, userId);
+                }
             }
         }
         if (response.getResponseCode() == VerifyCredentialResponse.RESPONSE_OK) {
@@ -2644,6 +2698,10 @@ public class LockSettingsService extends ILockSettings.Stub {
         removeBiometricsForUser(userId);
         mSpManager.removeUser(getGateKeeperService(), userId);
         mStrongAuth.removeUser(userId);
+
+        if (android.security.Flags.newLockscreenRatelimiting()) {
+            mSoftwareRateLimiter.onUserRemoved(userId);
+        }
 
         AndroidKeyStoreMaintenance.onUserRemoved(userId);
         mUnifiedProfilePasswordCache.removePassword(userId);
@@ -3166,6 +3224,9 @@ public class LockSettingsService extends ILockSettings.Stub {
             for (Map.Entry<Integer, LockscreenCredential> entry : profilePasswords.entrySet()) {
                 entry.getValue().zeroize();
             }
+        }
+        if (android.security.Flags.newLockscreenRatelimiting()) {
+            mSoftwareRateLimiter.onProtectorRemoved(oldProtectorId);
         }
         mSpManager.destroyLskfBasedProtector(oldProtectorId, userId);
         Slogf.i(TAG, "Successfully changed lockscreen credential of user %d", userId);

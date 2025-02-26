@@ -52,6 +52,13 @@ flag {
 }
 
 flag {
+    name: "new_lockscreen_ratelimiting"
+    namespace: "security"
+    description: "Enable the software rate-limiter that implements the new schedule. Hardware rate-limiter will still be used too but may be less strict if not upgraded yet."
+    bug: "395976735"
+}
+
+flag {
     name: "deprecate_fsv_sig"
     namespace: "hardware_backed_security"
     description: "Feature flag for deprecating .fsv_sig"
