@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03a7b2b_b995bcb6",
+        "filename": "services/core/java/com/android/server/locksettings/LockSettingsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-02-27T19:16:38Z",
+      "side": 1,
+      "message": "Gatekeeper is required, though.  You didn\u0027t mention why you\u0027re proposing this change, but presumably it is because Gatekeeper is not working on your device.  Don\u0027t you need to fix that anyway?  Otherwise you\u0027ll get the same crash in lots of other places too.",
+      "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
