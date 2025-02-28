@@ -16,6 +16,24 @@
       "message": "Gatekeeper is required, though.  You didn\u0027t mention why you\u0027re proposing this change, but presumably it is because Gatekeeper is not working on your device.  Don\u0027t you need to fix that anyway?  Otherwise you\u0027ll get the same crash in lots of other places too.",
       "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3087e11_a6661e8c",
+        "filename": "services/core/java/com/android/server/locksettings/LockSettingsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 3524514
+      },
+      "writtenOn": "2025-02-28T14:52:42Z",
+      "side": 1,
+      "message": "Hi Eric, thanks for the quick reply. We observed multiple instances of crashes due to GateKeeperService being null when it comes to calling it, and this was a more elegant way of handling that issue rather than causing NullPointerException crashes constantly. This change mitigates such crashes, so we thought this was a general improvement on handling those scenarios, and with this, such crashes did not occur anymore, and not other crashes anywhere else.",
+      "parentUuid": "b03a7b2b_b995bcb6",
+      "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
