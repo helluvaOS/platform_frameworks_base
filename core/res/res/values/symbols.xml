@@ -5613,4 +5613,6 @@
   <!-- Identity check strings -->
   <java-symbol type="string" name="identity_check_settings_action" />
   <java-symbol type="string" name="identity_check_settings_package_name" />
+  <!-- For StrictMode Package Prefixes -->
+  <java-symbol type="array" name="config_strictModeSystemPackagePrefixes" />
 </resources>

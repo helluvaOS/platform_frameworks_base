@@ -42,6 +42,7 @@ import android.content.ServiceConnection;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.net.TrafficStats;
 import android.net.Uri;
 import android.os.storage.IStorageManager;
@@ -1457,7 +1458,29 @@ public final class StrictMode {
 
             if (ai.packageName.equals("android")
                     || ai.packageName.startsWith("android.")
-                    || ai.packageName.startsWith("com.android.")) {
+                    || ai.packageName.startsWith("com.android.")
+                    || isConfiguredPrefix(ai.packageName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Whether package name matches one of the prefixes for system apps configured in
+     * config_strictModeSystemPackagePrefixes
+     *
+     * @hide
+     */
+    private static boolean isConfiguredPrefix(String pkg) {
+        final String[] prefixes =
+                Resources.getSystem()
+                        .getStringArray(
+                                com.android.internal.R.array
+                                        .config_strictModeSystemPackagePrefixes);
+
+        for (String prefix : prefixes) {
+            if (pkg.startsWith(prefix)) {
                 return true;
             }
         }
