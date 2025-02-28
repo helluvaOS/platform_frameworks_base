@@ -52,6 +52,24 @@
       "parentUuid": "b3087e11_a6661e8c",
       "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1f6863_49002621",
+        "filename": "services/core/java/com/android/server/locksettings/LockSettingsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-02-28T20:23:46Z",
+      "side": 1,
+      "message": "Also, it is possible you are using an older version of AOSP that does not have the commit https://r.android.com/2775385?",
+      "parentUuid": "08b80ed1_f207e636",
+      "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
