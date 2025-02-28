@@ -18,6 +18,7 @@ package com.android.internal.pm.pkg.parsing;
 
 import static android.content.pm.ActivityInfo.FLAG_SUPPORTS_PICTURE_IN_PICTURE;
 import static android.content.pm.ActivityInfo.RESIZE_MODE_UNRESIZEABLE;
+import static android.content.pm.Flags.cloudCompilationVerification;
 import static android.content.pm.Flags.disallowSdkLibsToBeApps;
 import static android.content.pm.PackageManager.INSTALL_FAILED_INVALID_APK;
 import static android.content.pm.PackageManager.INSTALL_PARSE_FAILED_BAD_MANIFEST;
@@ -125,6 +126,7 @@ import com.android.internal.pm.split.SplitAssetLoader;
 import com.android.internal.util.ArrayUtils;
 import com.android.internal.util.XmlUtils;
 
+import java.nio.file.Paths;
 import libcore.io.IoUtils;
 import libcore.util.EmptyArray;
 import libcore.util.HexEncoding;
@@ -136,6 +138,11 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.nio.file.DirectoryIteratorException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.security.PublicKey;
 import java.util.ArrayList;
 import java.util.List;
@@ -3260,6 +3267,11 @@ public class ParsingPackageUtils {
                     }
                 }
             }
+            ParseResult<SigningDetails> sdmResult =
+                    verifySdmSignature(input, baseApkPath, signingDetails);
+            if (sdmResult.isError()) {
+                return input.error(sdmResult);
+            }
             return result;
         } finally {
             Trace.traceEnd(TRACE_TAG_PACKAGE_MANAGER);
@@ -3302,6 +3314,41 @@ public class ParsingPackageUtils {
 
             return input.success(existingSigningDetails);
         }
+    }
+
+    public static ParseResult<SigningDetails> verifySdmSignature(
+            ParseInput input, String baseCodePath, SigningDetails signingDetails) {
+        if (!cloudCompilationVerification()) {
+            return input.success(signingDetails);
+        }
+        Path dir = Paths.get(baseCodePath).getParent();
+        if (dir == null) {
+            return input.error(
+                    INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES,
+                    "Failed to get directory from " + baseCodePath + " to verify SDM signature");
+        }
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir, "*.sdm")) {
+            for (Path entry : stream) {
+                // SDM is a format introduced in Android 16, so we don't need to support older
+                // signature schemes.
+                int minSignatureScheme = SigningDetails.SignatureSchemeVersion.SIGNING_BLOCK_V3;
+                ParseResult<SigningDetails> verified =
+                        ApkSignatureVerifier.verify(input, entry.toString(), minSignatureScheme);
+                if (verified.isError()) {
+                    return input.error(verified);
+                }
+                if (!Signature.areExactMatch(signingDetails, verified.getResult())) {
+                    return input.error(
+                            INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES,
+                            baseCodePath + " and " + entry + " have mismatched certificates");
+                }
+            }
+        } catch (IOException | DirectoryIteratorException e) {
+            return input.error(
+                    INSTALL_PARSE_FAILED_INCONSISTENT_CERTIFICATES,
+                    "Failed to iterate directory " + dir + " to verify SDM signature");
+        }
+        return input.success(signingDetails);
     }
 
     /**
