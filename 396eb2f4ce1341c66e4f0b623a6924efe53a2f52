@@ -34,6 +34,24 @@
       "parentUuid": "b03a7b2b_b995bcb6",
       "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b80ed1_f207e636",
+        "filename": "services/core/java/com/android/server/locksettings/LockSettingsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2025-02-28T20:20:31Z",
+      "side": 1,
+      "message": "The problem is that this change hides an issue where Gatekeeper is not working correctly on your device, which needs to be fixed anyway.\n\nThe NullPointerException is indeed not ideal, but the best replacement may be a RuntimeException that clearly explains that Gatekeeper is not working.  The proposed change instead ignores the error with only a message written to the log; presumably that would give you the incorrect impression that everything is working correctly and would delay you from making the proper fix.",
+      "parentUuid": "b3087e11_a6661e8c",
+      "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
