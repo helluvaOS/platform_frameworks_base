@@ -70,6 +70,24 @@
       "parentUuid": "08b80ed1_f207e636",
       "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe970da8_03b6f871",
+        "filename": "services/core/java/com/android/server/locksettings/LockSettingsService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 3692,
+      "author": {
+        "id": 3524514
+      },
+      "writtenOn": "2025-03-03T15:49:40Z",
+      "side": 1,
+      "message": "That is a very good callout, we are indeed missing this commit in out internal branch. Thank you very much for this and for your quick replies. I\u0027ll abandon this change accrodingaly. Thank you again!",
+      "parentUuid": "5a1f6863_49002621",
+      "revId": "396eb2f4ce1341c66e4f0b623a6924efe53a2f52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
