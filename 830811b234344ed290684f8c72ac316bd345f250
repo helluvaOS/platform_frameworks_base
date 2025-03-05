@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c78da7e_3f80a569",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1969782
+      },
+      "writtenOn": "2025-03-05T22:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f39cfcf_c8e2637d",
+      "range": {
+        "startLine": 19,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "830811b234344ed290684f8c72ac316bd345f250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dc59786_3d671efe",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b9a0c4_25cbd338",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1969782
+      },
+      "writtenOn": "2025-03-05T22:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dc59786_3d671efe",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "830811b234344ed290684f8c72ac316bd345f250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a561776_bacee7f1",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-05T22:13:49Z",
       "side": 1,
       "message": "why are there 2 change Ids ?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "830811b234344ed290684f8c72ac316bd345f250",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0e54b55_badc5492",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1969782
+      },
+      "writtenOn": "2025-03-05T22:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a561776_bacee7f1",
       "range": {
         "startLine": 29,
         "startChar": 0,
