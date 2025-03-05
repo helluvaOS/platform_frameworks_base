@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3532db6d_5584ad2e",
+        "filename": "libs/hwui/renderthread/ReliableSurface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1470474
+      },
+      "writtenOn": "2025-03-05T14:42:00Z",
+      "side": 1,
+      "message": "can you query the default width/height instead, like what VulkanSurface does? https://source.corp.google.com/h/googleplex-android/platform/superproject/main/+/main:frameworks/base/libs/hwui/renderthread/VulkanSurface.cpp;l\u003d168;drc\u003d572d801cca5d1b0289fe3d0038c875ebc8457352",
+      "range": {
+        "startLine": 152,
+        "startChar": 20,
+        "endLine": 152,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7129c3e2_37b07a53",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "libs/hwui/renderthread/ReliableSurface.cpp",
+              "range": {
+                "startLine": 152,
+                "startChar": 0,
+                "endLine": 162,
+                "endChar": 0
+              },
+              "replacement": "    int32_t width \u003d 1;\n    int32_t height \u003d 1;\n    ANativeWindow_getPreferredMinFrameWidth(mWindow, \u0026width);\n    ANativeWindow_getPreferredMinFrameHeight(mWindow, \u0026height);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f6281f14fd7a882696e19d153e3c270f7225b777",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
