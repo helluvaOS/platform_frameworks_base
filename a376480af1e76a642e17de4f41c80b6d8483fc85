@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd7be25_6c1b4280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080076
+      },
+      "writtenOn": "2025-03-06T00:12:30Z",
+      "side": 1,
+      "message": "Merged into the internal gerrit as ag/32118823\nThank you for the fix!",
+      "revId": "a376480af1e76a642e17de4f41c80b6d8483fc85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
