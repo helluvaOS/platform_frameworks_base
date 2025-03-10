@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43803e17_29745cb2",
+        "filename": "libs/hwui/renderthread/ReliableSurface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-03-10T17:28:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c719346d_e6f8f288",
+      "range": {
+        "startLine": 154,
+        "startChar": 15,
+        "endLine": 154,
+        "endChar": 16
+      },
+      "revId": "77804ff822ad3b0f2b86299a50d78cdec0100fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "583ef5c5_1597e9e6",
@@ -65,6 +89,30 @@
       "writtenOn": "2025-03-06T20:17:50Z",
       "side": 1,
       "message": "use OK for no error",
+      "range": {
+        "startLine": 161,
+        "startChar": 15,
+        "endLine": 161,
+        "endChar": 16
+      },
+      "revId": "77804ff822ad3b0f2b86299a50d78cdec0100fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf63c97_f0745588",
+        "filename": "libs/hwui/renderthread/ReliableSurface.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2025-03-10T17:28:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "583ef5c5_1597e9e6",
       "range": {
         "startLine": 161,
         "startChar": 15,
