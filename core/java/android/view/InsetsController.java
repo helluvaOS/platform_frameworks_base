@@ -375,6 +375,7 @@ public class InsetsController implements WindowInsetsController, InsetsAnimation
         private final int mFloatingImeBottomInset;
         private final WindowInsetsAnimationControlListener mLoggingListener;
         private final InputMethodJankContext mInputMethodJankContext;
+        private boolean mAnimatorHasCancelled;
 
         public InternalAnimationControlListener(boolean show, boolean hasAnimationCallbacks,
                 @InsetsType int requestedTypes, @Behavior int behavior, boolean disable,
@@ -422,6 +423,9 @@ public class InsetsController implements WindowInsetsController, InsetsAnimation
             Interpolator insetsInterpolator = controller.getInsetsInterpolator();
             Interpolator alphaInterpolator = getAlphaInterpolator();
             mAnimator.addUpdateListener(animation -> {
+                if (mAnimatorHasCancelled) {
+                    return;
+                }
                 float rawFraction = animation.getAnimatedFraction();
                 float alphaFraction = mShow
                         ? rawFraction
@@ -473,6 +477,7 @@ public class InsetsController implements WindowInsetsController, InsetsAnimation
         public void onCancelled(WindowInsetsAnimationController controller) {
             // Animator can be null when it is cancelled before onReady() completes.
             if (mAnimator != null) {
+                mAnimatorHasCancelled = true;
                 mAnimator.cancel();
             }
             if (DEBUG) Log.d(TAG, "InternalAnimationControlListener onCancelled types:"
