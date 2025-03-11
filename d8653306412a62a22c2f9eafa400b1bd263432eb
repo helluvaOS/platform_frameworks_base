@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a507d2a9_dfa9f7bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1971115
+      },
+      "writtenOn": "2025-03-11T07:18:27Z",
+      "side": 1,
+      "message": "The flag camera_device_awareness has been enabled for several releases and have removed the logic altogether. \n\nPlease enable the flag in your builds.",
+      "revId": "d8653306412a62a22c2f9eafa400b1bd263432eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
