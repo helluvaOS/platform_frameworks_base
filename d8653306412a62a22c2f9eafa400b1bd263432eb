@@ -16,6 +16,24 @@
       "message": "The flag camera_device_awareness has been enabled for several releases and have removed the logic altogether. \n\nPlease enable the flag in your builds.",
       "revId": "d8653306412a62a22c2f9eafa400b1bd263432eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb695f3_ed9af0ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986621
+      },
+      "writtenOn": "2025-03-14T00:54:06Z",
+      "side": 1,
+      "message": "\u003e Please enable the flag in your builds.\nThank you for your comment.\nI consider whether the flag can be enabled.\nSo, let me abondan this gerrit.",
+      "parentUuid": "a507d2a9_dfa9f7bb",
+      "revId": "d8653306412a62a22c2f9eafa400b1bd263432eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
