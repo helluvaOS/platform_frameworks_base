@@ -73,8 +73,8 @@ public class DebugStore {
                         Integer.toHexString(flags),
                         "act",
                         Objects.toString(intent != null ? intent.getAction() : null),
-                        "comp",
-                        Objects.toString(intent != null ? intent.getComponent() : null),
+                        "cmp",
+                        intentCmp(intent),
                         "pkg",
                         Objects.toString(intent != null ? intent.getPackage() : null)));
     }
@@ -113,7 +113,7 @@ public class DebugStore {
                         "act",
                         Objects.toString(intent != null ? intent.getAction() : null),
                         "cmp",
-                        Objects.toString(intent != null ? intent.getComponent() : null),
+                        intentCmp(intent),
                         "pkg",
                         Objects.toString(intent != null ? intent.getPackage() : null)));
     }
@@ -194,7 +194,7 @@ public class DebugStore {
                         "act",
                         Objects.toString(intent != null ? intent.getAction() : null),
                         "cmp",
-                        Objects.toString(intent != null ? intent.getComponent() : null),
+                        intentCmp(intent),
                         "pkg",
                         Objects.toString(intent != null ? intent.getPackage() : null),
                         "prid",
@@ -220,7 +220,7 @@ public class DebugStore {
                         "act",
                         Objects.toString(intent != null ? intent.getAction() : null),
                         "cmp",
-                        Objects.toString(intent != null ? intent.getComponent() : null),
+                        intentCmp(intent),
                         "pkg",
                         Objects.toString(intent != null ? intent.getPackage() : null),
                         "prid",
@@ -273,6 +273,13 @@ public class DebugStore {
     @UnsupportedAppUsage
     public static void recordEventEnd(long id) {
         sDebugStoreNative.endEvent(id, Collections.emptyList());
+    }
+
+    private static String intentCmp() {
+        return Objects.toString(
+                (intent != null && intent.getComponent() != null)
+                        ? intent.getComponent().flattenToShortString()
+                        : null);
     }
 
     /**

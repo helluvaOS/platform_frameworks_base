@@ -80,7 +80,7 @@ public class DebugStoreTest {
                         "stId", "1",
                         "flg", "0",
                         "act", "com.android.ACTION",
-                        "comp", "ComponentInfo{com.android/androidService}",
+                        "cmp", "com.android/androidService",
                         "pkg", "com.android")
                 .inOrder();
         assertThat(eventId).isEqualTo(1L);
@@ -117,7 +117,7 @@ public class DebugStoreTest {
                 .containsExactly(
                         "rebind", "true",
                         "act", "com.android.ACTION",
-                        "cmp", "ComponentInfo{com.android/androidService}",
+                        "cmp", "com.android/androidService",
                         "pkg", "com.android")
                 .inOrder();
         assertThat(eventId).isEqualTo(3L);
@@ -180,7 +180,7 @@ public class DebugStoreTest {
                         "tname", Thread.currentThread().getName(),
                         "tid", String.valueOf(Thread.currentThread().getId()),
                         "act", "com.android.ACTION",
-                        "cmp", "ComponentInfo{com.android/androidReceiver}",
+                        "cmp", "com.android/androidReceiver",
                         "pkg", "com.android",
                         "prid", "f00")
                 .inOrder();
@@ -206,7 +206,7 @@ public class DebugStoreTest {
                         "act",
                         "com.android.ACTION",
                         "cmp",
-                        "ComponentInfo{com.android/androidReceiver}",
+                        "com.android/androidReceiver",
                         "pkg",
                         "com.android",
                         "prid",
@@ -271,7 +271,7 @@ public class DebugStoreTest {
                         "stId", "1",
                         "flg", "0",
                         "act", "null",
-                        "comp", "null",
+                        "cmp", "null",
                         "pkg", "null")
                 .inOrder();
         assertThat(eventId).isEqualTo(5L);
