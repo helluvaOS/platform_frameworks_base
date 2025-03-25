@@ -983,7 +983,7 @@ void CanvasContext::freePrefetchedLayers() {
 
 void CanvasContext::buildLayer(RenderNode* node) {
     ATRACE_CALL();
-    if (!mRenderPipeline->isContextReady()) return;
+    if (!mRenderPipeline->isContextReady() || !mRenderPipeline->isSurfaceReady()) return;
 
     // buildLayer() will leave the tree in an unknown state, so we must stop drawing
     stopDrawing();
