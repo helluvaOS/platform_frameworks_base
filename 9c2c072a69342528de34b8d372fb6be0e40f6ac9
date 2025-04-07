@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94272b15_2e772a11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1320563
+      },
+      "writtenOn": "2025-04-07T04:06:56Z",
+      "side": 1,
+      "message": "If user chooses to make screen off and locked when folding the device, will the sleep transition be missed?",
+      "revId": "9c2c072a69342528de34b8d372fb6be0e40f6ac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
