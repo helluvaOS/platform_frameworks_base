@@ -16,6 +16,24 @@
       "message": "If user chooses to make screen off and locked when folding the device, will the sleep transition be missed?",
       "revId": "9c2c072a69342528de34b8d372fb6be0e40f6ac9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55afa448_514002c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1902359
+      },
+      "writtenOn": "2025-04-08T04:42:11Z",
+      "side": 1,
+      "message": "Thank you for the note. You\u0027re absolutely right — the current implementation allows other transitions to proceed (instead of being interrupted) when the device continues to screen-off after folding. Your diff file effectively resolves this edge case.",
+      "parentUuid": "94272b15_2e772a11",
+      "revId": "9c2c072a69342528de34b8d372fb6be0e40f6ac9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
