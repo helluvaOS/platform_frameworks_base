@@ -7412,19 +7412,15 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
     }
 
     public void registerCaptureObserver(IScreenCaptureObserver observer) {
-        synchronized (mWmService.mGlobalLock) {
-            if (mCaptureCallbacks == null) {
-                mCaptureCallbacks = new RemoteCallbackList<IScreenCaptureObserver>();
-            }
-            mCaptureCallbacks.register(observer);
+        if (mCaptureCallbacks == null) {
+            mCaptureCallbacks = new RemoteCallbackList<IScreenCaptureObserver>();
         }
+        mCaptureCallbacks.register(observer);
     }
 
     public void unregisterCaptureObserver(IScreenCaptureObserver observer) {
-        synchronized (mWmService.mGlobalLock) {
-            if (mCaptureCallbacks != null) {
-                mCaptureCallbacks.unregister(observer);
-            }
+        if (mCaptureCallbacks != null) {
+            mCaptureCallbacks.unregister(observer);
         }
     }
 
