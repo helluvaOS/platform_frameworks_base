@@ -368,4 +368,7 @@ object Flags {
     @JvmField
     val COMMUNAL_SERVICE_ENABLED =
         resourceBooleanFlag(R.bool.config_communalServiceEnabled, "communal_service_enabled")
+
+    // TODO(b/417551428): Tracking Bug
+    @JvmField val RAG_INDEX_LUCENE_BM25 = unreleasedFlag("enable_rag_index_lucene_bm25")
 }
