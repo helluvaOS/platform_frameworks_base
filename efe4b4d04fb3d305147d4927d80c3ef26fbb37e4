@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8858ca8e_14f029de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101746
+      },
+      "writtenOn": "2025-05-28T16:29:38Z",
+      "side": 1,
+      "message": "Thank you for the change. I agree with the motivation behind it. We cannot merge this change in `android15-qpr2-release`. I\u0027d have to cherry-pick it internally. Could you file a bug with any bugreports or traces that you may have highlighting the issue you are referring to?",
+      "revId": "efe4b4d04fb3d305147d4927d80c3ef26fbb37e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
