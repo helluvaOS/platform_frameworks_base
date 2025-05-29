@@ -16,6 +16,24 @@
       "message": "Thank you for the change. I agree with the motivation behind it. We cannot merge this change in `android15-qpr2-release`. I\u0027d have to cherry-pick it internally. Could you file a bug with any bugreports or traces that you may have highlighting the issue you are referring to?",
       "revId": "efe4b4d04fb3d305147d4927d80c3ef26fbb37e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eace2e08_d4361774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1102879
+      },
+      "writtenOn": "2025-05-29T02:45:08Z",
+      "side": 1,
+      "message": "OK, I\u0027ll fire a bug and provide a bugreport",
+      "parentUuid": "8858ca8e_14f029de",
+      "revId": "efe4b4d04fb3d305147d4927d80c3ef26fbb37e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
