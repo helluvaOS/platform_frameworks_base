@@ -722,6 +722,9 @@ public class ActivityManagerService extends IActivityManager.Stub
     @GuardedBy("mStrictModeCallbacks")
     private final SparseArray<IUnsafeIntentStrictModeCallback>
             mStrictModeCallbacks = new SparseArray<>();
+    
+     /** Boolean to track the app response or not. */
+    private static boolean isAppResponsive = false;
 
     // Convenient for easy iteration over the queues. Foreground is first
     // so that dispatch of foreground broadcasts gets precedence.
@@ -17380,6 +17383,7 @@ public class ActivityManagerService extends IActivityManager.Stub
         public boolean inputDispatchingTimedOut(Object proc, String activityShortComponentName,
                 ApplicationInfo aInfo, String parentShortComponentName, Object parentProc,
                 boolean aboveSystem, TimeoutRecord timeoutRecord) {
+	    isAppResponsive = false;
             return ActivityManagerService.this.inputDispatchingTimedOut((ProcessRecord) proc,
                     activityShortComponentName, aInfo, parentShortComponentName,
                     (WindowProcessController) parentProc, aboveSystem, timeoutRecord);
@@ -17387,6 +17391,7 @@ public class ActivityManagerService extends IActivityManager.Stub
 
         @Override
         public void inputDispatchingResumed(int pid) {
+	    isAppResponsive = true;
             final ProcessRecord proc;
             synchronized (mPidsSelfLocked) {
                 proc = mPidsSelfLocked.get(pid);
@@ -17402,7 +17407,13 @@ public class ActivityManagerService extends IActivityManager.Stub
             msg.what = SHOW_NOT_RESPONDING_UI_MSG;
             msg.obj = (AppNotRespondingDialog.Data) data;
 
-            mUiHandler.sendMessageDelayed(msg, InputConstants.DEFAULT_DISPATCHING_TIMEOUT_MILLIS);
+	    if(isAppResponsive) {
+	        Slog.v(TAG_SERVICE,"App resumed");
+            }
+            else {
+	        mUiHandler.sendMessageDelayed(msg, InputConstants.DEFAULT_DISPATCHING_TIMEOUT_MILLIS);
+	    }
+
         }
 
         @Override
