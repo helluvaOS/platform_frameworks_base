@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37d71f1_3e40e594",
+        "filename": "packages/SystemUI/src/com/android/systemui/wallpapers/ImageWallpaper.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1963740
+      },
+      "writtenOn": "2025-07-30T17:24:35Z",
+      "side": 1,
+      "message": "Is this change fixing an actual issue?\n\nThis should never be null since synchronized under `mLock`, and all modifications `mSurfaceHolder \u003d null` should also be under this lock.\n\nIf you get an NPE here, please file a bug.",
+      "range": {
+        "startLine": 309,
+        "startChar": 16,
+        "endLine": 309,
+        "endChar": 30
+      },
+      "revId": "1d6ca1bf9381fe35e89d7f8e55ea398eb24469ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
