@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d21167af_d4a9310c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2025-08-01T17:48:23Z",
+      "side": 1,
+      "message": "I\u0027d use something like Test: repo upload\n\nAlso, please add Bug: (could be the one from your other CL) and Flag: lines",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "bd34d4634db07448998a5a50a88a67c10044d209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9a0e734_e53b0e42",
         "filename": "services/core/java/com/android/server/pm/OWNERS",
         "patchSetId": 2
