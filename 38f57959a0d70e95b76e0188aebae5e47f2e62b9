@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5972fe8_b36e3682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2025-08-01T17:51:39Z",
+      "side": 1,
+      "message": "Does AOSP still auto merge to main? You might want to move this CL to internal main",
+      "revId": "38f57959a0d70e95b76e0188aebae5e47f2e62b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
