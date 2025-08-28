@@ -379,7 +379,9 @@ final class InstallRequest {
     }
 
     public boolean isUpdate() {
-        return mRemovedInfo != null && mRemovedInfo.mRemovedPackage != null;
+        return mRemovedInfo != null
+                && mRemovedInfo.mRemovedPackage != null
+                && ArrayUtils.contains(mOrigUsers, mUserId);
     }
 
     public boolean isArchived() {
