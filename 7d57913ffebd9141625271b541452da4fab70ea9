@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "738cf73b_08eeed26",
+        "filename": "media/java/android/media/tv/extension/cam/ICamHostControlService.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1317771
+      },
+      "writtenOn": "2025-09-05T04:04:08Z",
+      "side": 1,
+      "message": "No.\nsendCamHostControlAskRelease is an asynchronous function. Its return value of not-zero indicates that sending the request failed, while 0 means the request was sent successfully. We can add a new value OP_INVALID_SESSION_TOKEN(-4) and OP_INVALID_ARGUMENT(-5) in CamOpResult for this function.\n\nFor onAskReleaseReply, a return value of 1 means the request was refused, and 0 means the release was successful. It is defined by CI+1.3 spec.\nTable 14.33: Tune Release Reply values\nrelease_reply                                               Value\nRelease OK – Host regains control of the tuner              0x00\nRelease Refused – CICAM retains control of the tuner        0x01\nReserved                                                    0x02-0xFF",
+      "parentUuid": "70ee59d7_e77bc580",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3977acc2_b1d5ded4",
         "filename": "media/java/android/media/tv/extension/cam/ICamHostControlService.aidl",
         "patchSetId": 1
