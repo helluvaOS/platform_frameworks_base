@@ -16,6 +16,24 @@
       "message": "Since the TV app can determine whether the current channel is scrambled by checking COLUMN_SCRAMBLED in tv.db, this API is unnecessary.",
       "revId": "b424083ad63af5b76d8a4134a763ff58307b6db4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "870d01f0_573fd570",
+        "filename": "media/java/android/media/tv/extension/cam/IContentControlService.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c3669aef_f709c096",
+      "revId": "b424083ad63af5b76d8a4134a763ff58307b6db4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

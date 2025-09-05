@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "828b7f9e_05b62adb",
+        "filename": "media/java/android/media/tv/extension/cam/ICamDrmInfoListener.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c07f85_09242dea",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78654e22_143f4ece",
@@ -64,6 +82,24 @@
         "id": 1317771
       },
       "writtenOn": "2025-09-05T01:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78654e22_143f4ece",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2ba267_4c233ce6",
+        "filename": "media/java/android/media/tv/extension/cam/ICamHostControlInfoListener.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "78654e22_143f4ece",
@@ -108,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70ee59d7_e77bc580",
+        "filename": "media/java/android/media/tv/extension/cam/ICamHostControlService.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "If this is the case, the corresponding callback (ICamHostControlAskReleaseReplyCallback)\u0027s status code should also be 0 or -1. Correct?",
+      "parentUuid": "342b6571_7242f248",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3977acc2_b1d5ded4",
         "filename": "media/java/android/media/tv/extension/cam/ICamHostControlService.aidl",
         "patchSetId": 1
@@ -141,6 +195,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0caf31_94a06c8f",
+        "filename": "media/java/android/media/tv/extension/cam/ICamHostControlService.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3977acc2_b1d5ded4",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0531e9d0_3f9ff6f9",
@@ -169,6 +241,24 @@
         "id": 1317771
       },
       "writtenOn": "2025-09-05T01:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0531e9d0_3f9ff6f9",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d158ec62_7c1139bb",
+        "filename": "media/java/android/media/tv/extension/cam/ICamInfoListener.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "0531e9d0_3f9ff6f9",
@@ -211,6 +301,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7807fd6_fb881c27",
+        "filename": "media/java/android/media/tv/extension/cam/ICamInfoListener.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c442b6fa_7f562847",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c85bff_90812a6b",
@@ -239,6 +347,24 @@
         "id": 1317771
       },
       "writtenOn": "2025-09-05T01:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7c85bff_90812a6b",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3a69c7_1968c6d9",
+        "filename": "media/java/android/media/tv/extension/cam/ICamMonitoringService.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "d7c85bff_90812a6b",
@@ -281,6 +407,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34425965_3ac4abb8",
+        "filename": "media/java/android/media/tv/extension/cam/ICamMonitoringService.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aeebbd2_24d8a663",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "970222ad_056ba332",
@@ -309,6 +453,24 @@
         "id": 1317771
       },
       "writtenOn": "2025-09-05T01:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "970222ad_056ba332",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a44f4d_095d5205",
+        "filename": "media/java/android/media/tv/extension/cam/ICamPinStatusListener.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "970222ad_056ba332",
@@ -351,6 +513,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3707d91e_19591d35",
+        "filename": "media/java/android/media/tv/extension/cam/ICamProfileInterface.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6cc3c3_6c71d6ea",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b1db16c_33110846",
@@ -386,6 +566,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab7982c_85d73bd4",
+        "filename": "media/java/android/media/tv/extension/cam/ICamProfileInterface.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
+      "side": 1,
+      "message": "Acknowledged, removing startCAMScan and deleteProfile.",
+      "parentUuid": "9b1db16c_33110846",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5781a93_c3c024b4",
@@ -414,6 +612,24 @@
         "id": 1317771
       },
       "writtenOn": "2025-09-05T01:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5781a93_c3c024b4",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb29a1b5_9d234b53",
+        "filename": "media/java/android/media/tv/extension/cam/IMmiSession.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-09-05T03:29:33Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "e5781a93_c3c024b4",
