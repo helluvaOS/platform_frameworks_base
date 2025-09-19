@@ -22,6 +22,30 @@
       },
       "revId": "f17f6deb2e7a004bdfc15232686aaf0192587703",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8734f3_56f94270",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1240085
+      },
+      "writtenOn": "2025-09-19T16:31:59Z",
+      "side": 1,
+      "message": "+1, this CL feels like covering-up a symptom -- would like to know how we get into this state",
+      "parentUuid": "d5046044_6ca61dcc",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "f17f6deb2e7a004bdfc15232686aaf0192587703",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
