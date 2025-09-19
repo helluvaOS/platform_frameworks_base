@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5046044_6ca61dcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366584
+      },
+      "writtenOn": "2025-09-19T08:45:14Z",
+      "side": 1,
+      "message": "Wound you mind file an issue regarding how does this happen?",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "f17f6deb2e7a004bdfc15232686aaf0192587703",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
