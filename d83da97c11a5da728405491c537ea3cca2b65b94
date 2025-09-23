@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907e82a1_d1f0eb3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1570284
+      },
+      "writtenOn": "2025-09-23T15:29:32Z",
+      "side": 1,
+      "message": "I think this should be addressed on the native level. We are missing an update when the port id is changed containing the new mute state",
+      "revId": "d83da97c11a5da728405491c537ea3cca2b65b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
