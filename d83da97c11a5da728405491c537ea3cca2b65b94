@@ -16,6 +16,24 @@
       "message": "I think this should be addressed on the native level. We are missing an update when the port id is changed containing the new mute state",
       "revId": "d83da97c11a5da728405491c537ea3cca2b65b94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf65cf29_837ab5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1839499
+      },
+      "writtenOn": "2025-09-24T02:50:41Z",
+      "side": 1,
+      "message": "I thought about modifying it that way before but failed to find a way to fix in native side.\n\nThe mMuteState  in native level is binded to Track instance while the mute state in Java AudioPlaybackConfiguration  is binded to player Id.\n\nin this case,  the mute state in old Track instance will not update to Java if track is paused as processMuteEvent is only called when track is active and mute state change.\nwhen user play music B after BT is reconnected.  the old native track is released and new Track is created with  no mute change (always 0)\n\nWould you please give some advice?\n\nplease check detail debug log in bug.",
+      "parentUuid": "907e82a1_d1f0eb3a",
+      "revId": "d83da97c11a5da728405491c537ea3cca2b65b94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
