@@ -2038,15 +2038,12 @@ public class AppStandbyController
     }
 
     private boolean isCarrierApp(String packageName) {
-        synchronized (mCarrierPrivilegedLock) {
-            if (!mHaveCarrierPrivilegedApps) {
-                fetchCarrierPrivilegedAppsCPL();
-            }
-            if (mCarrierPrivilegedApps != null) {
-                return mCarrierPrivilegedApps.contains(packageName);
-            }
-            return false;
+        Set<String> snapshot = mCarrierPrivilegedApps;
+        if (snapshot == null || !mHaveCarrierPrivilegedApps) {
+            fetchCarrierPrivilegedAppsCPL();
+            snapshot = mCarrierPrivilegedApps;
         }
+        return snapshot != null && snapshot.contains(packageName);
     }
 
     @Override
@@ -2062,11 +2059,24 @@ public class AppStandbyController
 
     @GuardedBy("mCarrierPrivilegedLock")
     private void fetchCarrierPrivilegedAppsCPL() {
-        TelephonyManager telephonyManager =
-                mContext.getSystemService(TelephonyManager.class);
-        mCarrierPrivilegedApps =
-                telephonyManager.getCarrierPrivilegedPackagesForAllActiveSubscriptions();
-        mHaveCarrierPrivilegedApps = true;
+        if (mHaveCarrierPrivilegedApps && mCarrierPrivilegedApps != null) return;
+
+        Set<String> fetched = Collections.emptySet();
+        try {
+            TelephonyManager telephonyManager = mContext.getSystemService(TelephonyManager.class);
+            List<String> pkgs = telephonyManager.getCarrierPrivilegedPackagesForAllActiveSubscriptions();
+            if (pkgs != null) fetched = new HashSet<>(pkgs);
+        } catch (Exception e) {
+            Slog.e(TAG, "Failed to fetch carrier privileged apps", e);
+        }
+
+        synchronized (mCarrierPrivilegedLock) {
+            if (!mHaveCarrierPrivilegedApps || mCarrierPrivilegedApps == null) {
+                mCarrierPrivilegedApps = fetched;
+                mHaveCarrierPrivilegedApps = true;
+            }
+        }
+
         if (DEBUG) {
             Slog.d(TAG, "apps with carrier privilege " + mCarrierPrivilegedApps);
         }
