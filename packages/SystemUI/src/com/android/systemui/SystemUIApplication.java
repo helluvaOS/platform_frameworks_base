@@ -57,7 +57,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.StringJoiner;
 import java.util.TreeMap;
-
+import java.util.ArrayList;
 import javax.inject.Provider;
 
 /**
@@ -70,7 +70,17 @@ public class SystemUIApplication extends Application implements
     private static final boolean DEBUG = false;
 
     private BootCompleteCacheImpl mBootCompleteCache;
-
+    private final ArrayList<String> mTvBlackListService = new ArrayList<String>();
+    {
+        mTvBlackListService.add("com.android.systemui.keyguard");//tv no keyguard
+        mTvBlackListService.add("com.android.systemui.biometrics");//tv no face biometrics
+        mTvBlackListService.add("com.android.systemui.statusbar.phone");//tv no phone statusbar
+        mTvBlackListService.add("com.android.systemui.statusbar.pipeline.mobile");//tv no mobile statusbar
+        mTvBlackListService.add("com.android.systemui.qs.pipeline");//tv no qs pipeline
+        mTvBlackListService.add("com.android.systemui.accessibility.WindowMagnification");//tv no WindowMagnification feature
+        mTvBlackListService.add("com.android.systemui.recents.Recents");// tv no need recent ui on aosp ww
+    }
+    private int mServicesCount;
     /**
      * Hold a reference on the stuff we start.
      */
@@ -95,6 +105,15 @@ public class SystemUIApplication extends Application implements
     @Override
     public void attachBaseContext(Context base) {
         super.attachBaseContext(base);
+    }
+
+    public boolean isContainBlackService(String clsName){
+        for (String element : mTvBlackListService) {
+            if(clsName.contains(element)){
+                return true;
+            }
+        }
+        return false;
     }
 
     protected GlobalRootComponent getRootComponent() {
@@ -322,6 +341,10 @@ public class SystemUIApplication extends Application implements
                         mSysUIComponent.getStartableDependencies().get(cls);
                 if (deps == null || startedStartables.containsAll(deps)) {
                     String clsName = cls.getName();
+                    if (isContainBlackService(clsName)) {
+                        Log.e(TAG, "Starting SystemUI services for blackservice: " + clsName);
+                        continue;
+                    }
                     int i = serviceIndex;  // Copied to make lambda happy.
                     timeInitialization(
                             clsName,
@@ -370,6 +393,9 @@ public class SystemUIApplication extends Application implements
 
         for (serviceIndex = 0; serviceIndex < mServices.length; serviceIndex++) {
             final CoreStartable service = mServices[serviceIndex];
+            if (service == null) {
+                continue;
+            }
             if (mBootCompleteCache.isBootComplete()) {
                 notifyBootCompleted(service);
             }
