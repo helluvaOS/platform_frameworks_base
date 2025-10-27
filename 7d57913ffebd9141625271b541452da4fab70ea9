@@ -178,6 +178,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8e2b331_e0a1e83a",
+        "filename": "media/java/android/media/tv/extension/cam/ICamHostControlService.aidl",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 3425039
+      },
+      "writtenOn": "2025-10-27T22:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "738cf73b_08eeed26",
+      "revId": "7d57913ffebd9141625271b541452da4fab70ea9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3977acc2_b1d5ded4",
