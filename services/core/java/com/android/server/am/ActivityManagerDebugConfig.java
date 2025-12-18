@@ -52,7 +52,7 @@ class ActivityManagerDebugConfig {
 
     // Available log categories in the activity manager package.
     static final boolean DEBUG_ANR = false;
-    static final boolean DEBUG_BACKGROUND_CHECK = DEBUG_ALL || false;
+    static final boolean DEBUG_BACKGROUND_CHECK = DEBUG_ALL || true;
     static final boolean DEBUG_BACKUP = DEBUG_ALL || false;
     static final boolean DEBUG_BROADCAST = DEBUG_ALL || false;
     static final boolean DEBUG_BROADCAST_LIGHT = DEBUG_BROADCAST || false;
