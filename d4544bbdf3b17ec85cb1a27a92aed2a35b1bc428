@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "402ebe93_d913b046",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 7
+      },
+      "lineNbr": 18028,
+      "author": {
+        "id": 1134898
+      },
+      "writtenOn": "2025-12-24T04:43:15Z",
+      "side": 1,
+      "message": "Supposed to have @Readable annotation here.\n\nCTS error:\n\njava.lang.AssertionError: on-device tests failed:\ncom.android.cts.readsettingsfieldsapp.ReadSettingsFieldsTest#testGlobalNonHiddenSettingsKeysAreReadable:\njunit.framework.AssertionFailedError: Reading non-hidden Global settings key \u003cenable_combo_key\u003e should not raise exception! Did you forget to add @Readable annotation?\njava.lang.SecurityException: Settings key: \u003cenable_combo_key\u003e is not readable. From S+, settings keys annotated with @hide are restricted to system_server and system apps only, unless they are annotated with @Readable.",
+      "revId": "d4544bbdf3b17ec85cb1a27a92aed2a35b1bc428",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "741c8ce5_95c428f1",
         "filename": "packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java",
         "patchSetId": 7
