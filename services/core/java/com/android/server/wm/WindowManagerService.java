@@ -4022,6 +4022,9 @@ public class WindowManagerService extends IWindowManager.Stub
                 switchUserInternal(newUserId);
                 moveUserToForeground(newUserId, uss, "startUserSwitchTransition");
             };
+            // Call ActivityIdle in case its already invoked, to ensure mStartingUsers is
+            //handled.
+            mAmInternal.finishUserSwitch(uss);
 
             final TransitionController controller = mAtmService.getTransitionController();
             if (!controller.isShellTransitionsEnabled()) {
