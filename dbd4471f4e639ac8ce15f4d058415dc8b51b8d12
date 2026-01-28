@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81298ed_88842e04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1870696
+      },
+      "writtenOn": "2026-01-28T17:33:55Z",
+      "side": 1,
+      "message": "This is a CP of ag/28894909. It was already merged in 24Q4-release, but not in andrdoid15-tests-dev, which we need for GSI builds on android 15.",
+      "revId": "dbd4471f4e639ac8ce15f4d058415dc8b51b8d12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
