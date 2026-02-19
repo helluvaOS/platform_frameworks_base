@@ -102,6 +102,23 @@
       "message": "git fetch https://android.googlesource.com/platform/frameworks/base refs/changes/06/1353206/1 \u0026\u0026 git checkout -b change-1353206 FETCH_HEAD",
       "revId": "7a172565f3e693c673d806053eec781f6122e31e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "602bae8e_71f024fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4658102
+      },
+      "writtenOn": "2026-02-19T22:29:02Z",
+      "side": 1,
+      "message": "Yes",
+      "revId": "7a172565f3e693c673d806053eec781f6122e31e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
