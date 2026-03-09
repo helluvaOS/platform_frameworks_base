@@ -135,6 +135,24 @@
       "message": "Hi Eric Laurent, how should this change be handled afterward? Is it similar to this?\nhttps://android-review.googlesource.com/c/platform/frameworks/av/+/3943821\n\nPlease take a look, thank you.",
       "revId": "50d27e11bc81cf5c5d187354af4851c42d5cda72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2424fbb_8875d085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2026-03-09T09:47:28Z",
+      "side": 1,
+      "message": "This CL has been merged to the internal git repo on main branch. You can abandon it.\nThanks.",
+      "parentUuid": "83f42a24_591cd838",
+      "revId": "50d27e11bc81cf5c5d187354af4851c42d5cda72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
