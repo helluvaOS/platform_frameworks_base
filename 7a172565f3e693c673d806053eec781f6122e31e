@@ -136,6 +136,23 @@
       "message": "Yes",
       "revId": "7a172565f3e693c673d806053eec781f6122e31e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6159063a_772cc0f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4602659
+      },
+      "writtenOn": "2026-03-18T03:19:30Z",
+      "side": 1,
+      "message": "1353206: allow CBR to write SMS database | https://android-review.googlesource.com/c/platform/frameworks/base/+/1353206",
+      "revId": "7a172565f3e693c673d806053eec781f6122e31e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
