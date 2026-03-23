@@ -16,6 +16,23 @@
       "message": "Quang, please look into this.",
       "revId": "9352d607c64083ddf0fefad7ad596c82e1c19f9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed37410b_6ce2ea83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1198173
+      },
+      "writtenOn": "2026-03-23T07:15:34Z",
+      "side": 1,
+      "message": "This CL is obsolete since\n\n1) The Wifi tile isn\u0027t enabled on Android 16\n2) We\u0027ve already fixed this in the main branch for Android 17 release",
+      "revId": "9352d607c64083ddf0fefad7ad596c82e1c19f9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
