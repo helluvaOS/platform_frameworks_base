@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908fe19e_edac3774",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1240085
+      },
+      "writtenOn": "2026-04-10T16:07:50Z",
+      "side": 1,
+      "message": "Do you know what is touching either of these without the lock? \n\nLooking at the code, it seems like all callpaths into this are holding the `mGlobalLock` so they should already be synchronized.\n\nIf you are able to reproduce this issue, could you try adding a check for whether the global lock is currently held and then throwing an exception/stacktrace when it isn\u0027t. That should point to which callpath is actually broken.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "feec1885cdec1a5e9f64cf4491acefc7754f75f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
