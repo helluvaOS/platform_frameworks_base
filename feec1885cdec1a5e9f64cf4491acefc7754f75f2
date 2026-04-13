@@ -22,6 +22,30 @@
       },
       "revId": "feec1885cdec1a5e9f64cf4491acefc7754f75f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d018f539_9804223b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381446
+      },
+      "writtenOn": "2026-04-13T06:24:42Z",
+      "side": 1,
+      "message": "+1 to Evan.\n\nAnd rather than applying synchronized to a private method, please confirm that the caller holds the mGlobalLock.",
+      "parentUuid": "908fe19e_edac3774",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "feec1885cdec1a5e9f64cf4491acefc7754f75f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
