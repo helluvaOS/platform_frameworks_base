@@ -305,6 +305,11 @@ public class HdmiControlService extends SystemService {
     @GuardedBy("mLock")
     protected final ActiveSource mActiveSource = new ActiveSource();
 
+    // Whether mActiveSource contains an actual value, or just invalid by default, and the actual
+    // value is unknown. It's mostly relevant for the local source devices.
+    @GuardedBy("mLock")
+    protected boolean mActiveSourceExplicitlySet = false;
+
     // Whether System Audio Mode is activated or not.
     @GuardedBy("mLock")
     private boolean mSystemAudioActivated = false;
@@ -4380,6 +4385,16 @@ public class HdmiControlService extends SystemService {
         }
     }
 
+    @Nullable
+    ActiveSource getLocalActiveSourceIfExplicitlySet() {
+        synchronized (mLock) {
+            if (mActiveSourceExplicitlySet) {
+                return mActiveSource;
+            }
+        }
+        return null;
+    }
+
     @VisibleForTesting
     void pauseActiveMediaSessions() {
         MediaSessionManager mediaSessionManager = getContext()
@@ -4394,6 +4409,7 @@ public class HdmiControlService extends SystemService {
         synchronized (mLock) {
             mActiveSource.logicalAddress = logicalAddress;
             mActiveSource.physicalAddress = physicalAddress;
+            mActiveSourceExplicitlySet = true;
         }
 
         getAtomWriter().activeSourceChanged(logicalAddress, physicalAddress,
