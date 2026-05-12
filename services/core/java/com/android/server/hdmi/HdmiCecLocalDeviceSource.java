@@ -17,7 +17,9 @@
 package com.android.server.hdmi;
 
 import android.annotation.CallSuper;
+import android.annotation.IntDef;
 import android.hardware.hdmi.HdmiControlManager;
+import android.hardware.hdmi.HdmiDeviceInfo;
 import android.hardware.hdmi.HdmiPortInfo;
 import android.hardware.hdmi.IHdmiControlCallback;
 import android.os.Handler;
@@ -29,6 +31,8 @@ import com.android.internal.annotations.VisibleForTesting;
 import com.android.server.hdmi.Constants.LocalActivePort;
 import com.android.server.hdmi.HdmiAnnotations.ServiceThreadOnly;
 
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,6 +71,21 @@ abstract class HdmiCecLocalDeviceSource extends HdmiCecLocalDevice {
     protected boolean mRoutingControlFeatureEnabled;
 
     private Handler mHandler;
+
+    protected static final int ACTIVE_SOURCE_STATUS_NOT_SET = 0;
+    protected static final int ACTIVE_SOURCE_STATUS_ACTIVE = 1;
+    protected static final int ACTIVE_SOURCE_STATUS_INACTIVE = 2;
+
+    // The status describing whether the local source device is an active source or not, or is
+    // unknown at this point.
+    @IntDef({
+            ACTIVE_SOURCE_STATUS_NOT_SET,
+            ACTIVE_SOURCE_STATUS_ACTIVE,
+            ACTIVE_SOURCE_STATUS_INACTIVE
+    })
+    @Retention(RetentionPolicy.SOURCE)
+    protected @interface ActiveSourceStatus {
+    }
 
     protected HdmiCecLocalDeviceSource(HdmiControlService service, int deviceType) {
         super(service, deviceType);
@@ -389,12 +408,34 @@ abstract class HdmiCecLocalDeviceSource extends HdmiCecLocalDevice {
     // Indicates if current device is the active source or not
     @ServiceThreadOnly
     protected boolean isActiveSource() {
-        if (getDeviceInfo() == null) {
+        HdmiDeviceInfo deviceInfo = getDeviceInfo();
+        if (deviceInfo == null) {
             return false;
         }
 
-        return getActiveSource().equals(getDeviceInfo().getLogicalAddress(),
-                getDeviceInfo().getPhysicalAddress());
+        return isActiveSource(deviceInfo, getActiveSource());
+    }
+
+    @ServiceThreadOnly
+    @ActiveSourceStatus
+    protected int getActiveSourceStatus() {
+        HdmiDeviceInfo deviceInfo = getDeviceInfo();
+        if (deviceInfo == null) {
+            return ACTIVE_SOURCE_STATUS_INACTIVE;
+        }
+
+        ActiveSource activeSource = mService.getLocalActiveSourceIfExplicitlySet();
+        if (activeSource == null) {
+            return ACTIVE_SOURCE_STATUS_NOT_SET;
+        }
+
+        return (isActiveSource(deviceInfo, activeSource) ? ACTIVE_SOURCE_STATUS_ACTIVE
+                                                         : ACTIVE_SOURCE_STATUS_INACTIVE);
+    }
+
+    private static boolean isActiveSource(HdmiDeviceInfo deviceInfo, ActiveSource activeSource) {
+        return activeSource.equals(deviceInfo.getLogicalAddress(),
+                deviceInfo.getPhysicalAddress());
     }
 
     protected void wakeUpIfActiveSource() {
@@ -474,5 +515,17 @@ abstract class HdmiCecLocalDeviceSource extends HdmiCecLocalDevice {
     // This can help avoid redundant port switching.
     protected boolean isSwitchingToTheSameInput(@LocalActivePort int activePort) {
         return activePort == getLocalActivePort();
+    }
+
+    protected String getActiveSourceStatusName(@ActiveSourceStatus int activeSourceStatus) {
+        switch (activeSourceStatus) {
+        case ACTIVE_SOURCE_STATUS_ACTIVE:
+            return "active";
+        case ACTIVE_SOURCE_STATUS_INACTIVE:
+            return "inactive";
+        case ACTIVE_SOURCE_STATUS_NOT_SET:
+            return "not set";
+        }
+        return "unexpected(" + activeSourceStatus + ")";
     }
 }

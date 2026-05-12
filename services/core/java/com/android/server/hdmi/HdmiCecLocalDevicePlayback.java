@@ -305,11 +305,11 @@ public class HdmiCecLocalDevicePlayback extends HdmiCecLocalDeviceSource {
             invokeStandbyCompletedCallback(callback);
             return;
         }
-        boolean wasActiveSource = isActiveSource();
+        @ActiveSourceStatus int originalActiveSourceStatus = getActiveSourceStatus();
         // Invalidate the internal active source record when going to standby
         mService.setActiveSource(Constants.ADDR_INVALID, Constants.INVALID_PHYSICAL_ADDRESS,
                 "HdmiCecLocalDevicePlayback#onStandby()");
-        if (!wasActiveSource) {
+        if (originalActiveSourceStatus == ACTIVE_SOURCE_STATUS_INACTIVE) {
             invokeStandbyCompletedCallback(callback);
             return;
         }
@@ -320,10 +320,14 @@ public class HdmiCecLocalDevicePlayback extends HdmiCecLocalDeviceSource {
             }
         };
         if (initiatedByCec) {
-            mService.sendCecCommand(
-                    HdmiCecMessageBuilder.buildInactiveSource(
-                            getDeviceInfo().getLogicalAddress(), mService.getPhysicalAddress()),
-                    sendMessageCallback);
+            if (originalActiveSourceStatus == ACTIVE_SOURCE_STATUS_ACTIVE) {
+                mService.sendCecCommand(
+                        HdmiCecMessageBuilder.buildInactiveSource(
+                                getDeviceInfo().getLogicalAddress(), mService.getPhysicalAddress()),
+                        sendMessageCallback);
+            } else {
+                invokeStandbyCompletedCallback(callback);
+            }
             return;
         }
         switch (standbyAction) {
@@ -355,10 +359,14 @@ public class HdmiCecLocalDevicePlayback extends HdmiCecLocalDeviceSource {
                                         Constants.ADDR_BROADCAST), sendMessageCallback);
                         break;
                     case HdmiControlManager.POWER_CONTROL_MODE_NONE:
-                        mService.sendCecCommand(
-                                HdmiCecMessageBuilder.buildInactiveSource(
-                                        getDeviceInfo().getLogicalAddress(),
-                                        mService.getPhysicalAddress()), sendMessageCallback);
+                        if (originalActiveSourceStatus == ACTIVE_SOURCE_STATUS_ACTIVE) {
+                            mService.sendCecCommand(
+                                    HdmiCecMessageBuilder.buildInactiveSource(
+                                            getDeviceInfo().getLogicalAddress(),
+                                            mService.getPhysicalAddress()), sendMessageCallback);
+                        } else {
+                            invokeStandbyCompletedCallback(callback);
+                        }
                         break;
                 }
                 break;
@@ -770,6 +778,7 @@ public class HdmiCecLocalDevicePlayback extends HdmiCecLocalDeviceSource {
     protected void dump(final IndentingPrintWriter pw) {
         super.dump(pw);
         pw.println("isActiveSource(): " + isActiveSource());
+        pw.println("ActiveSourceStatus: " + getActiveSourceStatusName(getActiveSourceStatus()));
     }
 
     // Wrapper interface over PowerManager.WakeLock
