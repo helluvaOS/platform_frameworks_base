@@ -460,6 +460,8 @@ import com.android.server.SystemServiceManager;
 import com.android.server.ThreadPriorityBooster;
 import com.android.server.UiThread;
 import com.android.server.Watchdog;
+import com.android.server.am.ActivityManagerService.IntentCreatorToken;
+import com.android.server.am.ActivityManagerService.MemItem;
 import com.android.server.am.LowMemDetector.MemFactor;
 import com.android.server.am.psc.ProcessRecordInternal;
 import com.android.server.appop.AppOpsService;
@@ -3476,7 +3478,8 @@ public class ActivityManagerService extends IActivityManager.Stub
 
         if (!app.isKilled()) {
             if (!fromBinderDied) {
-                killProcessQuiet(pid);
+                // killProcessQuiet(pid);
+                Process.killProcessByPidfdQuiet(pid, app.info.uid);
                 mProcessList.noteAppKill(app, ApplicationExitInfo.REASON_OTHER,
                         ApplicationExitInfo.SUBREASON_UNKNOWN, reason);
             }
