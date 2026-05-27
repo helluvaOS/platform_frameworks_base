@@ -288,6 +288,8 @@ class ExternalDisplayPolicy {
         if ((Build.IS_ENG || Build.IS_USERDEBUG)
                 && SystemProperties.getBoolean(ENABLE_ON_CONNECT, false)) return true;
 
+        if (mInjector.isExternalDisplayAutoEnableEnabled()) return true;
+
         // If using the new connection dialog, then don't auto enable displays so the dialog
         // has a reason to show
         if (mFlags.isUpdatedDisplayConnectionDialogEnabled()) return false;
