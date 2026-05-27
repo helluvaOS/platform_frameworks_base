@@ -285,6 +285,7 @@ class ExternalDisplayPolicy {
     }
 
     private boolean shouldAutoEnable(LogicalDisplay logicalDisplay) {
+<<<<<<< HEAD   (45034f0663f960d9ee5fb0a101a4732b71f6e2f4 Merge cherrypicks of ['googleplex-android-review.googlesourc)
         if ((Build.IS_ENG || Build.IS_USERDEBUG)
                 && SystemProperties.getBoolean(ENABLE_ON_CONNECT, false)) return true;
 
@@ -294,6 +295,12 @@ class ExternalDisplayPolicy {
 
         return mFlags.isDisplayContentModeManagementEnabled()
                 && logicalDisplay.canHostTasksLocked();
+||||||| BASE   (08b98558b0c35123c329e1ecf5bc2ed116bd4885 Merge "Fix a ServiceNotFoundException in getDisplay." into a)
+=======
+        return ((Build.IS_ENG || Build.IS_USERDEBUG)
+                && SystemProperties.getBoolean(ENABLE_ON_CONNECT, false))
+                || mLogicalDisplayMapper.isEnabledInLayoutLocked(logicalDisplay);
+>>>>>>> CHANGE (a4890712421fc7b7594aaef3d4b8dd5f4290eea7 Layout autoenable external display)
     }
 
     @GuardedBy("mSyncRoot")

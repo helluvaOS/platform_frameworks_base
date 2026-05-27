@@ -1347,12 +1347,28 @@ class LogicalDisplayMapper implements DisplayDeviceRepository.Listener {
         }
     }
 
+<<<<<<< HEAD   (45034f0663f960d9ee5fb0a101a4732b71f6e2f4 Merge cherrypicks of ['googleplex-android-review.googlesourc)
     private int assignDisplayGroupIdLocked(boolean needsDeviceDisplayGroup,
             boolean isOwnDisplayGroup, String displayGroupName,
             boolean isDeviceDisplayGroup, Integer linkedDeviceUniqueId, int decidedGroupId) {
         if (decidedGroupId != Display.INVALID_DISPLAY_GROUP && !needsDeviceDisplayGroup) {
             return decidedGroupId;
         }
+||||||| BASE   (08b98558b0c35123c329e1ecf5bc2ed116bd4885 Merge "Fix a ServiceNotFoundException in getDisplay." into a)
+    private int assignDisplayGroupIdLocked(boolean isOwnDisplayGroup, String displayGroupName,
+            boolean isDeviceDisplayGroup, Integer linkedDeviceUniqueId) {
+=======
+    boolean isEnabledInLayoutLocked(LogicalDisplay display) {
+        final DisplayInfo info = display.getDisplayInfoLocked();
+        Layout layout = mCurrentLayout != null
+                ? mCurrentLayout : mDeviceStateToLayoutMap.get(mDeviceState);
+        Layout.Display displayLayout = layout.getByAddress(info.address);
+        return displayLayout != null && displayLayout.isEnabled();
+    }
+
+    private int assignDisplayGroupIdLocked(boolean isOwnDisplayGroup, String displayGroupName,
+            boolean isDeviceDisplayGroup, Integer linkedDeviceUniqueId) {
+>>>>>>> CHANGE (a4890712421fc7b7594aaef3d4b8dd5f4290eea7 Layout autoenable external display)
         if (isDeviceDisplayGroup && linkedDeviceUniqueId != null) {
             int deviceDisplayGroupId = mDeviceDisplayGroupIds.get(linkedDeviceUniqueId);
             // A value of 0 indicates that no device display group was found.

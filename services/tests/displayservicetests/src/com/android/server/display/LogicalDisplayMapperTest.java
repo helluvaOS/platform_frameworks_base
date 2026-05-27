@@ -1089,6 +1089,7 @@ public class LogicalDisplayMapperTest {
     }
 
     @Test
+<<<<<<< HEAD   (45034f0663f960d9ee5fb0a101a4732b71f6e2f4 Merge cherrypicks of ['googleplex-android-review.googlesourc)
     @EnableFlags(Flags.FLAG_CHANGE_DEFAULT_DISPLAY_LID_CLOSED)
     public void testDeviceState_LaptopLidClosed() {
         initLogicalDisplayMapper();
@@ -1353,6 +1354,67 @@ public class LogicalDisplayMapperTest {
         assertEquals(DEFAULT_DISPLAY, id(display1));
         assertEquals(device1, display1.getPrimaryDisplayDeviceLocked());
         assertTrue(mLogicalDisplayMapper.getDisplayLocked(device1).isEnabledLocked());
+||||||| BASE   (08b98558b0c35123c329e1ecf5bc2ed116bd4885 Merge "Fix a ServiceNotFoundException in getDisplay." into a)
+=======
+    public void testDisplayIsEnabledInLayout() {
+        DisplayAddress displayAddressOne = new TestUtils.TestDisplayAddress();
+        DisplayAddress displayAddressTwo = new TestUtils.TestDisplayAddress();
+        TestDisplayDevice device1 = createDisplayDevice(displayAddressOne, "one",
+                TYPE_INTERNAL, 600, 800, DisplayDeviceInfo.FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY);
+        TestDisplayDevice device2 = createDisplayDevice(displayAddressTwo, "two",
+                TYPE_EXTERNAL, 1920, 1080, DisplayDeviceInfo.FLAG_OWN_DISPLAY_GROUP);
+        Layout twoDevicesEnabledLayout = new Layout();
+        createDefaultDisplay(twoDevicesEnabledLayout, displayAddressOne);
+        createNonDefaultDisplay(twoDevicesEnabledLayout, displayAddressTwo,
+                /* enabled= */ true, /* group= */ null);
+        when(mDeviceStateToLayoutMapSpy.get(STATE_DEFAULT)).thenReturn(twoDevicesEnabledLayout);
+
+        LogicalDisplay display1 = add(device1);
+        LogicalDisplay display2 = add(device2);
+
+        assertThat(mLogicalDisplayMapper.isEnabledInLayoutLocked(display1)).isTrue();
+        assertThat(mLogicalDisplayMapper.isEnabledInLayoutLocked(display2)).isTrue();
+    }
+
+    @Test
+    public void testDisplayIsDisabledInLayout() {
+        DisplayAddress displayAddressOne = new TestUtils.TestDisplayAddress();
+        DisplayAddress displayAddressTwo = new TestUtils.TestDisplayAddress();
+        TestDisplayDevice device1 = createDisplayDevice(displayAddressOne, "one",
+                TYPE_INTERNAL, 600, 800, DisplayDeviceInfo.FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY);
+        TestDisplayDevice device2 = createDisplayDevice(displayAddressTwo, "two",
+                TYPE_EXTERNAL, 1920, 1080, DisplayDeviceInfo.FLAG_OWN_DISPLAY_GROUP);
+        Layout oneDeviceEnabledLayout = new Layout();
+        createDefaultDisplay(oneDeviceEnabledLayout, displayAddressOne);
+        createNonDefaultDisplay(oneDeviceEnabledLayout, displayAddressTwo,
+                /* enabled= */ false, /* group= */ null);
+        when(mDeviceStateToLayoutMapSpy.get(STATE_DEFAULT)).thenReturn(oneDeviceEnabledLayout);
+
+        LogicalDisplay display1 = add(device1);
+        LogicalDisplay display2 = add(device2);
+
+        assertThat(mLogicalDisplayMapper.isEnabledInLayoutLocked(display1)).isTrue();
+        assertThat(mLogicalDisplayMapper.isEnabledInLayoutLocked(display2)).isFalse();
+    }
+
+    @Test
+    public void testDisplayIsDisabledNotInLayout() {
+        DisplayAddress displayAddressOne = new TestUtils.TestDisplayAddress();
+        DisplayAddress displayAddressTwo = new TestUtils.TestDisplayAddress();
+        TestDisplayDevice device1 = createDisplayDevice(displayAddressOne, "one",
+                TYPE_INTERNAL, 600, 800, DisplayDeviceInfo.FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY);
+        TestDisplayDevice device2 = createDisplayDevice(displayAddressTwo, "two",
+                TYPE_EXTERNAL, 1920, 1080, DisplayDeviceInfo.FLAG_OWN_DISPLAY_GROUP);
+        Layout oneDeviceLayout = new Layout();
+        createDefaultDisplay(oneDeviceLayout, displayAddressOne);
+        when(mDeviceStateToLayoutMapSpy.get(STATE_DEFAULT)).thenReturn(oneDeviceLayout);
+
+        LogicalDisplay display1 = add(device1);
+        LogicalDisplay display2 = add(device2);
+
+        assertThat(mLogicalDisplayMapper.isEnabledInLayoutLocked(display1)).isTrue();
+        assertThat(mLogicalDisplayMapper.isEnabledInLayoutLocked(display2)).isFalse();
+>>>>>>> CHANGE (a4890712421fc7b7594aaef3d4b8dd5f4290eea7 Layout autoenable external display)
     }
 
     @Test
