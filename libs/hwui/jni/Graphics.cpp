@@ -523,7 +523,12 @@ jobject GraphicsJNI::createBitmapRegionDecoder(JNIEnv* env, BitmapRegionDecoderW
     jobject obj = env->NewObject(gBitmapRegionDecoder_class,
             gBitmapRegionDecoder_constructorMethodID,
             reinterpret_cast<jlong>(bitmap));
-    hasException(env); // For the side effect of logging.
+    if (env->ExceptionCheck() != 0) {
+        ALOGE("*** Uncaught exception returned from Java call!\n");
+        env->ExceptionDescribe();
+        delete bitmap;
+        obj = nullptr;
+    }
     return obj;
 }
 
@@ -532,7 +537,12 @@ jobject GraphicsJNI::createRegion(JNIEnv* env, SkRegion* region)
     ALOG_ASSERT(region != NULL);
     jobject obj = env->NewObject(gRegion_class, gRegion_constructorMethodID,
                                  reinterpret_cast<jlong>(region), 0);
-    hasException(env); // For the side effect of logging.
+    if (env->ExceptionCheck() != 0) {
+        ALOGE("*** Uncaught exception returned from Java call!\n");
+        env->ExceptionDescribe();
+        delete region;
+        obj = nullptr;
+    }
     return obj;
 }
 

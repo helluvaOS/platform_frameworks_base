@@ -156,9 +156,16 @@ static jobject native_create(JNIEnv* env, std::unique_ptr<SkStream> stream,
     const bool isNinePatch = peeker->mPatch != nullptr;
     ImageDecoder* decoder = new ImageDecoder(std::move(androidCodec), std::move(peeker),
                                              SkCodec::kYes_ZeroInitialized);
-    return env->NewObject(gImageDecoder_class, gImageDecoder_constructorMethodID,
+    jobject obj = env->NewObject(gImageDecoder_class, gImageDecoder_constructorMethodID,
                           reinterpret_cast<jlong>(decoder), decoder->width(), decoder->height(),
                           animated, isNinePatch);
+    if (env->ExceptionCheck() != 0) {
+        ALOGE("*** Uncaught exception returned from Java call!\n");
+        env->ExceptionDescribe();
+        delete decoder;
+        obj = nullptr;
+    }
+    return obj;
 }
 
 static jobject ImageDecoder_nCreateFd(JNIEnv* env, jobject /*clazz*/,

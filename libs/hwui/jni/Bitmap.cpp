@@ -216,6 +216,8 @@ jobject createBitmap(JNIEnv* env, Bitmap* bitmap,
     if (env->ExceptionCheck() != 0) {
         ALOGE("*** Uncaught exception returned from Java call!\n");
         env->ExceptionDescribe();
+        delete bitmapWrapper;
+        obj = nullptr;
     }
     return obj;
 }
