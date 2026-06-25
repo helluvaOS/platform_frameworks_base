@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b9ded8_f588d6c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3545231
+      },
+      "writtenOn": "2026-06-25T03:10:19Z",
+      "side": 1,
+      "message": "Hi, @jjaggi@google.com @timmurray@google.com\nAny opinion on this?\nRegards.",
+      "revId": "f9aaba9428c1d566709babfb1a7074815c500190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
