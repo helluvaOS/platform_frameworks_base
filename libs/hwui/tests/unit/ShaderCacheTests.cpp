@@ -270,10 +270,24 @@ TEST(ShaderCacheTest, testWriteAndRead) {
     ShaderCache::get().initShaderDiskCache();
     ASSERT_NE((outVS2 = ShaderCache::get().load(GrProgramDescTest(432))), sk_sp<SkData>());
     ASSERT_TRUE(checkShader(outVS2, dataBuffer));
+    ShaderCacheTestUtils::terminate(ShaderCache::get(), false);
+
+    // load same file with deferred file save
+    ShaderCacheTestUtils::setSaveDelayMs(ShaderCache::get(), 10); //set defer time 1s
+    ShaderCache::get().initShaderDiskCache();
+    ASSERT_NE((outVS2= ShaderCache::get().load(GrProgramDescTest(432))), sk_sp<SkData>());
+    ASSERT_FALSE(checkShader(outVS2, "ewData2"));
+    // change data, store to disk after delay, read back again and data must be preserved in disk cache
+    setShader(inVS, "ewData2");
+    ShaderCache::get().store(GrProgramDescTest(432), *inVS.get(), SkString());
+    ShaderCache::get().initShaderDiskCache();
+    ASSERT_NE((outVS2 = ShaderCache::get().load(GrProgramDescTest(432))), sk_sp<SkData>());
+    ASSERT_TRUE(checkShader(outVS2, "ewData2"));
 
     ShaderCacheTestUtils::terminate(ShaderCache::get(), false);
     ASSERT_NO_FATAL_FAILURE(deleteFileAssertSuccess(cacheFile1));
     ASSERT_NO_FATAL_FAILURE(deleteFileAssertSuccess(cacheFile2));
+    ASSERT_NO_FATAL_FAILURE(ShaderCacheTestUtils::waitForPendingSave(ShaderCache::get()));
 }
 
 TEST(ShaderCacheTest, testCacheValidation) {
