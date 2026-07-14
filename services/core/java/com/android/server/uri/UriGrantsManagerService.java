@@ -222,6 +222,9 @@ public class UriGrantsManagerService extends IUriGrantsManager.Stub implements
             super(context);
             mContext = context;
             mService = new UriGrantsManagerService();
+            // Must run serially before AMS.systemReady() calls onSystemReady(),
+            // otherwise mPmInternal may not be initialized due to parallel execution.
+            setBootPhaseSerial(PHASE_SYSTEM_SERVICES_READY);
         }
 
         @Override
@@ -1267,6 +1270,10 @@ public class UriGrantsManagerService extends IUriGrantsManager.Stub implements
 
     private ProviderInfo getProviderInfo(String authority, int userHandle, int pmFlags,
             int callingUid) {
+        if (mPmInternal == null) {
+            Slog.wtf(TAG, "mPmInternal is null when resolving provider: " + authority);
+            return null;
+        }
         return mPmInternal.resolveContentProvider(authority,
                 PackageManager.GET_URI_PERMISSION_PATTERNS | pmFlags, userHandle, callingUid);
     }
