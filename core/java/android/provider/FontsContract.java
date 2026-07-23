@@ -696,7 +696,13 @@ public class FontsContract {
             return null;
         }
 
-        final FontFamily family = familyBuilder.build();
+        final FontFamily family;
+        try {
+            family = familyBuilder.build();
+        } catch (IllegalArgumentException e) {
+            Log.e(TAG, "Failed to build FontFamily", e);
+            return null;
+        }
 
         final FontStyle normal = new FontStyle(FontStyle.FONT_WEIGHT_NORMAL,
                 FontStyle.FONT_SLANT_UPRIGHT);
