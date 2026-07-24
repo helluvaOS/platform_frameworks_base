@@ -91,6 +91,8 @@ class ExternalDisplayPolicy {
 
         @NonNull
         ExternalDisplayStatsService getExternalDisplayStatsService();
+
+        boolean isExternalDisplayAutoEnabled();
     }
 
     @NonNull
@@ -298,6 +300,36 @@ class ExternalDisplayPolicy {
         }
     }
 
+<<<<<<< HEAD   (1cdfff555f4a21f71ccc978290e2e212e2f8b168 Merge "Remove Redundant Variable for getStatusBarHeightForRo)
+||||||| BASE   (45034f0663f960d9ee5fb0a101a4732b71f6e2f4 Merge cherrypicks of ['googleplex-android-review.googlesourc)
+    private boolean shouldAutoEnable(LogicalDisplay logicalDisplay) {
+        if ((Build.IS_ENG || Build.IS_USERDEBUG)
+                && SystemProperties.getBoolean(ENABLE_ON_CONNECT, false)) return true;
+
+        // If using the new connection dialog, then don't auto enable displays so the dialog
+        // has a reason to show
+        if (mFlags.isUpdatedDisplayConnectionDialogEnabled()) return false;
+
+        return mFlags.isDisplayContentModeManagementEnabled()
+                && logicalDisplay.canHostTasksLocked();
+    }
+
+=======
+    private boolean shouldAutoEnable(LogicalDisplay logicalDisplay) {
+        if ((Build.IS_ENG || Build.IS_USERDEBUG)
+                && SystemProperties.getBoolean(ENABLE_ON_CONNECT, false)) return true;
+
+        if (mInjector.isExternalDisplayAutoEnabled()) return true;
+
+        // If using the new connection dialog, then don't auto enable displays so the dialog
+        // has a reason to show
+        if (mFlags.isUpdatedDisplayConnectionDialogEnabled()) return false;
+
+        return mFlags.isDisplayContentModeManagementEnabled()
+                && logicalDisplay.canHostTasksLocked();
+    }
+
+>>>>>>> CHANGE (b3ae8e579b1284a2a167ff8afe11ba7afa5805a3 Config overlay to auto-enable external displays)
     @GuardedBy("mSyncRoot")
     private void disableExternalDisplayLocked(@NonNull final LogicalDisplay logicalDisplay) {
         if (!isExternalDisplayLocked(logicalDisplay)) {

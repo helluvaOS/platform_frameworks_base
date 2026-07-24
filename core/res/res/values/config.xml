@@ -3224,6 +3224,26 @@
          mirror the content of the default display. -->
     <bool name="config_localDisplaysMirrorContent">true</bool>
 
+<<<<<<< HEAD   (1cdfff555f4a21f71ccc978290e2e212e2f8b168 Merge "Remove Redundant Variable for getStatusBarHeightForRo)
+||||||| BASE   (45034f0663f960d9ee5fb0a101a4732b71f6e2f4 Merge cherrypicks of ['googleplex-android-review.googlesourc)
+    <!-- When true, the {@link Display#FLAG_PRESENTATION} flag is set to all internal displays.
+         When false, presentations are not allowed on internal displays by default, but vendors can
+         still explicitly override this by explicitly adding the flag to the internal display(s).
+    -->
+    <bool name="config_allowPresentationOnInternalDisplay">true</bool>
+
+=======
+    <!-- When true, external displays are automatically enabled on connect without requiring
+         user interaction. This should only be true for devices without built-in displays. -->
+    <bool name="config_external_display_auto_enable">false</bool>
+
+    <!-- When true, the {@link Display#FLAG_PRESENTATION} flag is set to all internal displays.
+         When false, presentations are not allowed on internal displays by default, but vendors can
+         still explicitly override this by explicitly adding the flag to the internal display(s).
+    -->
+    <bool name="config_allowPresentationOnInternalDisplay">true</bool>
+
+>>>>>>> CHANGE (b3ae8e579b1284a2a167ff8afe11ba7afa5805a3 Config overlay to auto-enable external displays)
     <!-- When true, udfps vote is ignored. This feature is disabled by default. -->
     <bool name="config_ignoreUdfpsVote">false</bool>
 

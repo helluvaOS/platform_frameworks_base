@@ -424,6 +424,13 @@
   <java-symbol type="bool" name="config_guestUserAutoCreated" />
   <java-symbol type="bool" name="config_guestUserAllowEphemeralStateChange" />
   <java-symbol type="bool" name="config_localDisplaysMirrorContent" />
+<<<<<<< HEAD   (1cdfff555f4a21f71ccc978290e2e212e2f8b168 Merge "Remove Redundant Variable for getStatusBarHeightForRo)
+||||||| BASE   (45034f0663f960d9ee5fb0a101a4732b71f6e2f4 Merge cherrypicks of ['googleplex-android-review.googlesourc)
+  <java-symbol type="bool" name="config_allowPresentationOnInternalDisplay" />
+=======
+  <java-symbol type="bool" name="config_external_display_auto_enable" />
+  <java-symbol type="bool" name="config_allowPresentationOnInternalDisplay" />
+>>>>>>> CHANGE (b3ae8e579b1284a2a167ff8afe11ba7afa5805a3 Config overlay to auto-enable external displays)
   <java-symbol type="bool" name="config_ignoreUdfpsVote" />
   <java-symbol type="bool" name="config_enableProximityService" />
   <java-symbol type="bool" name="config_enableVirtualDeviceManager" />
