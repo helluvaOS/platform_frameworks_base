@@ -16,6 +16,24 @@
       "message": "Does your device support the Android Open Accessory protocol? The reason for the MTP default is to have a gadget configuration linked in and enable the kernel accessory driver to capture control requests. With userspace AOA, this will not be necessary, but MTP is a safe fallback as it does not populate the files under MTP unless selected in settings.",
       "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4ed4ab_e427b0d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710344
+      },
+      "writtenOn": "2026-08-20T03:36:04Z",
+      "side": 1,
+      "message": "Thanks — that clarifies the intent behind the MTP default.\n\nTo answer directly: no, this device does not support AOA. It declares only android.hardware.usb.host, not android.hardware.usb.accessory (confirmed via \"pm list features\"), on both our single-port TV SKU and our Type-C SKU.\n\nThere are two problems with defaulting to MTP when adb is turned off:\n\n1. On the Type-C SKU, MTP permanently occupies 2 IN endpoints. Our dwc2 controllers have a very small IN-endpoint budget (4 per controller), and those endpoints are needed by on-demand functions (HID for reverse control, NCM for USB-C peer detection, etc.). Silently holding MTP steals half the budget for a function nobody selected — and since the device advertises no accessory support, there is no AOA capture that would justify keeping a gadget linked.\n2. On the single-USB-port TV SKU (no Type-C), any linked gadget pins the on-SoC hub\u0027s upstream mux to the peripheral controller, so the port can never fall back to USB host (plug in a drive / keyboard / mouse).\n\nSince the MTP default exists specifically to keep a gadget linked for AOA capture, would you be open to gating it on the device actually advertising AOA — i.e. only fall back to MTP when PackageManager.hasSystemFeature(FEATURE_USB_ACCESSORY) is true, and otherwise leave functions empty when adb is disabled? That keeps today\u0027s behavior unchanged for every AOA-capable device (phones, tablets, EDLA displays), and lets devices that by definition can\u0027t use AOA stop wasting endpoints and reclaim the port. Happy to respin the patch that way.",
+      "parentUuid": "1db7a7bd_55cd03e6",
+      "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
