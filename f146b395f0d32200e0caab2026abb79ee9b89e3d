@@ -34,6 +34,24 @@
       "parentUuid": "1db7a7bd_55cd03e6",
       "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f689f3_7b3cf2e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1981633
+      },
+      "writtenOn": "2026-08-26T22:44:45Z",
+      "side": 1,
+      "message": "Yes, I\u0027d be open to looking at such an implementation. However, one of our team members tested the patch as-is and encoutered something broken with the settings app, so there may be other unintended issues. Perhaps @anduggal@google.com could comment further?",
+      "parentUuid": "1f4ed4ab_e427b0d2",
+      "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
