@@ -52,6 +52,24 @@
       "parentUuid": "1f4ed4ab_e427b0d2",
       "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761eeb94_5ca57e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4497749
+      },
+      "writtenOn": "2026-08-27T04:29:19Z",
+      "side": 1,
+      "message": "Yes just test with ADB disabled on the device.\nObserved Behavior:\n1. There is no notification that shows up: \"Charging this device via USB\" as a result there is no entry point for the user to USB Preferences screen.\n2. If user directly goes to USB Preferences, they don\u0027t work at all : All Data options are disabled and USB controlled by option we can change but doesn\u0027t work. \n\nMy guess is that gadget set up never happens properly with this change so no notifications are sent to listeners.\n\nHence this change alone as is breaks existing devices which do plan on using this flag as is.",
+      "parentUuid": "94f689f3_7b3cf2e1",
+      "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
