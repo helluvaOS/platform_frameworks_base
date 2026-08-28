@@ -634,6 +634,9 @@ public final class AudioAttributes implements Parcelable {
      * @return one of the values that can be set in {@link Builder#setContentType(int)}
      */
     public int getContentType() {
+        if (!isSdkContentType(mContentType)) {
+            return CONTENT_TYPE_UNKNOWN;
+        }
         return mContentType;
     }
 
@@ -642,7 +645,7 @@ public final class AudioAttributes implements Parcelable {
      * @return one of the values that can be set in {@link Builder#setUsage(int)}
      */
     public int getUsage() {
-        if (isSystemUsage(mUsage)) {
+        if (!isSdkUsage(mUsage)) {
             return USAGE_UNKNOWN;
         }
         return mUsage;
