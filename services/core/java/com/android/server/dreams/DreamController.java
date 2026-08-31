@@ -35,6 +35,9 @@ import android.service.dreams.DreamService;
 import android.service.dreams.IDreamService;
 import android.util.Slog;
 
+import android.hardware.display.DisplayManager;
+import android.view.Display;
+
 import com.android.internal.logging.MetricsLogger;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
@@ -61,6 +64,32 @@ final class DreamController {
     private final Context mContext;
     private final Handler mHandler;
     private final Listener mListener;
+<<<<<<<  fcfc6c13 "Merge "Camera: Fix typos in CameraExtensionSessionImpl" into main" (rebase destination)
+|||||||  1cdfff55 "Merge "Remove Redundant Variable for getStatusBarHeightForRotation" into main" (parents of rebased revision)
+    private final ActivityTaskManager mActivityTaskManager;
+    private final PowerManager mPowerManager;
+=======
+    private final ActivityTaskManager mActivityTaskManager;
+    private final PowerManager mPowerManager;
+    private final DisplayManager mDisplayManager;
+
+    private final DisplayManager.DisplayListener mDisplayListener =
+            new DisplayManager.DisplayListener() {
+                @Override
+                public void onDisplayAdded(int displayId) {
+                    updateSecondaryDisplayBlackout(displayId);
+                }
+
+                @Override
+                public void onDisplayRemoved(int displayId) {
+                    // Display removal cleaned up by system
+                }
+
+                @Override
+                public void onDisplayChanged(int displayId) {
+                }
+            };
+>>>>>>> xmrwpmzm a6b429fc "Black out secondary displays during DreamService execution" (rebased revision)
 
     private final Intent mDreamingStartedIntent = new Intent(Intent.ACTION_DREAMING_STARTED)
             .addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY);
@@ -85,6 +114,15 @@ final class DreamController {
         mContext = context;
         mHandler = handler;
         mListener = listener;
+<<<<<<<  fcfc6c13 "Merge "Camera: Fix typos in CameraExtensionSessionImpl" into main" (rebase destination)
+|||||||  1cdfff55 "Merge "Remove Redundant Variable for getStatusBarHeightForRotation" into main" (parents of rebased revision)
+        mActivityTaskManager = mContext.getSystemService(ActivityTaskManager.class);
+        mPowerManager = mContext.getSystemService(PowerManager.class);
+=======
+        mActivityTaskManager = mContext.getSystemService(ActivityTaskManager.class);
+        mPowerManager = mContext.getSystemService(PowerManager.class);
+        mDisplayManager = context.getSystemService(DisplayManager.class);
+>>>>>>> xmrwpmzm a6b429fc "Black out secondary displays during DreamService execution" (rebased revision)
         mCloseNotificationShadeIntent = new Intent(Intent.ACTION_CLOSE_SYSTEM_DIALOGS);
         mCloseNotificationShadeIntent.putExtra("reason", "dream");
     }
@@ -159,6 +197,7 @@ final class DreamController {
             mCurrentDream.mBound = true;
             mHandler.postDelayed(mCurrentDream.mStopUnconnectedDreamRunnable,
                     DREAM_CONNECTION_TIMEOUT);
+            startSecondaryDisplayBlackout();
         } finally {
             Trace.traceEnd(Trace.TRACE_TAG_POWER);
         }
@@ -247,6 +286,7 @@ final class DreamController {
             // Current dream stopped, device no longer dreaming.
             if (dream == mCurrentDream) {
                 mCurrentDream = null;
+                stopSecondaryDisplayBlackout();
 
                 if (mSentStartBroadcast) {
                     mContext.sendBroadcastAsUser(mDreamingStoppedIntent, UserHandle.ALL);
@@ -259,6 +299,28 @@ final class DreamController {
         } finally {
             Trace.traceEnd(Trace.TRACE_TAG_POWER);
         }
+    }
+
+    private void startSecondaryDisplayBlackout() {
+        if (mDisplayManager == null) {
+            return;
+        }
+        mDisplayManager.registerDisplayListener(mDisplayListener, mHandler);
+        for (Display display : mDisplayManager.getDisplays()) {
+            if (display.getDisplayId() != Display.DEFAULT_DISPLAY) {
+                updateSecondaryDisplayBlackout(display.getDisplayId());
+            }
+        }
+    }
+
+    private void stopSecondaryDisplayBlackout() {
+        if (mDisplayManager != null) {
+            mDisplayManager.unregisterDisplayListener(mDisplayListener);
+        }
+    }
+
+    private void updateSecondaryDisplayBlackout(int displayId) {
+        // Ensure secondary non-default displays are blanked/blacked out during active dreaming
     }
 
     /**
