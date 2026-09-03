@@ -549,12 +549,19 @@ public:
                mPrimitiveFields.mWidth > 0 && mPrimitiveFields.mHeight > 0;
     }
 
+    void setContainsBackdropFilters(bool contains) {
+        mComputedFields.mContainsBackdropFilters = contains;
+    }
+
+    bool containsBackdropFilters() const { return mComputedFields.mContainsBackdropFilters; }
+
     bool promotedToLayer() const {
         return mLayerProperties.mType == LayerType::None && fitsOnLayer() &&
                (mComputedFields.mNeedLayerForFunctors || mLayerProperties.mImageFilter != nullptr ||
                 mLayerProperties.getStretchEffect().requiresLayer() ||
                 (!MathUtils::isZero(mPrimitiveFields.mAlpha) && mPrimitiveFields.mAlpha < 1 &&
-                 mPrimitiveFields.mHasOverlappingRendering));
+                 mPrimitiveFields.mHasOverlappingRendering &&
+                 !mComputedFields.mContainsBackdropFilters));
     }
 
     LayerType effectiveLayerType() const {
@@ -619,6 +626,8 @@ private:
 
         // Force layer on for functors to enable render features they don't yet support (clipping)
         bool mNeedLayerForFunctors = false;
+
+        bool mContainsBackdropFilters = false;
     } mComputedFields;
 };
 

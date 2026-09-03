@@ -288,6 +288,7 @@ void RenderNode::prepareTreeImpl(TreeObserver& observer, TreeInfo& info, bool fu
     } else {
         mHasHolePunches = false;
     }
+    mProperties.setContainsBackdropFilters(mContainsBackdropFilters);
     pushLayerUpdate(info);
 
     if (!mProperties.getAllowForceDark()) {
