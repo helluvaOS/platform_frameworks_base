@@ -22,6 +22,7 @@
 #include <SkRRect.h>
 #include <SkRect.h>
 #include <gui/TraceUtils.h>
+#include <include/effects/SkBlenders.h>
 #include <include/effects/SkImageFilters.h>
 #ifdef __ANDROID__
 #include <include/gpu/ganesh/SkImageGanesh.h>
@@ -418,7 +419,18 @@ void RenderNodeDrawable::setViewProperties(const RenderProperties& properties, S
             }
             SkRect bounds = SkRect::MakeLTRB(layerBounds.left, layerBounds.top, layerBounds.right,
                                              layerBounds.bottom);
-            canvas->saveLayerAlpha(&bounds, (int)(properties.getAlpha() * 255));
+
+            if (renderNode->containsBackdropFilters() && !isInHolePunchPass()) {                
+                const float alpha = properties.getAlpha();
+                canvas->clipRect(bounds);
+                SkPaint paint;
+                paint.setBlender(SkBlenders::Arithmetic(0.0f, alpha, 1.0f - alpha, 0.0f, true));
+                SkCanvas::SaveLayerRec rec(&bounds, &paint,
+                                           SkCanvas::kInitWithPrevious_SaveLayerFlag);
+                canvas->saveLayer(rec);
+            } else {
+                canvas->saveLayerAlpha(&bounds, (int)(properties.getAlpha() * 255));
+            }
         }
 
         if (CC_UNLIKELY(ATRACE_ENABLED() && properties.promotedToLayer())) {
