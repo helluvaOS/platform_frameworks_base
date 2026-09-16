@@ -577,6 +577,13 @@ public class HdmiControlService extends SystemService {
     // Set to true if the logical address allocation is completed.
     private boolean mAddressAllocated = false;
 
+    // Logical address reallocation debounce
+    @ServiceThreadOnly
+    private int mAddressAllocationPhysicalAddress = Constants.INVALID_PHYSICAL_ADDRESS;
+    @ServiceThreadOnly
+    private long mAddressAllocationTimeMs = 0;
+    private static final long ADDRESS_REALLOCATION_SUPPRESSION_WINDOW_MS = 3000;
+
     // Whether a CEC-enabled sink is connected to the playback device
     private boolean mIsCecAvailable = false;
 
@@ -1457,6 +1464,8 @@ public class HdmiControlService extends SystemService {
     protected void allocateLogicalAddress(final ArrayList<HdmiCecLocalDevice> allocatingDevices,
             final int initiatedBy) {
         assertRunOnServiceThread();
+        mAddressAllocationPhysicalAddress = getPhysicalAddress();
+        mAddressAllocationTimeMs = SystemClock.elapsedRealtime();
         mCecController.clearLogicalAddress();
         final ArrayList<HdmiCecLocalDevice> allocatedDevices = new ArrayList<>();
         final int[] finished = new int[1];
@@ -1964,7 +1973,19 @@ public class HdmiControlService extends SystemService {
                 }
                 localDevices.add(localDevice);
             }
-            allocateLogicalAddress(localDevices, INITIATED_BY_HOTPLUG);
+            int physicalAddress = getPhysicalAddress();
+            long ageMs = SystemClock.elapsedRealtime() - mAddressAllocationTimeMs;
+            if (isAddressAllocated()
+                    && physicalAddress != Constants.INVALID_PHYSICAL_ADDRESS
+                    && physicalAddress == mAddressAllocationPhysicalAddress
+                    && ageMs < ADDRESS_REALLOCATION_SUPPRESSION_WINDOW_MS) {
+                // Skip reallocation for a same-address hotplug.
+                Slog.i(TAG, "onHotplug: skipping redundant logical address reallocation;"
+                        + " physical address " + Integer.toHexString(physicalAddress));
+                notifyAddressAllocated(localDevices, INITIATED_BY_HOTPLUG);
+            } else {
+                allocateLogicalAddress(localDevices, INITIATED_BY_HOTPLUG);
+            }
         }
 
         for (HdmiCecLocalDevice device : mHdmiCecNetwork.getLocalDeviceList()) {
