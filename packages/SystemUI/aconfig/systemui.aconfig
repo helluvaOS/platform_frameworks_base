@@ -1879,3 +1879,11 @@ flag {
     description: "Larger privacy indicators on large screen"
     bug: "381864715"
 }
+
+flag {
+    name: "winscope_screen_recording"
+    namespace: "systemui"
+    description: "Collect Winscope-compatible screen recordings with real-time metadata."
+    bug: "454871919"
+}
+
