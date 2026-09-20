@@ -38,6 +38,7 @@ import android.hardware.power.stats.EnergyConsumerType;
 import android.net.NetworkStats;
 import android.net.wifi.WifiManager;
 import android.os.BatteryConsumer;
+import android.os.BatteryStats;
 import android.os.BatteryStatsManager;
 import android.os.Handler;
 import android.os.WorkSource;
@@ -415,6 +416,91 @@ public class WifiPowerStatsCollectorTest {
         assertThat(stats.getTxTimeMillis()).isEqualTo(1000);
         assertThat(stats.getIdleTimeMillis()).isEqualTo(300);
         assertThat(stats.getSleepTimeMillis()).isEqualTo(30000 - 6000 - 1000 - 300);
+    }
+
+    @SuppressWarnings("GuardedBy")
+    @Test
+    public void getWifiBatteryStats_collectorEnabled_doesNotDoubleCountTraffic() throws Throwable {
+        when(mWifiManager.isEnhancedPowerReportingSupported()).thenReturn(true);
+        mBatteryStats.setPowerStatsCollectorEnabled(BatteryConsumer.POWER_COMPONENT_WIFI,
+                true);
+
+        BatteryExternalStatsWorker worker = new BatteryExternalStatsWorker(
+                new BatteryExternalStatsWorker.Injector(mContext) {
+                    @Override
+                    public <T> T getSystemService(Class<T> serviceClass) {
+                        if (serviceClass == WifiManager.class) {
+                            return (T) mWifiManager;
+                        }
+                        return null;
+                    }
+
+                    @Override
+                    public <T> T getLocalService(Class<T> serviceClass) {
+                        return null;
+                    }
+                },
+                mBatteryStats, mStatsRule.getHandler(), mClock);
+        worker.systemServicesReady();
+
+        mockWifiActivityInfo(1000, 600, 100, 2000, 3000);
+        mockNetworkStats(1000);
+        mockNetworkStatsEntry(APP_UID1, 4321, 321, 1234, 23);
+        mockNetworkStatsEntry(APP_UID2, 4000, 40, 2000, 20);
+        mockWifiScanTimes(APP_UID1, 1000, 2000);
+        mockWifiScanTimes(APP_UID2, 3000, 4000);
+
+        // Trigger baseline sample collection
+        mBatteryStats.onSystemReady(mContext);
+        mStatsRule.waitForBackgroundThread();
+
+        mockWifiActivityInfo(1100, 6600, 1100, 2200, 3300);
+        mockNetworkStats(1100);
+        mockNetworkStatsEntry(APP_UID1, 5321, 421, 3234, 223);
+        mockNetworkStatsEntry(APP_UID2, 8000, 80, 4000, 40);
+        mockWifiScanTimes(APP_UID1, 1234, 2345);
+        mockWifiScanTimes(APP_UID2, 3100, 4200);
+
+        mStatsRule.setTime(30000, 30000);
+        // Schedule external UPDATE_WIFI sync via BatteryExternalStatsWorker; when the collector is
+        // enabled, this should schedule the collector rather than running legacy updateWifiState().
+        worker.scheduleSync("test-wifi", BatteryStatsImpl.ExternalStatsSync.UPDATE_WIFI);
+        mStatsRule.waitForBackgroundThread();
+        mStatsRule.waitForBackgroundThread();
+
+        // Also verify that a direct call to updateWifiState() is ignored when the collector is
+        // enabled, preventing duplicate accumulation of UID and global Wi-Fi traffic.
+        mBatteryStats.updateWifiState(
+                new WifiActivityEnergyInfo(1100, 0, 1000, 6000, 200, 300),
+                30000, 30000, null);
+
+        WifiBatteryStats stats = mBatteryStats.getWifiBatteryStats();
+        assertThat(stats.getNumPacketsRx()).isEqualTo(501);
+        assertThat(stats.getNumBytesRx()).isEqualTo(13321);
+        assertThat(stats.getNumPacketsTx()).isEqualTo(263);
+        assertThat(stats.getNumBytesTx()).isEqualTo(7234);
+
+        BatteryStats.Uid uid1 = mBatteryStats.getUidStatsLocked(APP_UID1);
+        assertThat(uid1.getNetworkActivityBytes(
+                BatteryStats.NETWORK_WIFI_RX_DATA, BatteryStats.STATS_SINCE_CHARGED))
+                .isEqualTo(5321);
+        assertThat(uid1.getNetworkActivityBytes(
+                BatteryStats.NETWORK_WIFI_TX_DATA, BatteryStats.STATS_SINCE_CHARGED))
+                .isEqualTo(3234);
+        assertThat(uid1.getNetworkActivityPackets(
+                BatteryStats.NETWORK_WIFI_RX_DATA, BatteryStats.STATS_SINCE_CHARGED))
+                .isEqualTo(421);
+        assertThat(uid1.getNetworkActivityPackets(
+                BatteryStats.NETWORK_WIFI_TX_DATA, BatteryStats.STATS_SINCE_CHARGED))
+                .isEqualTo(223);
+
+        BatteryStats.Uid uid2 = mBatteryStats.getUidStatsLocked(APP_UID2);
+        assertThat(uid2.getNetworkActivityBytes(
+                BatteryStats.NETWORK_WIFI_RX_DATA, BatteryStats.STATS_SINCE_CHARGED))
+                .isEqualTo(8000);
+        assertThat(uid2.getNetworkActivityBytes(
+                BatteryStats.NETWORK_WIFI_TX_DATA, BatteryStats.STATS_SINCE_CHARGED))
+                .isEqualTo(4000);
     }
 
     private PowerStats collectPowerStats(boolean hasPowerReporting, boolean hasPccUidStats) {
