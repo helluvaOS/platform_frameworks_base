@@ -16,6 +16,24 @@
       "message": "Hey Reviewers, just a gentle reminder to review this change. \nThanks!",
       "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c75210_2eda89ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1933945
+      },
+      "writtenOn": "2026-09-21T18:57:33Z",
+      "side": 1,
+      "message": "Hey Sumit, this change is read-only. As I commented, I have cherrypicked this to internal main branch, and this fix will be released in next QPR (I think it\u0027s 27Q1). Does that work for you?",
+      "parentUuid": "79701ad1_e28ed04a",
+      "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
