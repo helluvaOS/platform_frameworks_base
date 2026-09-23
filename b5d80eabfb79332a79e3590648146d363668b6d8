@@ -34,6 +34,24 @@
       "parentUuid": "79701ad1_e28ed04a",
       "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebdc3fb_9ee7864b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4738556
+      },
+      "writtenOn": "2026-09-23T08:46:05Z",
+      "side": 1,
+      "message": "Thanks @xwxw@google.com! That works great. Appreciate you cherry-picking and routing this to the internal main branch for the upcoming QPR release.\nCould you please make sure to grab the latest Patchset 4 for the cherry-pick? Also, since I can\u0027t view internal reviews, please let me know here if the team has any feedback or requires any tweaks on the fix. Thanks again!",
+      "parentUuid": "f5c75210_2eda89ba",
+      "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
