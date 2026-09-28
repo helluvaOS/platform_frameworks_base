@@ -50,6 +50,52 @@
       ],
       "revId": "80ea71bc3f59c1b5c0737f10f0360dcadb070962",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a74a9e_3b0f183b",
+        "filename": "services/core/java/com/android/server/media/MediaSessionService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1969225
+      },
+      "writtenOn": "2026-09-28T14:06:08Z",
+      "side": 1,
+      "message": "From AI Agent:\n\nThe ContentObserver registered here will cause a memory leak. Anonymous inner classes hold an implicit reference to their outer class (FullUserRecord). Since the ContentResolver (a system-level service) keeps a reference to the observer, the FullUserRecord will never be garbage collected even after being removed from mUserRecords in onUserStopped.\n\nYou should store the observer in a member variable and provide a cleanup method in FullUserRecord to unregister it. This cleanup method should then be called in MediaSessionService.onUserStopped() before the record is removed from the map.",
+      "range": {
+        "startLine": 1246,
+        "startChar": 0,
+        "endLine": 1246,
+        "endChar": 0
+      },
+      "revId": "80ea71bc3f59c1b5c0737f10f0360dcadb070962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff7a475_27aa81dd",
+        "filename": "services/core/java/com/android/server/media/MediaSessionService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 1969225
+      },
+      "writtenOn": "2026-09-28T14:06:08Z",
+      "side": 1,
+      "message": "super-nit: ComponentName.unflattenFromString(flat) is called twice. Consider storing it in a local variable to avoid redundant parsing.",
+      "range": {
+        "startLine": 1261,
+        "startChar": 0,
+        "endLine": 1261,
+        "endChar": 0
+      },
+      "revId": "80ea71bc3f59c1b5c0737f10f0360dcadb070962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
