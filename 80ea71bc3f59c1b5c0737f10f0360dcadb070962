@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c772ca0e_b8bea40e",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 6838,
+      "author": {
+        "id": 1480715
+      },
+      "writtenOn": "2026-09-28T13:46:12Z",
+      "side": 1,
+      "message": "The new code insertion is out of place. Please add to where the rest of the settings constants are defined in the Secure class.",
+      "range": {
+        "startLine": 6838,
+        "startChar": 35,
+        "endLine": 6838,
+        "endChar": 59
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6d408eb3_b6cc4fdb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "core/java/android/provider/Settings.java",
+              "range": {
+                "startLine": 6828,
+                "startChar": 0,
+                "endLine": 6840,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "core/java/android/provider/Settings.java",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 1,
+                "endChar": 0
+              },
+              "replacement": "        /**\n         * Stores the flattened ComponentName string of the current user-selected primary media\n         * source managed by CarMediaService (com.android.car). Written by CarMediaService on\n         * every playback source switch; read by MediaSessionService to force-update\n         * mMediaButtonSession to the new source\u0027s MediaSessionRecord, solving the problem\n         * AudioPlayerStateMonitor refect the old source (e.g. during INTERIM of AVRCP Passthrough Pause).\n         *\n         * @hide\n         */\n        @Readable\n        public static final String CAR_MEDIA_PRIMARY_SOURCE \u003d \"car_media_primary_source\";\n\n"
+            }
+          ]
+        }
+      ],
+      "revId": "80ea71bc3f59c1b5c0737f10f0360dcadb070962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
