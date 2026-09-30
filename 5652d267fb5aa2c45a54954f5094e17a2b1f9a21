@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae104fa8_d04caec3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1581786
+      },
+      "writtenOn": "2026-09-30T13:46:54Z",
+      "side": 1,
+      "message": "Thank you for your effort in tracking this down. This issue has already been fixed for the next release by correcting the padding rather than removing it.",
+      "revId": "5652d267fb5aa2c45a54954f5094e17a2b1f9a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
