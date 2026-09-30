@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4d9031_f8caa68e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1870696
+      },
+      "writtenOn": "2026-09-30T23:42:18Z",
+      "side": 1,
+      "message": "This does not seem to be a right fix. We need to fix duplicate calls of `finishUserUnlocking()`. I will update b/538692589 with a better fix.",
+      "revId": "2a528f559d4774e32b2888305bd7c3ae18bbadb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
