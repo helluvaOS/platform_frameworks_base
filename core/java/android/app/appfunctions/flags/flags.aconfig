@@ -67,3 +67,12 @@ flag {
         purpose: PURPOSE_BUGFIX
     }
 }
+
+flag {
+    name: "disable_app_functions_on_lockscreen"
+    is_exported: true
+    namespace: "app_function"
+    description: "Allows disabling AppFunctions execution when the device is locked."
+    bug: "357551503"
+}
+

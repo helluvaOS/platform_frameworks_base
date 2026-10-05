@@ -358,7 +358,9 @@ public final class AppFunctionManager {
      * component, the caller must have the {@link Manifest.permission#EXECUTE_APP_FUNCTIONS} or
      * {@link Manifest.permission#EXECUTE_APP_FUNCTIONS_SYSTEM} permissions.
      *
-     * <p>A function can only be executed while its {@link AppFunctionState#isEnabled} is true.
+     * <p>A function can only be executed while its {@link AppFunctionState#isEnabled} is true. If
+     * AppFunctions are disabled on the lockscreen in Settings and the device is currently locked,
+     * execution fails with {@link AppFunctionException#ERROR_DISABLED_ON_LOCKSCREEN}.
      *
      * <p>See {@link AppFunctionException} for possible failures.
      *

@@ -34,6 +34,7 @@ import android.annotation.Nullable;
 import android.annotation.PermissionManuallyEnforced;
 import android.annotation.WorkerThread;
 import android.app.IUriGrantsManager;
+import android.app.KeyguardManager;
 import android.app.appfunctions.AppFunctionAccessServiceInterface;
 import android.app.appfunctions.AppFunctionActivityId;
 import android.app.appfunctions.AppFunctionActivityStateList;
@@ -97,6 +98,7 @@ import android.os.ResultReceiver;
 import android.os.ShellCallback;
 import android.os.UserHandle;
 import android.os.UserManager;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.ArraySet;
 import android.util.Slog;
@@ -446,6 +448,13 @@ public class AppFunctionManagerServiceImpl extends IAppFunctionManager.Stub {
                             "Cannot run on a user with a restricted enterprise policy"));
             return;
         }
+        if (isAppFunctionDisabledOnLockscreen(targetUser)) {
+            safeExecuteAppFunctionCallback.onError(
+                    new AppFunctionException(
+                            AppFunctionException.ERROR_DISABLED_ON_LOCKSCREEN,
+                            "AppFunctions are disabled on the lockscreen"));
+            return;
+        }
         String targetPackageName = requestInternal.getClientRequest().getTargetPackageName();
         if (TextUtils.isEmpty(targetPackageName)) {
             safeExecuteAppFunctionCallback.onError(
@@ -555,6 +564,21 @@ public class AppFunctionManagerServiceImpl extends IAppFunctionManager.Stub {
                                     mapExceptionToExecuteAppFunctionResponse(ex));
                             return null;
                         });
+    }
+
+    private boolean isAppFunctionDisabledOnLockscreen(@NonNull UserHandle targetUser) {
+        boolean disabledOnLockscreen =
+                Settings.Secure.getIntForUser(
+                                mContext.getContentResolver(),
+                                Settings.Secure.LOCKSCREEN_DISABLE_APP_FUNCTIONS,
+                                /* def= */ 0,
+                                targetUser.getIdentifier())
+                        != 0;
+        if (!disabledOnLockscreen) {
+            return false;
+        }
+        KeyguardManager keyguardManager = mContext.getSystemService(KeyguardManager.class);
+        return keyguardManager != null && keyguardManager.isKeyguardLocked();
     }
 
     /**

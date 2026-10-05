@@ -15,6 +15,7 @@
  */
 package android.app.appfunctions;
 
+import static android.app.appfunctions.flags.Flags.FLAG_DISABLE_APP_FUNCTIONS_ON_LOCKSCREEN;
 import static android.app.appfunctions.flags.Flags.FLAG_ENABLE_APP_FUNCTION_MANAGER;
 
 import android.annotation.FlaggedApi;
@@ -109,6 +110,19 @@ public final class AppFunctionException extends Exception implements Parcelable 
      * <p>This error is in the {@link #ERROR_CATEGORY_SYSTEM} category.
      */
     public static final int ERROR_ENTERPRISE_POLICY_DISALLOWED = 2002;
+
+    /**
+     * The operation was disallowed because AppFunctions are disabled on the lockscreen and the
+     * device is currently locked.
+     *
+     * <p>This error is returned to the caller of {@link AppFunctionManager#executeAppFunction} when
+     * the user has enabled the lockscreen setting to disable AppFunctions on the lockscreen and the
+     * keyguard is locked.
+     *
+     * <p>This error is in the {@link #ERROR_CATEGORY_SYSTEM} category.
+     */
+    @FlaggedApi(FLAG_DISABLE_APP_FUNCTIONS_ON_LOCKSCREEN)
+    public static final int ERROR_DISABLED_ON_LOCKSCREEN = 2003;
 
     /**
      * An unknown error occurred while processing the call in the AppFunctionService.
@@ -264,7 +278,8 @@ public final class AppFunctionException extends Exception implements Parcelable 
                 ERROR_INVALID_ARGUMENT,
                 ERROR_DISABLED,
                 ERROR_CANCELLED,
-                ERROR_ENTERPRISE_POLICY_DISALLOWED
+                ERROR_ENTERPRISE_POLICY_DISALLOWED,
+                ERROR_DISABLED_ON_LOCKSCREEN
             })
     @Retention(RetentionPolicy.SOURCE)
     public @interface ErrorCode {}
