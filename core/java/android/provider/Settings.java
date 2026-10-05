@@ -12748,6 +12748,14 @@ public final class Settings {
                 "lockscreen_use_double_line_clock";
 
         /**
+         * Whether AppFunctions should be disabled while on the lockscreen (0 = off, 1 = on).
+         *
+         * @hide
+         */
+        public static final String LOCKSCREEN_DISABLE_APP_FUNCTIONS =
+                "lockscreen_disable_app_functions";
+
+        /**
          * Whether to show the vibrate icon in the Status Bar (default off)
          *
          * @hide

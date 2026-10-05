@@ -78,6 +78,14 @@ public final class AppFunctionException extends Exception {
     public static final int ERROR_ENTERPRISE_POLICY_DISALLOWED = 2002;
 
     /**
+     * The operation was disallowed because AppFunctions are disabled on the lockscreen and the
+     * device is currently locked.
+     *
+     * <p>This error is in the {@link #ERROR_CATEGORY_SYSTEM} category.
+     */
+    public static final int ERROR_DISABLED_ON_LOCKSCREEN = 2003;
+
+    /**
      * An unknown error occurred while processing the call in the AppFunctionService.
      *
      * <p>This error is thrown when the service is connected in the remote application but an
@@ -197,7 +205,8 @@ public final class AppFunctionException extends Exception {
                 ERROR_INVALID_ARGUMENT,
                 ERROR_DISABLED,
                 ERROR_CANCELLED,
-                ERROR_ENTERPRISE_POLICY_DISALLOWED
+                ERROR_ENTERPRISE_POLICY_DISALLOWED,
+                ERROR_DISABLED_ON_LOCKSCREEN
             })
     @Retention(RetentionPolicy.SOURCE)
     public @interface ErrorCode {}

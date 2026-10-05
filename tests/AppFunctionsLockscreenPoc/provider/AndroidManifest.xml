@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.appfunctions.poc.provider">
+
+    <application
+        android:label="PoC AppFunction Provider"
+        android:debuggable="true">
+
+        <service
+            android:name=".PocAppFunctionService"
+            android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
+            android:enabled="true"
+            android:exported="true">
+            <property
+                android:name="android.app.appfunctions"
+                android:value="app_functions.xml" />
+            <intent-filter>
+                <action android:name="android.app.appfunctions.AppFunctionService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
