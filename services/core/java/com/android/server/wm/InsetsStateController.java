@@ -164,8 +164,25 @@ class InsetsStateController {
 
     void removeSourceProvider(int id) {
         if (id != ID_IME) {
+            final InsetsSourceProvider provider = mProviders.get(id);
+            if (provider != null) {
+                // The same source ID may be recreated for a new window. Remove the old provider
+                // from the control maps so it cannot be dispatched in place of the new provider.
+                final InsetsControlTarget controlTarget = mIdControlTargetMap.get(id);
+                final InsetsControlTarget fakeControlTarget = mIdFakeControlTargetMap.get(id);
+                if (controlTarget != null) {
+                    removeFromControlMaps(controlTarget, provider, false /* fake */);
+                    addToPendingControlMaps(controlTarget, provider);
+                }
+                if (fakeControlTarget != null) {
+                    removeFromControlMaps(fakeControlTarget, provider, true /* fake */);
+                    addToPendingControlMaps(fakeControlTarget, provider);
+                }
+            }
+            mSurfaceTransactionIds.delete(id);
             mState.removeSource(id);
             mProviders.remove(id);
+            notifyPendingInsetsControlChanged();
         }
     }
 
