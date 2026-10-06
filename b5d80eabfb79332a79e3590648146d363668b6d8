@@ -87,6 +87,24 @@
       "message": "Hey @xwxw@google.com can you please provide me any update on the progress for this change? Idk if any internal response on your internal branch will have any update here? Or can you please suggest any reviewer?",
       "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28efa15f_e8479fdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568678
+      },
+      "writtenOn": "2026-10-06T13:55:39Z",
+      "side": 1,
+      "message": "Hello Sumit. We\u0027re working on getting the patch to A16\u0027s dev branch. I\u0027ll let you know when it\u0027s available for you to use on the android16-qpr2-release branch",
+      "parentUuid": "13a45290_51145f00",
+      "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
