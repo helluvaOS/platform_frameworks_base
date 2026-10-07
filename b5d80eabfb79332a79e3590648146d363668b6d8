@@ -123,6 +123,24 @@
       "parentUuid": "28efa15f_e8479fdf",
       "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59397fbe_db68f5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568678
+      },
+      "writtenOn": "2026-10-07T12:14:50Z",
+      "side": 1,
+      "message": "Sorry for the slight mistake on my previous comment:\n\nAs xwxw@ has mentioned, the fix will be available for the next QPR (27Q1). We\u0027ve cherry-picked the patchset 4 to internal main branch as well",
+      "parentUuid": "7ce324ff_007d64be",
+      "revId": "b5d80eabfb79332a79e3590648146d363668b6d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
