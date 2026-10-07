@@ -79,6 +79,10 @@ public final class HardwareBuffer implements Parcelable, AutoCloseable {
             RGBA_14141414,
             BGRA_1010102,
             BGRX_1010102,
+            YCBCR_P012,
+            YCBCR_P212,
+            YCBCR_P014,
+            YCBCR_P214,
     })
     public @interface Format {
     }
@@ -230,6 +234,50 @@ public final class HardwareBuffer implements Parcelable, AutoCloseable {
      */
     @FlaggedApi(com.android.graphics.hwui.flags.Flags.FLAG_REQUESTED_FORMATS_BGRA_1010102)
     public static final int BGRX_1010102 = 0x44;
+
+    /**
+     * <p>Android YUV P012 format.</p>
+     *
+     * P012 is a 4:2:0 YCbCr semiplanar format comprised of a WxH Y plane
+     * followed by a (W/2)x(H/2) plane of interleaved Cb and Cr sample pairs.
+     * Each component is represented by a 16-bit little-endian value, with the
+     * lower 4 bits set to zero.
+     */
+    @FlaggedApi(com.android.graphics.hwui.flags.Flags.FLAG_REQUESTED_FORMATS_12_14)
+    public static final int YCBCR_P012 = 0x45;
+
+    /**
+     * <p>Android YUV P212 format.</p>
+     *
+     * P212 is a 4:2:2 YCbCr semiplanar format comprised of a WxH Y plane
+     * followed by a (W/2)xH plane of interleaved Cb and Cr sample pairs. Each
+     * component is represented by a 16-bit little-endian value, with the lower
+     * 4 bits set to zero.
+     */
+    @FlaggedApi(com.android.graphics.hwui.flags.Flags.FLAG_REQUESTED_FORMATS_12_14)
+    public static final int YCBCR_P212 = 0x46;
+
+    /**
+     * <p>Android YUV P014 format.</p>
+     *
+     * P014 is a 4:2:0 YCbCr semiplanar format comprised of a WxH Y plane
+     * followed by a (W/2)x(H/2) plane of interleaved Cb and Cr sample pairs.
+     * Each component is represented by a 16-bit little-endian value, with the
+     * lower 2 bits set to zero.
+     */
+    @FlaggedApi(com.android.graphics.hwui.flags.Flags.FLAG_REQUESTED_FORMATS_12_14)
+    public static final int YCBCR_P014 = 0x47;
+
+    /**
+     * <p>Android YUV P214 format.</p>
+     *
+     * P214 is a 4:2:2 YCbCr semiplanar format comprised of a WxH Y plane
+     * followed by a (W/2)xH plane of interleaved Cb and Cr sample pairs. Each
+     * component is represented by a 16-bit little-endian value, with the lower
+     * 2 bits set to zero.
+     */
+    @FlaggedApi(com.android.graphics.hwui.flags.Flags.FLAG_REQUESTED_FORMATS_12_14)
+    public static final int YCBCR_P214 = 0x48;
 
 
     // Note: do not rename, this field is used by native code
