@@ -68,6 +68,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.content.pm.PackageManagerInternal;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.Process;
@@ -330,19 +331,31 @@ public class BackgroundActivityStartController {
         return mSupervisor;
     }
 
-    private boolean isHomeApp(int uid, @Nullable String packageName) {
-        WindowProcessController homeProcess = getService().mHomeProcess;
-        if (homeProcess != null && (homeProcess.mUid != SYSTEM_UID || packageName == null)) {
+     private boolean isHomeApp(int uid, @Nullable String packageName) {
+        WindowProcessController homeProcess = mService.mHomeProcess;
+        if (homeProcess != null && uid == homeProcess.mUid
+                && (homeProcess.mUid != SYSTEM_UID || packageName == null)) {
             // Fast check (skip if sharing system UID and we have a package name)
-            return uid == homeProcess.mUid;
+            return true;
         }
         if (packageName == null) {
             return false;
         }
-        ComponentName activity =
-                getService().getPackageManagerInternalLocked()
-                        .getDefaultHomeActivity(UserHandle.getUserId(uid));
-        return activity != null && packageName.equals(activity.getPackageName());
+
+        final int userId = UserHandle.getUserId(uid);
+        final PackageManagerInternal pm = mService.getPackageManagerInternalLocked();
+        ComponentName activity = pm.getDefaultHomeActivity(userId);
+        if (activity == null) {
+            // Profiles don't have their own ROLE_HOME holder. Inherit the parent user's home.
+            final int parentUserId =
+                    mService.mWindowManager.mUmInternal.getProfileParentId(userId);
+            if (parentUserId != userId) {
+                activity = pm.getDefaultHomeActivity(parentUserId);
+            }
+        }
+        return activity != null
+                && packageName.equals(activity.getPackageName())
+                && pm.isSameApp(packageName, uid, userId);
     }
 
     @VisibleForTesting class BalState {
