@@ -854,7 +854,7 @@ void SkiaCanvas::drawLayoutOnPath(const minikin::Layout& layout, float hOffset, 
     SkTextBlobBuilder builder;
     auto rec = builder.allocRunRSXform(font, N);
     SkRSXform* xform = (SkRSXform*)rec.pos;
-    uint16_t* glyphs = rec.glyphs;
+    SkGlyphID* glyphs = rec.glyphs;
     SkPathMeasure meas(path, false);
 
     for (size_t i = start; i < end; i++) {

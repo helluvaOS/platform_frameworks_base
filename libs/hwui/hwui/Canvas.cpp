@@ -71,9 +71,9 @@ void Canvas::drawGlyphs(const minikin::Font& font, const int* glyphIds, const fl
     // Minikin modify skFont for auto-fakebold/auto-fakeitalic.
     Paint copied(paint);
 
-    auto glyphFunc = [&](uint16_t* outGlyphIds, float* outPositions) {
+    auto glyphFunc = [&](SkGlyphID* outGlyphIds, float* outPositions) {
         for (uint32_t i = 0; i < glyphCount; ++i) {
-            outGlyphIds[i] = static_cast<uint16_t>(glyphIds[i]);
+            outGlyphIds[i] = static_cast<SkGlyphID>(glyphIds[i]);
         }
         memcpy(outPositions, positions, sizeof(float) * 2 * glyphCount);
     };

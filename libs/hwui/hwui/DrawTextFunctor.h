@@ -101,7 +101,7 @@ public:
             , underlineThickness(0) {}
 
     void operator()(size_t start, size_t end) {
-        auto glyphFunc = [&](uint16_t* text, float* positions) {
+        auto glyphFunc = [&](SkGlyphID* text, float* positions) {
             for (size_t i = start, textIndex = 0, posIndex = 0; i < end; i++) {
                 text[textIndex++] = layout.getGlyphId(i);
                 positions[posIndex++] = x + layout.getX(i);

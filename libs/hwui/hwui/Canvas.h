@@ -54,7 +54,7 @@ class Tree;
 }
 typedef uirenderer::VectorDrawable::Tree VectorDrawableRoot;
 
-typedef std::function<void(uint16_t* text, float* positions)> ReadGlyphFunc;
+typedef std::function<void(SkGlyphID* text, float* positions)> ReadGlyphFunc;
 
 class AnimatedImageDrawable;
 class Bitmap;

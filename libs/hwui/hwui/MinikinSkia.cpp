@@ -17,7 +17,7 @@
 #include "MinikinSkia.h"
 
 #include <SkFont.h>
-#include <SkFontDescriptor.h>
+#include <SkFontArguments.h>
 #include <SkFontMetrics.h>
 #include <SkFontMgr.h>
 #include <SkRect.h>
@@ -25,12 +25,10 @@
 #include <SkStream.h>
 #include <SkTypeface.h>
 #include <log/log.h>
-
 #include <minikin/Font.h>
 #include <minikin/MinikinExtent.h>
 #include <minikin/MinikinPaint.h>
 #include <minikin/MinikinRect.h>
-#include <utils/TypefaceUtils.h>
 
 namespace android {
 
@@ -59,33 +57,33 @@ static void MinikinFontSkia_SetSkiaFont(const minikin::MinikinFont* font, SkFont
 float MinikinFontSkia::GetHorizontalAdvance(uint32_t glyph_id, const minikin::MinikinPaint& paint,
                                             const minikin::FontFakery& fakery) const {
     SkFont skFont;
-    uint16_t glyph16 = glyph_id;
+    SkGlyphID glyph = glyph_id;
     SkScalar skWidth;
     MinikinFontSkia_SetSkiaFont(this, &skFont, paint, fakery);
-    skFont.getWidths(&glyph16, 1, &skWidth);
+    skFont.getWidths({&glyph, 1}, {&skWidth, 1});
 #ifdef VERBOSE
     ALOGD("width for typeface %d glyph %d = %f", mTypeface->uniqueID(), glyph_id, skWidth);
 #endif
     return skWidth;
 }
 
-void MinikinFontSkia::GetHorizontalAdvances(uint16_t* glyph_ids, uint32_t count,
+void MinikinFontSkia::GetHorizontalAdvances(const uint32_t* glyph_ids, uint32_t count,
                                             const minikin::MinikinPaint& paint,
                                             const minikin::FontFakery& fakery,
                                             float* outAdvances) const {
     SkFont skFont;
     MinikinFontSkia_SetSkiaFont(this, &skFont, paint, fakery);
-    skFont.getWidths(glyph_ids, count, outAdvances);
+    skFont.getWidths({glyph_ids, count}, {outAdvances, count});
 }
 
 void MinikinFontSkia::GetBounds(minikin::MinikinRect* bounds, uint32_t glyph_id,
                                 const minikin::MinikinPaint& paint,
                                 const minikin::FontFakery& fakery) const {
     SkFont skFont;
-    uint16_t glyph16 = glyph_id;
+    SkGlyphID glyph = glyph_id;
     SkRect skBounds;
     MinikinFontSkia_SetSkiaFont(this, &skFont, paint, fakery);
-    skFont.getWidths(&glyph16, 1, nullptr, &skBounds);
+    skFont.getBounds({&glyph, 1}, {&skBounds, 1}, nullptr);
     bounds->mLeft = skBounds.fLeft;
     bounds->mTop = skBounds.fTop;
     bounds->mRight = skBounds.fRight;
