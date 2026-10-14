@@ -95,6 +95,7 @@ import android.app.ForegroundServiceDelegationOptions;
 import android.app.IUidObserver;
 import android.app.Notification;
 import android.app.NotificationChannel;
+import android.app.PendingIntent;
 import android.app.SyncNotedAppOp;
 import android.app.backup.BackupAnnotations;
 import android.app.usage.UsageStatsManagerInternal;
@@ -103,6 +104,7 @@ import android.content.ComponentName;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.ContextWrapper;
+import android.content.IIntentSender;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
@@ -325,6 +327,8 @@ public class ActivityManagerServiceTest {
         doReturn(new ComponentName("", "")).when(mPackageManagerInternal)
                 .getSystemUiServiceComponent();
         doReturn(true).when(mPackageManagerInternal).isSameApp(anyString(), anyInt(), anyInt());
+        doReturn(true).when(mPackageManagerInternal)
+                .isSameApp(anyString(), anyLong(), anyInt(), anyInt());
 
         doReturn(mPackageManager).when(AppGlobals::getPackageManager);
         doReturn(mPermissionManager).when(AppGlobals::getPermissionManager);
@@ -2908,6 +2912,72 @@ public class ActivityManagerServiceTest {
         } finally {
             mockitoSession.finishMocking();
         }
+    }
+
+    @Test
+    public void testGetIntentSenderWithFeatureAsApp_systemUidPackageMismatch_throwsSecurityException() {
+        doReturn(false).when(mPackageManagerInternal)
+                .isSameApp(eq(TEST_TARGET_PKG), anyLong(), eq(Process.SYSTEM_UID), anyInt());
+
+        assertThrows(SecurityException.class, () ->
+                mAms.getIntentSenderWithFeatureAsApp(
+                        ActivityManager.INTENT_SENDER_ACTIVITY,
+                        TEST_TARGET_PKG,
+                        /* featureId= */ null,
+                        /* token= */ null,
+                        /* resultWho= */ null,
+                        /* requestCode= */ 0,
+                        new Intent[]{new Intent(TEST_ACTION1)},
+                        new String[]{null},
+                        PendingIntent.FLAG_IMMUTABLE,
+                        /* bOptions= */ null,
+                        TEST_USER_ID,
+                        Process.SYSTEM_UID));
+    }
+
+    @Test
+    public void testGetIntentSenderWithFeatureAsApp_rootUidPackageMismatch_throwsSecurityException() {
+        doReturn(false).when(mPackageManagerInternal)
+                .isSameApp(eq(TEST_TARGET_PKG), anyLong(), eq(Process.ROOT_UID), anyInt());
+
+        assertThrows(SecurityException.class, () ->
+                mAms.getIntentSenderWithFeatureAsApp(
+                        ActivityManager.INTENT_SENDER_ACTIVITY,
+                        TEST_TARGET_PKG,
+                        /* featureId= */ null,
+                        /* token= */ null,
+                        /* resultWho= */ null,
+                        /* requestCode= */ 0,
+                        new Intent[]{new Intent(TEST_ACTION1)},
+                        new String[]{null},
+                        PendingIntent.FLAG_IMMUTABLE,
+                        /* bOptions= */ null,
+                        TEST_USER_ID,
+                        Process.ROOT_UID));
+    }
+
+    @Test
+    public void testGetIntentSenderWithFeatureAsApp_systemUidMatchingPackage_succeeds()
+            throws Exception {
+        doReturn(true).when(mPackageManagerInternal)
+                .isSameApp(eq(SYSTEM_PKG), anyLong(), eq(Process.SYSTEM_UID), anyInt());
+        doReturn(Process.SYSTEM_UID).when(mPackageManager)
+                .getPackageUid(eq(SYSTEM_PKG), anyLong(), anyInt());
+
+        IIntentSender sender = mAms.getIntentSenderWithFeatureAsApp(
+                ActivityManager.INTENT_SENDER_ACTIVITY,
+                SYSTEM_PKG,
+                /* featureId= */ null,
+                /* token= */ null,
+                /* resultWho= */ null,
+                /* requestCode= */ 0,
+                new Intent[]{new Intent(TEST_ACTION1)},
+                new String[]{null},
+                PendingIntent.FLAG_IMMUTABLE,
+                /* bOptions= */ null,
+                TEST_USER_ID,
+                Process.SYSTEM_UID);
+        assertNotNull(sender);
     }
 
     private static class TestHandler extends Handler {

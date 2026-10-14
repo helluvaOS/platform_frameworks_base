@@ -6311,19 +6311,17 @@ public class ActivityManagerService extends IActivityManager.Stub
             userId = UserHandle.USER_CURRENT;
         }
 
-        if (owningUid != 0 && owningUid != SYSTEM_UID) {
-            if (!getPackageManagerInternal().isSameApp(
-                    packageName,
-                    MATCH_DEBUG_TRIAGED_MISSING,
-                    owningUid,
-                    UserHandle.getUserId(owningUid))) {
-                String msg = "Permission Denial: getIntentSender() from pid="
-                        + Binder.getCallingPid()
-                        + ", uid=" + owningUid
-                        + " is not allowed to send as package " + packageName;
-                Slog.w(TAG, msg);
-                throw new SecurityException(msg);
-            }
+        if (!getPackageManagerInternal().isSameApp(
+                packageName,
+                MATCH_DEBUG_TRIAGED_MISSING,
+                owningUid,
+                UserHandle.getUserId(owningUid))) {
+            String msg = "Permission Denial: getIntentSender() from pid="
+                    + Binder.getCallingPid()
+                    + ", uid=" + owningUid
+                    + " is not allowed to send as package " + packageName;
+            Slog.w(TAG, msg);
+            throw new SecurityException(msg);
         }
 
         if (type == ActivityManager.INTENT_SENDER_ACTIVITY_RESULT) {
