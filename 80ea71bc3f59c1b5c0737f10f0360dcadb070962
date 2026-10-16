@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "debbedf0_a0be472f",
+        "filename": "core/java/android/provider/Settings.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 6838,
+      "author": {
+        "id": 4986120
+      },
+      "writtenOn": "2026-10-16T02:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c772ca0e_b8bea40e",
+      "range": {
+        "startLine": 6838,
+        "startChar": 35,
+        "endLine": 6838,
+        "endChar": 59
+      },
+      "revId": "80ea71bc3f59c1b5c0737f10f0360dcadb070962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8a74a9e_3b0f183b",
@@ -75,6 +99,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3126e999_b43032dc",
+        "filename": "services/core/java/com/android/server/media/MediaSessionService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 4986120
+      },
+      "writtenOn": "2026-10-16T02:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a74a9e_3b0f183b",
+      "range": {
+        "startLine": 1246,
+        "startChar": 0,
+        "endLine": 1246,
+        "endChar": 0
+      },
+      "revId": "80ea71bc3f59c1b5c0737f10f0360dcadb070962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ff7a475_27aa81dd",
@@ -88,6 +136,30 @@
       "writtenOn": "2026-09-28T14:06:08Z",
       "side": 1,
       "message": "super-nit: ComponentName.unflattenFromString(flat) is called twice. Consider storing it in a local variable to avoid redundant parsing.",
+      "range": {
+        "startLine": 1261,
+        "startChar": 0,
+        "endLine": 1261,
+        "endChar": 0
+      },
+      "revId": "80ea71bc3f59c1b5c0737f10f0360dcadb070962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d8d262_59803b96",
+        "filename": "services/core/java/com/android/server/media/MediaSessionService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 1261,
+      "author": {
+        "id": 4986120
+      },
+      "writtenOn": "2026-10-16T02:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff7a475_27aa81dd",
       "range": {
         "startLine": 1261,
         "startChar": 0,

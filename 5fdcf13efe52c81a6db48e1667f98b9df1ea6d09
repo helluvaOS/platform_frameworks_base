@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fe7382_1ee555be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4986120
+      },
+      "writtenOn": "2026-10-16T02:59:00Z",
+      "side": 1,
+      "message": "Hi all,\nI updated patchset3.\nPlease review it!\nThanks,\nAlex",
+      "revId": "5fdcf13efe52c81a6db48e1667f98b9df1ea6d09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
