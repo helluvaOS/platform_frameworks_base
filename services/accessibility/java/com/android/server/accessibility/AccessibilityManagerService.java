@@ -1748,6 +1748,13 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
     @EnforcePermission(STATUS_BAR_SERVICE)
     public void notifyAccessibilityButtonClicked(int displayId, String targetName) {
         notifyAccessibilityButtonClicked_enforcePermission();
+        // Reject invalid displays to avoid launching activities on a non-existing display,
+        // which can crash system_server (DoS).
+        if (!isValidDisplayId(displayId)) {
+            Slog.w(LOG_TAG, "notifyAccessibilityButtonClicked: invalid displayId="
+                    + displayId + ", fallback to default display");
+            displayId = Display.DEFAULT_DISPLAY;
+        }
         int currentUserId;
         synchronized (mLock) {
             currentUserId = mCurrentUserId;
@@ -1781,6 +1788,13 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
     @EnforcePermission(STATUS_BAR_SERVICE)
     public void notifyAccessibilityButtonLongClicked(int displayId) {
         notifyAccessibilityButtonLongClicked_enforcePermission();
+        // Reject invalid displays to avoid launching activities on a non-existing display,
+        // which can crash system_server (DoS).
+        if (!isValidDisplayId(displayId)) {
+            Slog.w(LOG_TAG, "notifyAccessibilityButtonLongClicked: invalid displayId="
+                    + displayId + ", fallback to default display");
+            displayId = Display.DEFAULT_DISPLAY;
+        }
         int userId;
         synchronized (mLock) {
             userId = mCurrentUserId;
@@ -2479,6 +2493,20 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
         }
     }
 
+    /**
+     * Returns {@code true} if the given display id refers to an existing, usable display.
+     * Used to validate caller-controlled displayId in accessibility binder methods so that
+     * a bogus id (e.g. Integer.MAX_VALUE) can never reach an activity launch on a
+     * non-existing display and crash system_server (DoS).
+     */
+    private boolean isValidDisplayId(int displayId) {
+        if (displayId == Display.DEFAULT_DISPLAY) {
+            return true;
+        }
+        final DisplayManager dm = mContext.getSystemService(DisplayManager.class);
+        return dm != null && dm.getDisplay(displayId) != null;
+    }
+
     private void showAccessibilityTargetsSelection(int displayId, int shortcutType,
             int userId) {
         final Intent intent = new Intent(AccessibilityManager.ACTION_CHOOSE_ACCESSIBILITY_BUTTON);
@@ -2502,6 +2530,9 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
             mContext.startActivityAsUser(intent, bundle, UserHandle.of(mCurrentUserId));
         } catch (ActivityNotFoundException ignore) {
             // ignore the exception
+        } catch (RuntimeException e) {
+            // never crash system_server main thread.
+            Slog.e(LOG_TAG, "Failed to launch accessibility shortcut target", e);
         }
     }
 
@@ -2514,6 +2545,9 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
             mContext.startActivityAsUser(intent, bundle, UserHandle.of(mCurrentUserId));
         } catch (ActivityNotFoundException ignore) {
             // ignore the exception
+        } catch (RuntimeException e) {
+            // never crash system_server main thread.
+            Slog.e(LOG_TAG, "Failed to launch accessibility sub settings", e);
         }
     }
 
@@ -4153,6 +4187,13 @@ public class AccessibilityManagerService extends IAccessibilityManager.Stub
     public void performAccessibilityShortcut(
             int displayId, @UserShortcutType int shortcutType, String targetName) {
         performAccessibilityShortcut_enforcePermission();
+        // Reject invalid displays to avoid launching activities on a non-existing display,
+        // which can crash system_server (DoS).
+        if (!isValidDisplayId(displayId)) {
+            Slog.w(LOG_TAG, "performAccessibilityShortcut: invalid displayId="
+                    + displayId + ", fallback to default display");
+            displayId = Display.DEFAULT_DISPLAY;
+        }
         if (mTraceManager.isA11yTracingEnabledForTypes(FLAGS_ACCESSIBILITY_MANAGER)) {
             mTraceManager.logTrace(LOG_TAG + ".performAccessibilityShortcut",
                     FLAGS_ACCESSIBILITY_MANAGER, "targetName=" + targetName);
