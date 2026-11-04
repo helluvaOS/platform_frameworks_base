@@ -16,6 +16,24 @@
       "message": "ping",
       "revId": "93672f57db06312ed72fe97129e357ed8a25f620",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d9184f_c5aa1d39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1010103
+      },
+      "writtenOn": "2026-11-04T22:05:16Z",
+      "side": 1,
+      "message": "Sorry I\u0027m shepherding this now, landing this is complicated due to the requirement to rev graphics common.",
+      "parentUuid": "5362245a_6b06b326",
+      "revId": "93672f57db06312ed72fe97129e357ed8a25f620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
