@@ -180,7 +180,9 @@ public class FreeformTaskTransitionHandler
         ArrayList<Animator> animations = mAnimations.get(mergeTarget);
         if (animations == null) return;
         mAnimExecutor.execute(() -> {
-            for (Animator anim : animations) {
+            // end() runs onAnimationEnd synchronously and the listeners remove the animator from
+            // this list, so iterate over a copy.
+            for (Animator anim : new ArrayList<>(animations)) {
                 anim.end();
             }
         });
