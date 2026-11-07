@@ -33,6 +33,23 @@
       "message": "🐛🐾🐝🦀🐞🦐ma14",
       "revId": "62e28dc52b38b9b6a45d30896f15dfec5631c2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862ba3be_3f49456b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898821
+      },
+      "writtenOn": "2026-11-07T00:17:18Z",
+      "side": 1,
+      "message": "62e28dc52b38b9b6a45d30896f15dfec5631c2e0",
+      "revId": "62e28dc52b38b9b6a45d30896f15dfec5631c2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
