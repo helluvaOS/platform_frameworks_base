@@ -23,6 +23,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.junit.Assume.assumeFalse;
+import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -48,6 +50,7 @@ import android.media.AudioManager;
 import android.media.AudioSystem;
 import android.media.BluetoothProfileConnectionInfo;
 import android.platform.test.annotations.Presubmit;
+import android.os.Binder;
 import android.os.PowerManager;
 import android.util.Log;
 
@@ -345,6 +348,29 @@ public class AudioDeviceBrokerTest {
                 timeout(MAX_MESSAGE_HANDLING_DELAY_MS).atLeast(1)).onUpdatedAdiDeviceState(
                 ArgumentMatchers.argThat(devState -> devState.getAudioDeviceCategory()
                         == AudioManager.AUDIO_DEVICE_CATEGORY_OTHER), anyBoolean());
+    }
+
+    /**
+     * Verify that a failure to connect to the BT headset service drops the pending SCO request
+     * instead of restarting SCO again and again.
+     * @throws Exception
+     */
+    @Test
+    public void testBtHeadsetServiceConnectionFailureDropsScoRequest() throws Exception {
+        Log.i(TAG, "starting testBtHeadsetServiceConnectionFailureDropsScoRequest");
+        assumeFalse(mAudioDeviceBroker.isScoManagedByAudio());
+
+        final Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        mAudioDeviceBroker.startBluetoothScoForClient(new Binder(),
+                context.getAttributionSource(), false /*isPrivileged*/, "testSource");
+        Thread.sleep(MAX_MESSAGE_HANDLING_DELAY_MS);
+        assumeTrue("SCO request not registered", mAudioDeviceBroker.isBluetoothScoRequested());
+
+        mAudioDeviceBroker.handleFailureToConnectToBtHeadsetService(0 /*delay*/);
+        Thread.sleep(2 * MAX_MESSAGE_HANDLING_DELAY_MS);
+
+        assertFalse("SCO still requested after BT headset service connection failure",
+                mAudioDeviceBroker.isBluetoothScoRequested());
     }
 
     private void doTestConnectionDisconnectionReconnection(int delayAfterDisconnection,

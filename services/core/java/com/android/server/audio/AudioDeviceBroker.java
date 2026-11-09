@@ -1929,6 +1929,11 @@ public class AudioDeviceBroker {
                 case MSG_BT_HEADSET_CNCT_FAILED:
                     synchronized (mSetModeLock) {
                         synchronized (mDeviceStateLock) {
+                            // Drop SCO preferences first: otherwise the route update
+                            // posted by resetBluetoothSco() restarts SCO, which fails
+                            // again after BT_HEADSET_CNCT_TIMEOUT_MS, forever.
+                            mCommunicationStack.removeClientPreference(
+                                    x -> x.getType() == AudioDeviceInfo.TYPE_BLUETOOTH_SCO);
                             mBtHelper.resetBluetoothSco();
                         }
                     }
