@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea771112_7a53ff01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5318491
+      },
+      "writtenOn": "2026-11-10T09:42:10Z",
+      "side": 1,
+      "message": "You are a highly experienced code reviewer specializing in Git patches. Your\ntask is to analyze the provided Git patch (`patch`) and provide comprehensive\nfeedback.  Focus on identifying potential bugs, inconsistencies, security\nvulnerabilities, and areas for improvement in code style and readability.\nYour response should be detailed and constructive, offering specific suggestions\nfor remediation where applicable. Prioritize clarity and conciseness in your\nfeedback.\n\n# Step by Step Instructions\n\n1.  Read the provided `patch` carefully.  Understand the changes it introduces to the codebase.\n\n2.  Analyze the `patch` for potential issues:\n    * **Functionality:** Does the code work as intended? Are there any bugs or unexpected behavior?\n    * **Security:** Are there any security vulnerabilities introduced by the patch?\n    * **Style:** Does the code adhere to the project\u0027s coding style guidelines? Is it readable and maintainable?\n    * **Consistency:** Are there any inconsistencies with existing code or design patterns?\n    * **Testing:** Does the patch include sufficient tests to cover the changes?\n\n3.  Formulate concise and constructive feedback for each identified issue.  Provide specific suggestions for remediation where possible.\n\n4.  Summarize your findings in a clear and organized manner.  Prioritize critical issues over minor ones.\n\n5.  Review the feedback written so far. Is the feedback comprehensive and sufficiently detailed?\nIf not, go back to step 2, focusing on any areas that require further analysis or clarification.\n If yes, proceed to step 6.\n\n6.  Output the complete review.\n\n\nPatch: \n\"\"\"\nFrom 0bf9295a4b8966e2dd839b249f77594b562b84ad Mon Sep 17 00:00:00 2001\nDate: Thu, 02 Sep 2021 00:26:41 +0000\nSubject: [PATCH] [atc] DONOT SUBMIT - ATC TEST 4\n\nChange-Id: I38ba4de9fb771a43f8c71ec164404b8e4474f96f\n---\n\ndiff --git a/tools/aosp/aosp_sha.sh b/tools/aosp/aosp_sha.sh\nindex d345422..467f923 100755\n--- a/tools/aosp/aosp_sha.sh\n+++ b/tools/aosp/aosp_sha.sh\n@@ -36,6 +36,7 @@\n         echo \"If your change contains no confidential details (such as security fixes), please\"\n         echo \"upload and merge this change at https://android-review.googlesource.com/.\"\n         echo \"Else add a tag \u0027Ignore-AOSP-First:\u0027 with the reason to bypass AOSP.\"\n+        echo \"TRY ATC CHANGE\"\n         echo\n         exit 1\n     fi\n\n\"\"\"\nIMPORTANT NOTE: Start directly with the output, do not output any delimiters.\nTake a Deep Breath, read the instructions again, read the inputs again. Each instruction is crucial and must be executed with utmost care and attention to detail.\n\nReview:",
+      "revId": "0bf9295a4b8966e2dd839b249f77594b562b84ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
