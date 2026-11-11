@@ -60,6 +60,7 @@
 ?application/vnd.ms-pki.stl stl
 ?application/vnd.ms-powerpoint pot
 ?application/vnd.ms-wpl wpl
+?application/vnd.portableweb+zip pweb
 ?application/vnd.stardivision.impress sdp
 ?application/vnd.stardivision.writer vor
 ?application/vnd.youtube.yt yt
