@@ -4079,10 +4079,19 @@ public class AudioService extends IAudioService.Stub
                         hdmiClient = mHdmiTvClient;
                     }
 
+                    boolean isPersonalOutput =
+                            device == AudioSystem.DEVICE_OUT_WIRED_HEADPHONE
+                            || device == AudioSystem.DEVICE_OUT_WIRED_HEADSET
+                            || AudioSystem.isBluetoothOutDevice(device)
+                            || AudioSystem.DEVICE_OUT_ALL_USB_SET.contains(device)
+                            || device == AudioSystem.DEVICE_OUT_SPDIF
+                            || device == AudioSystem.DEVICE_OUT_HEARING_AID;
+
                     boolean playbackDeviceConditions = mHdmiPlaybackClient != null
                             && isFullVolumeDevice(device);
                     boolean tvConditions = mHdmiTvClient != null
                             && mHdmiSystemAudioSupported
+                            && !isPersonalOutput
                             && !isAbsoluteVolumeDevice(device)
                             && !isA2dpAbsoluteVolumeDevice(device);
 
