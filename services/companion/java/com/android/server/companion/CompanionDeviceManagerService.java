@@ -809,6 +809,8 @@ public class CompanionDeviceManagerService extends SystemService {
 
         @Override
         public boolean isCompanionApplicationBound(String packageName, int userId) {
+            enforceCallerCanManageAssociationsForPackage(getContext(), userId, packageName,
+                    "check companion application bound state");
             return mCompanionAppBinder.isCompanionApplicationBound(userId, packageName);
         }
 
