@@ -70,6 +70,24 @@
       "parentUuid": "94f689f3_7b3cf2e1",
       "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010aed63_9d5176a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710344
+      },
+      "writtenOn": "2026-11-20T02:49:13Z",
+      "side": 1,
+      "message": "You\u0027re right. With ADB disabled, FUNCTION_NONE makes the gadget HAL\ntear down the gadget, so there is no USB_STATE update and no charging\nnotification / USB Preferences entry on handheld devices.\n\nNew patchset: the flag is now only honored on TV (FEATURE_LEANBACK). On all\nother devices it is ignored and behavior is unchanged (MTP), even if the flag\nis set. Default remains false. TV doesn\u0027t depend on the notification or USB\nPreferences; USB configuration is selected from Developer options.\n\nCould you re-verify? Please let me know if the TV-only restriction works for you.",
+      "parentUuid": "761eeb94_5ca57e94",
+      "revId": "f146b395f0d32200e0caab2026abb79ee9b89e3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
