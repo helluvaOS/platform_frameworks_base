@@ -79,6 +79,26 @@ public class UriCodecTest extends TestCase {
                         false /* throwOnFailure */));
     }
 
+    // An invalid escape becomes one U+FFFD and adds no byte of its own: no U+0000 for "%zz", no
+    // U+0004 for "%4z".
+    public void testDecode_dontThrowException_invalidHexAddsNoByte() {
+        assertEquals("a\ufffdzb",
+                UriCodec.decode("a%zzb",
+                        false /* convertPlus */,
+                        StandardCharsets.UTF_8,
+                        false /* throwOnFailure */));
+        assertEquals("a\ufffdb",
+                UriCodec.decode("a%4zb",
+                        false /* convertPlus */,
+                        StandardCharsets.UTF_8,
+                        false /* throwOnFailure */));
+        assertEquals("\u20ac\ufffdz",
+                UriCodec.decode("%e2%82%ac%zz",
+                        false /* convertPlus */,
+                        StandardCharsets.UTF_8,
+                        false /* throwOnFailure */));
+    }
+
     public void testDecode_convertPlus() {
         assertEquals("ab/$\u0102% \u0840",
                 UriCodec.decode("ab%2f$%c4%82%25+%e0%a1%80",

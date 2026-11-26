@@ -111,6 +111,7 @@ public final class UriCodec {
                 case '%':
                     // Expect two characters representing a number in hex.
                     byte hexValue = 0;
+                    boolean validEscape = true;
                     for (int j = 0; j < 2; j++) {
                         try {
                             c = getNextCharacter(s, i, s.length(), null /* name */);
@@ -135,12 +136,16 @@ public final class UriCodec {
                                 flushDecodingByteAccumulator(
                                         builder, decoder, byteBuffer, throwOnFailure);
                                 builder.append(INVALID_INPUT_CHARACTER);
+                                validEscape = false;
                                 break;
                             }
                         }
                         hexValue = (byte) (hexValue * 0x10 + newDigit);
                     }
-                    byteBuffer.put(hexValue);
+                    // The U+FFFD above replaces an invalid escape: its partial value is not a byte.
+                    if (validEscape) {
+                        byteBuffer.put(hexValue);
+                    }
                     break;
                 default:
                     flushDecodingByteAccumulator(builder, decoder, byteBuffer, throwOnFailure);
