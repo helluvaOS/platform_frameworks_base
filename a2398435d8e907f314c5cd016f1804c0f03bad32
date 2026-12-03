@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0318dd78_ccd900d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3927831
+      },
+      "writtenOn": "2026-12-03T03:41:18Z",
+      "side": 1,
+      "message": "Delete all source coding",
+      "revId": "a2398435d8e907f314c5cd016f1804c0f03bad32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
