@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e4c4bf_02f1d35c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 5369058
+      },
+      "writtenOn": "2026-12-03T12:18:08Z",
+      "side": 1,
+      "message": "hi all, i created the following change request to attempt to fix a bug regarding multi directional text ellipsis",
+      "revId": "3f58180907e0be5dbb0eb44e60213c580e2c12dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
