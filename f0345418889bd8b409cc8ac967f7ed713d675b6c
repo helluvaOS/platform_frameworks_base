@@ -16,6 +16,24 @@
       "message": "Please file a bug with some context so it can be prioritized. It is not clear why BIND_ALLOW_BACKGROUND_ACTIVITY_STARTS is not relevant here.",
       "revId": "f0345418889bd8b409cc8ac967f7ed713d675b6c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ed60f6_3a2ed238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2063055
+      },
+      "writtenOn": "2026-12-03T01:40:15Z",
+      "side": 1,
+      "message": "Thank you for your review. The BIND_ALLOW_BACKGROUND_ACTIVITY_STARTS flag is checked in https://cs.android.com/android/platform/superproject/+/android-latest-release:frameworks/base/services/core/java/com/android/server/am/ActiveServices.java;l\u003d9931?q\u003dshouldAllowFgsWhileInUsePermissionByBindingsLocked. From the call chain, areBackgroundFgsStartsAllowed() calls areBackgroundActivityStartsAllowed() in https://cs.android.com/android/platform/superproject/+/android-latest-release:frameworks/base/services/core/java/com/android/server/wm/WindowProcessController.java;l\u003d759?q\u003dareBackgroundFgsStartsAllowed and finally calls BackgroundLaunchProcessController.areBackgroundActivityStartsAllowed() in https://cs.android.com/android/platform/superproject/+/android-latest-release:frameworks/base/services/core/java/com/android/server/wm/WindowProcessController.java;l\u003d766?q\u003dareBackgroundActivityStartsAllowed. areBackgroundActivityStartsAllowed() calls isBoundByForegroundUid() at https://cs.android.com/android/platform/superproject/+/android-latest-release:frameworks/base/services/core/java/com/android/server/wm/BackgroundLaunchProcessController.java;l\u003d153?q\u003dareBackgroundActivityStartsAllowed, which iterates mBalOptInBoundClientUids at https://cs.android.com/android/platform/superproject/+/android-latest-release:frameworks/base/services/core/java/com/android/server/wm/BackgroundLaunchProcessController.java;l\u003d261?q\u003dareBackgroundActivityStartsAllowed, and mBalOptInBoundClientUids will only be updated in addBoundClientUid(), which ensures that only binding clients specifying BIND_ALLOW_ACTIVITY_STARTS (not BIND_ALLOW_BACKGROUND_ACTIVITY_STARTS) according to https://cs.android.com/android/platform/superproject/+/android-latest-release:frameworks/base/services/core/java/com/android/server/wm/BackgroundLaunchProcessController.java;l\u003d282?q\u003dareBackgroundActivityStartsAllowed.\n\nThis is just a minor docs-only bug, so I did not open a bug. If you want, I will do that.",
+      "parentUuid": "0cdd0458_22e24d45",
+      "revId": "f0345418889bd8b409cc8ac967f7ed713d675b6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
