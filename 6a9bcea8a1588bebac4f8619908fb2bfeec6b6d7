@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0697aa3e_92b02e46",
+        "filename": "core/res/res/values/config.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1955635
+      },
+      "writtenOn": "2026-12-04T12:42:14Z",
+      "side": 1,
+      "message": "`UsbDeviceManager.java` in PS3 checks `!mUseUsbNotification` instead of `FEATURE_LEANBACK`, which contradicts this comment (and means TVs with the default `config_usbChargingMessage\u003dtrue` won\u0027t honor this flag). Assuming we keep the TV-only restriction from PS2, let\u0027s restore `isTv()` in `UsbDeviceManager.java` so this documentation matches the implementation.",
+      "isAi": true,
+      "revId": "6a9bcea8a1588bebac4f8619908fb2bfeec6b6d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b643ad11_b055cbb7",
+        "filename": "services/usb/java/com/android/server/usb/UsbDeviceManager.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1955635
+      },
+      "writtenOn": "2026-12-04T12:42:14Z",
+      "side": 1,
+      "message": "Two things here:\n- Please restore `isTv()` here instead of `!mUseUsbNotification` (see patchset comment: `config_usbChargingMessage` defaults to `true` on TV, while `!mUseUsbNotification` is `true` on watches and UMS devices).\n- `getChargingFunctions()` is also called via `getAppliedFunctions(mCurrentFunctions)` during state/port broadcasts (`MSG_UPDATE_STATE`, `MSG_UPDATE_PORT_STATE`), so let\u0027s guard the `Slog.d` below with `if (DEBUG)` (or remove it since `setEnabledFunctions` already logs the transition).",
+      "isAi": true,
+      "revId": "6a9bcea8a1588bebac4f8619908fb2bfeec6b6d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
