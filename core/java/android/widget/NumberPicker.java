@@ -992,7 +992,8 @@ public class NumberPicker extends LinearLayout {
                     int eventY = (int) event.getY();
                     int deltaMoveY = (int) Math.abs(eventY - mLastDownEventY);
                     long deltaTime = event.getEventTime() - mLastDownEventTime;
-                    if (deltaMoveY <= mTouchSlop && deltaTime < mTapTimeoutMillis) {
+                    if (deltaMoveY <= mTouchSlop
+                            && deltaTime < getLongPressTimeoutMillis()) {
                         if (mPerformClickOnTap) {
                             mPerformClickOnTap = false;
                             performClick();
