@@ -51,7 +51,12 @@ import static android.view.InsetsSource.ID_IME;
 import static android.view.WindowInsets.Type.ime;
 import static android.view.WindowManager.LayoutParams.FIRST_APPLICATION_WINDOW;
 import static android.view.WindowManager.LayoutParams.FIRST_SUB_WINDOW;
+<<<<<<< HEAD   (1cdfff555f4a21f71ccc978290e2e212e2f8b168 Merge "Remove Redundant Variable for getStatusBarHeightForRo)
 import static android.view.WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM;
+||||||| BASE   (008444ab4b0b846a884dcbe6de97d8d5cd4e7451 Merge cherrypicks of ['googleplex-android-review.googlesourc)
+=======
+import static android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND;
+>>>>>>> CHANGE (72f6d410c535283396f943d1eece9f18400be460 Ignore windows without an ActivityRecord when checking for d)
 import static android.view.WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD;
 import static android.view.WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED;
 import static android.view.WindowManager.LayoutParams.TYPE_APPLICATION;
@@ -3700,4 +3705,327 @@ public class ActivityRecordTests extends WindowTestsBase {
             assertFalse(windowState.getBaseType() == TYPE_APPLICATION_STARTING);
         }, true);
     }
+<<<<<<< HEAD   (1cdfff555f4a21f71ccc978290e2e212e2f8b168 Merge "Remove Redundant Variable for getStatusBarHeightForRo)
+||||||| BASE   (008444ab4b0b846a884dcbe6de97d8d5cd4e7451 Merge cherrypicks of ['googleplex-android-review.googlesourc)
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedInitialCallerInfo_addsCallerInfoToState() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setLaunchedFromUid(1000).build();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller", false);
+
+        activity.validateAndAddPrecomputedInitialCallerInfo(callerInfo);
+
+        assertThat(activity.mCallerState.hasCaller(
+                activity.initialCallerInfoAccessToken)).isTrue();
+        assertThat(activity.mCallerState.getUid(
+                activity.initialCallerInfoAccessToken)).isEqualTo(1000);
+        assertThat(activity.mCallerState.getPackage(activity.initialCallerInfoAccessToken))
+                .isEqualTo("com.example.caller");
+        assertThat(activity.mCallerState.isShareIdentityEnabled(
+                activity.initialCallerInfoAccessToken)).isFalse();
+    }
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedInitialCallerInfo_uidMismatch_rejectsCaller() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setLaunchedFromUid(2000).build();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller", false);
+
+        activity.validateAndAddPrecomputedInitialCallerInfo(callerInfo);
+
+        assertThat(activity.mCallerState.hasCaller(
+                activity.initialCallerInfoAccessToken)).isFalse();
+    }
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedCallerInfo_addsCallerInfoToState() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm).build();
+        final IBinder callerToken = new Binder();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller",
+                        true /* isShareIdentityEnabled */);
+
+        activity.validateAndAddPrecomputedCallerInfo(callerToken, callerInfo, new Intent(),
+                1000 /* callerUid */, true /* isShareIdentityEnabled */);
+
+        assertThat(activity.mCallerState.hasCaller(callerToken)).isTrue();
+        assertThat(activity.mCallerState.getUid(callerToken)).isEqualTo(1000);
+        assertThat(activity.mCallerState.getPackage(callerToken)).isEqualTo("com.example.caller");
+        assertThat(activity.mCallerState.isShareIdentityEnabled(callerToken)).isTrue();
+    }
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedCallerInfo_uidMismatch_rejectsCaller() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm).build();
+        final IBinder callerToken = new Binder();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller", false);
+
+        activity.validateAndAddPrecomputedCallerInfo(callerToken, callerInfo, new Intent(),
+                2000 /* callerUid */, false /* isShareIdentityEnabled */);
+
+        assertThat(activity.mCallerState.hasCaller(callerToken)).isFalse();
+    }
+
+    @Test
+    public void testSetTaskDescription_withoutBitmap_stripsWireIconFilename() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm).setCreateTask(true).build();
+        final ActivityManager.TaskDescription td = new ActivityManager.TaskDescription();
+        td.setIconFilename("/data/system_ce/0/recent_images/0_activity_icon_victim.png");
+
+        activity.setTaskDescription(td);
+
+        assertNull(activity.taskDescription.getIconFilename());
+    }
+
+    @Test
+    public void
+            testSetTaskDescription_withBitmap_overwritesWireIconFilenameWithServerAssignedPath() {
+        final RecentTasks recentTasks = mAtm.getRecentTasks();
+        spyOn(recentTasks);
+        doNothing().when(recentTasks).saveImage(any(), any());
+
+        final ActivityRecord activity = new ActivityBuilder(mAtm).setCreateTask(true).build();
+        final String victimFilePath = "/data/system_ce/0/recent_images/0_activity_icon_victim.png";
+        final Bitmap iconBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+        final Icon icon = Icon.createWithBitmap(iconBitmap);
+        final ActivityManager.TaskDescription td = new ActivityManager.TaskDescription();
+        td.setIconFilename(victimFilePath);
+        td.setIcon(icon);
+
+        activity.setTaskDescription(td);
+
+        final String serverAssignedPath = activity.taskDescription.getIconFilename();
+        assertNotNull(serverAssignedPath);
+        assertFalse(serverAssignedPath.equals(victimFilePath));
+        assertTrue(serverAssignedPath.contains(String.valueOf(activity.getTask().mTaskId)));
+        assertTrue(serverAssignedPath.contains(ActivityRecord.ACTIVITY_ICON_SUFFIX));
+    }
+
+    @Test
+    public void testStartInBgCompleteCallback_triggeredOnActivityStopped() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setCreateTask(true).build();
+        final RemoteCallback callback = mock(RemoteCallback.class);
+        activity.mStartInBgCompleteCallback = callback;
+        activity.mPrewarming = true;
+        activity.setState(STOPPING, "test");
+
+        activity.activityStopped(null, null, null, null);
+
+        verify(callback).sendResult(eq(Bundle.EMPTY));
+        assertNull(activity.mStartInBgCompleteCallback);
+        assertFalse(activity.mPrewarming);
+    }
+
+    @Test
+    public void testStartInBgCompleteCallback_triggeredOnCleanUp() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setCreateTask(true).build();
+        final RemoteCallback callback = mock(RemoteCallback.class);
+        activity.mStartInBgCompleteCallback = callback;
+        activity.mPrewarming = true;
+
+        activity.cleanUp(true /* cleanServices */, false /* setState */);
+
+        verify(callback).sendResult(null);
+        assertNull(activity.mStartInBgCompleteCallback);
+        assertFalse(activity.mPrewarming);
+    }
+
+    @Test
+    public void testStartInBgCompleteCallback_triggeredOnSetVisibleRequested() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setCreateTask(true).build();
+        activity.setVisibleRequested(false);
+        final RemoteCallback callback = mock(RemoteCallback.class);
+        activity.mStartInBgCompleteCallback = callback;
+        activity.mPrewarming = true;
+
+        activity.setVisibleRequested(true);
+
+        verify(callback).sendResult(eq(Bundle.EMPTY));
+        assertNull(activity.mStartInBgCompleteCallback);
+        assertFalse(activity.mPrewarming);
+    }
+=======
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedInitialCallerInfo_addsCallerInfoToState() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setLaunchedFromUid(1000).build();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller", false);
+
+        activity.validateAndAddPrecomputedInitialCallerInfo(callerInfo);
+
+        assertThat(activity.mCallerState.hasCaller(
+                activity.initialCallerInfoAccessToken)).isTrue();
+        assertThat(activity.mCallerState.getUid(
+                activity.initialCallerInfoAccessToken)).isEqualTo(1000);
+        assertThat(activity.mCallerState.getPackage(activity.initialCallerInfoAccessToken))
+                .isEqualTo("com.example.caller");
+        assertThat(activity.mCallerState.isShareIdentityEnabled(
+                activity.initialCallerInfoAccessToken)).isFalse();
+    }
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedInitialCallerInfo_uidMismatch_rejectsCaller() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setLaunchedFromUid(2000).build();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller", false);
+
+        activity.validateAndAddPrecomputedInitialCallerInfo(callerInfo);
+
+        assertThat(activity.mCallerState.hasCaller(
+                activity.initialCallerInfoAccessToken)).isFalse();
+    }
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedCallerInfo_addsCallerInfoToState() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm).build();
+        final IBinder callerToken = new Binder();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller",
+                        true /* isShareIdentityEnabled */);
+
+        activity.validateAndAddPrecomputedCallerInfo(callerToken, callerInfo, new Intent(),
+                1000 /* callerUid */, true /* isShareIdentityEnabled */);
+
+        assertThat(activity.mCallerState.hasCaller(callerToken)).isTrue();
+        assertThat(activity.mCallerState.getUid(callerToken)).isEqualTo(1000);
+        assertThat(activity.mCallerState.getPackage(callerToken)).isEqualTo("com.example.caller");
+        assertThat(activity.mCallerState.isShareIdentityEnabled(callerToken)).isTrue();
+    }
+
+    @Test
+    @EnableFlags(android.security.Flags.FLAG_FIX_WM_DEADLOCK_IN_CONTENT_URI_PERMISSION_APIS)
+    public void testValidateAndAddPrecomputedCallerInfo_uidMismatch_rejectsCaller() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm).build();
+        final IBinder callerToken = new Binder();
+        final ActivityCallerState.CallerInfo callerInfo =
+                new ActivityCallerState.CallerInfo(1000, "com.example.caller", false);
+
+        activity.validateAndAddPrecomputedCallerInfo(callerToken, callerInfo, new Intent(),
+                2000 /* callerUid */, false /* isShareIdentityEnabled */);
+
+        assertThat(activity.mCallerState.hasCaller(callerToken)).isFalse();
+    }
+
+    @Test
+    public void testSetTaskDescription_withoutBitmap_stripsWireIconFilename() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm).setCreateTask(true).build();
+        final ActivityManager.TaskDescription td = new ActivityManager.TaskDescription();
+        td.setIconFilename("/data/system_ce/0/recent_images/0_activity_icon_victim.png");
+
+        activity.setTaskDescription(td);
+
+        assertNull(activity.taskDescription.getIconFilename());
+    }
+
+    @Test
+    public void
+            testSetTaskDescription_withBitmap_overwritesWireIconFilenameWithServerAssignedPath() {
+        final RecentTasks recentTasks = mAtm.getRecentTasks();
+        spyOn(recentTasks);
+        doNothing().when(recentTasks).saveImage(any(), any());
+
+        final ActivityRecord activity = new ActivityBuilder(mAtm).setCreateTask(true).build();
+        final String victimFilePath = "/data/system_ce/0/recent_images/0_activity_icon_victim.png";
+        final Bitmap iconBitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+        final Icon icon = Icon.createWithBitmap(iconBitmap);
+        final ActivityManager.TaskDescription td = new ActivityManager.TaskDescription();
+        td.setIconFilename(victimFilePath);
+        td.setIcon(icon);
+
+        activity.setTaskDescription(td);
+
+        final String serverAssignedPath = activity.taskDescription.getIconFilename();
+        assertNotNull(serverAssignedPath);
+        assertFalse(serverAssignedPath.equals(victimFilePath));
+        assertTrue(serverAssignedPath.contains(String.valueOf(activity.getTask().mTaskId)));
+        assertTrue(serverAssignedPath.contains(ActivityRecord.ACTIVITY_ICON_SUFFIX));
+    }
+
+    @Test
+    public void testStartInBgCompleteCallback_triggeredOnActivityStopped() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setCreateTask(true).build();
+        final RemoteCallback callback = mock(RemoteCallback.class);
+        activity.mStartInBgCompleteCallback = callback;
+        activity.mPrewarming = true;
+        activity.setState(STOPPING, "test");
+
+        activity.activityStopped(null, null, null, null);
+
+        verify(callback).sendResult(eq(Bundle.EMPTY));
+        assertNull(activity.mStartInBgCompleteCallback);
+        assertFalse(activity.mPrewarming);
+    }
+
+    @Test
+    public void testStartInBgCompleteCallback_triggeredOnCleanUp() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setCreateTask(true).build();
+        final RemoteCallback callback = mock(RemoteCallback.class);
+        activity.mStartInBgCompleteCallback = callback;
+        activity.mPrewarming = true;
+
+        activity.cleanUp(true /* cleanServices */, false /* setState */);
+
+        verify(callback).sendResult(null);
+        assertNull(activity.mStartInBgCompleteCallback);
+        assertFalse(activity.mPrewarming);
+    }
+
+    @Test
+    public void testStartInBgCompleteCallback_triggeredOnSetVisibleRequested() {
+        final ActivityRecord activity = new ActivityBuilder(mAtm)
+                .setCreateTask(true).build();
+        activity.setVisibleRequested(false);
+        final RemoteCallback callback = mock(RemoteCallback.class);
+        activity.mStartInBgCompleteCallback = callback;
+        activity.mPrewarming = true;
+
+        activity.setVisibleRequested(true);
+
+        verify(callback).sendResult(eq(Bundle.EMPTY));
+        assertNull(activity.mStartInBgCompleteCallback);
+        assertFalse(activity.mPrewarming);
+    }
+
+    @Test
+    public void testHasVisibleDimmingWindow() {
+        final ActivityRecord activity = createActivityRecord(mDisplayContent);
+        final WindowState win = newWindowBuilder("dimWin", TYPE_BASE_APPLICATION)
+                .setWindowToken(activity).build();
+        activity.setVisibleRequested(true);
+        win.mAttrs.flags |= FLAG_DIM_BEHIND;
+        assertTrue(activity.hasVisibleDimmingWindow());
+
+        // A window that is not associated with an activity must not count as dimming.
+        win.mActivityRecord = null;
+        assertFalse(activity.hasVisibleDimmingWindow());
+
+        win.mActivityRecord = activity;
+        win.mAttrs.flags &= ~FLAG_DIM_BEHIND;
+        assertFalse(activity.hasVisibleDimmingWindow());
+
+        win.mAttrs.flags |= FLAG_DIM_BEHIND;
+        activity.setVisibleRequested(false);
+        activity.setVisible(false);
+        assertFalse(activity.hasVisibleDimmingWindow());
+    }
+>>>>>>> CHANGE (72f6d410c535283396f943d1eece9f18400be460 Ignore windows without an ActivityRecord when checking for d)
 }

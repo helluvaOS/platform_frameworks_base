@@ -3029,6 +3029,25 @@ final class ActivityRecord extends WindowToken implements WindowManagerService.A
         return parent != null && parent.isEmbedded();
     }
 
+<<<<<<< HEAD   (1cdfff555f4a21f71ccc978290e2e212e2f8b168 Merge "Remove Redundant Variable for getStatusBarHeightForRo)
+||||||| BASE   (008444ab4b0b846a884dcbe6de97d8d5cd4e7451 Merge cherrypicks of ['googleplex-android-review.googlesourc)
+    boolean hasVisibleDimmingWindow() {
+        if (!(isVisibleRequested() || isVisible())) {
+            return false;
+        }
+        return forAllWindows((w) -> (w.mAttrs.flags & LayoutParams.FLAG_DIM_BEHIND) != 0, true);
+    }
+
+=======
+    boolean hasVisibleDimmingWindow() {
+        if (!(isVisibleRequested() || isVisible())) {
+            return false;
+        }
+        return forAllWindows((w) -> (w.mAttrs.flags & LayoutParams.FLAG_DIM_BEHIND) != 0
+                && w.mActivityRecord != null, true);
+    }
+
+>>>>>>> CHANGE (72f6d410c535283396f943d1eece9f18400be460 Ignore windows without an ActivityRecord when checking for d)
     /**
      * Returns {@code true} if the system is allowed to share this activity's state with the host
      * app when this activity is embedded in untrusted mode.
