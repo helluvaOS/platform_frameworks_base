@@ -488,6 +488,15 @@ public interface ServiceConnector<I extends IInterface> {
                 if (bindService(mServiceConnection)) {
                     mBinding = true;
                 } else {
+                    // bindService() returning false still leaves a ServiceDispatcher (and this
+                    // per-user ContextImpl) registered in LoadedApk.mServices. Per the
+                    // Context#bindService contract we must call unbindService() to release it,
+                    // otherwise every failed bind attempt leaks memory in the caller process.
+                    try {
+                        mContext.unbindService(mServiceConnection);
+                    } catch (IllegalArgumentException e) {
+                        Slog.w(LOG_TAG, "Failed to unbind after bind failure: " + e);
+                    }
                     completeExceptionally(job,
                             new IllegalStateException("Failed to bind to service " + mIntent));
                 }
