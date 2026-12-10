@@ -605,6 +605,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.lang.ref.WeakReference;
 import java.time.Duration;
 import java.time.Instant;
@@ -11663,7 +11664,7 @@ public class ActivityManagerService extends IActivityManager.Stub
 
     private void dumpEverything(FileDescriptor fd, PrintWriter pw, String[] args, int opti,
             boolean dumpAll, String dumpPackage, int displayIdFilter, boolean dumpClient,
-            boolean dumpNormalPriority, int dumpAppId, boolean dumpProxies) {
+            boolean dumpNormalPriority, int dumpAppId, boolean dumpProxies, String lmkDump) {
 
         ActiveServices.ServiceDumper sdumper;
 
@@ -11823,7 +11824,7 @@ public class ActivityManagerService extends IActivityManager.Stub
                     pw.println(
                             "-------------------------------------------------------------------------------");
                 }
-                dumpLmkLocked(pw);
+                pw.print(lmkDump);
             }
             pw.println();
             if (dumpAll) {
@@ -12131,9 +12132,7 @@ public class ActivityManagerService extends IActivityManager.Stub
                     ipw.decreaseIndent();
                 }
             } else if ("lmk".equals(cmd)) {
-                synchronized (mGlobalLock) {
-                    dumpLmkLocked(pw);
-                }
+                dumpLmk(pw);
             } else if ("lru".equals(cmd)) {
                 synchronized (mGlobalLock) {
                     ipw.println("ACTIVITY MANAGER LRU PROCESSES (dumpsys activity lru)");
@@ -12273,18 +12272,22 @@ public class ActivityManagerService extends IActivityManager.Stub
             mBroadcastController.dumpBroadcastStatsCheckinLocked(fd, pw, args, opti, dumpCheckin,
                     dumpPackage);
         } else {
+            // Querying lmkd waits on its reply, so do it before taking the lock.
+            final String lmkDump = dumpPackage == null ? getLmkDump() : "";
             if (dumpClient) {
                 // dumpEverything() will take the lock when needed, and momentarily drop
                 // it for dumping client state.
                 dumpEverything(fd, pw, args, opti, dumpAll, dumpPackage, dumpDisplayId,
-                        dumpClient, dumpNormalPriority, dumpAppId, /* dumpProxies= */ true);
+                        dumpClient, dumpNormalPriority, dumpAppId, /* dumpProxies= */ true,
+                        lmkDump);
             } else {
                 // Take the lock here, so we get a consistent state for the entire dump;
                 // dumpEverything() will take the lock as well, which is fine for everything
                 // except dumping proxies, which can take a long time; exclude them.
                 synchronized(this) {
                     dumpEverything(fd, pw, args, opti, dumpAll, dumpPackage, dumpDisplayId,
-                            dumpClient, dumpNormalPriority, dumpAppId, /* dumpProxies= */ false);
+                            dumpClient, dumpNormalPriority, dumpAppId, /* dumpProxies= */ false,
+                            lmkDump);
                 }
             }
             if (dumpAll) {
@@ -12915,7 +12918,15 @@ public class ActivityManagerService extends IActivityManager.Stub
         return false;
     }
 
-    boolean dumpLmkLocked(PrintWriter pw) {
+    private String getLmkDump() {
+        StringWriter sw = new StringWriter();
+        try (PrintWriter lmkPw = new PrintWriter(sw)) {
+            dumpLmk(lmkPw);
+        }
+        return sw.toString();
+    }
+
+    boolean dumpLmk(PrintWriter pw) {
         pw.println("ACTIVITY MANAGER LMK KILLS (dumpsys activity lmk)");
         Integer cnt = ProcessList.getLmkdKillCount(UNKNOWN_ADJ, UNKNOWN_ADJ);
         if (cnt == null) {
