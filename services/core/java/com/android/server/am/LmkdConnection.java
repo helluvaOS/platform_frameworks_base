@@ -120,6 +120,13 @@ public class LmkdConnection {
     @GuardedBy("mReplyBufLock")
     private ByteBuffer mReplyBuf = null;
 
+    // true while exchange() is waiting for its reply
+    @GuardedBy("mReplyBufLock")
+    private boolean mReplyPending = false;
+
+    // mutex to serialize exchange() callers: lmkd replies carry no request id
+    private final Object mExchangeLock = new Object();
+
     ////////////////////  END FIELDS  ////////////////////
 
     LmkdConnection(MessageQueue msgQueue, LmkdConnectionListener listener) {
@@ -199,8 +206,9 @@ public class LmkdConnection {
             }
             // wake up reply waiters if any
             synchronized (mReplyBufLock) {
-                if (mReplyBuf != null) {
+                if (mReplyPending) {
                     mReplyBuf = null;
+                    mReplyPending = false;
                     mReplyBufLock.notifyAll();
                 }
             }
@@ -218,17 +226,19 @@ public class LmkdConnection {
                 // reset InputStream to point into mInputBuf.array() begin
                 mInputData.reset();
                 synchronized (mReplyBufLock) {
-                    if (mReplyBuf != null) {
+                    if (mReplyPending) {
                         if (mListener.isReplyExpected(mReplyBuf, mInputBuf, len)) {
                             // copy into reply buffer
                             mReplyBuf.put(mInputBuf.array(), 0, len);
                             mReplyBuf.rewind();
                             // wakeup the waiting thread
+                            mReplyPending = false;
                             mReplyBufLock.notifyAll();
                         } else if (!mListener.handleUnsolicitedMessage(mInputData, len)) {
                             // received unexpected packet
                             // treat this as an error
                             mReplyBuf = null;
+                            mReplyPending = false;
                             mReplyBufLock.notifyAll();
                             Slog.e(TAG, "Received an unexpected packet from lmkd");
                         }
@@ -321,22 +331,28 @@ public class LmkdConnection {
         }
 
         boolean result = false;
-        // set reply buffer to user-defined one to fill it
-        synchronized (mReplyBufLock) {
-            mReplyBuf = repl;
+        synchronized (mExchangeLock) {
+            // set reply buffer to user-defined one to fill it
+            synchronized (mReplyBufLock) {
+                mReplyBuf = repl;
+                mReplyPending = true;
 
-            if (write(req)) {
-                try {
-                    // wait for the reply
-                    mReplyBufLock.wait();
-                    result = (mReplyBuf != null);
-                } catch (InterruptedException ie) {
-                    result = false;
+                if (write(req)) {
+                    try {
+                        // wait for the reply
+                        while (mReplyPending) {
+                            mReplyBufLock.wait();
+                        }
+                        result = (mReplyBuf != null);
+                    } catch (InterruptedException ie) {
+                        result = false;
+                    }
                 }
-            }
 
-            // reset reply buffer
-            mReplyBuf = null;
+                // reset reply buffer
+                mReplyBuf = null;
+                mReplyPending = false;
+            }
         }
         return result;
     }
