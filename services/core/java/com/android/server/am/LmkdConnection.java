@@ -336,8 +336,13 @@ public class LmkdConnection {
             synchronized (mReplyBufLock) {
                 mReplyBuf = repl;
                 mReplyPending = true;
+            }
 
-                if (write(req)) {
+            // a blocked write must not keep incoming lmkd packets from being processed
+            final boolean written = write(req);
+
+            synchronized (mReplyBufLock) {
+                if (written) {
                     try {
                         // wait for the reply
                         while (mReplyPending) {
