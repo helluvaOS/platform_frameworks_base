@@ -476,6 +476,7 @@ public class TaskInfo {
             return false;
         }
         return topActivityType == that.topActivityType
+                && displayId == that.displayId
                 && isResizeable == that.isResizeable
                 && supportsMultiWindow == that.supportsMultiWindow
                 && displayAreaFeatureId == that.displayAreaFeatureId

@@ -361,7 +361,6 @@ public class CaptionWindowDecorViewModel implements WindowDecorViewModel, FocusT
         private final WindowContainerToken mTaskToken;
         private final DragPositioningCallback mDragPositioningCallback;
         private final DragDetector mDragDetector;
-        private final int mDisplayId;
 
         private int mDragPointerId = -1;
         private boolean mIsDragging;
@@ -374,7 +373,6 @@ public class CaptionWindowDecorViewModel implements WindowDecorViewModel, FocusT
             mDragPositioningCallback = dragPositioningCallback;
             mDragDetector = new DragDetector(this, 0 /* holdToDragMinDurationMs */,
                     ViewConfiguration.get(mContext).getScaledTouchSlop());
-            mDisplayId = taskInfo.displayId;
         }
 
         @Override
@@ -383,7 +381,10 @@ public class CaptionWindowDecorViewModel implements WindowDecorViewModel, FocusT
             if (id == R.id.close_window) {
                 mTaskOperations.closeTask(mTaskToken);
             } else if (id == R.id.back_button) {
-                mTaskOperations.injectBackKey(mDisplayId);
+                final RunningTaskInfo taskInfo = mTaskOrganizer.getRunningTaskInfo(mTaskId);
+                if (taskInfo != null) {
+                    mTaskOperations.injectBackKey(taskInfo.displayId);
+                }
             } else if (id == R.id.minimize_window) {
                 mTaskOperations.minimizeTask(mTaskToken);
             } else if (id == R.id.maximize_window) {
