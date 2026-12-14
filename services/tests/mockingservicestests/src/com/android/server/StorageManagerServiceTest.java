@@ -47,6 +47,7 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Handler;
 import android.os.IVold;
+import android.os.UserHandle;
 import android.os.UserManager;
 import android.os.storage.DiskInfo;
 import android.os.storage.VolumeInfo;
@@ -360,6 +361,42 @@ public class StorageManagerServiceTest {
                 .that(result.mUnmountLatch.await(2, TimeUnit.SECONDS)).isTrue();
         assertWithMessage("mVold.mount() called")
                 .that(result.mMountLatch.await(2, TimeUnit.SECONDS)).isTrue();
+    }
+
+    @Test
+    public void testRemount_deferredUntilUnlock_mountOnly() throws Exception {
+        clearVolumes();
+        WatchedVolumeInfo vol = createNonPluggableVolume("vol1", VolumeInfo.STATE_UNMOUNTED,
+                UserHandle.USER_NULL);
+        WatchedVolumeInfo volSpy = spy(vol);
+        doReturn(true).when(volSpy).isVisible();
+        addVolume(volSpy);
+        setCurrentUserId(TEST_USER_ID);
+
+        RemountResult result = mockVoldCallsAndInvokeRemount(vol.getId(), TEST_USER_ID);
+
+        assertWithMessage("mVold.mount() called")
+                .that(result.mMountLatch.await(2, TimeUnit.SECONDS)).isTrue();
+        assertWithMessage("mVold.unmount() not called")
+                .that(result.mUnmountLatch.await(500, TimeUnit.MILLISECONDS)).isFalse();
+    }
+
+    @Test
+    public void testRemount_unmountedWithMountUser_notRemounted() throws Exception {
+        clearVolumes();
+        WatchedVolumeInfo vol = createNonPluggableVolume("vol1", VolumeInfo.STATE_UNMOUNTED,
+                SECOND_TEST_USER_ID);
+        WatchedVolumeInfo volSpy = spy(vol);
+        doReturn(true).when(volSpy).isVisible();
+        addVolume(volSpy);
+        setCurrentUserId(TEST_USER_ID);
+
+        RemountResult result = mockVoldCallsAndInvokeRemount(vol.getId(), TEST_USER_ID);
+
+        assertWithMessage("mVold.mount() not called")
+                .that(result.mMountLatch.await(500, TimeUnit.MILLISECONDS)).isFalse();
+        assertWithMessage("mVold.unmount() not called")
+                .that(result.mUnmountLatch.await(500, TimeUnit.MILLISECONDS)).isFalse();
     }
 
     private void setCurrentUserId(@UserIdInt int userId) {

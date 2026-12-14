@@ -1301,9 +1301,17 @@ class StorageManagerService extends IStorageManager.Stub
 
         mHandler.obtainMessage(H_COMPLETE_UNLOCK_USER, userId, /* arg2 (unusued) */ 0)
                 .sendToTarget();
-        if (mRemountCurrentUserVolumesOnUnlock && userId == mCurrentUserId) {
+        // Read and clear the flag under mLock so that a volume deferred by onVolumeCreatedLocked()
+        // while this user was still locked is never missed when the two run concurrently.
+        final boolean remount;
+        synchronized (mLock) {
+            remount = mRemountCurrentUserVolumesOnUnlock && userId == mCurrentUserId;
+            if (remount) {
+                mRemountCurrentUserVolumesOnUnlock = false;
+            }
+        }
+        if (remount) {
             maybeRemountVolumes(userId);
-            mRemountCurrentUserVolumesOnUnlock = false;
         }
     }
 
@@ -1399,7 +1407,9 @@ class StorageManagerService extends IStorageManager.Stub
         for (int i = 0; i < volumesToMount.size(); i++) {
             Slog.i(TAG, "Remounting volume for user: " + userId + ". Volume: "
                     + volumesToUnmount.get(i));
-            if (matchesVolumeUnmountConditions(volumesToMount.get(i))) {
+            // A volume whose mount was deferred until unlock is not mounted, so nothing to unmount.
+            if (!isMountDeferredUntilUnlock(volumesToUnmount.get(i))
+                    && matchesVolumeUnmountConditions(volumesToMount.get(i))) {
                 mHandler.obtainMessage(H_VOLUME_UNMOUNT, volumesToUnmount.get(i)).sendToTarget();
             } else {
                 Slogf.i(TAG, "Remount: skip unmount of volume for user: %d. Volume: %s", userId,
@@ -1748,6 +1758,19 @@ class StorageManagerService extends IStorageManager.Stub
                 vol.setMountFlags(vol.getMountFlags() | VolumeInfo.MOUNT_FLAG_VISIBLE_FOR_WRITE);
             }
 
+            // A visible public volume is mounted through FUSE, which needs the
+            // ExternalStorageService of the owning user. That service cannot be bound while the
+            // user is locked, so the mount would fail and schedule a full storage reset. Defer the
+            // mount until the user is unlocked, as is done on user switch; the volume is then
+            // picked up by maybeRemountVolumes().
+            if (vol.isVisible() && !isCurrentUserUnlockingOrUnlocked()) {
+                Slog.i(TAG, "Deferring mount of " + vol.getId() + " until user "
+                        + mCurrentUserId + " is unlocked");
+                vol.setMountUserId(UserHandle.USER_NULL);
+                mRemountCurrentUserVolumesOnUnlock = true;
+                return;
+            }
+
             vol.setMountUserId(mCurrentUserId);
             mHandler.obtainMessage(H_VOLUME_MOUNT, vol).sendToTarget();
 
@@ -1765,6 +1788,11 @@ class StorageManagerService extends IStorageManager.Stub
         } else {
             Slog.d(TAG, "Skipping automatic mounting of " + vol);
         }
+    }
+
+    private boolean isCurrentUserUnlockingOrUnlocked() {
+        return LocalServices.getService(UserManagerInternal.class)
+                .isUserUnlockingOrUnlocked(mCurrentUserId);
     }
 
     private boolean isBroadcastWorthy(WatchedVolumeInfo vol) {
@@ -5333,7 +5361,8 @@ class StorageManagerService extends IStorageManager.Stub
             return false;
         }
         // Consider mounted and visible volumes.
-        boolean mountCondition = vol.isMountedWritable();
+        // Also consider visible volumes whose mount was deferred until the user is unlocked.
+        boolean mountCondition = vol.isMountedWritable() || isMountDeferredUntilUnlock(vol);
         boolean visibilityCondition = vol.isVisible();
         // Alter conditions suitably for pluggables on Desktop.
         if (enableHsumMountRestrictionsForPluggables() && isPluggable(vol)) {
@@ -5343,6 +5372,17 @@ class StorageManagerService extends IStorageManager.Stub
             visibilityCondition = true;
         }
         return mountCondition && visibilityCondition;
+    }
+
+    // A visible volume that is not mounted and has no mount user was deferred until unlock.
+    private static boolean isMountDeferredUntilUnlock(WatchedVolumeInfo vol) {
+        return vol.getState() == VolumeInfo.STATE_UNMOUNTED
+                && vol.getMountUserId() == UserHandle.USER_NULL;
+    }
+
+    private static boolean isMountDeferredUntilUnlock(ImmutableVolumeInfo vol) {
+        return vol.getState() == VolumeInfo.STATE_UNMOUNTED
+                && vol.getMountUserId() == UserHandle.USER_NULL;
     }
 
     // Volume remount upon user switch: evaluate conditions for unmounting.
