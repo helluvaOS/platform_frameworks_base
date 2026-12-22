@@ -322,6 +322,10 @@
 
     <!-- Power menu item for taking a screenshot [CHAR LIMIT=20]-->
     <string name="global_action_screenshot">Screenshot</string>
+    <!-- Item of the power menu that restarts the device into the recovery mode. Only for developers. [CHAR LIMIT=24] -->
+    <string name="global_action_restart_recovery">Restart to recovery</string>
+    <!-- Item of the power menu that restarts the device into the bootloader. "fastboot" is the name of a tool. Only for developers. [CHAR LIMIT=24] -->
+    <string name="global_action_restart_fastboot">Restart to fastboot</string>
     <!-- Message shown in power menu when Extend Unlock has been disabled [CHAR_LIMIT=NONE] -->
     <string name="global_action_smart_lock_disabled">Extend Unlock disabled</string>
 

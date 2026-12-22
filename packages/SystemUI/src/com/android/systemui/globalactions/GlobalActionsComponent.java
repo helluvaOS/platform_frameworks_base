@@ -125,4 +125,12 @@ public class GlobalActionsComponent implements CoreStartable, Callbacks, GlobalA
         } catch (RemoteException e) {
         }
     }
+
+    @Override
+    public void rebootForDevelopment(boolean recovery) {
+        try {
+            mBarService.rebootForDevelopment(recovery);
+        } catch (RemoteException e) {
+        }
+    }
 }

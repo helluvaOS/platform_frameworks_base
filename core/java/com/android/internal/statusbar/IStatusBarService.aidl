@@ -131,6 +131,8 @@ interface IStatusBarService
      */
     void shutdown();
     void reboot(boolean safeMode);
+    /** Restarts the device into the menu of the recovery mode or into the bootloader. */
+    void rebootForDevelopment(boolean recovery);
 
     /** just restarts android without rebooting device. Used for some feature flags. */
     void restart();

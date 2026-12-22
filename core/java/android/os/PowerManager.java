@@ -968,6 +968,13 @@ public final class PowerManager {
     public static final String REBOOT_RECOVERY_UPDATE = "recovery-update";
 
     /**
+     * The value to pass as the 'reason' argument to reboot() to show the menu of the recovery mode.
+     * With {@link #REBOOT_RECOVERY}, the user sees the message for a factory reset.
+     */
+    @Hide
+    public static final String REBOOT_RECOVERY_MENU = "recovery-menu";
+
+    /**
      * The value to pass as the 'reason' argument to reboot() when device owner requests a reboot on
      * the device.
      */

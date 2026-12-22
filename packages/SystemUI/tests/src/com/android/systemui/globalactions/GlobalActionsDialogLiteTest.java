@@ -2241,6 +2241,81 @@ public class GlobalActionsDialogLiteTest extends SysuiTestCase {
         return new UserInfo(10, "A User", flags);
     }
 
+    /** Opens the power menu with power and restart, and returns the dialog. The caller hides it. */
+    private GlobalActionsDialogLite showRestartItems(
+            boolean developer, boolean admin, boolean keyguardShowing, int maxItems) {
+        setMaxShownPowerItems(maxItems);
+        mRepository.setPossibleGlobalActions(
+                List.of(GlobalActionType.POWER, GlobalActionType.RESTART));
+        mockUserInfo(new UserInfo(0, "User", admin ? UserInfo.FLAG_ADMIN : 0));
+        mFakeGlobalSettings.putInt(
+                Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, developer ? 1 : 0);
+        GlobalActionsDialogLite dialog = createGlobalActionsDialogLite();
+        dialog.showOrHideDialog(keyguardShowing, true, null, Display.DEFAULT_DISPLAY);
+        dialog.mDelegate.mCurrentDialog.setDismissOverride(null);
+        return dialog;
+    }
+
+    private void hide(GlobalActionsDialogLite dialog, boolean keyguardShowing) {
+        dialog.showOrHideDialog(keyguardShowing, true, null, Display.DEFAULT_DISPLAY);
+        mTestableLooper.processAllMessages();
+    }
+
+    @Test
+    public void testCreateActionItems_developer_showsRecoveryAndFastboot() {
+        GlobalActionsDialogLite dialog = showRestartItems(true, true, false, 4);
+
+        assertItemsOfType(dialog.mItems,
+                GlobalActionsDialogLite.ShutDownAction.class,
+                GlobalActionsDialogLite.RestartAction.class,
+                GlobalActionsDialogLite.DevelopmentRestartAction.class,
+                GlobalActionsDialogLite.DevelopmentRestartAction.class);
+
+        dialog.mItems.get(2).onPress();
+        verify(mWindowManagerFuncs).rebootForDevelopment(true);
+        dialog.mItems.get(3).onPress();
+        verify(mWindowManagerFuncs).rebootForDevelopment(false);
+        hide(dialog, false);
+    }
+
+    @Test
+    public void testCreateActionItems_developer_tooManyItems_movesAllToPowerItems() {
+        GlobalActionsDialogLite dialog = showRestartItems(true, true, false, 3);
+
+        assertThat(dialog.mItems).hasSize(1);
+        assertItemsOfType(dialog.mPowerItems,
+                GlobalActionsDialogLite.ShutDownAction.class,
+                GlobalActionsDialogLite.RestartAction.class,
+                GlobalActionsDialogLite.DevelopmentRestartAction.class,
+                GlobalActionsDialogLite.DevelopmentRestartAction.class);
+        assertThat(dialog.mOverflowItems).isEmpty();
+        hide(dialog, false);
+    }
+
+    @Test
+    public void testCreateActionItems_notDeveloper_hidesRecoveryAndFastboot() {
+        GlobalActionsDialogLite dialog = showRestartItems(false, true, false, 4);
+
+        assertNoItemsOfType(dialog.mItems, GlobalActionsDialogLite.DevelopmentRestartAction.class);
+        hide(dialog, false);
+    }
+
+    @Test
+    public void testCreateActionItems_notAdmin_hidesRecoveryAndFastboot() {
+        GlobalActionsDialogLite dialog = showRestartItems(true, false, false, 4);
+
+        assertNoItemsOfType(dialog.mItems, GlobalActionsDialogLite.DevelopmentRestartAction.class);
+        hide(dialog, false);
+    }
+
+    @Test
+    public void testCreateActionItems_keyguardShowing_hidesRecoveryAndFastboot() {
+        GlobalActionsDialogLite dialog = showRestartItems(true, true, true, 4);
+
+        assertNoItemsOfType(dialog.mItems, GlobalActionsDialogLite.DevelopmentRestartAction.class);
+        hide(dialog, true);
+    }
+
     private void mockUserId(int userId) {
         when(mUserTracker.getUserId()).thenReturn(userId);
     }

@@ -5223,7 +5223,8 @@ public final class PowerManagerService extends SystemService
         }
 
         if (reason.equals(PowerManager.REBOOT_RECOVERY)
-                || reason.equals(PowerManager.REBOOT_RECOVERY_UPDATE)) {
+                || reason.equals(PowerManager.REBOOT_RECOVERY_UPDATE)
+                || reason.equals(PowerManager.REBOOT_RECOVERY_MENU)) {
             reason = "recovery";
         }
 

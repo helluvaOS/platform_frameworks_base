@@ -1675,6 +1675,32 @@ public class StatusBarManagerService extends IStatusBarService.Stub implements D
     }
 
     /**
+     * Allows the status bar to reboot the device to the recovery mode or the bootloader, if the
+     * developer options are on.
+     */
+    @Override
+    public void rebootForDevelopment(boolean recovery) {
+        enforceStatusBarService();
+        enforceValidCallingUser();
+
+        String reason = recovery ? PowerManager.REBOOT_RECOVERY_MENU : "bootloader";
+        final long identity = Binder.clearCallingIdentity();
+        try {
+            if (Settings.Global.getInt(mContext.getContentResolver(),
+                    Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 0) {
+                Slog.w(TAG, "The developer options are off, ignore the reboot: " + reason);
+                return;
+            }
+            ShutdownCheckPoints.recordCheckPoint(Binder.getCallingPid(), reason);
+            mNotificationDelegate.prepareForPossibleShutdown();
+            // ShutdownThread displays UI, so give it a UI context.
+            mHandler.post(() -> ShutdownThread.reboot(getUiContext(), reason, false));
+        } finally {
+            Binder.restoreCallingIdentity(identity);
+        }
+    }
+
+    /**
      * Allows the status bar to restart android (vs a full reboot).
      */
     @Override

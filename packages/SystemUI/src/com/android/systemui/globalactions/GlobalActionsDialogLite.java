@@ -682,6 +682,7 @@ public class GlobalActionsDialogLite implements DialogInterface.OnDismissListene
         ShutDownAction shutdownAction = new ShutDownAction();
         RestartAction restartAction = new RestartAction();
         List<Action> tempActions = new ArrayList<>();
+        List<Action> developmentRestartActions = new ArrayList<>();
         CurrentUserProvider currentUser = new CurrentUserProvider();
         final UserInfo currentUserInfo = currentUser.get();
 
@@ -741,6 +742,13 @@ public class GlobalActionsDialogLite implements DialogInterface.OnDismissListene
                     break;
                 case RESTART:
                     addIfShouldShowAction(tempActions, restartAction);
+                    if (shouldDisplayDevelopmentRestart(currentUserInfo)) {
+                        addIfShouldShowAction(developmentRestartActions,
+                                new DevelopmentRestartAction(/* recovery= */ true));
+                        addIfShouldShowAction(developmentRestartActions,
+                                new DevelopmentRestartAction(/* recovery= */ false));
+                        tempActions.addAll(developmentRestartActions);
+                    }
                     break;
                 case SCREENSHOT:
                     addIfShouldShowAction(tempActions, new ScreenshotAction());
@@ -779,8 +787,10 @@ public class GlobalActionsDialogLite implements DialogInterface.OnDismissListene
                     tempActions.indexOf(shutdownAction));
             tempActions.remove(shutdownAction);
             tempActions.remove(restartAction);
+            tempActions.removeAll(developmentRestartActions);
             mPowerItems.add(shutdownAction);
             mPowerItems.add(restartAction);
+            mPowerItems.addAll(developmentRestartActions);
 
             // add the PowerOptionsAction after Emergency, if present
             tempActions.add(powerOptionsIndex, new PowerOptionsAction());
@@ -878,6 +888,13 @@ public class GlobalActionsDialogLite implements DialogInterface.OnDismissListene
         return !mKeyguardShowing
                 || state == STRONG_AUTH_NOT_REQUIRED
                 || state == SOME_AUTH_REQUIRED_AFTER_USER_REQUEST;
+    }
+
+    private boolean shouldDisplayDevelopmentRestart(@Nullable UserInfo user) {
+        return user != null && user.isAdmin()
+                && mGlobalSettings.getInt(Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) != 0
+                && !mUserManager.hasUserRestrictionForUser(
+                        UserManager.DISALLOW_DEBUGGING_FEATURES, mUserTracker.getUserHandle());
     }
 
     private boolean shouldDisplayEmergency() {
@@ -1123,6 +1140,40 @@ public class GlobalActionsDialogLite implements DialogInterface.OnDismissListene
             }
             mUiEventLogger.log(GlobalActionsEvent.GA_REBOOT_PRESS);
             mWindowManagerFuncs.reboot(false);
+        }
+    }
+
+    /** Restarts into the recovery mode or the bootloader, only for an unlocked device. */
+    @VisibleForTesting
+    final class DevelopmentRestartAction extends SinglePressAction {
+        private final boolean mRecovery;
+
+        DevelopmentRestartAction(boolean recovery) {
+            super(com.android.systemui.res.R.drawable.ic_global_actions_restart,
+                    recovery
+                            ? com.android.systemui.res.R.string.global_action_restart_recovery
+                            : com.android.systemui.res.R.string.global_action_restart_fastboot);
+            mRecovery = recovery;
+        }
+
+        @Override
+        public boolean showDuringKeyguard() {
+            return false;
+        }
+
+        @Override
+        public boolean showBeforeProvisioning() {
+            return false;
+        }
+
+        @Override
+        public void onPress() {
+            // don't actually trigger the reboot if we are running stability
+            // tests via monkey
+            if (ActivityManager.isUserAMonkey()) {
+                return;
+            }
+            mWindowManagerFuncs.rebootForDevelopment(mRecovery);
         }
     }
 

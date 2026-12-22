@@ -42,5 +42,7 @@ public interface GlobalActions extends Plugin {
 
         void shutdown();
         void reboot(boolean safeMode);
+        /** Restarts into the menu of the recovery mode or into the bootloader. */
+        void rebootForDevelopment(boolean recovery);
     }
 }
