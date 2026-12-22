@@ -1,0 +1,444 @@
+/*
+ * Copyright (C) 2026 The helluvaOS Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.android.server.health;
+
+import static com.android.server.health.AdaptiveCharging.MAX_RETRIES;
+import static com.android.server.health.AdaptiveCharging.MAX_TOP_UP_MS;
+import static com.android.server.health.AdaptiveCharging.NONE;
+import static com.android.server.health.AdaptiveCharging.RETRY_MS;
+import static com.android.server.health.AdaptiveCharging.WINDOW_MS;
+import static com.android.server.health.AdaptiveCharging.leadMs;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import com.android.server.health.AdaptiveCharging.Mode;
+import com.android.server.health.AdaptiveCharging.Policy;
+
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.junit.runners.JUnit4;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Tests for {@link AdaptiveCharging}. They need no device. */
+@RunWith(JUnit4.class)
+public class AdaptiveChargingTest {
+    private static final long MINUTE = 60_000;
+    private static final long HOUR = 60 * MINUTE;
+    private static final long TOP_UP = 60 * MINUTE;
+    /** 22:00 on some day. The alarm is at 07:00. */
+    private static final long EVENING = 1_800_000_000_000L;
+    private static final long ALARM = EVENING + 9 * HOUR;
+    private static final long RELEASE = ALARM - leadMs(TOP_UP);
+
+    private final FakeHost mHost = new FakeHost();
+    private AdaptiveCharging mCharging = new AdaptiveCharging(mHost);
+
+    private static final class FakeHost implements AdaptiveCharging.Host {
+        long mWall = EVENING;
+        long mElapsed = 5 * HOUR;
+        long mWake = NONE;
+        long mTopUp = TOP_UP;
+        boolean mFullOnce;
+        boolean mAccept = true;
+        final List<Policy> mCalls = new ArrayList<>();
+        int mAttempts;
+
+        @Override
+        public long wallTimeMs() {
+            return mWall;
+        }
+
+        @Override
+        public long elapsedMs() {
+            return mElapsed;
+        }
+
+        @Override
+        public boolean setPolicy(Policy policy) {
+            mAttempts++;
+            if (mAccept) mCalls.add(policy);
+            return mAccept;
+        }
+
+        @Override
+        public void setWakeAlarm(long wallTimeMs) {
+            mWake = wallTimeMs;
+        }
+
+        @Override
+        public void saveTopUpMs(long topUpMs) {
+            mTopUp = topUpMs;
+        }
+
+        @Override
+        public void clearFullOnce() {
+            mFullOnce = false;
+        }
+
+        void advance(long ms) {
+            mWall += ms;
+            mElapsed += ms;
+        }
+
+        /** Moves the time to the wake alarm and removes it, because an alarm fires once. */
+        void reachWakeAlarm() {
+            assertTrue("no wake alarm", mWake != NONE);
+            advance(mWake - mWall);
+            mWake = NONE;
+        }
+
+        Policy policy() {
+            return mCalls.isEmpty() ? null : mCalls.get(mCalls.size() - 1);
+        }
+    }
+
+    private void user(Mode mode, long alarmMs) {
+        mCharging.onUserState(mode, mHost.mFullOnce, mHost.mTopUp, alarmMs);
+    }
+
+    private void start(Mode mode, long alarmMs, boolean plugged, int level) {
+        user(mode, alarmMs);
+        mCharging.onBattery(plugged, level);
+        mCharging.onHalRegistered(true);
+    }
+
+    private void fireWakeAlarm() {
+        mHost.reachWakeAlarm();
+        mCharging.onWakeAlarm();
+    }
+
+    @Test
+    public void modeOfSettings() {
+        assertEquals(Mode.OFF, Mode.of(0, 0));
+        assertEquals(Mode.ADAPTIVE, Mode.of(1, 0));
+        assertEquals(Mode.LIMIT, Mode.of(0, 1));
+        assertEquals(Mode.LIMIT, Mode.of(1, 1));
+    }
+
+    @Test
+    public void nothingIsSentBeforeAllInputsAreKnown() {
+        mCharging.onBattery(true, 50);
+        mCharging.onHalRegistered(true);
+        assertEquals(0, mHost.mAttempts);
+        user(Mode.LIMIT, NONE);
+        assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
+    }
+
+    @Test
+    public void offUsesTheDefaultPolicy() {
+        start(Mode.OFF, ALARM, true, 50);
+        assertEquals(List.of(Policy.DEFAULT), mHost.mCalls);
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void limitHoldsAtAllTimesWithoutWakeAlarm() {
+        start(Mode.LIMIT, ALARM, false, 50);
+        mCharging.onBattery(true, 50);
+        mCharging.onBattery(true, 80);
+        mCharging.onBattery(false, 80);
+        assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void adaptiveHoldsThenReleasesBeforeTheAlarm() {
+        start(Mode.ADAPTIVE, ALARM, true, 40);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        assertEquals(RELEASE, mHost.mWake);
+        fireWakeAlarm();
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+        assertTrue(ALARM - mHost.mWall >= TOP_UP + 15 * MINUTE);
+    }
+
+    @Test
+    public void adaptiveChargesNormallyWithoutAlarm() {
+        start(Mode.ADAPTIVE, NONE, true, 40);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void alarmInThePastIsNoAlarm() {
+        start(Mode.ADAPTIVE, EVENING - 1, true, 40);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void alarmTooCloseChargesNormally() {
+        start(Mode.ADAPTIVE, EVENING + leadMs(TOP_UP), true, 40);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+    }
+
+    @Test
+    public void farAlarmStartsTheHoldLater() {
+        final long alarm = EVENING + WINDOW_MS + 2 * HOUR;
+        start(Mode.ADAPTIVE, alarm, true, 40);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(EVENING + 2 * HOUR, mHost.mWake);
+        fireWakeAlarm();
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        assertEquals(alarm - leadMs(TOP_UP), mHost.mWake);
+    }
+
+    @Test
+    public void noWakeAlarmWithoutCharger() {
+        start(Mode.ADAPTIVE, ALARM, false, 40);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+        mCharging.onBattery(true, 40);
+        assertEquals(RELEASE, mHost.mWake);
+        mCharging.onBattery(false, 41);
+        assertEquals(NONE, mHost.mWake);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+    }
+
+    @Test
+    public void cancelledAlarmEndsTheHold() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        user(Mode.ADAPTIVE, NONE);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void movedAlarmMovesTheRelease() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        user(Mode.ADAPTIVE, ALARM - HOUR);
+        assertEquals(RELEASE - HOUR, mHost.mWake);
+        assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
+    }
+
+    @Test
+    public void settingsChangeAppliesAtOnce() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        user(Mode.OFF, ALARM);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+        user(Mode.LIMIT, ALARM);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void userSwitchAppliesModeAndAlarmTogether() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        // The new user has no alarm but a limit: the policy must not change in between.
+        user(Mode.LIMIT, NONE);
+        assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
+        assertEquals(NONE, mHost.mWake);
+        user(Mode.ADAPTIVE, NONE);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+    }
+
+    @Test
+    public void clockChangeMovesTheDecision() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        mHost.mWall = ALARM - 10 * MINUTE;
+        user(Mode.ADAPTIVE, ALARM);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+        mHost.mWall = EVENING;
+        user(Mode.ADAPTIVE, ALARM);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        assertEquals(RELEASE, mHost.mWake);
+    }
+
+    @Test
+    public void rebootWhileChargingRestoresTheHold() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        mCharging.onShutdown();
+        assertEquals(Policy.DEFAULT, mHost.policy());
+
+        mHost.advance(2 * MINUTE);
+        mCharging = new AdaptiveCharging(mHost);
+        start(Mode.ADAPTIVE, NONE, true, 80);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        // The clock app sets its alarm again after the boot.
+        user(Mode.ADAPTIVE, ALARM);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        assertEquals(RELEASE, mHost.mWake);
+    }
+
+    @Test
+    public void rebootAfterTheReleaseTimeSendsTheDefault() {
+        mHost.advance(RELEASE + MINUTE - EVENING);
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        assertEquals(List.of(Policy.DEFAULT), mHost.mCalls);
+    }
+
+    @Test
+    public void shutdownKeepsTheLimit() {
+        start(Mode.LIMIT, NONE, true, 80);
+        mCharging.onShutdown();
+        assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
+    }
+
+    @Test
+    public void halWithoutSupportGetsNoCall() {
+        user(Mode.ADAPTIVE, ALARM);
+        mCharging.onBattery(true, 80);
+        mCharging.onHalRegistered(false);
+        user(Mode.LIMIT, ALARM);
+        mCharging.onBattery(true, 81);
+        assertEquals(0, mHost.mAttempts);
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void halRestartSendsThePolicyAgain() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        mCharging.onHalRegistered(true);
+        assertEquals(List.of(Policy.LONG_LIFE, Policy.LONG_LIFE), mHost.mCalls);
+        assertEquals(RELEASE, mHost.mWake);
+    }
+
+    @Test
+    public void failedReleaseIsRepeatedWithAWakeAlarm() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        mHost.mAccept = false;
+        fireWakeAlarm();
+        assertEquals(mHost.mWall + RETRY_MS, mHost.mWake);
+        mHost.mAccept = true;
+        fireWakeAlarm();
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    @Test
+    public void retriesEnd() {
+        mHost.mAccept = false;
+        start(Mode.LIMIT, NONE, true, 50);
+        // A battery update does not cause an earlier retry.
+        mCharging.onBattery(true, 51);
+        assertEquals(1, mHost.mAttempts);
+        for (int i = 0; i < MAX_RETRIES; i++) {
+            fireWakeAlarm();
+        }
+        assertEquals(1 + MAX_RETRIES, mHost.mAttempts);
+        assertEquals(NONE, mHost.mWake);
+        // A new HAL instance starts again.
+        mHost.mAccept = true;
+        mCharging.onHalRegistered(true);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+    }
+
+    @Test
+    public void failureWithoutChargerSetsNoWakeAlarm() {
+        mHost.mAccept = false;
+        start(Mode.LIMIT, NONE, false, 50);
+        assertEquals(NONE, mHost.mWake);
+        mHost.mAccept = true;
+        mCharging.onBattery(true, 50);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+    }
+
+    @Test
+    public void fullOnceWinsUntilUnplug() {
+        for (Mode mode : List.of(Mode.LIMIT, Mode.ADAPTIVE)) {
+            mCharging = new AdaptiveCharging(mHost);
+            start(mode, ALARM, true, 80);
+            assertEquals(Policy.LONG_LIFE, mHost.policy());
+            mHost.mFullOnce = true;
+            user(mode, ALARM);
+            assertEquals(Policy.FORCE_FULL_CHARGE, mHost.policy());
+            assertEquals(NONE, mHost.mWake);
+            mCharging.onBattery(true, 100);
+            assertEquals(Policy.FORCE_FULL_CHARGE, mHost.policy());
+            mCharging.onBattery(false, 100);
+            assertFalse(mHost.mFullOnce);
+            mCharging.onBattery(true, 99);
+            assertEquals(Policy.LONG_LIFE, mHost.policy());
+        }
+    }
+
+    /** Charges from 80% to 100% in the given time without a hold, then disconnects. */
+    private void session(long durationMs) {
+        mCharging.onBattery(true, 79);
+        mCharging.onBattery(true, 80);
+        mHost.advance(durationMs / 2);
+        mCharging.onBattery(true, 90);
+        mHost.advance(durationMs - durationMs / 2);
+        mCharging.onBattery(true, 100);
+        mCharging.onBattery(false, 100);
+    }
+
+    @Test
+    public void learnsALongerTimeAtOnceAndAShorterTimeSlowly() {
+        start(Mode.OFF, NONE, false, 50);
+        session(100 * MINUTE);
+        assertEquals(100 * MINUTE, mHost.mTopUp);
+        session(60 * MINUTE);
+        assertEquals(90 * MINUTE, mHost.mTopUp);
+        session(24 * HOUR);
+        assertEquals(MAX_TOP_UP_MS, mHost.mTopUp);
+    }
+
+    @Test
+    public void measuresFromTheEndOfTheHold() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        fireWakeAlarm();
+        mHost.advance(70 * MINUTE);
+        mCharging.onBattery(true, 100);
+        // The value must not change before the charger is disconnected.
+        assertEquals(TOP_UP, mHost.mTopUp);
+        mCharging.onBattery(false, 100);
+        assertEquals(70 * MINUTE, mHost.mTopUp);
+    }
+
+    @Test
+    public void incompleteSessionTeachesNothing() {
+        start(Mode.OFF, NONE, true, 85);
+        mHost.advance(HOUR);
+        mCharging.onBattery(true, 100);
+        mCharging.onBattery(false, 100);
+        mCharging.onBattery(true, 80);
+        mHost.advance(HOUR);
+        mCharging.onBattery(true, 95);
+        mCharging.onBattery(false, 95);
+        assertEquals(TOP_UP, mHost.mTopUp);
+    }
+
+    /** Each night with an alarm in the window must be free of a hold for the full lead time. */
+    @Test
+    public void eachAlarmGetsItsLeadTime() {
+        for (long ahead = MINUTE; ahead < 30 * HOUR; ahead += 7 * MINUTE) {
+            final FakeHost host = new FakeHost();
+            final AdaptiveCharging charging = new AdaptiveCharging(host);
+            final long alarm = EVENING + ahead;
+            charging.onUserState(Mode.ADAPTIVE, false, TOP_UP, alarm);
+            charging.onBattery(true, 30);
+            charging.onHalRegistered(true);
+            int wakeUps = 0;
+            while (host.mWake != NONE) {
+                assertTrue(host.mWake > host.mWall);
+                host.reachWakeAlarm();
+                charging.onWakeAlarm();
+                wakeUps++;
+            }
+            assertEquals(Policy.DEFAULT, host.policy());
+            assertTrue(wakeUps <= 2);
+            assertTrue(host.mWall == EVENING || host.mWall == alarm - leadMs(TOP_UP));
+        }
+    }
+}

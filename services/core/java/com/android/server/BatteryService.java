@@ -94,6 +94,7 @@ import com.android.internal.logging.MetricsLogger;
 import com.android.internal.os.SomeArgs;
 import com.android.internal.util.DumpUtils;
 import com.android.server.am.BatteryStatsService;
+import com.android.server.health.AdaptiveChargingController;
 import com.android.server.health.HealthServiceWrapper;
 import com.android.server.lights.LightsManager;
 import com.android.server.lights.LogicalLight;
@@ -340,6 +341,7 @@ public final class BatteryService extends SystemService {
     private ActivityManagerInternal mActivityManagerInternal;
 
     private HealthServiceWrapper mHealthServiceWrapper;
+    private final AdaptiveChargingController mAdaptiveCharging;
     BatteryPropertiesRegistrar mBatteryPropertiesRegistrar;
     private final RemoteCallbackList<IBatteryStateListener> mBatteryStateListeners;
     private int mLastNotifiedBatteryLevel = -1;
@@ -492,6 +494,7 @@ public final class BatteryService extends SystemService {
         mContext = context;
         mHandler = new Handler(looper, mLocalCallback, true /*async*/);
         mLed = new Led(context, getLocalService(LightsManager.class));
+        mAdaptiveCharging = new AdaptiveChargingController(context);
         mBatteryStats = BatteryStatsService.getService();
         mActivityManagerInternal = LocalServices.getService(ActivityManagerInternal.class);
 
@@ -575,6 +578,7 @@ public final class BatteryService extends SystemService {
                         false, obs, UserHandle.USER_ALL);
                 updateBatteryWarningLevelLocked();
             }
+            mAdaptiveCharging.systemReady();
         }
     }
 
@@ -827,6 +831,8 @@ public final class BatteryService extends SystemService {
                 mHealthInfo.batteryStatus != BatteryManager.BATTERY_STATUS_UNKNOWN
                         && mHealthInfo.batteryLevel <= mCriticalBatteryLevel;
         mPlugType = plugType(mHealthInfo);
+        mAdaptiveCharging.onBatteryChanged(
+                mPlugType != BATTERY_PLUGGED_NONE, mHealthInfo.batteryLevel);
 
         if (DEBUG) {
             Slog.d(TAG, "Processing new values: "
@@ -1729,6 +1735,7 @@ public final class BatteryService extends SystemService {
                 pw.println("  Charging state: " + mHealthInfo.chargingState);
                 pw.println("  Charging policy: " + mHealthInfo.chargingPolicy);
                 pw.println("  Capacity level: " + mHealthInfo.batteryCapacityLevel);
+                mAdaptiveCharging.dump(pw);
             } else {
                 Shell shell = new Shell();
                 shell.exec(mBinderService, null, fd, null, args, null, new ResultReceiver(null));
@@ -2317,6 +2324,11 @@ public final class BatteryService extends SystemService {
                             android.Manifest.permission.BATTERY_STATS, null);
                     if (!batteryChargingInfoApi()) {
                         break;
+                    }
+                    // The cached value cannot show that the HAL has no charging policy.
+                    final int result = mHealthServiceWrapper.getProperty(id, prop);
+                    if (result != 0) {
+                        return result;
                     }
                     synchronized (mLock) {
                         prop.setLong(mLastChargingPolicy);
