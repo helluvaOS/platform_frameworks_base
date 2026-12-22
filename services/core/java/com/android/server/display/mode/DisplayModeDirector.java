@@ -566,11 +566,27 @@ public class DisplayModeDirector {
      */
     public void requestDisplayModes(IBinder token, int displayId, int[] modeIds) {
         boolean arrSupported;
+        float[] span = null;
         synchronized (mLock) {
             arrSupported = isArrSupportedLocked(displayId);
+            if (!arrSupported && modeIds != null) {
+                span = SystemRequestObserver.physicalRefreshRateSpan(
+                        mSupportedModesByDisplay.get(displayId), modeIds);
+                if (span == null) {
+                    Slog.w(TAG, "Ignoring a request for unknown display modes: "
+                            + Arrays.toString(modeIds));
+                    return;
+                }
+            }
         }
         if (arrSupported) {
             mSystemRequestObserver.requestDisplayModes(token, displayId, modeIds);
+        } else {
+            // SurfaceFlinger gets refresh rate ranges and one base mode from this class, not a
+            // list of allowed modes, so a list cannot be enforced on a panel without adaptive
+            // refresh rate. Limit the physical refresh rate to the span of the requested modes.
+            // One requested mode pins the rate and turns refresh rate switching off.
+            mSystemRequestObserver.requestPhysicalRefreshRateSpan(token, displayId, span);
         }
     }
 
