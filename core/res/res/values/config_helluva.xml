@@ -4,6 +4,6 @@
 <resources>
     <!-- Adaptive Charging: the minutes from 80% to 100% before the device has measured its own time.
          The system adds a margin of 25%, and at least 15 minutes. -->
-    <integer name="config_adaptiveChargingTopUpMinutes">90</integer>
+    <integer name="config_adaptiveChargingTopUpMinutes">120</integer>
     <java-symbol type="integer" name="config_adaptiveChargingTopUpMinutes" />
 </resources>
