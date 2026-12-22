@@ -28,6 +28,7 @@ import android.database.ContentObserver;
 import android.hardware.health.BatteryChargingPolicy;
 import android.hardware.health.IHealth;
 import android.os.Binder;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.IServiceCallback;
@@ -36,11 +37,18 @@ import android.os.ServiceManager;
 import android.os.SystemClock;
 import android.os.UserHandle;
 import android.provider.Settings;
+import android.util.AtomicFile;
 import android.util.Slog;
 
 import com.android.internal.os.BackgroundThread;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.time.ZoneId;
 
 /**
  * Applies the charging mode of the user to the health HAL. {@link AdaptiveCharging} makes the
@@ -50,7 +58,7 @@ import java.io.PrintWriter;
  * decides: the settings and the next alarm clock of that user apply to the device.
  *
  * <p>Listeners: battery updates from BatteryService, the settings, the next alarm clock, the clock,
- * the user switch, the shutdown, and the registration of the health HAL. None of them wakes the
+ * the time zone, the user switch, the shutdown, and the registration of the health HAL. None of them wakes the
  * device. The one wake alarm is set only while a charger is connected, for the start or the end of
  * a hold and to repeat a failed call.
  *
@@ -73,7 +81,14 @@ public final class AdaptiveChargingController {
 
     private final Context mContext;
     private final Handler mHandler;
-    private final AdaptiveCharging mLogic = new AdaptiveCharging(new SystemHost());
+    private final ChargeHistory mHistory = new ChargeHistory();
+    private final AdaptiveCharging mLogic = new AdaptiveCharging(new SystemHost(), mHistory);
+    /**
+     * The times of the last charges. Not a setting, because each app can read the global settings
+     * and these times show when the user sleeps.
+     */
+    private final AtomicFile mHistoryFile = new AtomicFile(
+            new File(Environment.getDataSystemDirectory(), "adaptive_charging_history"));
     private final AlarmManager.OnAlarmListener mWakeListener =
             () -> run(mLogic::onWakeAlarm);
 
@@ -114,6 +129,8 @@ public final class AdaptiveChargingController {
 
     private void start() {
         mAlarmManager = mContext.getSystemService(AlarmManager.class);
+        // Before readUserState: without the mode of the user, the logic does not store a charge.
+        loadHistory();
 
         final ContentObserver observer = new ContentObserver(mHandler) {
             @Override
@@ -134,6 +151,7 @@ public final class AdaptiveChargingController {
         final IntentFilter filter = new IntentFilter();
         filter.addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED);
         filter.addAction(Intent.ACTION_TIME_CHANGED);
+        filter.addAction(Intent.ACTION_TIMEZONE_CHANGED);
         filter.addAction(Intent.ACTION_USER_SWITCHED);
         filter.addAction(Intent.ACTION_SHUTDOWN);
         mContext.registerReceiverForAllUsers(new BroadcastReceiver() {
@@ -188,6 +206,16 @@ public final class AdaptiveChargingController {
         run(() -> mLogic.onHalRegistered(result));
     }
 
+    private void loadHistory() {
+        try {
+            mHistory.load(new String(mHistoryFile.readFully(), StandardCharsets.UTF_8));
+        } catch (FileNotFoundException e) {
+            // There is no charge yet.
+        } catch (IOException e) {
+            Slog.w(TAG, "Cannot read the charge history", e);
+        }
+    }
+
     private void readUserState() {
         final ContentResolver resolver = mContext.getContentResolver();
         final int user = ActivityManager.getCurrentUser();
@@ -224,6 +252,11 @@ public final class AdaptiveChargingController {
         }
 
         @Override
+        public ZoneId zone() {
+            return ZoneId.systemDefault();
+        }
+
+        @Override
         public boolean setPolicy(AdaptiveCharging.Policy policy) {
             try {
                 mHealth.setChargingPolicy(switch (policy) {
@@ -254,6 +287,19 @@ public final class AdaptiveChargingController {
         @Override
         public void saveTopUpMs(long topUpMs) {
             Settings.Global.putLong(mContext.getContentResolver(), TOP_UP_MS, topUpMs);
+        }
+
+        @Override
+        public void saveHistory(String history) {
+            FileOutputStream out = null;
+            try {
+                out = mHistoryFile.startWrite();
+                out.write(history.getBytes(StandardCharsets.UTF_8));
+                mHistoryFile.finishWrite(out);
+            } catch (IOException e) {
+                Slog.w(TAG, "Cannot store the charge history", e);
+                mHistoryFile.failWrite(out);
+            }
         }
 
         @Override

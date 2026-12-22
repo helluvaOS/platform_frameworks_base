@@ -27,10 +27,11 @@ import java.time.ZoneId;
  * <ul>
  *   <li>OFF: default policy.
  *   <li>LIMIT: long-life policy at all times.
- *   <li>ADAPTIVE: long-life policy while a charger is connected and the next alarm clock is not
- *       more than {@link #WINDOW_MS} away. The default policy comes back early enough to be full
- *       at the alarm. Without such an alarm, the battery charges normally.
- *   <li>When a charge is full for an alarm, a later alarm does not start another hold before the
+ *   <li>ADAPTIVE: long-life policy while a charger is connected and the next alarm clock or the
+ *       usual unplug time from {@link ChargeHistory} is not more than {@link #WINDOW_MS} away. The
+ *       default policy comes back early enough to be full at the earlier of the two. Without such
+ *       a time, the battery charges normally.
+ *   <li>When a charge is full at the end of its hold, a later alarm does not start another hold before the
  *       charger is disconnected.
  *   <li>A request to charge to full now wins over each mode until the charger is disconnected.
  * </ul>
@@ -82,6 +83,8 @@ final class AdaptiveCharging {
         /** Milliseconds since boot, with sleep. */
         long elapsedMs();
 
+        ZoneId zone();
+
         /** Sends the policy to the HAL. Returns false if the HAL did not accept it. */
         boolean setPolicy(Policy policy);
 
@@ -91,11 +94,15 @@ final class AdaptiveCharging {
         /** Stores the learned time from 80% to 100%. */
         void saveTopUpMs(long topUpMs);
 
+        /** Stores the text of {@link ChargeHistory#serialize}. */
+        void saveHistory(String history);
+
         /** Removes the request to charge to full. */
         void clearFullOnce();
     }
 
     private final Host mHost;
+    private final ChargeHistory mHistory;
 
     private Boolean mSupported;
     private boolean mUserStateKnown;
@@ -120,8 +127,9 @@ final class AdaptiveCharging {
     private long mTopUpStartElapsedMs = NONE;
     private long mMeasuredTopUpMs = NONE;
 
-    AdaptiveCharging(Host host) {
+    AdaptiveCharging(Host host, ChargeHistory history) {
         mHost = host;
+        mHistory = history;
     }
 
     /** A health HAL registered, at boot or after a restart. Its state is not known. */
@@ -148,10 +156,25 @@ final class AdaptiveCharging {
     void onBattery(boolean plugged, int level) {
         if (plugged != mPlugged) {
             resetFailures();
+            updateHistory(plugged);
         }
         mPlugged = plugged;
         mLevel = level;
         evaluate();
+    }
+
+    private void updateHistory(boolean plugged) {
+        final long now = mHost.wallTimeMs();
+        final long elapsed = mHost.elapsedMs();
+        if (!plugged) {
+            final boolean record = mMode == Mode.ADAPTIVE && Boolean.TRUE.equals(mSupported);
+            if (mHistory.end(now, elapsed, mHost.zone(), record)) {
+                mHost.saveHistory(mHistory.serialize());
+            }
+        } else if (mLevel >= 0) {
+            // The first update after the start of the system does not show when the charge started.
+            mHistory.start(now, elapsed, mHost.zone());
+        }
     }
 
     void onWakeAlarm() {
@@ -185,8 +208,9 @@ final class AdaptiveCharging {
         }
 
         final long now = mHost.wallTimeMs();
-        final long releaseMs = mAlarmMs - leadMs(mTopUpMs);
-        final long holdStartMs = mAlarmMs - WINDOW_MS;
+        final long targetMs = targetMs(now);
+        final long releaseMs = targetMs - leadMs(mTopUpMs);
+        final long holdStartMs = targetMs - WINDOW_MS;
         Policy policy = Policy.DEFAULT;
         long wakeMs = NONE;
         if (mFullOnce) {
@@ -201,7 +225,7 @@ final class AdaptiveCharging {
             mReason = Reason.SHUTDOWN;
         } else if (!mPlugged) {
             mReason = Reason.UNPLUGGED;
-        } else if (mAlarmMs <= now) {
+        } else if (targetMs <= now) {
             mReason = Reason.NO_ALARM;
         } else if (now >= releaseMs) {
             mReason = Reason.TOP_UP;
@@ -227,7 +251,17 @@ final class AdaptiveCharging {
         updateWakeAlarm(mPlugged ? wakeMs : NONE);
     }
 
-    /** The time before the alarm at which a hold ends. */
+    /** The time at which the battery must be full: the alarm or the usual unplug time. */
+    private long targetMs(long now) {
+        final long learnedMs = mHistory.target(now, mHost.elapsedMs(), mHost.zone());
+        if (learnedMs <= now) {
+            return mAlarmMs;
+        }
+        final boolean alarmInWindow = mAlarmMs > now && mAlarmMs <= now + WINDOW_MS;
+        return alarmInWindow ? Math.min(mAlarmMs, learnedMs) : learnedMs;
+    }
+
+    /** The time before the target at which a hold ends. */
     static long leadMs(long topUpMs) {
         return topUpMs + Math.max(topUpMs / 4, MIN_MARGIN_MS);
     }
@@ -318,6 +352,9 @@ final class AdaptiveCharging {
         return "mode=" + mMode + " reason=" + mReason + " policy=" + mApplied
                 + " failures=" + mFailures + " plugged=" + mPlugged + " level=" + mLevel
                 + " fullOnce=" + mFullOnce + " nextAlarm=" + format(mAlarmMs)
+                + " usualUnplug=" + format(mHistory.target(
+                        mHost.wallTimeMs(), mHost.elapsedMs(), mHost.zone()))
+                + " charges=" + mHistory.size()
                 + " wakeAlarm=" + format(mWakeMs) + " topUpMinutes=" + mTopUpMs / MINUTE_MS
                 + " leadMinutes=" + leadMs(mTopUpMs) / MINUTE_MS
                 + " measuredMinutes="
