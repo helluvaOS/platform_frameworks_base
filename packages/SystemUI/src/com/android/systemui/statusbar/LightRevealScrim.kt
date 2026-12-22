@@ -20,11 +20,11 @@ import com.android.app.animation.Interpolators
 import com.android.app.tracing.coroutines.TrackTracer
 import com.android.keyguard.logging.ScrimLogger
 import com.android.systemui.Flags.doubleTapToSleep
+import com.android.systemui.keyguard.PhysicalPowerButton
+import com.android.systemui.keyguard.PhysicalPowerButton.Edge
 import com.android.systemui.shade.TouchLogger
 import com.android.systemui.statusbar.LightRevealEffect.Companion.getPercentPastThreshold
 import com.android.systemui.util.getColorWithAlpha
-import com.android.systemui.util.leak.RotationUtils
-import com.android.systemui.util.leak.RotationUtils.Rotation
 import java.util.function.Consumer
 
 /**
@@ -232,17 +232,18 @@ data class CircleReveal(
 }
 
 data class PowerButtonReveal(
-    /** Approximate Y-value of the center of the power button on the physical device. */
-    val powerButtonY: Float
+    /** Location of the power button on the physical device. */
+    val powerButton: PhysicalPowerButton
 ) : LightRevealEffect {
 
     /**
      * How far off the side of the screen to start the power button reveal, in terms of percent of
-     * the screen width. This ensures that the initial part of the animation (where the reveal is
+     * the screen size. This ensures that the initial part of the animation (where the reveal is
      * just a sliver) starts just off screen.
      */
     private val OFF_SCREEN_START_AMOUNT = 0.05f
 
+    /** How much faster the reveal grows away from the edge of the button than along it. */
     private val INCREASE_MULTIPLIER = 1.25f
 
     override fun setRevealAmountOnScrim(amount: Float, scrim: LightRevealScrim) {
@@ -252,36 +253,34 @@ data class PowerButtonReveal(
         with(scrim) {
             revealGradientEndColorAlpha = 1f - fadeAmount
             interpolatedRevealAmount = interpolatedAmount
-            @Rotation val rotation = RotationUtils.getRotation(scrim.getContext())
-            if (rotation == RotationUtils.ROTATION_NONE) {
-                setRevealGradientBounds(
-                    width * (1f + OFF_SCREEN_START_AMOUNT) -
-                        width * INCREASE_MULTIPLIER * interpolatedAmount,
-                    powerButtonY - height * interpolatedAmount,
-                    width * (1f + OFF_SCREEN_START_AMOUNT) +
-                        width * INCREASE_MULTIPLIER * interpolatedAmount,
-                    powerButtonY + height * interpolatedAmount,
-                )
-            } else if (rotation == RotationUtils.ROTATION_LANDSCAPE) {
-                setRevealGradientBounds(
-                    powerButtonY - width * interpolatedAmount,
-                    (-height * OFF_SCREEN_START_AMOUNT) -
-                        height * INCREASE_MULTIPLIER * interpolatedAmount,
-                    powerButtonY + width * interpolatedAmount,
-                    (-height * OFF_SCREEN_START_AMOUNT) +
-                        height * INCREASE_MULTIPLIER * interpolatedAmount,
-                )
-            } else {
-                // RotationUtils.ROTATION_SEASCAPE
-                setRevealGradientBounds(
-                    (width - powerButtonY) - width * interpolatedAmount,
-                    height * (1f + OFF_SCREEN_START_AMOUNT) -
-                        height * INCREASE_MULTIPLIER * interpolatedAmount,
-                    (width - powerButtonY) + width * interpolatedAmount,
-                    height * (1f + OFF_SCREEN_START_AMOUNT) +
-                        height * INCREASE_MULTIPLIER * interpolatedAmount,
-                )
+            val rotation = context.display.rotation
+            val center = powerButton.getPosition(rotation, width, height)
+            var radiusX = width * interpolatedAmount
+            var radiusY = height * interpolatedAmount
+            when (powerButton.getEdge(rotation, width, height)) {
+                Edge.LEFT -> {
+                    center.x = -width * OFF_SCREEN_START_AMOUNT
+                    radiusX *= INCREASE_MULTIPLIER
+                }
+                Edge.TOP -> {
+                    center.y = -height * OFF_SCREEN_START_AMOUNT
+                    radiusY *= INCREASE_MULTIPLIER
+                }
+                Edge.RIGHT -> {
+                    center.x = width * (1f + OFF_SCREEN_START_AMOUNT)
+                    radiusX *= INCREASE_MULTIPLIER
+                }
+                Edge.BOTTOM -> {
+                    center.y = height * (1f + OFF_SCREEN_START_AMOUNT)
+                    radiusY *= INCREASE_MULTIPLIER
+                }
             }
+            setRevealGradientBounds(
+                center.x - radiusX,
+                center.y - radiusY,
+                center.x + radiusX,
+                center.y + radiusY,
+            )
         }
     }
 }

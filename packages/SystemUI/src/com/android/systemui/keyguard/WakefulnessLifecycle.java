@@ -19,8 +19,8 @@ package com.android.systemui.keyguard;
 import android.annotation.IntDef;
 import android.app.IWallpaperManager;
 import android.content.Context;
-import android.content.res.Configuration;
 import android.graphics.Point;
+import android.graphics.PointF;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.os.RemoteException;
@@ -33,7 +33,6 @@ import com.android.systemui.Dumpable;
 import com.android.systemui.dagger.SysUISingleton;
 import com.android.systemui.dump.DumpManager;
 import com.android.systemui.power.domain.interactor.PowerInteractor;
-import com.android.systemui.res.R;
 import com.android.systemui.shade.ShadeDisplayAware;
 import com.android.systemui.util.time.SystemClock;
 
@@ -230,20 +229,12 @@ public class WakefulnessLifecycle extends Lifecycle<WakefulnessLifecycle.Observe
      * Returns the point on the screen closest to the physical power button.
      */
     private Point getPowerButtonOrigin() {
-        final boolean isPortrait = mContext.getResources().getConfiguration().orientation
-                == Configuration.ORIENTATION_PORTRAIT;
-
-        if (isPortrait) {
-            return new Point(
-                    mDisplayMetrics.widthPixels,
-                    mContext.getResources().getDimensionPixelSize(
-                            R.dimen.physical_power_button_center_screen_location_y));
-        } else {
-            return new Point(
-                    mContext.getResources().getDimensionPixelSize(
-                            R.dimen.physical_power_button_center_screen_location_y),
-                    mDisplayMetrics.heightPixels);
-        }
+        final PointF position = PhysicalPowerButton.fromResources(mContext.getResources())
+                .getPosition(
+                        PhysicalPowerButton.getDisplayRotation(mContext),
+                        mDisplayMetrics.widthPixels,
+                        mDisplayMetrics.heightPixels);
+        return new Point((int) position.x, (int) position.y);
     }
 
     /**

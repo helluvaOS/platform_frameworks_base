@@ -27,12 +27,12 @@ import com.android.keyguard.logging.ScrimLogger
 import com.android.systemui.colorextraction.SysuiColorExtractor
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.dagger.qualifiers.Background
+import com.android.systemui.keyguard.PhysicalPowerButton
 import com.android.systemui.keyguard.shared.model.BiometricUnlockMode
 import com.android.systemui.keyguard.shared.model.BiometricUnlockSource
 import com.android.systemui.power.data.repository.PowerRepository
 import com.android.systemui.power.shared.model.WakeSleepReason
 import com.android.systemui.power.shared.model.WakeSleepReason.TAP
-import com.android.systemui.res.R
 import com.android.systemui.shade.ShadeDisplayAware
 import com.android.systemui.statusbar.CircleReveal
 import com.android.systemui.statusbar.DoubleTapReveal
@@ -103,11 +103,7 @@ constructor(
     /** The reveal effect used if the device was locked/unlocked via the power button. */
     private val powerButtonRevealEffect: Flow<LightRevealEffect> =
         flowOf(
-            PowerButtonReveal(
-                context.resources
-                    .getDimensionPixelSize(R.dimen.physical_power_button_center_screen_location_y)
-                    .toFloat()
-            )
+            PowerButtonReveal(PhysicalPowerButton.fromResources(context.resources))
         )
 
     private val tapRevealEffect: Flow<LightRevealEffect> =

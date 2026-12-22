@@ -57,7 +57,6 @@ import com.android.systemui.keyguard.shared.model.KeyguardState
 import com.android.systemui.keyguard.ui.viewmodel.DreamingToLockscreenTransitionViewModel
 import com.android.systemui.keyguard.ui.viewmodel.LockscreenToDreamingTransitionViewModel
 import com.android.systemui.power.domain.interactor.PowerInteractor
-import com.android.systemui.res.R
 import com.android.systemui.shade.ShadeDisplayAware
 import java.util.concurrent.Executor
 import javax.inject.Inject
@@ -103,10 +102,7 @@ constructor(
     @Application val applicationScope: CoroutineScope,
     val dreamingToLockscreenTransitionViewModel: DreamingToLockscreenTransitionViewModel,
 ) {
-    val powerButtonY =
-        context.resources.getDimensionPixelSize(
-            R.dimen.physical_power_button_center_screen_location_y
-        )
+    private val powerButton = PhysicalPowerButton.fromResources(context.resources)
     val windowCornerRadius = ScreenDecorationsUtils.getWindowCornerRadius(context)
 
     var occludeTransitionFinishedCallback: IRemoteTransitionFinishedCallback? = null
@@ -462,16 +458,19 @@ constructor(
                 if (
                     keyguardOcclusionInteractor.showWhenLockedActivityLaunchedFromPowerGesture.value
                 ) {
-                    val initialHeight = fullHeight / 3f
-                    val initialWidth = fullWidth / 3f
-
                     // Start the animation near the power button, at one-third size, since the
                     // camera was launched from the power button.
+                    val bounds =
+                        powerButton.getLaunchBounds(
+                            PhysicalPowerButton.getDisplayRotation(context),
+                            fullWidth,
+                            fullHeight,
+                        )
                     return TransitionAnimator.State(
-                        top = (powerButtonY - initialHeight / 2f).toInt(),
-                        bottom = (powerButtonY + initialHeight / 2f).toInt(),
-                        left = (fullWidth - initialWidth).toInt(),
-                        right = fullWidth,
+                        top = bounds.top,
+                        bottom = bounds.bottom,
+                        left = bounds.left,
+                        right = bounds.right,
                         topCornerRadius = windowCornerRadius,
                         bottomCornerRadius = windowCornerRadius,
                     )

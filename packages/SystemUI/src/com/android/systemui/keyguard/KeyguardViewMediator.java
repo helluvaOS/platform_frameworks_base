@@ -65,6 +65,7 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager.NameNotFoundException;
 import android.content.pm.UserInfo;
 import android.graphics.Matrix;
+import android.graphics.Rect;
 import android.hardware.biometrics.BiometricSourceType;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
@@ -160,7 +161,6 @@ import com.android.systemui.log.SessionTracker;
 import com.android.systemui.navigationbar.NavigationModeController;
 import com.android.systemui.plugins.statusbar.StatusBarStateController;
 import com.android.systemui.process.ProcessWrapper;
-import com.android.systemui.res.R;
 import com.android.systemui.scene.domain.interactor.LegacySceneInteractor;
 import com.android.systemui.scene.shared.flag.SceneContainerFlag;
 import com.android.systemui.scene.shared.model.Overlays;
@@ -532,7 +532,7 @@ public class KeyguardViewMediator implements CoreStartable,
     private int mUnlockSoundId;
     private int mTrustedSoundId;
     private int mLockSoundStreamId;
-    private final float mPowerButtonY;
+    private final PhysicalPowerButton mPowerButton;
     private final float mWindowCornerRadius;
 
     /**
@@ -1221,16 +1221,13 @@ public class KeyguardViewMediator implements CoreStartable,
                     final int fullHeight = getTransitionContainer().getHeight();
 
                     if (mUpdateMonitor.isSecureCameraLaunchedOverKeyguard()) {
-                        final float initialHeight = fullHeight / 3f;
-                        final float initialWidth = fullWidth / 3f;
-
                         // Start the animation near the power button, at one-third size, since the
                         // camera was launched from the power button.
+                        final Rect bounds = mPowerButton.getLaunchBounds(
+                                PhysicalPowerButton.getDisplayRotation(mContext),
+                                fullWidth, fullHeight);
                         return new TransitionAnimator.State(
-                                (int) (mPowerButtonY - initialHeight / 2f) /* top */,
-                                (int) (mPowerButtonY + initialHeight / 2f) /* bottom */,
-                                (int) (fullWidth - initialWidth) /* left */,
-                                fullWidth /* right */,
+                                bounds.top, bounds.bottom, bounds.left, bounds.right,
                                 mWindowCornerRadius, mWindowCornerRadius);
                     } else if ((ActivityTransitionAnimator.Companion.shellMigrationEnabled()
                             && mIsOccludingWithTranslucentTask)
@@ -1775,8 +1772,7 @@ public class KeyguardViewMediator implements CoreStartable,
         mScrimControllerLazy = scrimControllerLazy;
         mActivityTaskManagerService = activityTaskManagerService;
 
-        mPowerButtonY = context.getResources().getDimensionPixelSize(
-                R.dimen.physical_power_button_center_screen_location_y);
+        mPowerButton = PhysicalPowerButton.fromResources(context.getResources());
         mWindowCornerRadius = ScreenDecorationsUtils.getWindowCornerRadius(context);
 
         mDreamOpenAnimationDuration = (int) DREAMING_ANIMATION_DURATION_MS;
