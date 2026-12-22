@@ -28,6 +28,7 @@ import android.util.Log;
 import android.util.Pair;
 import android.util.Slog;
 import android.view.SurfaceControl;
+import android.view.WindowManager;
 import android.window.IRemoteTransition;
 import android.window.IRemoteTransitionFinishedCallback;
 import android.window.RemoteTransition;
@@ -256,6 +257,10 @@ public class RemoteTransitionHandler implements Transitions.TransitionHandler {
             @NonNull Transitions.TransitionFinishCallback finishCallback) {
         final RemoteTransition remoteTransition = mRequestedRemotes.get(mergeTarget);
         if (remoteTransition == null) return;
+        if (shouldDeferEmbeddedLaunch(remoteTransition, info)) {
+            Log.i(TAG, "Deferring embedded launch merge for #" + info.getDebugId());
+            return;
+        }
 
         final IRemoteTransition remote = remoteTransition.getRemoteTransition();
         if (remote == null) return;
@@ -293,6 +298,33 @@ public class RemoteTransitionHandler implements Transitions.TransitionHandler {
         } catch (RemoteException e) {
             Log.e(Transitions.TAG, "Error attempting to merge remote transition.", e);
         }
+    }
+
+    /**
+     * Keep an embedded placeholder opening from ending an unrelated task launch early.
+     * This applies only to the launch transition of Quickstep.
+     */
+    private static boolean shouldDeferEmbeddedLaunch(@NonNull RemoteTransition remote,
+            @NonNull TransitionInfo info) {
+        if (!"QuickstepLaunch".equals(remote.getDebugName())
+                || info.getType() != WindowManager.TRANSIT_OPEN) {
+            return false;
+        }
+        boolean embeddedOpening = false;
+        for (TransitionInfo.Change change : info.getChanges()) {
+            final boolean embedded = change.hasFlags(
+                    TransitionInfo.FLAG_IN_TASK_WITH_EMBEDDED_ACTIVITY);
+            final boolean stationary = change.getStartAbsBounds().equals(change.getEndAbsBounds())
+                    && change.getStartDisplayId() == change.getEndDisplayId();
+            if (embedded && change.getMode() == WindowManager.TRANSIT_OPEN) {
+                embeddedOpening = true;
+            } else if (change.getMode() != WindowManager.TRANSIT_CHANGE
+                    || (!embedded && !stationary)) {
+                // Back, another task launch, rotation and resize still interrupt normally.
+                return false;
+            }
+        }
+        return embeddedOpening;
     }
 
     @Nullable
