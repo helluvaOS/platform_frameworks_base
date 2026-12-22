@@ -140,7 +140,8 @@ public final class AdaptiveChargingController {
             @Override
             public void onReceive(Context context, Intent intent) {
                 if (Intent.ACTION_SHUTDOWN.equals(intent.getAction())) {
-                    run(mLogic::onShutdown);
+                    final int userId = getSendingUserId();
+                    run(() -> mLogic.onShutdown(userId));
                 } else {
                     readUserState();
                 }

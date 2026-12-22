@@ -37,6 +37,8 @@ import java.time.ZoneId;
  */
 final class AdaptiveCharging {
     static final long NONE = -1;
+    /** The same value as UserHandle.USER_ALL. */
+    static final int ALL_USERS = -1;
 
     private static final long MINUTE_MS = 60_000;
     /** An alarm that is farther away does not start a hold: the user can need the device first. */
@@ -47,9 +49,12 @@ final class AdaptiveCharging {
     static final long MIN_TOP_UP_MS = 10 * MINUTE_MS;
     static final long MAX_TOP_UP_MS = 180 * MINUTE_MS;
     private static final long MIN_MARGIN_MS = 15 * MINUTE_MS;
-    /** The first retry comes after one minute. Each subsequent delay is two times longer. */
+    /**
+     * The first retry comes after one minute. Each subsequent delay is two times longer, up to 32
+     * minutes. The retries do not end, because a failed release would keep the hold until unplug.
+     */
     static final long RETRY_MS = MINUTE_MS;
-    static final int MAX_RETRIES = 5;
+    static final int MAX_RETRY_SHIFT = 5;
 
     enum Mode {
         OFF, ADAPTIVE, LIMIT;
@@ -150,8 +155,14 @@ final class AdaptiveCharging {
         evaluate();
     }
 
-    /** The system stops, and nothing can end a hold while the device is off. */
-    void onShutdown() {
+    /**
+     * The system stops, and nothing can end a hold while the device is off. ACTION_SHUTDOWN also
+     * comes with the ID of one user when only that user stops. The device then continues.
+     */
+    void onShutdown(int userId) {
+        if (userId != ALL_USERS) {
+            return;
+        }
         mShutdown = true;
         evaluate();
     }
@@ -202,7 +213,7 @@ final class AdaptiveCharging {
         apply(policy);
         measureTopUp();
 
-        if (mFailures > 0 && mFailures <= MAX_RETRIES) {
+        if (mFailures > 0) {
             final long retryMs = now + Math.max(0, mRetryElapsedMs - mHost.elapsedMs());
             wakeMs = wakeMs == NONE ? retryMs : Math.min(wakeMs, retryMs);
         }
@@ -220,7 +231,7 @@ final class AdaptiveCharging {
         }
         if (policy != mFailed) {
             resetFailures();
-        } else if (mFailures > MAX_RETRIES || mHost.elapsedMs() < mRetryElapsedMs) {
+        } else if (mHost.elapsedMs() < mRetryElapsedMs) {
             return;
         }
         if (mHost.setPolicy(policy)) {
@@ -230,7 +241,8 @@ final class AdaptiveCharging {
         }
         mApplied = null;
         mFailed = policy;
-        mRetryElapsedMs = mHost.elapsedMs() + (RETRY_MS << mFailures);
+        mRetryElapsedMs =
+                mHost.elapsedMs() + (RETRY_MS << Math.min(mFailures, MAX_RETRY_SHIFT));
         mFailures++;
     }
 
@@ -253,6 +265,21 @@ final class AdaptiveCharging {
     }
 
     /**
+     * A session that already took longer than the known time and is not at 100% shows that the known
+     * time is too short. Estimates the full time from the part. Without this, a slow charger never
+     * corrects the value, because no session with it gets to 100% before the alarm.
+     */
+    private void measureIncompleteTopUp() {
+        if (mTopUpStartElapsedMs == NONE || mLevel <= HOLD_LEVEL || mLevel >= 100) {
+            return;
+        }
+        final long elapsedMs = mHost.elapsedMs() - mTopUpStartElapsedMs;
+        if (elapsedMs > mTopUpMs) {
+            mMeasuredTopUpMs = elapsedMs * (100 - HOLD_LEVEL) / (mLevel - HOLD_LEVEL);
+        }
+    }
+
+    /**
      * Learns only here, because a new value during a session could start the hold again after its
      * end. A longer time counts at once and a shorter time only by a quarter, because a battery
      * that is full too early is better than one that is not full at the alarm.
@@ -262,6 +289,7 @@ final class AdaptiveCharging {
             mFullOnce = false;
             mHost.clearFullOnce();
         }
+        measureIncompleteTopUp();
         if (mMeasuredTopUpMs != NONE) {
             final long measured = Math.clamp(mMeasuredTopUpMs, MIN_TOP_UP_MS, MAX_TOP_UP_MS);
             mMeasuredTopUpMs = NONE;

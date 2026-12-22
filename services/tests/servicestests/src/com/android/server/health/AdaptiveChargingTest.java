@@ -16,7 +16,8 @@
 
 package com.android.server.health;
 
-import static com.android.server.health.AdaptiveCharging.MAX_RETRIES;
+import static com.android.server.health.AdaptiveCharging.ALL_USERS;
+import static com.android.server.health.AdaptiveCharging.MAX_RETRY_SHIFT;
 import static com.android.server.health.AdaptiveCharging.MAX_TOP_UP_MS;
 import static com.android.server.health.AdaptiveCharging.NONE;
 import static com.android.server.health.AdaptiveCharging.RETRY_MS;
@@ -267,7 +268,7 @@ public class AdaptiveChargingTest {
     @Test
     public void rebootWhileChargingRestoresTheHold() {
         start(Mode.ADAPTIVE, ALARM, true, 80);
-        mCharging.onShutdown();
+        mCharging.onShutdown(ALL_USERS);
         assertEquals(Policy.DEFAULT, mHost.policy());
 
         mHost.advance(2 * MINUTE);
@@ -290,8 +291,17 @@ public class AdaptiveChargingTest {
     @Test
     public void shutdownKeepsTheLimit() {
         start(Mode.LIMIT, NONE, true, 80);
-        mCharging.onShutdown();
+        mCharging.onShutdown(ALL_USERS);
         assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
+    }
+
+    /** The system also sends ACTION_SHUTDOWN when a guest or a profile stops. */
+    @Test
+    public void stopOfOneUserIsNoShutdown() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        mCharging.onShutdown(10);
+        assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
+        assertEquals(RELEASE, mHost.mWake);
     }
 
     @Test
@@ -325,22 +335,25 @@ public class AdaptiveChargingTest {
         assertEquals(NONE, mHost.mWake);
     }
 
+    /** No battery update comes during a hold, so only the wake alarm can end a failed release. */
     @Test
-    public void retriesEnd() {
+    public void retriesContinueWithALimitedDelay() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
         mHost.mAccept = false;
-        start(Mode.LIMIT, NONE, true, 50);
+        fireWakeAlarm();
+        assertEquals(2, mHost.mAttempts);
         // A battery update does not cause an earlier retry.
-        mCharging.onBattery(true, 51);
-        assertEquals(1, mHost.mAttempts);
-        for (int i = 0; i < MAX_RETRIES; i++) {
+        mCharging.onBattery(true, 81);
+        assertEquals(2, mHost.mAttempts);
+        for (int i = 1; i <= 40; i++) {
+            assertEquals(RETRY_MS << Math.min(i - 1, MAX_RETRY_SHIFT), mHost.mWake - mHost.mWall);
             fireWakeAlarm();
+            assertEquals(2 + i, mHost.mAttempts);
         }
-        assertEquals(1 + MAX_RETRIES, mHost.mAttempts);
-        assertEquals(NONE, mHost.mWake);
-        // A new HAL instance starts again.
         mHost.mAccept = true;
-        mCharging.onHalRegistered(true);
-        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        fireWakeAlarm();
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
     }
 
     @Test
@@ -417,6 +430,35 @@ public class AdaptiveChargingTest {
         mCharging.onBattery(true, 95);
         mCharging.onBattery(false, 95);
         assertEquals(TOP_UP, mHost.mTopUp);
+    }
+
+    /** Without this, a slow charger never fills the battery before the alarm on any night. */
+    @Test
+    public void sessionThatIsTooShortRaisesTheTime() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        fireWakeAlarm();
+        mHost.advance(leadMs(TOP_UP));
+        mCharging.onBattery(true, 95);
+        mCharging.onBattery(false, 95);
+        // 75 minutes for 15%.
+        assertEquals(100 * MINUTE, mHost.mTopUp);
+    }
+
+    @Test
+    public void slowChargerIsLearnedInSomeNights() {
+        final long needed = 170 * MINUTE;
+        int nights = 0;
+        while (leadMs(mHost.mTopUp) < needed) {
+            mHost.mWall = EVENING;
+            mCharging = new AdaptiveCharging(mHost);
+            start(Mode.ADAPTIVE, ALARM, true, 80);
+            fireWakeAlarm();
+            final long lead = leadMs(mHost.mTopUp);
+            mHost.advance(lead);
+            mCharging.onBattery(true, (int) (80 + 20 * lead / needed));
+            mCharging.onBattery(false, (int) (80 + 20 * lead / needed));
+            assertTrue(++nights <= 4);
+        }
     }
 
     /** Each night with an alarm in the window must be free of a hold for the full lead time. */
