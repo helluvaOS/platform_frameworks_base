@@ -30,6 +30,8 @@ import java.time.ZoneId;
  *   <li>ADAPTIVE: long-life policy while a charger is connected and the next alarm clock is not
  *       more than {@link #WINDOW_MS} away. The default policy comes back early enough to be full
  *       at the alarm. Without such an alarm, the battery charges normally.
+ *   <li>When a charge is full for an alarm, a later alarm does not start another hold before the
+ *       charger is disconnected.
  *   <li>A request to charge to full now wins over each mode until the charger is disconnected.
  * </ul>
  *
@@ -70,7 +72,7 @@ final class AdaptiveCharging {
 
     enum Reason {
         NOT_READY, UNSUPPORTED, OFF, LIMIT, FULL_ONCE, UNPLUGGED, SHUTDOWN, NO_ALARM,
-        ALARM_TOO_FAR, HOLD, TOP_UP
+        ALARM_TOO_FAR, HOLD, TOP_UP, DONE
     }
 
     interface Host {
@@ -104,6 +106,8 @@ final class AdaptiveCharging {
     private int mLevel = -1;
     private boolean mPlugged;
     private boolean mShutdown;
+    /** This charge got to 100% after its hold time. */
+    private boolean mDone;
 
     private Reason mReason = Reason.NOT_READY;
     private long mWakeMs = NONE;
@@ -201,9 +205,12 @@ final class AdaptiveCharging {
             mReason = Reason.NO_ALARM;
         } else if (now >= releaseMs) {
             mReason = Reason.TOP_UP;
+            mDone |= mLevel >= 100;
         } else if (now < holdStartMs) {
             mReason = Reason.ALARM_TOO_FAR;
             wakeMs = holdStartMs;
+        } else if (mDone) {
+            mReason = Reason.DONE;
         } else {
             mReason = Reason.HOLD;
             policy = Policy.LONG_LIFE;
@@ -285,6 +292,7 @@ final class AdaptiveCharging {
      * that is full too early is better than one that is not full at the alarm.
      */
     private void endSession() {
+        mDone = false;
         if (mFullOnce) {
             mFullOnce = false;
             mHost.clearFullOnce();

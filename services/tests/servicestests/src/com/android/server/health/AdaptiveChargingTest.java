@@ -230,6 +230,25 @@ public class AdaptiveChargingTest {
         assertEquals(List.of(Policy.LONG_LIFE), mHost.mCalls);
     }
 
+    /** The first alarm rings and the second one follows, while the charger stays connected. */
+    @Test
+    public void secondAlarmDoesNotHoldAFullBattery() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        fireWakeAlarm();
+        mHost.advance(TOP_UP);
+        mCharging.onBattery(true, 100);
+        mHost.advance(ALARM - mHost.mWall);
+        user(Mode.ADAPTIVE, ALARM + 5 * HOUR);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+
+        // The next charge can get a hold again.
+        mCharging.onBattery(false, 90);
+        mCharging.onBattery(true, 80);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        assertEquals(RELEASE + 5 * HOUR, mHost.mWake);
+    }
+
     @Test
     public void settingsChangeAppliesAtOnce() {
         start(Mode.ADAPTIVE, ALARM, true, 80);
