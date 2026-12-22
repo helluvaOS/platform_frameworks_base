@@ -32,10 +32,10 @@ import java.util.List;
  *   <li>Only charges that started near the same time of day count.
  *   <li>A long charge gives one point. A short charge takes {@link #SHORT_PENALTY} points away,
  *       because the user then needed the device soon.
- *   <li>With {@link #MIN_SCORE} points, the learned time is the earliest time of day at which one of
- *       the long charges ended. Thus the battery is full in time for each of them.
- *   <li>The time is learned once, when the charger is connected. A new calculation during the charge
- *       could start a second hold for the next usual time.
+ *   <li>With {@link #MIN_SCORE} points, the learned time is the earliest time of day at which one
+ *       of the long charges ended. Thus the battery is full in time for each of them.
+ *   <li>The time is learned once, when the charger is connected. A new calculation during the
+ *       charge could start a second hold for the next usual time.
  * </ul>
  *
  * <p>The history has local times, because habits follow the clock on the wall and not UTC.

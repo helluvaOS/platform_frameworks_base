@@ -31,8 +31,8 @@ import java.time.ZoneId;
  *       usual unplug time from {@link ChargeHistory} is not more than {@link #WINDOW_MS} away. The
  *       default policy comes back early enough to be full at the earlier of the two. Without such
  *       a time, the battery charges normally.
- *   <li>When a charge is full at the end of its hold, a later alarm does not start another hold before the
- *       charger is disconnected.
+ *   <li>When a charge got to its target time or to 100% after its hold, a later alarm does not
+ *       start another hold before the charger is disconnected.
  *   <li>A request to charge to full now wins over each mode until the charger is disconnected.
  * </ul>
  *
@@ -113,8 +113,10 @@ final class AdaptiveCharging {
     private int mLevel = -1;
     private boolean mPlugged;
     private boolean mShutdown;
-    /** This charge got to 100% after its hold time. */
+    /** This charge got to its target time or to 100% after its hold, so it gets no other hold. */
     private boolean mDone;
+    /** The target of the last evaluation if the reason was TOP_UP. */
+    private long mTopUpTargetMs = NONE;
 
     private Reason mReason = Reason.NOT_READY;
     private long mWakeMs = NONE;
@@ -208,6 +210,10 @@ final class AdaptiveCharging {
         }
 
         final long now = mHost.wallTimeMs();
+        if (mTopUpTargetMs != NONE && mTopUpTargetMs <= now) {
+            mDone = true;
+        }
+        mTopUpTargetMs = NONE;
         final long targetMs = targetMs(now);
         final long releaseMs = targetMs - leadMs(mTopUpMs);
         final long holdStartMs = targetMs - WINDOW_MS;
@@ -230,6 +236,7 @@ final class AdaptiveCharging {
         } else if (now >= releaseMs) {
             mReason = Reason.TOP_UP;
             mDone |= mLevel >= 100;
+            mTopUpTargetMs = targetMs;
         } else if (now < holdStartMs) {
             mReason = Reason.ALARM_TOO_FAR;
             wakeMs = holdStartMs;
@@ -306,9 +313,9 @@ final class AdaptiveCharging {
     }
 
     /**
-     * A session that already took longer than the known time and is not at 100% shows that the known
-     * time is too short. Estimates the full time from the part. Without this, a slow charger never
-     * corrects the value, because no session with it gets to 100% before the alarm.
+     * A session that already took longer than the known time and is not at 100% shows that the
+     * known time is too short. Estimates the full time from the part. Without this, a slow charger
+     * never corrects the value, because no session with it gets to 100% before the alarm.
      */
     private void measureIncompleteTopUp() {
         if (mTopUpStartElapsedMs == NONE || mLevel <= HOLD_LEVEL || mLevel >= 100) {
@@ -327,6 +334,7 @@ final class AdaptiveCharging {
      */
     private void endSession() {
         mDone = false;
+        mTopUpTargetMs = NONE;
         if (mFullOnce) {
             mFullOnce = false;
             mHost.clearFullOnce();

@@ -263,6 +263,36 @@ public class AdaptiveChargingTest {
         assertEquals(RELEASE + 5 * HOUR, mHost.mWake);
     }
 
+    /** The user expects a full battery from the first target on, also with a weak charger. */
+    @Test
+    public void secondTargetDoesNotHoldABatteryThatIsNotFull() {
+        usualNights();
+        final long unplug = mHost.mWall + 9 * HOUR;
+        mCharging.onBattery(true, 40);
+        user(Mode.ADAPTIVE, unplug + 5 * HOUR);
+        fireWakeAlarm();
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        mHost.advance(unplug - mHost.mWall);
+        mCharging.onBattery(true, 95);
+        assertEquals(Policy.DEFAULT, mHost.policy());
+        assertEquals(NONE, mHost.mWake);
+    }
+
+    /** Before the target, a later alarm is a new plan and can start the hold again. */
+    @Test
+    public void alarmMovedDuringTheTopUpHoldsAgain() {
+        start(Mode.ADAPTIVE, ALARM, true, 80);
+        fireWakeAlarm();
+        mCharging.onBattery(true, 85);
+        user(Mode.ADAPTIVE, ALARM + 5 * HOUR);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        // The first target has no effect now.
+        mHost.advance(ALARM - mHost.mWall);
+        mCharging.onBattery(true, 84);
+        assertEquals(Policy.LONG_LIFE, mHost.policy());
+        assertEquals(RELEASE + 5 * HOUR, mHost.mWake);
+    }
+
     @Test
     public void settingsChangeAppliesAtOnce() {
         start(Mode.ADAPTIVE, ALARM, true, 80);

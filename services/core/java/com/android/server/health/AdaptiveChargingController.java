@@ -57,10 +57,10 @@ import java.time.ZoneId;
  * <p>The mode is a setting of each user, but there is one battery. The user in the foreground
  * decides: the settings and the next alarm clock of that user apply to the device.
  *
- * <p>Listeners: battery updates from BatteryService, the settings, the next alarm clock, the clock,
- * the time zone, the user switch, the shutdown, and the registration of the health HAL. None of them wakes the
- * device. The one wake alarm is set only while a charger is connected, for the start or the end of
- * a hold and to repeat a failed call.
+ * <p>Listeners: battery updates from BatteryService, the settings, the next alarm clock, the
+ * clock, the time zone, the user switch, the shutdown, and the registration of the health HAL.
+ * None of them wakes the device. The one wake alarm is set only while a charger is connected, for
+ * the start or the end of a hold and to repeat a failed call.
  *
  * <p>All work runs on the background thread, because a HAL call can wait for the charger firmware.
  */
