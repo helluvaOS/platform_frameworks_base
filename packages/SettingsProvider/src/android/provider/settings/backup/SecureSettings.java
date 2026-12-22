@@ -306,6 +306,7 @@ public class SecureSettings {
         Settings.Secure.CREDENTIAL_SERVICE,
         Settings.Secure.CREDENTIAL_SERVICE_PRIMARY,
         Settings.Secure.STYLUS_POINTER_ICON_ENABLED,
+        Settings.Secure.THREE_FINGER_SCREENSHOT_ENABLED,
         Settings.Secure.CONTEXTUAL_CURSOR_MOUSE_ENTRYPOINT,
         Settings.Secure.CONTEXTUAL_CURSOR_SPEED,
         Settings.Secure.USE_CONTEXTUAL_CURSOR,

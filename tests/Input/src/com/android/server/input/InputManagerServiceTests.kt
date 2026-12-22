@@ -230,6 +230,26 @@ class InputManagerServiceTests {
     }
 
     @Test
+    fun testThreeFingerScreenshot_off_doesNotMonitorTheTouchscreen() {
+        runWithShellPermissionIdentity { service.systemRunning() }
+
+        verify(wmCallbacks, never()).createSurfaceForGestureMonitor(any(), anyInt())
+    }
+
+    @Test
+    fun testThreeFingerScreenshot_on_monitorsTheDefaultDisplay() {
+        Settings.Secure.putInt(
+            testableContext.contentResolver,
+            Settings.Secure.THREE_FINGER_SCREENSHOT_ENABLED,
+            1,
+        )
+        // The mock has no surface. The service must start in spite of that.
+        runWithShellPermissionIdentity { service.systemRunning() }
+
+        verify(wmCallbacks).createSurfaceForGestureMonitor(any(), eq(Display.DEFAULT_DISPLAY))
+    }
+
+    @Test
     fun testUpdateMaximumObscuringOpacityForTouch_invalid_ignored() {
         ExtendedMockito.doReturn(Float.NaN).`when` {
             InputSettings.getMaximumObscuringOpacityForTouch(any())

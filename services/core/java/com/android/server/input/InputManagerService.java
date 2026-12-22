@@ -392,6 +392,7 @@ public class InputManagerService extends IInputManager.Stub
     // Manages Sticky modifier state
     private final StickyModifierStateController mStickyModifierStateController;
     private final KeyGestureController mKeyGestureController;
+    private final ThreeFingerScreenshotController mThreeFingerScreenshotController;
     /** Fallback actions by key code */
     private final SparseArray<KeyCharacterMap.FallbackAction> mFallbackActions =
             new SparseArray<>();
@@ -591,6 +592,8 @@ public class InputManagerService extends IInputManager.Stub
         mInputDataStore = new InputDataStore();
         mKeyGestureController = new KeyGestureController(mContext, injector.getLooper(),
                 injector.getIoLooper(), mInputDataStore);
+        mThreeFingerScreenshotController = new ThreeFingerScreenshotController(mContext, this,
+                mKeyGestureController, injector.getLooper());
         mKeyboardLedController = new KeyboardLedController(mContext, injector.getLooper(),
                 mNative);
         mVirtualInputDeviceController = new VirtualInputDeviceController(
@@ -735,6 +738,7 @@ public class InputManagerService extends IInputManager.Stub
         mPointerIconCache.systemRunning();
         mKeyboardGlyphManager.systemRunning();
         mKeyGestureController.systemRunning();
+        mThreeFingerScreenshotController.systemRunning();
         if (supportPoemInputCustomization()) {
             mPeripheralCustomizationController.systemRunning();
         }
@@ -2499,6 +2503,7 @@ public class InputManagerService extends IInputManager.Stub
         mKeyboardLedController.dump(ipw);
         mKeyboardGlyphManager.dump(ipw);
         mKeyGestureController.dump(ipw);
+        mThreeFingerScreenshotController.dump(ipw);
         mVirtualInputDeviceController.dump(ipw);
         mInputDeviceRemapper.dump(ipw);
     }
@@ -3828,6 +3833,7 @@ public class InputManagerService extends IInputManager.Stub
 
     private void handleCurrentUserChanged(@UserIdInt int userId) {
         mKeyGestureController.setCurrentUserId(userId);
+        mThreeFingerScreenshotController.setCurrentUserId(userId);
         mPeripheralCustomizationController.setCurrentUserId(userId);
         if (com.android.hardware.input.Flags.controllerRemapping()) {
             mInputDeviceRemapper.setCurrentUserId(userId);

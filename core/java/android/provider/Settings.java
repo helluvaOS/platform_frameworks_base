@@ -13802,6 +13802,14 @@ public final class Settings {
         public static final String STYLUS_POINTER_ICON_ENABLED = "stylus_pointer_icon_enabled";
 
         /**
+         * Whether a swipe down with three fingers on the touchscreen takes a screenshot. The value
+         * is boolean (1 or 0). The default is 0, because some apps use three fingers.
+         */
+        @Hide
+        public static final String THREE_FINGER_SCREENSHOT_ENABLED =
+                "three_finger_screenshot_enabled";
+
+        /**
          * Whether the user can enable the contextual cursor via mouse entrypoint.
          */
         @Hide
