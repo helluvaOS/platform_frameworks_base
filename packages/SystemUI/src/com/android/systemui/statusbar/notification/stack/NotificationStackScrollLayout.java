@@ -6243,6 +6243,11 @@ public class NotificationStackScrollLayout
     }
 
     @Override
+    public int getMaxDisplayedNotifications() {
+        return mMaxDisplayedNotifications;
+    }
+
+    @Override
     public void setMaxDisplayedNotifications(int maxDisplayedNotifications) {
         if (mMaxDisplayedNotifications != maxDisplayedNotifications) {
             if (mLogger != null) {

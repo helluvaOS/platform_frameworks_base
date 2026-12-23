@@ -162,12 +162,17 @@ object Notifications {
     }
 }
 
-/** Adds the space where notification stack should appear in the scene. */
+/**
+ * Adds the space where notification stack should appear in the scene.
+ *
+ * @param isCentered whether a short list is in the center of the space and not at its top.
+ */
 @Composable
 fun ContentScope.ConstrainedNotificationStack(
     stackScrollView: NotificationScrollView,
     viewModel: NotificationsPlaceholderViewModel,
     modifier: Modifier = Modifier,
+    isCentered: Boolean = false,
 ) {
     Box(
         modifier =
@@ -185,17 +190,22 @@ fun ContentScope.ConstrainedNotificationStack(
                     viewModel.onLockScreenStackBottomChanged(-1f)
                 }
     ) {
-        StackPlaceholder(
-            tag = "Constrained",
-            viewModel = viewModel,
-            stackScrollView = stackScrollView,
-        )
-        HeadsUpPlaceholder(
-            tag = "Constrained",
-            stackScrollView = stackScrollView,
-            viewModel = viewModel,
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
+        // Both placeholders have the same top, so that a heads-up notification stays in the list.
+        Box(
+            Modifier.thenIf(isCentered) { Modifier.centeredNotificationStartLine(stackScrollView) }
+        ) {
+            StackPlaceholder(
+                tag = "Constrained",
+                viewModel = viewModel,
+                stackScrollView = stackScrollView,
+            )
+            HeadsUpPlaceholder(
+                tag = "Constrained",
+                stackScrollView = stackScrollView,
+                viewModel = viewModel,
+                modifier = Modifier.align(Alignment.TopCenter),
+            )
+        }
     }
 }
 

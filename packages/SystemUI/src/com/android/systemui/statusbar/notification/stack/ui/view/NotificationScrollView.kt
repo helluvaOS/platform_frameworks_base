@@ -135,6 +135,9 @@ interface NotificationScrollView {
      */
     fun calculateMaxNotifications(space: Int, useExtraShelfSpace: Boolean): Int
 
+    /** The max number of notifications that can be displayed, or -1 without a limit. */
+    val maxDisplayedNotifications: Int
+
     /** Set the max number of notifications that can be displayed. */
     fun setMaxDisplayedNotifications(maxDisplayedNotifications: Int)
 

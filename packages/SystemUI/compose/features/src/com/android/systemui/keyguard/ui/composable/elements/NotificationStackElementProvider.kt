@@ -17,13 +17,18 @@
 package com.android.systemui.keyguard.ui.composable.elements
 
 import android.content.Context
+import android.content.res.Configuration
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.compose.animation.scene.ContentScope
 import com.android.compose.animation.scene.ElementContentScope
 import com.android.systemui.dagger.SysUISingleton
+import com.android.systemui.keyguard.domain.interactor.KeyguardNotificationPositionInteractor
 import com.android.systemui.lifecycle.rememberViewModel
 import com.android.systemui.notifications.ui.composable.ConstrainedNotificationStack
 import com.android.systemui.plugins.keyguard.ui.composable.elements.BaseLockscreenElement.ElementSource
@@ -53,6 +58,7 @@ constructor(
     sharedNotificationContainerViewModel: SharedNotificationContainerViewModel,
     stackScrollLayout: NotificationStackScrollLayout,
     sharedNotificationContainerBinder: SharedNotificationContainerBinder,
+    private val positionInteractor: KeyguardNotificationPositionInteractor,
 ) : LockscreenElementProvider {
     override val elements: List<LockscreenElement> by lazy { listOf(NotificationElement()) }
 
@@ -87,11 +93,15 @@ constructor(
 
     @Composable
     private fun ContentScope.NotificationStack(modifier: Modifier = Modifier) {
+        val isCentered by positionInteractor.isCentered.collectAsStateWithLifecycle()
+        val isLandscape =
+            LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
         ConstrainedNotificationStack(
             stackScrollView = stackScrollView.get(),
             viewModel =
                 rememberViewModel("Notifications") { viewModelFactory.create(Scenes.Lockscreen) },
             modifier = modifier.fillMaxSize(),
+            isCentered = isCentered && isLandscape,
         )
     }
 }
