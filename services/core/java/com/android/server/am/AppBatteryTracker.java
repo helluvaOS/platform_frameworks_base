@@ -49,6 +49,7 @@ import android.content.Context;
 import android.content.pm.ServiceInfo;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
+import android.database.ContentObserver;
 import android.os.AppBackgroundRestrictionsInfo;
 import android.os.AppBatteryStatsProto;
 import android.os.BatteryConsumer;
@@ -63,6 +64,7 @@ import android.os.SystemClock;
 import android.os.UidBatteryConsumer;
 import android.os.UserHandle;
 import android.provider.DeviceConfig;
+import android.provider.Settings.Global;
 import android.util.ArraySet;
 import android.util.Pair;
 import android.util.Slog;
@@ -1667,11 +1669,18 @@ final class AppBatteryTracker extends BaseAppStateTracker<AppBatteryPolicy>
         }
 
         void updateTrackerEnabled() {
-            if (mBatteryFullChargeMah > 0) {
+            // The monitor is a part of the page where the user lets the system manage the apps.
+            final boolean appsManaged = Global.getInt(mTracker.mContext.getContentResolver(),
+                    Global.ADAPTIVE_BATTERY_MANAGEMENT_ENABLED, 1) == 1;
+            if (mBatteryFullChargeMah > 0 && appsManaged) {
                 super.updateTrackerEnabled();
             } else {
                 mTrackerEnabled = false;
                 onTrackerEnabled(false);
+                synchronized (mLock) {
+                    // Do not ask about these apps while the monitor is off.
+                    mHighBgBatteryPackages.clear();
+                }
             }
         }
 
@@ -1783,6 +1792,14 @@ final class AppBatteryTracker extends BaseAppStateTracker<AppBatteryPolicy>
             mBatteryFullChargeMah =
                     mInjector.getBatteryManagerInternal().getBatteryFullCharge() / 1000;
             super.onSystemReady();
+            mTracker.mContext.getContentResolver().registerContentObserver(
+                    Global.getUriFor(Global.ADAPTIVE_BATTERY_MANAGEMENT_ENABLED), false,
+                    new ContentObserver(mTracker.mBgHandler) {
+                        @Override
+                        public void onChange(boolean selfChange) {
+                            updateTrackerEnabled();
+                        }
+                    });
             updateCurrentDrainThreshold();
             updateCurrentDrainWindow();
             updateCurrentDrainInteractionGracePeriod();
