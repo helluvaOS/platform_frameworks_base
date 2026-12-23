@@ -16,6 +16,7 @@
 
 package com.android.server.usage;
 
+import static android.app.usage.UsageEvents.Event.ACTIVITY_RESUMED;
 import static android.app.usage.UsageEvents.Event.FOREGROUND_SERVICE_START;
 import static android.app.usage.UsageEvents.Event.NOTIFICATION_SEEN;
 import static android.app.usage.UsageEvents.Event.SLICE_PINNED;
@@ -80,6 +81,7 @@ import static org.mockito.Mockito.when;
 import android.annotation.DurationMillisLong;
 import android.annotation.NonNull;
 import android.app.ActivityManager;
+import android.app.AlarmManager;
 import android.app.usage.AppStandbyInfo;
 import android.app.usage.Flags;
 import android.app.usage.UsageEvents;
@@ -274,6 +276,7 @@ public class AppStandbyControllerTests {
         @Mock
         private PackageManagerInternal mPackageManagerInternal;
         long mElapsedRealtime;
+        long mLocalHour;
         boolean mIsAppIdleEnabled = true;
         boolean mIsCharging;
         List<String> mNonIdleWhitelistApps = new ArrayList<>();
@@ -318,6 +321,15 @@ public class AppStandbyControllerTests {
         @Override
         long elapsedRealtime() {
             return mElapsedRealtime;
+        }
+
+        @Override
+        long localHour() {
+            return mLocalHour;
+        }
+
+        @Override
+        void scheduleAtNextHour(AlarmManager.OnAlarmListener listener, Handler handler) {
         }
 
         @Override
@@ -2744,5 +2756,58 @@ public class AppStandbyControllerTests {
 
         assertEquals(STANDBY_BUCKET_EXEMPTED,
                 controller.getAppMinStandbyBucket(CARRIER_A, UID_CARRIER_A, USER_ID, false));
+    }
+
+    /** Opens the app at the same hour on three days. */
+    private void setupUseHabit() {
+        for (int day = 0; day < 3; day++) {
+            mInjector.mLocalHour = day * 24;
+            reportEvent(mController, ACTIVITY_RESUMED, day * 24 * HOUR_MS, PACKAGE_1);
+        }
+    }
+
+    private void moveToHour(int hour) {
+        mInjector.mLocalHour = hour;
+        mInjector.mElapsedRealtime = hour * HOUR_MS;
+        mController.checkAppsWithUseHabits();
+    }
+
+    @Test
+    public void testUseHabit_raisesBucketBeforeUse() {
+        setupUseHabit();
+        // The last use was in the hour 48, and the next one is usual in the hour 120.
+        moveToHour(117);
+        assertEquals(STANDBY_BUCKET_RARE, getStandbyBucket(mController, PACKAGE_1));
+        moveToHour(118);
+        assertEquals(STANDBY_BUCKET_WORKING_SET, getStandbyBucket(mController, PACKAGE_1));
+        moveToHour(121);
+        assertEquals(STANDBY_BUCKET_RARE, getStandbyBucket(mController, PACKAGE_1));
+    }
+
+    @Test
+    public void testUseHabit_keepsRestrictionOfUser() {
+        setupUseHabit();
+        mController.restrictApp(PACKAGE_1, USER_ID, REASON_MAIN_FORCED_BY_USER, 0);
+        moveToHour(118);
+        assertEquals(STANDBY_BUCKET_RESTRICTED, getStandbyBucket(mController, PACKAGE_1));
+    }
+
+    @Test
+    public void testUseHabit_keepsRestrictionOfSystem() {
+        setupUseHabit();
+        mInjector.mElapsedRealtime = 90 * HOUR_MS;
+        mController.restrictApp(PACKAGE_1, USER_ID, REASON_SUB_FORCED_SYSTEM_FLAG_ABUSE);
+        moveToHour(118);
+        assertEquals(STANDBY_BUCKET_RESTRICTED, getStandbyBucket(mController, PACKAGE_1));
+    }
+
+    @Test
+    public void testUseHabit_ignoresSeenNotifications() {
+        for (int day = 0; day < 3; day++) {
+            mInjector.mLocalHour = day * 24;
+            reportEvent(mController, NOTIFICATION_SEEN, day * 24 * HOUR_MS, PACKAGE_1);
+        }
+        moveToHour(118);
+        assertNotEquals(STANDBY_BUCKET_WORKING_SET, getStandbyBucket(mController, PACKAGE_1));
     }
 }

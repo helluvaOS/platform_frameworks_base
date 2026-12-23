@@ -66,6 +66,7 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.annotation.UserIdInt;
 import android.app.ActivityManager;
+import android.app.AlarmManager;
 import android.app.AppOpsManager;
 import android.app.usage.AppStandbyInfo;
 import android.app.usage.Flags;
@@ -149,6 +150,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TimeZone;
 import java.util.concurrent.CountDownLatch;
 
 /**
@@ -777,6 +779,7 @@ public class AppStandbyController
             // put in a lower bucket until boot has completed.
             mHandler.post(AppStandbyController.this::updatePowerWhitelistCache);
             mHandler.post(this::loadHeadlessSystemAppCache);
+            mInjector.scheduleAtNextHour(this::onNextHour, mHandler);
         }
     }
 
@@ -1061,6 +1064,11 @@ public class AppStandbyController
                                 && (app.bucketingReason & REASON_SUB_MASK)
                                         == REASON_SUB_DEFAULT_APP_RESTORED)) {
                             newBucket = getBucketForLocked(packageName, userId, elapsedRealtime);
+                            if (newBucket > STANDBY_BUCKET_WORKING_SET && app.useHabits != null
+                                    && app.useHabits.isUseExpected(mInjector.localHour())) {
+                                // Let the app get its data before the user opens it.
+                                newBucket = STANDBY_BUCKET_WORKING_SET;
+                            }
                             if (DEBUG) {
                                 Slog.d(TAG, "Evaluated " + packageName + " newBucket = "
                                         + standbyBucketToString(newBucket));
@@ -1124,6 +1132,38 @@ public class AppStandbyController
         }
         if (previouslyIdle != stillIdle) {
             notifyBatteryStats(packageName, userId, stillIdle);
+        }
+    }
+
+    /**
+     * Checks the apps that the user opens at usual hours. {@link #checkIdleStates} runs less often,
+     * so it can miss the time before such an hour.
+     */
+    private void onNextHour() {
+        checkAppsWithUseHabits();
+        mInjector.scheduleAtNextHour(this::onNextHour, mHandler);
+    }
+
+    @VisibleForTesting
+    void checkAppsWithUseHabits() {
+        if (!mAppIdleEnabled) {
+            return;
+        }
+        final int[] userIds;
+        try {
+            userIds = mInjector.getRunningUserIds();
+        } catch (RemoteException e) {
+            throw e.rethrowFromSystemServer();
+        }
+        final long elapsedRealtime = mInjector.elapsedRealtime();
+        for (int userId : userIds) {
+            final List<String> packages;
+            synchronized (mAppIdleLock) {
+                packages = mAppIdleHistory.getPackagesWithUseHabits(userId);
+            }
+            for (int i = 0; i < packages.size(); i++) {
+                checkAndUpdateStandbyState(packages.get(i), userId, -1 /* uid */, elapsedRealtime);
+            }
         }
     }
 
@@ -1265,6 +1305,12 @@ public class AppStandbyController
                     STANDBY_BUCKET_ACTIVE, subReason,
                     elapsedRealtime, elapsedRealtime + mStrongUsageTimeoutMillis);
             nextCheckDelay = mStrongUsageTimeoutMillis;
+            if (eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
+                if (appHistory.useHabits == null) {
+                    appHistory.useHabits = new AppUseHabits();
+                }
+                appHistory.useHabits.add(mInjector.localHour());
+            }
         }
         if (appHistory.currentBucket != prevBucket) {
             mHandler.sendMessageDelayed(
@@ -2997,6 +3043,24 @@ public class AppStandbyController
          */
         long elapsedRealtime() {
             return SystemClock.elapsedRealtime();
+        }
+
+        private static long localTimeMillis() {
+            final long now = System.currentTimeMillis();
+            return now + TimeZone.getDefault().getOffset(now);
+        }
+
+        /** Returns the number of full hours since the epoch on the local clock. */
+        long localHour() {
+            return Math.floorDiv(localTimeMillis(), ONE_HOUR);
+        }
+
+        /** Calls the listener in the next hour. This does not wake up the device. */
+        void scheduleAtNextHour(AlarmManager.OnAlarmListener listener, Handler handler) {
+            final long delay = ONE_HOUR - Math.floorMod(localTimeMillis(), ONE_HOUR);
+            mContext.getSystemService(AlarmManager.class).setWindow(
+                    AlarmManager.ELAPSED_REALTIME, elapsedRealtime() + delay, 10 * ONE_MINUTE,
+                    "AppStandbyController.hour", listener, handler);
         }
 
         boolean isAppIdleEnabled() {
