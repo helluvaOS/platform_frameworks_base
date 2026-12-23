@@ -19,6 +19,7 @@ package com.android.systemui.wallpapers;
 import static android.app.WallpaperManager.FLAG_LOCK;
 import static android.app.WallpaperManager.FLAG_SYSTEM;
 import static android.app.WallpaperManager.SetWallpaperFlags;
+import static android.view.Display.DEFAULT_DISPLAY;
 
 import android.annotation.Nullable;
 import android.app.WallpaperColors;
@@ -68,6 +69,7 @@ public class ImageWallpaper extends WallpaperService {
 
     private final UserTracker mUserTracker;
     private final WindowManagerProvider mWindowManagerProvider;
+    private final LockscreenWallpaperOffset mLockscreenOffset;
 
     // used to handle WallpaperService messages (e.g. DO_ATTACH, MSG_UPDATE_SURFACE)
     // and to receive WallpaperService callbacks (e.g. onCreateEngine, onSurfaceRedrawNeeded)
@@ -82,11 +84,13 @@ public class ImageWallpaper extends WallpaperService {
 
     @Inject
     public ImageWallpaper(@LongRunning DelayableExecutor longExecutor, UserTracker userTracker,
-            WindowManagerProvider windowManagerProvider) {
+            WindowManagerProvider windowManagerProvider,
+            LockscreenWallpaperOffset lockscreenOffset) {
         super();
         mLongExecutor = longExecutor;
         mUserTracker = userTracker;
         mWindowManagerProvider = windowManagerProvider;
+        mLockscreenOffset = lockscreenOffset;
     }
 
     @Override
@@ -121,6 +125,8 @@ public class ImageWallpaper extends WallpaperService {
         static final int MIN_SURFACE_HEIGHT = 128;
         private Bitmap mBitmap;
         private boolean mWideColorGamut = false;
+        /** The last offset, or NaN before the first one. */
+        private float mXOffset = Float.NaN;
 
         /*
          * Counter to unload the bitmap as soon as possible.
@@ -144,6 +150,10 @@ public class ImageWallpaper extends WallpaperService {
             super();
             setFixedSizeAllowed(true);
             setShowForAllUsers(true);
+            if (mLockscreenOffset.isReported()) {
+                // From the start: the window manager sends an offset only when it changes.
+                setOffsetNotificationsEnabled(true);
+            }
             mColorExtractor = new ImageWallpaperColorExtractor(
                     mLongExecutor,
                     mLock,
@@ -172,7 +182,7 @@ public class ImageWallpaper extends WallpaperService {
 
                         @Override
                         public void onDeactivated() {
-                            setOffsetNotificationsEnabled(false);
+                            setOffsetNotificationsEnabled(mLockscreenOffset.isReported());
                         }
                     });
 
@@ -482,6 +492,8 @@ public class ImageWallpaper extends WallpaperService {
         public void onOffsetsChanged(float xOffset, float yOffset,
                 float xOffsetStep, float yOffsetStep,
                 int xPixelOffset, int yPixelOffset) {
+            mXOffset = xOffset;
+            reportOffset(getWallpaperFlags());
             final int pages;
             if (xOffsetStep > 0 && xOffsetStep <= 1) {
                 pages = Math.round(1 / xOffsetStep) + 1;
@@ -492,6 +504,18 @@ public class ImageWallpaper extends WallpaperService {
                 mPages = pages;
                 mPagesComputed = true;
                 mColorExtractor.onPageChanged(mPages);
+            }
+        }
+
+        @Override
+        public void onWallpaperFlagsChanged(@SetWallpaperFlags int which) {
+            reportOffset(which);
+        }
+
+        private void reportOffset(@SetWallpaperFlags int which) {
+            if (mLockscreenOffset.isReported() && (which & FLAG_LOCK) != 0 && !Float.isNaN(mXOffset)
+                    && getDisplayContext().getDisplayId() == DEFAULT_DISPLAY) {
+                mLockscreenOffset.set(mXOffset);
             }
         }
 

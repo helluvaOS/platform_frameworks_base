@@ -1340,4 +1340,8 @@
 
     <!-- The widget feature flags declared by the people space widget. -->
     <integer name="people_space_widget_features">1</integer> <!-- reconfigurable -->
+
+    <!-- Whether ImageWallpaper keeps the horizontal offset of the lock screen in
+         LockscreenWallpaperOffset. It then gets each new offset while the home screen scrolls. -->
+    <bool name="config_imageWallpaperReportsOffset">false</bool>
 </resources>

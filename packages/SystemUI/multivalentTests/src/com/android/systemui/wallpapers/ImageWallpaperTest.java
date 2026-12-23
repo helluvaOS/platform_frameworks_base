@@ -40,6 +40,7 @@ import static org.mockito.hamcrest.MockitoHamcrest.intThat;
 import android.app.ActivityManager;
 import android.app.WallpaperManager;
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.ColorSpace;
 import android.graphics.Rect;
@@ -54,6 +55,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.SmallTest;
 
 import com.android.systemui.SysuiTestCase;
+import com.android.systemui.res.R;
 import com.android.systemui.settings.UserTracker;
 import com.android.systemui.util.concurrency.FakeExecutor;
 import com.android.systemui.util.time.FakeSystemClock;
@@ -94,6 +96,10 @@ public class ImageWallpaperTest extends SysuiTestCase {
     private WindowManagerProvider mWindowManagerProvider;
 
     @Mock
+    private Resources mResources;
+    private LockscreenWallpaperOffset mLockscreenOffset;
+
+    @Mock
     private Bitmap mWallpaperBitmap;
     FakeSystemClock mFakeSystemClock = new FakeSystemClock();
     FakeExecutor mFakeExecutor = new FakeExecutor(mFakeSystemClock);
@@ -130,6 +136,8 @@ public class ImageWallpaperTest extends SysuiTestCase {
 
         // set up UserTracker
         when(mUserTracker.getUserId()).thenReturn(ActivityManager.getCurrentUser());
+
+        setReportsOffset(true);
     }
 
     @Test
@@ -184,8 +192,35 @@ public class ImageWallpaperTest extends SysuiTestCase {
         assertThat(spyEngine.isBitmapLoaded()).isFalse();
     }
 
+    @Test
+    public void testOffset_onlyTheWallpaperOfTheLockScreenReportsIt() {
+        ImageWallpaper.CanvasEngine engine = getSpyEngine();
+        doReturn(FLAG_SYSTEM).when(engine).getWallpaperFlags();
+        engine.onOffsetsChanged(0.25f, 0.5f, 0.25f, 0f, 0, 0);
+        assertThat(mLockscreenOffset.getX().getValue()).isNull();
+
+        // The lock screen lost its own wallpaper, so this one is on both screens now.
+        engine.onWallpaperFlagsChanged(FLAG_SYSTEM | FLAG_LOCK);
+        assertThat(mLockscreenOffset.getX().getValue()).isEqualTo(0.25f);
+    }
+
+    @Test
+    public void testOffset_notReportedWithoutTheConfig() {
+        setReportsOffset(false);
+        ImageWallpaper.CanvasEngine engine = getSpyEngine();
+        engine.onOffsetsChanged(0.25f, 0.5f, 0.25f, 0f, 0, 0);
+        assertThat(mLockscreenOffset.getX().getValue()).isNull();
+    }
+
+    private void setReportsOffset(boolean reportsOffset) {
+        when(mResources.getBoolean(R.bool.config_imageWallpaperReportsOffset))
+                .thenReturn(reportsOffset);
+        mLockscreenOffset = new LockscreenWallpaperOffset(mResources);
+    }
+
     private ImageWallpaper createImageWallpaper() {
-        return new ImageWallpaper(mFakeExecutor, mUserTracker, mWindowManagerProvider) {
+        return new ImageWallpaper(
+                mFakeExecutor, mUserTracker, mWindowManagerProvider, mLockscreenOffset) {
             @Override
             public Engine onCreateEngine() {
                 return new CanvasEngine() {
