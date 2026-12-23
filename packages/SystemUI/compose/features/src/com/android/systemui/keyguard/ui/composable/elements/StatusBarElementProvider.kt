@@ -47,6 +47,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.compose.animation.scene.ElementContentScope
 import com.android.compose.modifiers.height
 import com.android.internal.policy.SystemBarUtils
@@ -69,6 +70,7 @@ import com.android.systemui.shade.NotificationPanelView
 import com.android.systemui.shade.ShadeDisplayAware
 import com.android.systemui.shade.ShadeViewStateProvider
 import com.android.systemui.statusbar.phone.KeyguardStatusBarView
+import com.android.systemui.statusbar.phone.domain.interactor.DarkIconInteractor.Companion.toIsAreaDark
 import com.android.systemui.statusbar.phone.domain.interactor.IsAreaDark
 import com.android.systemui.statusbar.pipeline.battery.ui.composable.UnifiedBattery
 import com.android.systemui.statusbar.pipeline.battery.ui.viewmodel.BatteryViewModel
@@ -151,6 +153,11 @@ constructor(
                             )
                     }
             }
+        // The view knows the color for the lock screen wallpaper. The view model has the color of the
+        // status bar on the home screen.
+        val isAreaDark by
+            remember(view) { view.darkChangeFlow().toIsAreaDark() }
+                .collectAsStateWithLifecycle(initialValue = IsAreaDark { true })
         val viewController =
             remember(context) {
                 val provider =
@@ -185,7 +192,7 @@ constructor(
                                     batteryViewModelFactory = batteryViewModelFactory,
                                     systemStatusIconBlocklistInteractor =
                                         viewModel.statusBarIconBlockListInteractor,
-                                    isDark = viewModel.isAreaDark,
+                                    isDark = isAreaDark,
                                 )
                             }
                         }
@@ -206,7 +213,7 @@ constructor(
                 updateAgentIcon(
                     parentView = view,
                     context = context,
-                    viewModel = viewModel,
+                    isAreaDark = { isAreaDark },
                     agentIconViewModel = agentIconViewModel,
                     agentIconComposer = agentIconComposer,
                 )
@@ -220,7 +227,7 @@ private const val AGENT_ICON_VIEW_TAG = "agent_icon_compose_view"
 private fun updateAgentIcon(
     parentView: View,
     context: Context,
-    viewModel: KeyguardStatusBarViewModel,
+    isAreaDark: () -> IsAreaDark,
     agentIconViewModel: AgentIconViewModel,
     agentIconComposer: AgentIcon,
 ) {
@@ -240,7 +247,7 @@ private fun updateAgentIcon(
                     tag = AGENT_ICON_VIEW_TAG
                     setContent {
                         WithAdaptiveTint(
-                            isDarkProvider = { bounds -> viewModel.isAreaDark.isDarkTheme(bounds) }
+                            isDarkProvider = { bounds -> isAreaDark().isDarkTheme(bounds) }
                         ) { tint ->
                             Box(modifier = Modifier.fillMaxHeight()) {
                                 agentIconComposer.StateIconOnlyContent(
