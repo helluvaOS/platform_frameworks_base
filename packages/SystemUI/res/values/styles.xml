@@ -491,6 +491,13 @@
         <item name="*android:isLightTheme">true</item>
     </style>
 
+    <!-- For the shade window. Only the text on the wallpaper is dark: the shade itself follows the
+         dark theme setting, and force invert must not change it. -->
+    <style name="Theme.SystemUI.LightWallpaper.Shade">
+        <item name="android:colorError">@*android:color/error_color_material_dark</item>
+        <item name="*android:isLightTheme">false</item>
+    </style>
+
     <style name="BackgroundProtectedStyle">
         <item name="android:textColor">?attr/wallpaperTextColor</item>
     </style>

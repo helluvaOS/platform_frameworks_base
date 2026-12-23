@@ -51,6 +51,7 @@ import android.app.IWallpaperManager;
 import android.app.WallpaperManager;
 import android.app.trust.TrustManager;
 import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.IntentFilter;
 import android.hardware.devicestate.DeviceState;
 import android.hardware.devicestate.DeviceStateManager;
@@ -70,6 +71,7 @@ import android.testing.TestableLooper;
 import android.testing.TestableLooper.RunWithLooper;
 import android.util.DisplayMetrics;
 import android.util.SparseArray;
+import android.view.ContextThemeWrapper;
 import android.view.ViewGroup;
 import android.view.ViewGroup.LayoutParams;
 import android.view.WindowManager;
@@ -85,6 +87,7 @@ import com.android.internal.logging.testing.FakeMetricsLogger;
 import com.android.internal.statusbar.IStatusBarService;
 import com.android.keyguard.KeyguardUpdateMonitor;
 import com.android.keyguard.ViewMediatorCallback;
+import com.android.settingslib.Utils;
 import com.android.systemui.InitController;
 import com.android.systemui.SysuiTestCase;
 import com.android.systemui.accessibility.floatingmenu.AccessibilityFloatingMenuController;
@@ -264,6 +267,8 @@ public class CentralSurfacesImplTest extends SysuiTestCase {
     private WakefulnessLifecycle mWakefulnessLifecycle;
     @Mock private PowerInteractor mPowerInteractor;
     @Mock private ColorExtractor.GradientColors mGradientColors;
+    @Mock private ConfigurationController mShadeConfigurationController;
+    private Context mShadeContext;
     @Mock private PulseExpansionHandler mPulseExpansionHandler;
     @Mock private NotificationWakeUpCoordinator mNotificationWakeUpCoordinator;
     @Mock private KeyguardBypassController mKeyguardBypassController;
@@ -365,6 +370,7 @@ public class CentralSurfacesImplTest extends SysuiTestCase {
         when(mCommandQueue.asBinder()).thenReturn(new Binder());
 
         mContext.setTheme(R.style.Theme_SystemUI_LightWallpaper);
+        mShadeContext = new ContextThemeWrapper(mContext, R.style.Theme_SystemUI);
 
         when(mStackScrollerController.getView()).thenReturn(mStackScroller);
         when(mStackScroller.generateLayoutParams(any())).thenReturn(new LayoutParams(0, 0));
@@ -537,7 +543,9 @@ public class CentralSurfacesImplTest extends SysuiTestCase {
                 mQuickAccessWalletController,
                 mWindowManager,
                 mWindowManagerProvider,
-                mock(SessionTracker.class)
+                mock(SessionTracker.class),
+                mShadeContext,
+                mShadeConfigurationController
         );
         mScreenLifecycle.addObserver(mCentralSurfaces.mScreenObserver);
         mCentralSurfaces.initShadeVisibilityListener();
@@ -1110,6 +1118,29 @@ public class CentralSurfacesImplTest extends SysuiTestCase {
         }
 
         mCentralSurfaces.updateIsKeyguard(false /* forceStateChange */);
+    }
+
+    @Test
+    public void updateTheme_changesTheTextOnTheWallpaperInTheShadeWindow() {
+        when(mGradientColors.supportsDarkText()).thenReturn(false);
+        mCentralSurfaces.updateTheme();
+        clearInvocations(mShadeConfigurationController);
+
+        when(mGradientColors.supportsDarkText()).thenReturn(true);
+        mCentralSurfaces.updateTheme();
+
+        assertThat(mContext.getThemeResId()).isEqualTo(R.style.Theme_SystemUI_LightWallpaper);
+        assertThat(mShadeContext.getThemeResId())
+                .isEqualTo(R.style.Theme_SystemUI_LightWallpaper_Shade);
+        assertThat(Utils.getColorAttrDefaultColor(mShadeContext, R.attr.wallpaperTextColor))
+                .isEqualTo(Utils.getColorAttrDefaultColor(mContext, R.attr.wallpaperTextColor));
+        verify(mShadeConfigurationController).notifyThemeChanged();
+
+        when(mGradientColors.supportsDarkText()).thenReturn(false);
+        mCentralSurfaces.updateTheme();
+
+        assertThat(mShadeContext.getThemeResId()).isEqualTo(R.style.Theme_SystemUI);
+        verify(mShadeConfigurationController, times(2)).notifyThemeChanged();
     }
 
     private void setDeviceState(DeviceState deviceState) {

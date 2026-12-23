@@ -157,6 +157,7 @@ import com.android.systemui.shade.NotificationShadeWindowView;
 import com.android.systemui.shade.NotificationShadeWindowViewController;
 import com.android.systemui.shade.QuickSettingsController;
 import com.android.systemui.shade.ShadeController;
+import com.android.systemui.shade.ShadeDisplayAware;
 import com.android.systemui.shade.ShadeExpansionChangeEvent;
 import com.android.systemui.shade.ShadeExpansionListener;
 import com.android.systemui.shade.ShadeExpansionStateManager;
@@ -369,6 +370,9 @@ public class CentralSurfacesImpl implements CoreStartable, CentralSurfaces {
     private final FalsingManager mFalsingManager;
     private final BroadcastDispatcher mBroadcastDispatcher;
     private final ConfigurationController mConfigurationController;
+    /** The context of the shade window, with its own theme and its own listeners. */
+    private final Context mShadeContext;
+    private final ConfigurationController mShadeConfigurationController;
     private final Lazy<NotificationShadeWindowViewController>
             mNotificationShadeWindowViewControllerLazy;
     private final DozeParameters mDozeParameters;
@@ -618,9 +622,13 @@ public class CentralSurfacesImpl implements CoreStartable, CentralSurfaces {
             QuickAccessWalletController walletController,
             WindowManager windowManager,
             WindowManagerProvider windowManagerProvider,
-            SessionTracker sessionTracker
+            SessionTracker sessionTracker,
+            @ShadeDisplayAware Context shadeContext,
+            @ShadeDisplayAware ConfigurationController shadeConfigurationController
     ) {
         mContext = context;
+        mShadeContext = shadeContext;
+        mShadeConfigurationController = shadeConfigurationController;
         mNotificationsController = notificationsController;
         mFragmentService = fragmentService;
         mLightBarController = lightBarController;
@@ -1965,7 +1973,11 @@ public class CentralSurfacesImpl implements CoreStartable, CentralSurfaces {
                 : R.style.Theme_SystemUI;
         if (mContext.getThemeResId() != themeResId) {
             mContext.setTheme(themeResId);
+            // The lock screen is in the shade window. Set both themes before a listener reads one.
+            mShadeContext.setTheme(lockDarkText ? R.style.Theme_SystemUI_LightWallpaper_Shade
+                    : R.style.Theme_SystemUI);
             mConfigurationController.notifyThemeChanged();
+            mShadeConfigurationController.notifyThemeChanged();
         }
     }
 

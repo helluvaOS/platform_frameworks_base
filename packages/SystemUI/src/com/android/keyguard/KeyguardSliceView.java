@@ -277,7 +277,9 @@ public class KeyguardSliceView extends LinearLayout {
                 ((KeyguardSliceTextView) child).onOverlayChanged();
             }
         }
+        setTextColor(Utils.getColorAttrDefaultColor(mContext, R.attr.wallpaperTextColor));
     }
+
     public void dump(PrintWriter pw, String[] args) {
         pw.println("KeyguardSliceView:");
         pw.println("  mTitle: " + (mTitle == null ? "null" : mTitle.getVisibility() == VISIBLE));
