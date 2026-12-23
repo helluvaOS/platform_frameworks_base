@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="global_action_restart_recovery">重启到恢复模式</string>
+    <string name="global_action_restart_fastboot">重启到 fastboot</string>
+</resources>

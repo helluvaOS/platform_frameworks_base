@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="global_action_restart_recovery">Qayta yoqish: recovery</string>
+    <string name="global_action_restart_fastboot">Qayta yoqish: fastboot</string>
+</resources>
