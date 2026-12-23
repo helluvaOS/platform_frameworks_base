@@ -17,6 +17,7 @@
 
 package com.android.systemui.keyguard.ui.preview
 
+import android.os.Binder
 import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
@@ -51,6 +52,10 @@ import com.android.systemui.util.kotlin.logD
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 @SysUISingleton
 class KeyguardRemotePreviewManager
@@ -64,11 +69,24 @@ constructor(
     private val activePreviews: ArrayMap<Pair<IBinder?, Int>, PreviewLifecycleObserver> =
         ArrayMap<Pair<IBinder?, Int>, PreviewLifecycleObserver>()
 
+    /**
+     * A preview that another app shows now.
+     *
+     * @property callingUid the app that asked for it
+     */
+    data class ActivePreview(val renderer: KeyguardPreviewRenderer, val callingUid: Int)
+
+    private val _previews = MutableStateFlow<Map<Pair<IBinder?, Int>, ActivePreview>>(emptyMap())
+
+    /** The previews of now, by [KeyguardPreview.id]. */
+    val previews: StateFlow<Map<Pair<IBinder?, Int>, ActivePreview>> = _previews.asStateFlow()
+
     fun preview(request: Bundle?): Bundle? {
         if (request == null) {
             return null
         }
 
+        val callingUid = Binder.getCallingUid()
         var observer: PreviewLifecycleObserver? = null
         return try {
             val preview = if (Flags.doNotUseRunBlocking()) {
@@ -94,6 +112,7 @@ constructor(
             // Destroy any previous renderer associated with this token.
             activePreviews[preview.id]?.let { destroyObserver(it) }
             activePreviews[preview.id] = observer
+            _previews.update { it + (preview.id to ActivePreview(preview.renderer, callingUid)) }
             preview.renderer.render()
             preview.repository.hostToken?.linkToDeath(observer, 0)
             val result = Bundle()
@@ -116,6 +135,7 @@ constructor(
         observer.onDestroy()?.let { identifier ->
             if (activePreviews[identifier] === observer) {
                 activePreviews.remove(identifier)
+                _previews.update { it - identifier }
             }
         }
     }

@@ -143,6 +143,14 @@ constructor(
     val surfacePackage: SurfaceControlViewHost.SurfacePackage
         get() = _surfacePackage ?: checkNotNull(host.surfacePackage).also { _surfacePackage = it }
 
+    /** The preview in pixels of the screen, or null before [render] and after [destroy]. */
+    var rootView: ConstraintLayout? = null
+        private set
+
+    /** The clock of this preview, or null if it is not ready yet. */
+    val clock: ClockController?
+        get() = clockController.clock
+
     private var smartSpaceView: View? = null
     private var largeDateView: View? = null
     private var smallDateView: View? = null
@@ -278,6 +286,7 @@ constructor(
             }
 
             host.setView(rootView, rootView.measuredWidth, rootView.measuredHeight)
+            this.rootView = rootView
         }
     }
 
@@ -335,6 +344,7 @@ constructor(
 
     fun destroy() {
         isDestroyed = true
+        rootView = null
         lockscreenSmartspaceController.disconnect()
         disposables.dispose()
         shortcutsBindings.forEach { it.destroy() }
