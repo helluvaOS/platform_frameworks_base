@@ -6,4 +6,9 @@
          The system adds a margin of 25%, and at least 15 minutes. -->
     <integer name="config_adaptiveChargingTopUpMinutes">120</integer>
     <java-symbol type="integer" name="config_adaptiveChargingTopUpMinutes" />
+
+    <!-- The default of Settings.Secure.LOCK_SCREEN_NOTIFICATION_POSITION: 0 is the top of the column,
+         1 is the center. -->
+    <integer name="config_defaultLockScreenNotificationPosition">0</integer>
+    <java-symbol type="integer" name="config_defaultLockScreenNotificationPosition" />
 </resources>

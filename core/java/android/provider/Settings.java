@@ -11555,6 +11555,26 @@ public final class Settings {
                 "lock_screen_notification_minimalism";
 
         /**
+         * Where the notifications start on a lock screen with two columns. Only a large screen in
+         * landscape has it.
+         * <p>
+         * Type: int, {@link #LOCK_SCREEN_NOTIFICATION_POSITION_TOP} or
+         * {@link #LOCK_SCREEN_NOTIFICATION_POSITION_CENTER}. The default is
+         * {@code config_defaultLockScreenNotificationPosition}.
+         */
+        @Hide
+        public static final String LOCK_SCREEN_NOTIFICATION_POSITION =
+                "lock_screen_notification_position";
+
+        /** The notifications start below the status bar. */
+        @Hide
+        public static final int LOCK_SCREEN_NOTIFICATION_POSITION_TOP = 0;
+
+        /** A short list is in the center of the column. */
+        @Hide
+        public static final int LOCK_SCREEN_NOTIFICATION_POSITION_CENTER = 1;
+
+        /**
          * Indicates whether snooze options should be shown on notifications
          * <p>
          * Type: int (0 for false, 1 for true)
