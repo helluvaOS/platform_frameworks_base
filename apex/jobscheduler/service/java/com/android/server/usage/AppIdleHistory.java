@@ -156,6 +156,8 @@ public class AppIdleHistory {
             "lastRestrictionAttemptReason";
     // The next estimated launch time of the app, in ms since epoch.
     private static final String ATTR_NEXT_ESTIMATED_APP_LAUNCH_TIME = "nextEstimatedAppLaunchTime";
+    // The hours in which the user opened the app.
+    private static final String ATTR_USE_HABITS = "useHabits";
     // Version of the xml file.
     private static final String ATTR_VERSION = "version";
 
@@ -209,6 +211,8 @@ public class AppIdleHistory {
         long lastRestrictAttemptElapsedTime;
         // The last reason the app was marked to be put into the RESTRICTED bucket.
         int lastRestrictReason;
+        // The hours in which the user opened the app, or null if the user did not open it yet.
+        AppUseHabits useHabits;
     }
 
     AppIdleHistory(File storageDir, long elapsedRealtime) {
@@ -536,6 +540,18 @@ public class AppIdleHistory {
         appUsageHistory.nextEstimatedLaunchTime = launchTime;
     }
 
+    /** Returns the apps that the user opened at least once. */
+    List<String> getPackagesWithUseHabits(int userId) {
+        final ArrayMap<String, AppUsageHistory> userHistory = getUserHistory(userId);
+        final List<String> packages = new ArrayList<>();
+        for (int i = 0; i < userHistory.size(); i++) {
+            if (userHistory.valueAt(i).useHabits != null) {
+                packages.add(userHistory.keyAt(i));
+            }
+        }
+        return packages;
+    }
+
     /**
      * Marks the last time a job was run, with the given elapsedRealtime. The time stored is
      * based on the elapsed time since device was "born".
@@ -861,6 +877,8 @@ public class AppIdleHistory {
                         }
                         appUsageHistory.nextEstimatedLaunchTime = getLongValue(parser,
                                 ATTR_NEXT_ESTIMATED_APP_LAUNCH_TIME, 0);
+                        appUsageHistory.useHabits = AppUseHabits.parse(
+                                parser.getAttributeValue(null, ATTR_USE_HABITS));
                         // Set lastInformedBucket to the same value with the currentBucket
                         // it should have already been informed.
                         appUsageHistory.lastInformedBucket = appUsageHistory.currentBucket;
@@ -998,6 +1016,9 @@ public class AppIdleHistory {
                     xml.attribute(null, ATTR_NEXT_ESTIMATED_APP_LAUNCH_TIME,
                             Long.toString(history.nextEstimatedLaunchTime));
                 }
+                if (history.useHabits != null) {
+                    xml.attribute(null, ATTR_USE_HABITS, history.useHabits.toString());
+                }
                 if (history.bucketExpiryTimesMs != null) {
                     xml.startTag(null, TAG_BUCKET_EXPIRY_TIMES);
                     final int size = history.bucketExpiryTimesMs.size();
@@ -1081,6 +1102,9 @@ public class AppIdleHistory {
             if (appUsageHistory.nextEstimatedLaunchTime > 0) {
                 idpw.print(" nextEstimatedLaunchTime=");
                 TimeUtils.formatDuration(appUsageHistory.nextEstimatedLaunchTime - now, idpw);
+            }
+            if (appUsageHistory.useHabits != null) {
+                idpw.print(" useHabits=" + appUsageHistory.useHabits);
             }
             idpw.print(" idle=" + (isIdle(packageName, userId, elapsedRealtime) ? "y" : "n"));
             idpw.println();
