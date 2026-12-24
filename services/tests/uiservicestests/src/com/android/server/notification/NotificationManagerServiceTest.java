@@ -15874,10 +15874,16 @@ public class NotificationManagerServiceTest extends UiServiceTestCase {
                 generateSbn("b", 1001, 9, 0), mTestNotificationChannel);
         addSmartActionsAndReplies(pkgB);
         mService.addNotification(pkgB);
+        Bundle signals = new Bundle();
+        signals.putString(Adjustment.KEY_SUMMARIZATION, "summary");
+        pkgA.addAdjustment(new Adjustment("a", pkgA.getKey(), signals, "", 0));
+        pkgA.applyAdjustments();
+        assertEquals("summary", pkgA.getSummarization());
 
         NotificationRankingUpdate nru = mService.makeRankingUpdateLocked(mListenerInfo);
         NotificationListenerService.Ranking ranking =
                 nru.getRankingMap().getRawRankingObject(pkgA.getSbn().getKey());
+        assertNull(ranking.getSummarization());
         assertEquals(0, ranking.getSmartActions().size());
         assertEquals(0, ranking.getSmartReplies().size());
         NotificationListenerService.Ranking ranking2 =

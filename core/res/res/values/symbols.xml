@@ -4660,6 +4660,7 @@
   <java-symbol type="layout" name="harmful_app_warning_dialog" />
 
   <java-symbol type="string" name="config_defaultAssistantAccessComponent" />
+  <java-symbol type="string" name="config_notificationSummaryService" />
 
   <java-symbol type="string" name="slices_permission_request" />
 

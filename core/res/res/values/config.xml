@@ -5793,6 +5793,10 @@
     <!-- Component name that should be granted Notification Assistant access -->
     <string name="config_defaultAssistantAccessComponent" translatable="false">android.ext.services/android.ext.services.notification.Assistant</string>
 
+    <!-- Component name of the service that writes summaries of long chats. It must be in a system app.
+         The app enables this component while the user wants summaries. Empty if there is no such app. -->
+    <string name="config_notificationSummaryService" translatable="false"></string>
+
     <bool name="config_keepRestrictedProfilesInBackground">true</bool>
 
     <!-- Wear devices: Controls the radios affected by Activity Mode. -->

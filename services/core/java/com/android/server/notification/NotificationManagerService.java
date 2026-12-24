@@ -730,6 +730,8 @@ public class NotificationManagerService extends SystemService {
     private LockPatternUtils mLockUtils;
     // TODO(b/464052878): Make mAppLockInternal @NonNull when App Lock flags are removed.
     @Nullable private AppLockInternal mAppLockInternal;
+    /** Null if this device has no app for summaries. */
+    @Nullable private volatile NotificationSummarizer mSummarizer;
     final AppLockInternal.PackageLockedStateListener mPackageLockedStateListener =
             new AppLockInternal.PackageLockedStateListener() {
                 @Override
@@ -2303,6 +2305,36 @@ public class NotificationManagerService extends SystemService {
 
     }
 
+    private final NotificationSummarizer.Host mSummarizerHost = new NotificationSummarizer.Host() {
+        @Override
+        public NotificationRecord getPostedLocked(String key) {
+            return mNotificationsByKey.get(key);
+        }
+
+        @Override
+        public boolean isAllowedForPackage(@UserIdInt int userId, String pkg) {
+            return mAssistants.isAdjustmentAllowedForPackage(userId, KEY_SUMMARIZATION, pkg);
+        }
+
+        @Override
+        public void applySummaryLocked(NotificationRecord r, String summary) {
+            final Bundle signals = new Bundle();
+            signals.putString(KEY_SUMMARIZATION, summary);
+            // Not with applyAdjustmentLocked, because it notes that the assistant supports summaries.
+            r.addAdjustment(new Adjustment(r.getSbn().getPackageName(), r.getKey(), signals, "",
+                    r.getUserId()));
+            // Not with a sort, because the dump shows the text of an adjustment that is not applied.
+            r.applyAdjustments();
+            mHandler.scheduleSendRankingUpdate();
+        }
+
+        @Override
+        public void removeSummaries(@UserIdInt int userId) {
+            applyNotificationUpdateForUserProfiles(userId,
+                    NotificationManagerService.this::unsummarizeNotificationLocked);
+        }
+    };
+
     @GuardedBy("mNotificationLock")
     private void reclassifyNotificationLocked(@NonNull final NotificationRecord r,
             final boolean isPosted) {
@@ -3851,6 +3883,8 @@ public class NotificationManagerService extends SystemService {
             }
             mHistoryManager.onBootPhaseAppsCanStart();
             mPreferencesHelper.onBootPhaseAppsCanStart();
+            mSummarizer = NotificationSummarizer.create(getContext(), mPackageManager,
+                    mNotificationLock, BackgroundThread.getHandler(), mSummarizerHost);
             if (!nmOldNasMigrationCleanup()) {
                 migrateDefaultNAS();
             }
@@ -8026,6 +8060,7 @@ public class NotificationManagerService extends SystemService {
                     }
 
                     for (NotificationRecord r : enqueuedRecords) {
+                        r.setHasAssistantAnswer();
                         // Adjustment might be tweaked when applying, and is also associated
                         // with the particular NotificationRecord, so don't share them.
                         Adjustment recordAdjustment = enqueuedRecords.size() > 1
@@ -8075,6 +8110,10 @@ public class NotificationManagerService extends SystemService {
                                 && adjustment.getUser() == r.getUserId()
                                 && mAssistants.isSameUser(token, r.getUserId())) {
                             applyAdjustmentLocked(r, adjustment, true);
+                            r.setHasAssistantAnswer();
+                            if (mSummarizer != null) {
+                                mSummarizer.onChanged(r);
+                            }
                             // If the assistant has blocked the notification, cancel it
                             // This will trigger a sort, so we don't have to explicitly ask for
                             // one here.
@@ -9188,6 +9227,11 @@ public class NotificationManagerService extends SystemService {
 
             pw.println("\n  Notification assistant services:");
             mAssistants.dump(pw, filter);
+
+            if (mSummarizer != null) {
+                pw.println("\n  Notification summaries:");
+                mSummarizer.dump(pw, "    ");
+            }
 
             if (!refactorModesCode()) {
                 pw.println("\n  Zen Mode:");
@@ -11519,6 +11563,9 @@ public class NotificationManagerService extends SystemService {
                     }
 
                     mNotificationsByKey.put(n.getKey(), r);
+                    if (mSummarizer != null) {
+                        mSummarizer.onChanged(r);
+                    }
 
                     // Ensure if this is a foreground service that the proper additional
                     // flags are set.
@@ -12371,6 +12418,9 @@ public class NotificationManagerService extends SystemService {
         boolean preferencesChanged = removingPackage;
         mListeners.onPackagesChanged(removingPackage, pkgList, uidList);
         mAssistants.onPackagesChanged(removingPackage, pkgList, uidList);
+        if (mSummarizer != null) {
+            mSummarizer.onPackagesChanged(pkgList, changeUserId);
+        }
         if (!refactorModesCode()) {
             mConditionProviders.onPackagesChanged(removingPackage, pkgList, uidList);
         }
@@ -12618,6 +12668,9 @@ public class NotificationManagerService extends SystemService {
 
         // Only cancel these if this notification actually got to be posted.
         if (wasPosted) {
+            if (mSummarizer != null) {
+                mSummarizer.onRemoved(r);
+            }
             // status bar
             if (r.getNotification().getSmallIcon() != null) {
                 if (reason != REASON_SNOOZED) {
@@ -13843,10 +13896,12 @@ public class NotificationManagerService extends SystemService {
             ArrayList<Notification.Action> smartActions = record.getSystemGeneratedSmartActions();
             ArrayList<CharSequence> smartReplies = record.getSmartReplies();
             boolean hasSensitiveContent = record.hasSensitiveContent();
+            String summarization = record.getSummarization();
             if (info != null && redactSensitiveNotificationsFromUntrustedListeners()) {
                 if (!mListeners.isUidTrusted(info.uid) && mListeners.hasSensitiveContent(record)) {
                     smartActions = null;
                     smartReplies = null;
+                    summarization = null;
                 }
             }
             NotificationChannel effectiveChannel = record.getChannel();
@@ -13864,7 +13919,6 @@ public class NotificationManagerService extends SystemService {
                 }
             }
 
-            String summarization = record.getSummarization();
             ShortcutInfo shortcutInfo = record.getShortcutInfo();
             if (android.security.Flags.appLockCore()) {
                 StatusBarNotification sbn = record.getSbn();
@@ -14302,6 +14356,14 @@ public class NotificationManagerService extends SystemService {
                             userId)) {
                         denied.add(KEY_TYPE);
                     }
+                }
+            }
+            if (mSummarizer != null) {
+                // The switch of the app for summaries is the only one.
+                if (mSummarizer.isOn(userId)) {
+                    denied.remove(KEY_SUMMARIZATION);
+                } else {
+                    denied.add(KEY_SUMMARIZATION);
                 }
             }
             return denied;
@@ -14920,7 +14982,17 @@ public class NotificationManagerService extends SystemService {
 
         @GuardedBy("mNotificationLock")
         public @NonNull Set<String> getUnsupportedAdjustments(@UserIdInt int userId) {
-            return mNasUnsupported.getOrDefault(userId, new HashSet<>());
+            final Set<String> unsupported =
+                    new HashSet<>(mNasUnsupported.getOrDefault(userId, new HashSet<>()));
+            if (mSummarizer != null) {
+                // Not while it is off, or SystemUI asks the user to turn on the switch of AOSP.
+                if (mSummarizer.isOn(userId)) {
+                    unsupported.remove(KEY_SUMMARIZATION);
+                } else {
+                    unsupported.add(KEY_SUMMARIZATION);
+                }
+            }
+            return unsupported;
         }
 
         void setNasUnsupportedDefaults(@UserIdInt int userId) {

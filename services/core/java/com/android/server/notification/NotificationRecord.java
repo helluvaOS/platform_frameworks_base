@@ -327,6 +327,7 @@ public final class NotificationRecord {
     private int mBundleType = Adjustment.TYPE_OTHER;
 
     private String mSummarization = null;
+    private boolean mHasAssistantAnswer;
 
     // If this notification was unclassified, whether the notification's original group summary
     // was present at the time of unclassification.
@@ -719,6 +720,7 @@ public final class NotificationRecord {
                 + NotificationListenerService.Ranking.importanceToString(mProposedImportance));
         pw.println(prefix + "mIsAppImportanceLocked=" + mIsAppImportanceLocked);
         pw.println(prefix + "mSensitiveContent=" + mSensitiveContent);
+        pw.println(prefix + "mHasAssistantAnswer=" + mHasAssistantAnswer);
         pw.println(prefix + "mCanceledAfterLifetimeExtension=" + mCanceledAfterLifetimeExtension);
         pw.println(prefix + "mIntercept=" + mIntercept);
         pw.println(prefix + "mHidden==" + mHidden);
@@ -1412,6 +1414,18 @@ public final class NotificationRecord {
      */
     public boolean hasSensitiveContent() {
         return mSensitiveContent;
+    }
+
+    /**
+     * @return true if the assistant sent an adjustment for this version of the notification. It
+     * checks the content before, and it leaves out {@link #hasSensitiveContent} for most apps.
+     */
+    boolean hasAssistantAnswer() {
+        return mHasAssistantAnswer;
+    }
+
+    void setHasAssistantAnswer() {
+        mHasAssistantAnswer = true;
     }
 
     public float getRankingScore() {
