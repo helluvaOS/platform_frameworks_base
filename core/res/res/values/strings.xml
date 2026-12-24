@@ -7556,4 +7556,11 @@
     <string name="cross_device_trust_title">Cross-Device Trust</string>
     <!-- Summary of CrossDeviceTrustAgentService. [CHAR LIMIT=NONE] -->
     <string name="cross_device_trust_summary">Cross-device trust agent</string>
+
+    <!-- Button on the notification of a chat that has a date. It opens a page to add an event. [CHAR LIMIT=30] -->
+    <string name="notification_date_event">Add to calendar</string>
+    <!-- Button on the notification of a chat that has a time. It opens a page to set an alarm. [CHAR LIMIT=30] -->
+    <string name="notification_date_alarm">Set alarm</string>
+    <!-- Message after a tap on one of these buttons, if the chat message was removed. [CHAR LIMIT=60] -->
+    <string name="notification_date_gone">This message is no longer available</string>
 </resources>

@@ -338,6 +338,7 @@ java_library_static {
         "android.hardware.power.stats-V2-java",
         "android.hidl.manager-V1.2-java",
         "helluvaSummaries-aidl",
+        "services.core.notification-dates",
         "android.media.audiopolicy-aconfig-java",
         "cbor-java",
         "com.android.media.audio-aconfig-java",
@@ -416,6 +417,17 @@ java_library_static {
     },
     jarjar_rules: ":services-jarjar-rules",
     apex_available: ["//apex_available:platform"],
+}
+
+// The finder for dates in chats is Kotlin code. It gets the same names for the Kotlin library as
+// services.permission, so that both use one copy, and the shrinker removes what neither needs.
+java_library {
+    name: "services.core.notification-dates",
+    static_libs: [
+        "helluvaSummaries-dates",
+        "helluvaSummaries-dates-icu",
+    ],
+    jarjar_rules: "notification-dates-jarjar-rules.txt",
 }
 
 filegroup {

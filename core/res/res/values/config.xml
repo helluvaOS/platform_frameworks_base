@@ -5797,6 +5797,11 @@
          The app enables this component while the user wants summaries. Empty if there is no such app. -->
     <string name="config_notificationSummaryService" translatable="false"></string>
 
+    <!-- Component name of the page that makes an event or an alarm from a chat message. It must be in a
+         system app. The app enables this component while the user wants a button for it on
+         notifications. Empty if there is no such app. -->
+    <string name="config_notificationDateActivity" translatable="false"></string>
+
     <bool name="config_keepRestrictedProfilesInBackground">true</bool>
 
     <!-- Wear devices: Controls the radios affected by Activity Mode. -->

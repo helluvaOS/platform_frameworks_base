@@ -328,6 +328,7 @@ public final class NotificationRecord {
 
     private String mSummarization = null;
     private boolean mHasAssistantAnswer;
+    @Nullable private Notification.Action mDateAction;
 
     // If this notification was unclassified, whether the notification's original group summary
     // was present at the time of unclassification.
@@ -721,6 +722,7 @@ public final class NotificationRecord {
         pw.println(prefix + "mIsAppImportanceLocked=" + mIsAppImportanceLocked);
         pw.println(prefix + "mSensitiveContent=" + mSensitiveContent);
         pw.println(prefix + "mHasAssistantAnswer=" + mHasAssistantAnswer);
+        pw.println(prefix + "hasDateAction=" + (mDateAction != null));
         pw.println(prefix + "mCanceledAfterLifetimeExtension=" + mCanceledAfterLifetimeExtension);
         pw.println(prefix + "mIntercept=" + mIntercept);
         pw.println(prefix + "mHidden==" + mHidden);
@@ -1426,6 +1428,19 @@ public final class NotificationRecord {
 
     void setHasAssistantAnswer() {
         mHasAssistantAnswer = true;
+    }
+
+    /**
+     * @return the button of {@link NotificationDateActions}. It is not one of the smart actions,
+     * because only SystemUI can get it, and the assistant would replace it.
+     */
+    @Nullable
+    Notification.Action getDateAction() {
+        return mDateAction;
+    }
+
+    void setDateAction(@Nullable Notification.Action action) {
+        mDateAction = action;
     }
 
     public float getRankingScore() {

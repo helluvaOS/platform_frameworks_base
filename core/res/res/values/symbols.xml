@@ -4661,6 +4661,10 @@
 
   <java-symbol type="string" name="config_defaultAssistantAccessComponent" />
   <java-symbol type="string" name="config_notificationSummaryService" />
+  <java-symbol type="string" name="config_notificationDateActivity" />
+  <java-symbol type="string" name="notification_date_event" />
+  <java-symbol type="string" name="notification_date_alarm" />
+  <java-symbol type="string" name="notification_date_gone" />
 
   <java-symbol type="string" name="slices_permission_request" />
 

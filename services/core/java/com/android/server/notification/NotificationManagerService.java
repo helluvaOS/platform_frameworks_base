@@ -732,6 +732,9 @@ public class NotificationManagerService extends SystemService {
     @Nullable private AppLockInternal mAppLockInternal;
     /** Null if this device has no app for summaries. */
     @Nullable private volatile NotificationSummarizer mSummarizer;
+    /** Null if this device has no page for dates in chats. */
+    @Nullable private volatile NotificationDateActions mDateActions;
+    private volatile int mSystemUiAppId = Process.INVALID_UID;
     final AppLockInternal.PackageLockedStateListener mPackageLockedStateListener =
             new AppLockInternal.PackageLockedStateListener() {
                 @Override
@@ -753,6 +756,9 @@ public class NotificationManagerService extends SystemService {
                         mListeners.notifyPackageAppLockStatedChanged(
                                 findAppNotificationByListLocked(mNotificationList, packageName,
                                         userId));
+                    }
+                    if (mDateActions != null) {
+                        mDateActions.onRulesChanged();
                     }
                     Trace.endSection();
                 }
@@ -1727,7 +1733,10 @@ public class NotificationManagerService extends SystemService {
                         nv.rank, nv.count);
                 nv.recycle();
                 reportUserInteraction(r);
-                mAssistants.notifyAssistantActionClicked(r, action, generatedByAssistant);
+                // The assistant must not get the PendingIntent of the button for a date.
+                if (!NotificationDateActions.isDateAction(action)) {
+                    mAssistants.notifyAssistantActionClicked(r, action, generatedByAssistant);
+                }
                 // Notifications that have been interacted with should no longer be lifetime
                 // extended. This cancellation should only work if
                 // the notification still has FLAG_LIFETIME_EXTENDED_BY_DIRECT_REPLY
@@ -2334,6 +2343,36 @@ public class NotificationManagerService extends SystemService {
                     NotificationManagerService.this::unsummarizeNotificationLocked);
         }
     };
+
+    private final NotificationDateActions.Host mDateActionsHost =
+            new NotificationDateActions.Host() {
+        @Override
+        public NotificationRecord getPostedLocked(String key) {
+            return mNotificationsByKey.get(key);
+        }
+
+        @Override
+        public List<NotificationRecord> getAllPostedLocked() {
+            return new ArrayList<>(mNotificationList);
+        }
+
+        @Override
+        public boolean isAllowedForPackage(@UserIdInt int userId, String pkg) {
+            // One list for all texts of notifications that go to the app
+            return mAssistants.isAdjustmentAllowedForPackage(userId, KEY_SUMMARIZATION, pkg);
+        }
+
+        @Override
+        public void onActionChangedLocked() {
+            mHandler.scheduleSendRankingUpdate();
+        }
+    };
+
+    /** SystemUI itself, and not another listener that has the permission for the status bar. */
+    private boolean isSystemUiListener(@Nullable ManagedServiceInfo info) {
+        return info != null && info.isSystemUi()
+                && UserHandle.getAppId(info.uid) == mSystemUiAppId;
+    }
 
     @GuardedBy("mNotificationLock")
     private void reclassifyNotificationLocked(@NonNull final NotificationRecord r,
@@ -3885,6 +3924,14 @@ public class NotificationManagerService extends SystemService {
             mPreferencesHelper.onBootPhaseAppsCanStart();
             mSummarizer = NotificationSummarizer.create(getContext(), mPackageManager,
                     mNotificationLock, BackgroundThread.getHandler(), mSummarizerHost);
+            final ComponentName systemUi = mPackageManagerInternal.getSystemUiServiceComponent();
+            if (systemUi != null) {
+                mSystemUiAppId = UserHandle.getAppId(mPackageManagerInternal.getPackageUid(
+                        systemUi.getPackageName(), PackageManager.MATCH_SYSTEM_ONLY,
+                        UserHandle.USER_SYSTEM));
+            }
+            mDateActions = NotificationDateActions.create(getContext(), mPackageManager,
+                    mNotificationLock, BackgroundThread.getHandler(), mDateActionsHost);
             if (!nmOldNasMigrationCleanup()) {
                 migrateDefaultNAS();
             }
@@ -5365,6 +5412,9 @@ public class NotificationManagerService extends SystemService {
                 }
             } else {
                 mAssistants.setAdjustmentSupportedForPackage(userId, key, pkg, enabled);
+                if (KEY_SUMMARIZATION.equals(key) && mDateActions != null) {
+                    mDateActions.onRulesChanged();
+                }
 
                 if (KEY_SUMMARIZATION.equals(key) && !enabled) {
                     applyNotificationUpdateForUid(userId,
@@ -8114,6 +8164,9 @@ public class NotificationManagerService extends SystemService {
                             if (mSummarizer != null) {
                                 mSummarizer.onChanged(r);
                             }
+                            if (mDateActions != null) {
+                                mDateActions.onChanged(r);
+                            }
                             // If the assistant has blocked the notification, cancel it
                             // This will trigger a sort, so we don't have to explicitly ask for
                             // one here.
@@ -9231,6 +9284,10 @@ public class NotificationManagerService extends SystemService {
             if (mSummarizer != null) {
                 pw.println("\n  Notification summaries:");
                 mSummarizer.dump(pw, "    ");
+            }
+            if (mDateActions != null) {
+                pw.println("\n  Dates in chats:");
+                mDateActions.dump(pw, "    ");
             }
 
             if (!refactorModesCode()) {
@@ -11554,6 +11611,8 @@ public class NotificationManagerService extends SystemService {
                                     old.getNotification().flags & FLAG_COMPUTER_CONTROL;
                         }
                         r.isUpdate = true;
+                        // Until the new version is checked, or the button would go away and return.
+                        r.setDateAction(old.getDateAction());
                         final boolean isInterruptive = isVisuallyInterruptive(old, r);
                         r.setTextChanged(isInterruptive);
                         if (isInterruptive) {
@@ -11565,6 +11624,9 @@ public class NotificationManagerService extends SystemService {
                     mNotificationsByKey.put(n.getKey(), r);
                     if (mSummarizer != null) {
                         mSummarizer.onChanged(r);
+                    }
+                    if (mDateActions != null) {
+                        mDateActions.onChanged(r);
                     }
 
                     // Ensure if this is a foreground service that the proper additional
@@ -12421,6 +12483,9 @@ public class NotificationManagerService extends SystemService {
         if (mSummarizer != null) {
             mSummarizer.onPackagesChanged(pkgList, changeUserId);
         }
+        if (mDateActions != null) {
+            mDateActions.onPackagesChanged(pkgList, changeUserId);
+        }
         if (!refactorModesCode()) {
             mConditionProviders.onPackagesChanged(removingPackage, pkgList, uidList);
         }
@@ -12670,6 +12735,9 @@ public class NotificationManagerService extends SystemService {
         if (wasPosted) {
             if (mSummarizer != null) {
                 mSummarizer.onRemoved(r);
+            }
+            if (mDateActions != null) {
+                mDateActions.onRemoved(r);
             }
             // status bar
             if (r.getNotification().getSmallIcon() != null) {
@@ -13903,6 +13971,12 @@ public class NotificationManagerService extends SystemService {
                     smartReplies = null;
                     summarization = null;
                 }
+            }
+            // The suggestions of the assistant win.
+            if (record.getDateAction() != null && !hasSensitiveContent
+                    && (smartActions == null || smartActions.isEmpty())
+                    && isSystemUiListener(info)) {
+                smartActions = new ArrayList<>(List.of(record.getDateAction()));
             }
             NotificationChannel effectiveChannel = record.getChannel();
             // special handling for a notification's channel visibility when bundled: if the

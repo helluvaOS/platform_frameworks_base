@@ -390,22 +390,28 @@ final class NotificationSummarizer {
 
     @GuardedBy("mNotificationLock")
     private boolean isAllowedLocked(NotificationRecord r) {
+        return isAllowedChatLocked(r)
+                // The assistant looks for one-time codes. Without its answer, nobody did.
+                && r.hasAssistantAnswer()
+                // The summary of the assistant or of the app wins.
+                && TextUtils.isEmpty(r.getSummarization())
+                && !r.getNotification().extras.getBoolean(
+                        Notification.EXTRA_CONTAINS_SUMMARIZATION);
+    }
+
+    /** If the text of this notification may go to the app at all. */
+    static boolean isAllowedChatLocked(NotificationRecord r) {
         final Notification n = r.getNotification();
         return r.isConversation()
                 && !n.isGroupSummary()
                 && !r.isHidden()
-                // The assistant looks for one-time codes. Without its answer, nobody did.
-                && r.hasAssistantAnswer()
                 && !r.hasSensitiveContent()
                 && !r.hasAdjustment(Adjustment.KEY_SENSITIVE_CONTENT)
                 && (n.flags & Notification.FLAG_LOCAL_ONLY) == 0
                 && n.visibility != Notification.VISIBILITY_SECRET
                 && r.getChannel().getLockscreenVisibility() != Notification.VISIBILITY_SECRET
                 && r.getOriginalChannelVisibility() != Notification.VISIBILITY_SECRET
-                && r.getPackageVisibilityOverride() != Notification.VISIBILITY_SECRET
-                // The summary of the assistant or of the app wins.
-                && TextUtils.isEmpty(r.getSummarization())
-                && !n.extras.getBoolean(Notification.EXTRA_CONTAINS_SUMMARIZATION);
+                && r.getPackageVisibilityOverride() != Notification.VISIBILITY_SECRET;
     }
 
     /** Returns null if the chat is too short. */
@@ -473,7 +479,7 @@ final class NotificationSummarizer {
         return MIXED_CODE.matcher(text).replaceAll("\u2026");
     }
 
-    private static boolean isUser(@Nullable Person sender, @Nullable Person user) {
+    static boolean isUser(@Nullable Person sender, @Nullable Person user) {
         if (sender == null) return true;
         if (user == null) return false;
         return sender.getKey() != null || user.getKey() != null
