@@ -29,6 +29,8 @@
         <permission name="android.permission.ACCESS_CONTEXTUAL_SEARCH"/>
         <permission name="android.permission.ACCESS_HIDDEN_PROFILES_FULL"/>
         <permission name="android.permission.READ_REMOTE_TASKS"/>
+        <permission name="android.permission.READ_SEARCH_INDEXABLES"/>
+        <permission name="android.permission.READ_SYSTEM_PREFERENCES"/>
         <permission name="android.permission.REQUEST_TASK_HANDOFF"/>
         <permission name="android.permission.INTERNAL_SYSTEM_WINDOW"/>
         <permission name="android.permission.READ_SYSTEM_GRAMMATICAL_GENDER"/>
