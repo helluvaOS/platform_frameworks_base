@@ -285,7 +285,8 @@ public class NotificationSummarizerTest {
                 .addMessage(TEXT, 4, person("Alice"))
                 .addMessage(" ", 5, person("Alice"))
                 .addMessage(TEXT, 6, new Person.Builder().setKey("k").build())
-                .addMessage(TEXT, 7, person("Bob"));
+                .addMessage(TEXT, 7, person("Bob"))
+                .addMessage(TEXT, 8, person("\u200B"));
         post(record(KEY, build(style)));
         waitQuiet();
 
@@ -296,7 +297,8 @@ public class NotificationSummarizerTest {
             lines.add(message.sender + ":" + message.text + ":" + message.timeMs);
         }
         assertThat(lines).containsExactly("Bob:old:1", ":mine:2", ":also mine:3",
-                "Alice:" + TEXT + ":4", "?:" + TEXT + ":6", "Bob:" + TEXT + ":7").inOrder();
+                "Alice:" + TEXT + ":4", "?:" + TEXT + ":6", "Bob:" + TEXT + ":7", "?:" + TEXT + ":8")
+                .inOrder();
     }
 
     @Test

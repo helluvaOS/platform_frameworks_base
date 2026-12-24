@@ -88,6 +88,8 @@ final class NotificationSummarizer {
     /** Limits for one request. They keep it far below the limit of a binder transaction. */
     @VisibleForTesting static final int MAX_MESSAGES = 100;
     @VisibleForTesting static final int MAX_CHARACTERS = 10_000;
+    /** A sender without a name */
+    static final String UNKNOWN = "?";
     private static final int MAX_NAME = 100;
     /** The app writes one sentence. A longer answer is an error. */
     @VisibleForTesting static final int MAX_SUMMARY = 500;
@@ -446,10 +448,7 @@ final class NotificationSummarizer {
                 isNew = false;
                 item.sender = "";
             } else {
-                // An empty name is the user.
-                final CharSequence name = sender.getName();
-                item.sender = TextUtils.isEmpty(name)
-                        ? "?" : shorten(hideCodes(name.toString()), MAX_NAME);
+                item.sender = nameOf(sender);
                 if (isNew) {
                     newMessages++;
                     newCharacters += text.length();
@@ -463,6 +462,13 @@ final class NotificationSummarizer {
         request.messages = result;
         request.isGroup = extras.getBoolean(Notification.EXTRA_IS_GROUP_CONVERSATION);
         return request;
+    }
+
+    /** Never empty, because an empty name is the user. */
+    static String nameOf(Person sender) {
+        final CharSequence name = sender.getName();
+        final String visible = name == null ? "" : hideCodes(name.toString()).strip();
+        return visible.isEmpty() ? UNKNOWN : shorten(visible, MAX_NAME);
     }
 
     /** Replaces each text that can be a one-time code. */
