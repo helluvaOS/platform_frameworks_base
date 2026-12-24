@@ -196,9 +196,14 @@ final class NotificationSummarizer {
         return mPlatform.isFullUser(userId) && mPlatform.isServiceEnabled(userId);
     }
 
-    /** A new version of the notification, or a new answer of the assistant for this version. */
+    /**
+     * A new version of the notification, or a new answer of the assistant for this version. The
+     * caller has the lock.
+     */
     void onChanged(@NonNull NotificationRecord r) {
-        mPlatform.post(() -> handleChanged(r));
+        // Now, because a newer version can come before the handler runs.
+        final boolean isSensitive = r.hasSensitiveContent();
+        mPlatform.post(() -> handleChanged(r, isSensitive));
     }
 
     void onRemoved(@NonNull NotificationRecord r) {
@@ -221,15 +226,28 @@ final class NotificationSummarizer {
         }
     }
 
-    private void handleChanged(NotificationRecord r) {
+    private void handleChanged(NotificationRecord r, boolean wasSensitive) {
         final String key = r.getKey();
+        final NotificationRecord posted;
         final boolean isSensitive;
         synchronized (mNotificationLock) {
-            // A newer version, or the removal, has its own event.
-            if (mHost.getPostedLocked(key) != r) return;
-            isSensitive = r.hasSensitiveContent();
+            posted = mHost.getPostedLocked(key);
+            isSensitive = wasSensitive || r.hasSensitiveContent();
         }
         Chat chat = mChats.get(key);
+        if (posted != r) {
+            // A newer version, or the removal, has its own event.
+            if (posted == null || !isSensitive) return;
+            if (chat == null) {
+                chat = new Chat();
+                chat.record = posted;
+                chat.changedAt = mPlatform.now();
+                mChats.put(key, chat);
+            }
+            chat.wasSensitive = true;
+            if (mJob != null && mJob.mChat == chat) stopJob();
+            return;
+        }
         if (!r.getNotification().isStyle(Notification.MessagingStyle.class)) {
             if (chat == null) return;
             mChats.remove(key);

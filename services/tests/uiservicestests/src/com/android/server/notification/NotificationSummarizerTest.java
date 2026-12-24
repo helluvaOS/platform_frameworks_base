@@ -219,6 +219,18 @@ public class NotificationSummarizerTest {
     }
 
     @Test
+    public void codeInVersionThatWasReplacedAtOnce_isNotSent() {
+        final NotificationRecord first = record(KEY, chat(3, TEXT));
+        final NotificationRecord second = record(KEY, chat(4, TEXT));
+        when(first.hasSensitiveContent()).thenReturn(true);
+        mHost.posted.put(KEY, second);
+        mSummarizer.onChanged(first);
+        mSummarizer.onChanged(second);
+        waitQuiet();
+        assertThat(mPlatform.binds).isEqualTo(0);
+    }
+
+    @Test
     public void changesWithoutEvent_areNotSent() {
         // The adjustment with the code is applied after its event.
         final NotificationRecord r = post(KEY);
