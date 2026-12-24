@@ -33,6 +33,7 @@ import android.app.Person;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
 import android.os.LocaleList;
 import android.service.notification.Adjustment;
 import android.service.notification.StatusBarNotification;
@@ -251,8 +252,71 @@ public class NotificationDateActionsTest {
         assertThat(page.getStringExtra(NotificationDateActions.EXTRA_TEXT)).isEqualTo(DINNER);
         assertThat(page.getLongExtra(NotificationDateActions.EXTRA_TIME, 0)).isEqualTo(TIME + 1);
         assertThat(page.getBooleanExtra(NotificationDateActions.EXTRA_IS_ALARM, true)).isFalse();
-        assertThat(page.getExtras().size()).isEqualTo(5);
+        assertThat(page.getExtras().size()).isEqualTo(7);
+        // The code is not in the messages around it.
+        assertThat(textsOf(page, NotificationDateActions.EXTRA_BEFORE))
+                .containsExactly("Bob: My code is \u2026");
+        assertThat(textsOf(page, NotificationDateActions.EXTRA_AFTER))
+                .containsExactly("Bob: ok");
         assertThat(mPlatform.goneMessages).isEqualTo(0);
+    }
+
+    @Test
+    public void tap_givesNearestMessagesOnBothSides() {
+        final Notification.MessagingStyle style = new Notification.MessagingStyle(person("Me"));
+        for (int i = 0; i < 12; i++) style.addMessage("a" + i, TIME + i, person("Bob"));
+        style.addMessage("Where?", TIME + 12, (Person) null);
+        style.addMessage(DINNER, TIME + 13, person("Alice"));
+        for (int i = 0; i < 12; i++) style.addMessage("b" + i, TIME + 14 + i, person(""));
+        post(record(KEY, build(style)));
+        mActions.handleTap("0");
+
+        final Intent page = mPlatform.opened.get(0);
+        final List<String> before = textsOf(page, NotificationDateActions.EXTRA_BEFORE);
+        final List<String> after = textsOf(page, NotificationDateActions.EXTRA_AFTER);
+        assertThat(before).hasSize(NotificationDateActions.MAX_AROUND);
+        assertThat(before.get(0)).isEqualTo("Bob: a5");
+        assertThat(before.get(7)).isEqualTo(": Where?");
+        assertThat(after).hasSize(NotificationDateActions.MAX_AROUND);
+        assertThat(after.get(0)).isEqualTo("?: b0");
+        final Bundle[] bundles = page.getParcelableArrayExtra(
+                NotificationDateActions.EXTRA_AFTER, Bundle.class);
+        assertThat(bundles[0].getLong(NotificationDateActions.EXTRA_TIME)).isEqualTo(TIME + 14);
+    }
+
+    @Test
+    public void codesAndNumbersAroundTheDate_areHidden() {
+        post(record(KEY, build(new Notification.MessagingStyle(person("Me"))
+                .addMessage("Friday at 7 pm, code 482:913", TIME, person("+49 170 1234567"))
+                .addMessage("4 8 2 9 pm", TIME + 1, (Person) null)
+                .addMessage("See you on Friday at 1 pm", TIME + 2, person("Alice")))));
+        mActions.handleTap("0");
+        final String all = textsOf(mPlatform.opened.get(0), NotificationDateActions.EXTRA_BEFORE)
+                .toString();
+        for (String part : new String[] {"482", "913", "170", "123", "8 2"}) {
+            assertWithMessage(part).that(all).doesNotContain(part);
+        }
+    }
+
+    @Test
+    public void personWithoutVisibleName_isNotTheUser() {
+        post(record(KEY, build(new Notification.MessagingStyle(person("Me"))
+                .addMessage("hi", TIME, person("\u200B"))
+                .addMessage(DINNER, TIME + 1, person(" ")))));
+        mActions.handleTap("0");
+        final Intent page = mPlatform.opened.get(0);
+        assertThat(textsOf(page, NotificationDateActions.EXTRA_BEFORE)).containsExactly("?: hi");
+        assertThat(page.getStringExtra(NotificationDateActions.EXTRA_SENDER)).isEqualTo("?");
+        assertThat(page.getStringExtra(NotificationDateActions.EXTRA_CHAT)).isEmpty();
+    }
+
+    private static List<String> textsOf(Intent page, String extra) {
+        final List<String> result = new ArrayList<>();
+        for (Bundle b : page.getParcelableArrayExtra(extra, Bundle.class)) {
+            result.add(b.getString(NotificationDateActions.EXTRA_SENDER) + ": "
+                    + b.getString(NotificationDateActions.EXTRA_TEXT));
+        }
+        return result;
     }
 
     @Test

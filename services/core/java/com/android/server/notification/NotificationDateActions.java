@@ -76,8 +76,8 @@ import java.util.Optional;
  * only switch.
  *
  * <p>The finder runs here, so no text leaves the system before the tap. The button has only a
- * random number. After the tap, the rules are checked again, and the page gets one message without
- * texts that can be a one-time code. Do not log or dump texts and names.
+ * random number. After the tap, the rules are checked again, and the page gets the message and
+ * those around it, without texts that can be a one-time code. Do not log or dump texts and names.
  *
  * <p>Except for the methods that only post, everything runs on the handler.
  */
@@ -92,12 +92,18 @@ final class NotificationDateActions {
     @VisibleForTesting static final String EXTRA_TIME = "com.helluva.summaries.extra.TIME";
     @VisibleForTesting static final String EXTRA_IS_ALARM = "com.helluva.summaries.extra.IS_ALARM";
 
+    /** Bundles with a sender, a text and a time, the oldest first. The user has no name. */
+    @VisibleForTesting static final String EXTRA_BEFORE = "com.helluva.summaries.extra.BEFORE";
+    @VisibleForTesting static final String EXTRA_AFTER = "com.helluva.summaries.extra.AFTER";
+
     /** Only in our buttons. SystemUI sends the button back after a tap. */
     private static final String EXTRA_IS_DATE_ACTION =
             "com.android.server.notification.extra.IS_DATE_ACTION";
 
     /** The newest messages of a chat. An older plan is rarely open. */
     @VisibleForTesting static final int MAX_MESSAGES = 25;
+    /** The messages on each side of the one with the date. A model of the user can read them. */
+    @VisibleForTesting static final int MAX_AROUND = 8;
     private static final int MAX_NAME = 100;
     @VisibleForTesting static final long MIN_CHECK_MS = 1_000;
     /** A tap can still come for the button of an older version, because it waits for the unlock. */
@@ -155,7 +161,7 @@ final class NotificationDateActions {
         }
     }
 
-    private record Message(String text, long time, String sender) {}
+    private record Message(String text, long time, String sender, boolean isFromUser) {}
 
     /** A message with a date. */
     private record Match(Message message, ChatDate date) {}
@@ -308,7 +314,7 @@ final class NotificationDateActions {
                 messages.removeIf(message -> !button.isFor(message));
                 final Match match = findNewest(chat, messages);
                 if (match != null) {
-                    open(chat.record, match, button.isAlarm);
+                    open(chat, match, button.isAlarm);
                     return;
                 }
             }
@@ -317,20 +323,43 @@ final class NotificationDateActions {
         mPlatform.showGone();
     }
 
-    private void open(NotificationRecord r, Match match, boolean isAlarm) {
+    private void open(Chat chat, Match match, boolean isAlarm) {
+        final NotificationRecord r = chat.record;
+        final List<Message> all = getAll(r);
+        final int index = all.indexOf(match.message);
         final Bundle extras = r.getNotification().extras;
         final CharSequence title = extras.getCharSequence(Notification.EXTRA_CONVERSATION_TITLE);
-        final String sender = hideCodes(match.message.sender);
+        final String sender = match.message.sender;
+        // The first title of the event. The user writes one if the chat has no name.
+        final String name = sender.equals(NotificationSummarizer.UNKNOWN) ? "" : sender;
         mOpened++;
         mPlatform.open(new Intent()
                 .setComponent(mPage)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .putExtra(EXTRA_CHAT, TextUtils.isEmpty(title)
-                        ? sender : hideCodes(TextUtils.trimToSize(title, MAX_NAME).toString()))
+                        ? name : hideCodes(TextUtils.trimToSize(title, MAX_NAME).toString()))
                 .putExtra(EXTRA_SENDER, sender)
                 .putExtra(EXTRA_TEXT, match.date.getText())
                 .putExtra(EXTRA_TIME, match.message.time)
-                .putExtra(EXTRA_IS_ALARM, isAlarm), r.getUserId());
+                .putExtra(EXTRA_IS_ALARM, isAlarm)
+                .putExtra(EXTRA_BEFORE,
+                        toBundles(chat, all.subList(Math.max(0, index - MAX_AROUND), index)))
+                .putExtra(EXTRA_AFTER, toBundles(chat, all.subList(index + 1,
+                        Math.min(all.size(), index + 1 + MAX_AROUND)))), r.getUserId());
+    }
+
+    private Bundle[] toBundles(Chat chat, List<Message> messages) {
+        final ZoneId zone = mPlatform.now().getZone();
+        final Bundle[] result = new Bundle[messages.size()];
+        for (int i = 0; i < result.length; i++) {
+            final Message message = messages.get(i);
+            result[i] = new Bundle();
+            result[i].putString(EXTRA_SENDER, message.sender);
+            result[i].putString(EXTRA_TEXT, chat.finder.safe(
+                    message.text, Instant.ofEpochMilli(message.time).atZone(zone)));
+            result[i].putLong(EXTRA_TIME, message.time);
+        }
+        return result;
     }
 
     private static String hideCodes(String text) {
@@ -354,26 +383,36 @@ final class NotificationDateActions {
                 || mPlatform.isAppLockEnabled(pkg, userId)) {
             return result;
         }
-        final Bundle extras;
         synchronized (mNotificationLock) {
             if (mHost.getPostedLocked(r.getKey()) != r
                     || !NotificationSummarizer.isAllowedChatLocked(r)) {
                 return result;
             }
-            extras = r.getNotification().extras;
         }
+        final List<Message> all = getAll(r);
+        for (int i = all.size() - 1; i >= 0 && result.size() < MAX_MESSAGES; i--) {
+            if (all.get(i).isFromUser) break;
+            result.add(all.get(i));
+        }
+        return result;
+    }
+
+    /** Each message with a text, the oldest first */
+    private static List<Message> getAll(NotificationRecord r) {
+        final Bundle extras = r.getNotification().extras;
         final Person user = extras.getParcelable(Notification.EXTRA_MESSAGING_PERSON, Person.class);
         final List<Notification.MessagingStyle.Message> messages =
                 Notification.MessagingStyle.Message.getMessagesFromBundleArray(
                         extras.getParcelableArray(Notification.EXTRA_MESSAGES));
-        for (int i = messages.size() - 1; i >= 0 && result.size() < MAX_MESSAGES; i--) {
-            final Notification.MessagingStyle.Message message = messages.get(i);
+        final List<Message> result = new ArrayList<>();
+        for (Notification.MessagingStyle.Message message : messages) {
             if (message == null || TextUtils.isEmpty(message.getText())) continue;
             final Person sender = message.getSenderPerson();
-            if (NotificationSummarizer.isUser(sender, user)) break;
-            final String name = sender.getName() == null ? ""
-                    : TextUtils.trimToSize(sender.getName(), MAX_NAME).toString();
-            result.add(new Message(message.getText().toString(), message.getTimestamp(), name));
+            final boolean isFromUser = NotificationSummarizer.isUser(sender, user);
+            // An empty name is the user.
+            final String name = isFromUser ? "" : NotificationSummarizer.nameOf(sender);
+            result.add(new Message(message.getText().toString(), message.getTimestamp(), name,
+                    isFromUser));
         }
         return result;
     }
