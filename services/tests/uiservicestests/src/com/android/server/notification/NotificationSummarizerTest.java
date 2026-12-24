@@ -173,6 +173,42 @@ public class NotificationSummarizerTest {
     }
 
     @Test
+    public void hideCodes_removesEachPossibleCode() {
+        final String[] codes = {"482913", "482 913", "482-913", "48-29-13", "4 8 2 9", "1234",
+                "4\u200B8\u200B2\u200B9", "4\u200D8\u200D2\u200D9", "482\u2013913", "G-482913",
+                "\u0664\u0668\u0662\u0669", "\uFF14\uFF18\uFF12\uFF19", "a1b2c3", "X7K2", "7F3K9Q",
+                "482/913", "4111 1111 1111 1111"};
+        final String[] texts = {"%s", "Your code is %s.", "kode%s", "\u9A8C\u8BC1\u7801\u662F%s\uFF0C"};
+        for (String code : codes) {
+            for (String text : texts) {
+                final String result = NotificationSummarizer.hideCodes(String.format(text, code));
+                assertWithMessage(code + " in " + text).that(
+                        result.codePoints().filter(Character::isDigit).count()).isAtMost(1);
+            }
+        }
+    }
+
+    @Test
+    public void hideCodes_keepsOtherTexts() {
+        for (String text : new String[] {"See you at 12:30", "at 1 pm, not 10", "10AM or 11PM",
+                "3 people, 20 euros", "the 21st at 9", "from 10:15 to 11:45", "Zo\u00EB \uD83D\uDE42"}) {
+            assertThat(NotificationSummarizer.hideCodes(text)).isEqualTo(text);
+        }
+    }
+
+    @Test
+    public void codeThatTheAssistantMissed_isNotSent() {
+        post(record(KEY, chat(3, TEXT + " My code is 482913.")));
+        waitQuiet();
+
+        assertThat(mService.requests).hasSize(1);
+        for (SummaryMessage message : mService.requests.get(0).messages) {
+            assertThat(message.text).doesNotContain("482913");
+            assertThat(message.text).contains("My code is \u2026.");
+        }
+    }
+
+    @Test
     public void codeInOlderVersion_isNotSent() {
         final NotificationRecord r = record(KEY, chat(3, TEXT));
         when(r.hasSensitiveContent()).thenReturn(true);

@@ -63,6 +63,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 /**
  * Gets summaries of long chats from the app in {@code config_notificationSummaryService}. The app
@@ -106,6 +107,19 @@ final class NotificationSummarizer {
     @VisibleForTesting static final long MAX_BACKOFF_MS = 2 * HOUR_MS;
     /** For errors that stay until the user changes something. A new start of the switch ends it. */
     @VisibleForTesting static final long LONG_BACKOFF_MS = 12 * HOUR_MS;
+
+    /**
+     * Texts that can be a one-time code. The assistant can miss a code in the middle of a chat, so no
+     * such text leaves the system, also if it is a year or a phone number. This is 4 or more digits,
+     * also in groups such as 482-913.
+     */
+    private static final Pattern NUMBER_CODE =
+            Pattern.compile("\\p{Nd}(?:[\\s\\p{Pd}\\p{Cf}._/*']{0,3}\\p{Nd}){3,}");
+    /** Digits mixed with letters. */
+    private static final Pattern MIXED_CODE = Pattern.compile(
+            "(?<![\\p{L}\\p{Nd}])(?=(?:\\p{L}*\\p{Nd}){2})(?=\\p{Nd}*\\p{L})[\\p{L}\\p{Nd}]{6,}"
+            + "|(?<![\\p{L}\\p{Nd}])(?!\\p{Nd}{1,2}[AP]M)(?=\\p{Lu}*\\p{Nd})(?=\\p{Nd}*\\p{Lu})"
+            + "[\\p{Lu}\\p{Nd}]{4,5}(?![\\p{L}\\p{Nd}])");
 
     /** The app did not start, or its process ended. The other codes are those of the app. */
     private static final int ERROR_NO_SERVICE = -1;
@@ -394,7 +408,7 @@ final class NotificationSummarizer {
         for (int i = messages.size() - 1; i >= 0 && result.size() < MAX_MESSAGES; i--) {
             final Notification.MessagingStyle.Message message = messages.get(i);
             if (message == null || TextUtils.isEmpty(message.getText())) continue;
-            final String text = message.getText().toString().trim();
+            final String text = hideCodes(message.getText().toString()).trim();
             if (text.isEmpty()) continue;
             characters += text.length();
             if (characters > MAX_CHARACTERS && !result.isEmpty()) break;
@@ -410,7 +424,8 @@ final class NotificationSummarizer {
             } else {
                 // An empty name is the user.
                 final CharSequence name = sender.getName();
-                item.sender = TextUtils.isEmpty(name) ? "?" : shorten(name.toString(), MAX_NAME);
+                item.sender = TextUtils.isEmpty(name)
+                        ? "?" : shorten(hideCodes(name.toString()), MAX_NAME);
                 if (isNew) {
                     newMessages++;
                     newCharacters += text.length();
@@ -424,6 +439,20 @@ final class NotificationSummarizer {
         request.messages = result;
         request.isGroup = extras.getBoolean(Notification.EXTRA_IS_GROUP_CONVERSATION);
         return request;
+    }
+
+    /** Replaces each text that can be a one-time code. */
+    @VisibleForTesting
+    static String hideCodes(String original) {
+        final StringBuilder visible = new StringBuilder(original.length());
+        // Characters without a width could split a code.
+        original.codePoints()
+                .filter(point -> Character.getType(point) != Character.FORMAT
+                        || point == 0x200C || point == 0x200D)
+                .forEach(visible::appendCodePoint);
+        // The numbers first, because a code can follow a word without a space.
+        final String text = NUMBER_CODE.matcher(visible).replaceAll("\u2026");
+        return MIXED_CODE.matcher(text).replaceAll("\u2026");
     }
 
     private static boolean isUser(@Nullable Person sender, @Nullable Person user) {
