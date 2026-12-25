@@ -342,6 +342,8 @@ class FakeStatusBarService : IStatusBarService.Stub() {
 
     override fun reboot(safeMode: Boolean) {}
 
+    override fun rebootForDevelopment(recovery: Boolean) {}
+
     override fun restart() {}
 
     override fun addTile(tile: ComponentName) {}
