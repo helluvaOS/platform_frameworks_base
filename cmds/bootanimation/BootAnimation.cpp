@@ -19,6 +19,7 @@
 #define LOG_TAG "BootAnimation"
 #define ATRACE_TAG ATRACE_TAG_GRAPHICS
 
+#include <algorithm>
 #include <filesystem>
 #include <vector>
 #include <string>
@@ -275,31 +276,33 @@ void BootAnimation::TextureLoadThread::start() {
 void BootAnimation::TextureLoadThread::addFileMap(FileMap* map, bool premultiplyAlpha,
         bool decodeOpaqueImageTo565) {
     std::unique_lock<std::mutex> lock(mLock);
-    mLoadQueue.push({map, premultiplyAlpha, decodeOpaqueImageTo565});
+    mLoadQueue.push_back({map, premultiplyAlpha, decodeOpaqueImageTo565});
     mLoadCondition.notify_one();
 }
 
 std::shared_ptr<BootAnimation::Animation::DecodedImage>
 BootAnimation::TextureLoadThread::getDecodedImage(const FileMap* fileMap) {
     std::unique_lock<std::mutex> lock(mLock);
-    while (true) {
-        mDecodedCondition.wait(lock, [this, fileMap] {
-            if (exitPending()) return true;
-            for (const auto& img : mDecodedQueue) {
-                if (img->fileMap == fileMap) return true;
-            }
-            return false;
-        });
-        if (exitPending()) return nullptr;
-
-        for (auto it = mDecodedQueue.begin(); it != mDecodedQueue.end(); ++it) {
-            if ((*it)->fileMap == fileMap) {
-                auto image = *it;
-                mDecodedQueue.erase(it);
-                mDecodedCondition.notify_one();
-                return image;
-            }
+    while (!exitPending()) {
+        // Frames are requested in the order of the queues, but the player skips the rest of a part
+        // that does not play until it is complete. Drop the skipped frames. If they stay, the
+        // decoded queue is full, and the requested frame never gets a place in it.
+        while (!mDecodedQueue.empty() && mDecodedQueue.front()->fileMap != fileMap) {
+            mDecodedQueue.pop_front();
+            mDecodedCondition.notify_all();
         }
+        if (!mDecodedQueue.empty()) {
+            auto image = mDecodedQueue.front();
+            mDecodedQueue.pop_front();
+            mDecodedCondition.notify_all();
+            return image;
+        }
+        auto request = std::find_if(mLoadQueue.begin(), mLoadQueue.end(),
+                [fileMap](const LoadRequest& r) { return r.map == fileMap; });
+        if (request != mLoadQueue.end()) {
+            mLoadQueue.erase(mLoadQueue.begin(), request);
+        }
+        mDecodedCondition.wait(lock);
     }
     return nullptr;
 }
@@ -311,7 +314,7 @@ bool BootAnimation::TextureLoadThread::threadLoop() {
         mLoadCondition.wait(lock, [this] { return exitPending() || !mLoadQueue.empty(); });
         if (exitPending()) return false;
         request = mLoadQueue.front();
-        mLoadQueue.pop();
+        mLoadQueue.pop_front();
     }
 
     auto image = std::make_shared<Animation::DecodedImage>();
@@ -335,7 +338,7 @@ bool BootAnimation::TextureLoadThread::threadLoop() {
         mDecodedCondition.wait(lock, [this] { return exitPending() || mDecodedQueue.size() < 2; });
         if (exitPending()) return false;
         mDecodedQueue.push_back(image);
-        mDecodedCondition.notify_one();
+        mDecodedCondition.notify_all();
     }
     return true;
 }
