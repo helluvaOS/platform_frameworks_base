@@ -47,6 +47,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -79,6 +81,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalViewConfiguration
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -122,6 +125,7 @@ import com.android.systemui.plugins.DarkIconDispatcher
 import com.android.systemui.res.R
 import com.android.systemui.scene.ui.view.WindowRootView
 import com.android.systemui.shade.TouchLogger
+import com.android.systemui.shade.ui.composable.VariableDayDate
 import com.android.systemui.statusbar.chips.ui.compose.OngoingActivityChips
 import com.android.systemui.statusbar.core.NewStatusBarIcons
 import com.android.systemui.statusbar.core.StatusBarEventForwardingModernization
@@ -692,7 +696,7 @@ private fun addStartSideComposable(
                                         statusBarViewModel.areaDark.isDarkTheme(bounds)
                                     }
                                 ) { tint ->
-                                    Clock(
+                                    TimeAndDate(
                                         clockViewModel = checkNotNull(clockViewModel),
                                         textColor = tint,
                                         modifier =
@@ -755,6 +759,34 @@ private fun addStartSideComposable(
             startSideExceptHeadsUp.findViewById(R.id.notification_icon_area)
         )
     startSideExceptHeadsUp.addView(composeView, notificationIconAreaIndex)
+}
+
+/** The time, and on large screens the date after it, in the style of [DesktopStatusBar]. */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun TimeAndDate(
+    clockViewModel: ClockViewModel,
+    textColor: Color,
+    modifier: Modifier = Modifier,
+) {
+    if (!booleanResource(R.bool.config_showStatusBarDate)) {
+        Clock(clockViewModel = clockViewModel, textColor = textColor, modifier = modifier)
+        return
+    }
+    val textStyle = MaterialTheme.typography.labelLargeEmphasized
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(DesktopStatusBar.Dimensions.ElementSpacing),
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier,
+    ) {
+        Clock(clockViewModel = clockViewModel, textColor = textColor, textStyle = textStyle)
+        VariableDayDate(
+            longerDateText = clockViewModel.dateTexts.longerDateText,
+            shorterDateText = clockViewModel.dateTexts.shorterDateText,
+            textColor = textColor,
+            textStyle = textStyle,
+        )
+    }
 }
 
 @Composable
