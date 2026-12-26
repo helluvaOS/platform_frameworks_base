@@ -37,6 +37,7 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.compose.animation.scene.ElementContentScope
 import com.android.systemui.Flags
@@ -128,7 +129,9 @@ constructor(
                     LockscreenElement(
                         Smartspace.SliceView,
                         Modifier.padding(
-                            bottom = dimensionResource(R.dimen.keyguard_status_view_bottom_margin)
+                            // The slice has no space at its start, but the digits have.
+                            start = SLICE_START_PADDING,
+                            bottom = dimensionResource(R.dimen.keyguard_status_view_bottom_margin),
                         ),
                     )
                 }
@@ -233,5 +236,10 @@ constructor(
                 }
             }
         }
+    }
+
+    private companion object {
+        /** From the start of a slice to the first pixel of the small clock above it. */
+        val SLICE_START_PADDING = 12.dp
     }
 }
