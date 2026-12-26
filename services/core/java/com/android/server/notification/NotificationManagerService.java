@@ -2322,7 +2322,7 @@ public class NotificationManagerService extends SystemService {
 
         @Override
         public boolean isAllowedForPackage(@UserIdInt int userId, String pkg) {
-            return mAssistants.isAdjustmentAllowedForPackage(userId, KEY_SUMMARIZATION, pkg);
+            return maySummaryAppReadPackage(userId, pkg);
         }
 
         @Override
@@ -2359,7 +2359,7 @@ public class NotificationManagerService extends SystemService {
         @Override
         public boolean isAllowedForPackage(@UserIdInt int userId, String pkg) {
             // One list for all texts of notifications that go to the app
-            return mAssistants.isAdjustmentAllowedForPackage(userId, KEY_SUMMARIZATION, pkg);
+            return maySummaryAppReadPackage(userId, pkg);
         }
 
         @Override
@@ -2367,6 +2367,12 @@ public class NotificationManagerService extends SystemService {
             mHandler.scheduleSendRankingUpdate();
         }
     };
+
+    /** The switch for notification intelligence removes the assistant, and it is for our app too. */
+    private boolean maySummaryAppReadPackage(@UserIdInt int userId, String pkg) {
+        return !mAssistants.getAllowedComponents(userId).isEmpty()
+                && mAssistants.isAdjustmentAllowedForPackage(userId, KEY_SUMMARIZATION, pkg);
+    }
 
     /** SystemUI itself, and not another listener that has the permission for the status bar. */
     private boolean isSystemUiListener(@Nullable ManagedServiceInfo info) {
@@ -8649,6 +8655,9 @@ public class NotificationManagerService extends SystemService {
                     }
 
                     handleSavePolicyFile();
+                    if (mDateActions != null) {
+                        mDateActions.onRulesChanged();
+                    }
                 }
                 if (!granted) {
                     if (nmContextualDisplayLaunch()) {
