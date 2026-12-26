@@ -308,9 +308,9 @@ constructor(
 
             LookaheadAndroidView(
                 factory = { sliceView },
+                // No full width: the parent aligns the date with the clock.
                 modifier =
-                    Modifier.fillMaxWidth()
-                        .padding(
+                    Modifier.padding(
                             bottom = dimensionResource(R.dimen.keyguard_status_view_bottom_margin)
                         )
                         .nonAuthUI(),

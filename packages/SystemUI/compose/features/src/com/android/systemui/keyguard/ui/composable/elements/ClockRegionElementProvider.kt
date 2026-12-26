@@ -171,7 +171,9 @@ constructor(
                                 min = dimensionResource(clocksR.dimen.enhanced_smartspace_height)
                             ),
                         )
-                    } else if (Flags.flexiglassAospSliceView()) {
+                    } else if (
+                        Flags.flexiglassAospSliceView() && !shouldDateWeatherBeBelowLargeClock
+                    ) {
                         LockscreenElement(Smartspace.SliceView)
                     }
                 }
@@ -211,6 +213,12 @@ constructor(
                     }
                     if (shouldDateWeatherBeBelowLargeClock) {
                         LockscreenElement(Smartspace.DWA.LargeClock.Below)
+                        if (
+                            !keyguardSmartspaceViewModel.isSmartspaceEnabled &&
+                                Flags.flexiglassAospSliceView()
+                        ) {
+                            LockscreenElement(Smartspace.SliceView)
+                        }
                     }
                 }
             }
