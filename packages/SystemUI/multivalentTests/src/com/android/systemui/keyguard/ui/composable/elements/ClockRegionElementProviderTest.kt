@@ -101,6 +101,7 @@ class ClockRegionElementProviderTest : SysuiTestCase() {
         val clock = bounds(Clock.Small)
         val date = bounds(Smartspace.SliceView)
         assertThat(date.top.value).isAtLeast(clock.bottom.value)
+        // Also without a smartspace beside the clock, which would need room.
         assertThat((date.left + date.right).value)
             .isWithin(TOLERANCE)
             .of((clock.left + clock.right).value)
@@ -133,7 +134,7 @@ class ClockRegionElementProviderTest : SysuiTestCase() {
         whenever(clockViewModel.shouldDateWeatherBeBelowLargeClock)
             .thenReturn(MutableStateFlow(isDateBelow))
         whenever(clockViewModel.shouldDateWeatherBeBelowSmallClock)
-            .thenReturn(MutableStateFlow(true))
+            .thenReturn(MutableStateFlow(false))
         val smartspaceViewModel = mock<KeyguardSmartspaceViewModel>()
         whenever(smartspaceViewModel.isSmartspaceEnabled).thenReturn(isSmartspaceEnabled)
 

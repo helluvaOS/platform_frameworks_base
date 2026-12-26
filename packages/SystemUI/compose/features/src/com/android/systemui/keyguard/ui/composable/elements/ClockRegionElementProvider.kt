@@ -114,7 +114,11 @@ constructor(
                         )
                     }
 
-                    if (!shouldDateWeatherBeBelowSmallClock) {
+                    // Without a smartspace, only its padding would be here.
+                    if (
+                        !shouldDateWeatherBeBelowSmallClock &&
+                            keyguardSmartspaceViewModel.isSmartspaceEnabled
+                    ) {
                         LockscreenElement(
                             Smartspace.DWA.SmallClock.Column,
                             Modifier.padding(horizontal = smartspaceXPadding),
