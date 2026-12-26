@@ -125,7 +125,12 @@ constructor(
                 if (keyguardSmartspaceViewModel.isSmartspaceEnabled) {
                     LockscreenElement(Smartspace.Cards)
                 } else if (Flags.flexiglassAospSliceView()) {
-                    LockscreenElement(Smartspace.SliceView)
+                    LockscreenElement(
+                        Smartspace.SliceView,
+                        Modifier.padding(
+                            bottom = dimensionResource(R.dimen.keyguard_status_view_bottom_margin)
+                        ),
+                    )
                 }
             }
         }
@@ -174,7 +179,12 @@ constructor(
                     } else if (
                         Flags.flexiglassAospSliceView() && !shouldDateWeatherBeBelowLargeClock
                     ) {
-                        LockscreenElement(Smartspace.SliceView)
+                        LockscreenElement(
+                            Smartspace.SliceView,
+                            Modifier.padding(
+                                bottom = dimensionResource(R.dimen.keyguard_status_view_bottom_margin)
+                            ),
+                        )
                     }
                 }
 
