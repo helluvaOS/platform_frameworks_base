@@ -214,6 +214,10 @@
     <!-- Determines whether Home Screen Peeking supports multiple displays. -->
     <bool name="config_desktopHomeScreenPeekMultiDisplay">false</bool>
 
+    <!-- Size of the content of desktop windows on the default display, in percent of the density of
+         the display. 100 keeps the density of the display. -->
+    <integer name="config_desktopWindowDensityPercent">100</integer>
+
     <!-- Base intent packages allowed to override app header resources using TaskDescription. -->
     <string-array name="config_windowDecorTaskDescriptionAllowlist"/>
 </resources>

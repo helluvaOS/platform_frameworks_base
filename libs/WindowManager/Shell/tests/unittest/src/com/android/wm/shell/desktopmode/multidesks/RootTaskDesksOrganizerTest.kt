@@ -19,6 +19,7 @@ import android.app.ActivityManager
 import android.app.ActivityOptions
 import android.app.FullscreenRequestHandler.REQUEST_ALLOW_MODE_ENTER
 import android.app.WindowConfiguration.WINDOWING_MODE_UNDEFINED
+import android.content.res.Configuration.DENSITY_DPI_UNDEFINED
 import android.platform.test.annotations.DisableFlags
 import android.platform.test.annotations.EnableFlags
 import android.testing.AndroidTestingRunner
@@ -72,6 +73,8 @@ import org.mockito.Mockito.times
 import org.mockito.Mockito.verify
 import org.mockito.kotlin.any
 import org.mockito.kotlin.argThat
+import org.mockito.kotlin.argumentCaptor
+import org.mockito.kotlin.atLeastOnce
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
@@ -1336,6 +1339,111 @@ class RootTaskDesksOrganizerTest : ShellTestCase() {
         organizer.moveDeskToDisplay(wct, desk2.deskRoot.deskId, DEFAULT_DISPLAY, onTop = true)
 
         assertThat(wct.hasDeskReparentHops(desk2, tda.token, toTop = true)).isTrue()
+    }
+
+    @Test
+    fun createDesk_densityPercentSet_scalesDeskAndMinimizationRoot() = runTest {
+        useDensityPercent(80, displayDensity = 400)
+
+        val desk = createDeskSuspending()
+
+        assertThat(appliedDensities(desk.deskRoot.token)).containsExactly(320)
+        assertThat(appliedDensities(desk.minimizationRoot.token)).containsExactly(320)
+    }
+
+    @Test
+    fun createDesk_defaultDensityPercent_keepsDensity() = runTest {
+        val desk = createDeskSuspending()
+
+        assertThat(appliedDensities(desk.deskRoot.token)).isEmpty()
+        assertThat(appliedDensities(desk.minimizationRoot.token)).isEmpty()
+    }
+
+    @Test
+    fun createDesk_densityPercentSet_externalDisplay_keepsDensity() = runTest {
+        useDensityPercent(80, displayDensity = 400)
+
+        val desk = createDeskSuspending(displayId = SECOND_DISPLAY)
+
+        assertThat(appliedDensities(desk.deskRoot.token)).isEmpty()
+    }
+
+    @Test
+    fun displayDensityChanged_densityPercentSet_updatesDesk() = runTest {
+        val listener = useDensityPercent(80, displayDensity = 400)
+        val desk = createDeskSuspending()
+        Mockito.clearInvocations(mockShellTaskOrganizer)
+
+        listener.onDisplayAreaInfoChanged(displayArea(density = 450))
+
+        assertThat(appliedDensities(desk.deskRoot.token)).containsExactly(360)
+        assertThat(appliedDensities(desk.minimizationRoot.token)).containsExactly(360)
+    }
+
+    @Test
+    fun displayInfoChanged_sameDensity_appliesNothing() = runTest {
+        val listener = useDensityPercent(80, displayDensity = 400)
+        val desk = createDeskSuspending()
+        desk.deskRoot.taskInfo.configuration.densityDpi = 320
+        Mockito.clearInvocations(mockShellTaskOrganizer)
+
+        listener.onDisplayAreaInfoChanged(displayArea(density = 400))
+
+        verify(mockShellTaskOrganizer, never())
+            .applyTransaction(any<WindowContainerTransaction>())
+    }
+
+    @Test
+    fun moveDeskToDisplay_densityPercentSet_usesDensityOfTargetDisplay() = runTest {
+        useDensityPercent(80, displayDensity = 400)
+        whenever(mockTDAOrganizer.getDisplayAreaInfo(SECOND_DISPLAY))
+            .thenReturn(DisplayAreaInfo(MockToken().token(), SECOND_DISPLAY, 0))
+        val desk = createDeskSuspending()
+        val toSecond = WindowContainerTransaction()
+        val toDefault = WindowContainerTransaction()
+
+        organizer.moveDeskToDisplay(toSecond, desk.deskRoot.deskId, SECOND_DISPLAY, onTop = true)
+        organizer.moveDeskToDisplay(toDefault, desk.deskRoot.deskId, DEFAULT_DISPLAY, onTop = true)
+
+        assertThat(toSecond.densityOf(desk.deskRoot.token)).isEqualTo(DENSITY_DPI_UNDEFINED)
+        assertThat(toDefault.densityOf(desk.deskRoot.token)).isEqualTo(320)
+    }
+
+    private fun displayArea(density: Int) =
+        DisplayAreaInfo(MockToken().token(), DEFAULT_DISPLAY, 0).apply {
+            configuration.densityDpi = density
+        }
+
+    /** Replaces [organizer] and returns the listener that it registers for the display area. */
+    private fun useDensityPercent(
+        percent: Int,
+        displayDensity: Int,
+    ): RootTaskDisplayAreaOrganizer.RootTaskDisplayAreaListener {
+        val area = displayArea(displayDensity)
+        whenever(mockTDAOrganizer.getDisplayAreaInfo(DEFAULT_DISPLAY)).thenReturn(area)
+        val shellInit = ShellInit(testExecutor)
+        organizer =
+            RootTaskDesksOrganizer(
+                shellInit,
+                mockShellCommandHandler,
+                mockShellTaskOrganizer,
+                launchAdjacentController,
+                mockTDAOrganizer,
+                percent,
+            )
+        shellInit.init()
+        val listener = argumentCaptor<RootTaskDisplayAreaOrganizer.RootTaskDisplayAreaListener>()
+        verify(mockTDAOrganizer).registerListener(eq(DEFAULT_DISPLAY), listener.capture())
+        return listener.firstValue
+    }
+
+    private fun WindowContainerTransaction.densityOf(token: WindowContainerToken): Int? =
+        changes[token.asBinder()]?.configuration?.densityDpi
+
+    private fun appliedDensities(token: WindowContainerToken): List<Int> {
+        val wct = argumentCaptor<WindowContainerTransaction>()
+        verify(mockShellTaskOrganizer, atLeastOnce()).applyTransaction(wct.capture())
+        return wct.allValues.mapNotNull { it.densityOf(token) }.filter { it != 0 }
     }
 
     @Test

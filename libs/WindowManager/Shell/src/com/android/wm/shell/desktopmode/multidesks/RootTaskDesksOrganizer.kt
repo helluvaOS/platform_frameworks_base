@@ -31,9 +31,11 @@ import android.content.res.Configuration
 import android.graphics.Rect
 import android.os.Trace
 import android.util.SparseArray
+import android.view.Display.DEFAULT_DISPLAY
 import android.view.SurfaceControl
 import android.view.WindowManager.TRANSIT_TO_FRONT
 import android.window.DesktopExperienceFlags
+import android.window.DisplayAreaInfo
 import android.window.TaskCreationParams
 import android.window.TaskPropertiesRequest
 import android.window.TransitionInfo
@@ -68,6 +70,7 @@ class RootTaskDesksOrganizer(
     private val shellTaskOrganizer: ShellTaskOrganizer,
     private val launchAdjacentController: LaunchAdjacentController,
     private val rootTaskDisplayAreaOrganizer: RootTaskDisplayAreaOrganizer,
+    private val windowDensityPercent: Int = 100,
 ) : DesksOrganizer, ShellTaskOrganizer.TaskListener {
 
     private val createDeskRootRequests = mutableListOf<CreateDeskRequest>()
@@ -84,6 +87,52 @@ class RootTaskDesksOrganizer(
 
     init {
         shellInit.addInitCallback({ shellCommandHandler.addDumpCallback(this::dump, this) }, this)
+        if (windowDensityPercent != 100) {
+            shellInit.addInitCallback(
+                {
+                    rootTaskDisplayAreaOrganizer.registerListener(
+                        DEFAULT_DISPLAY,
+                        object : RootTaskDisplayAreaOrganizer.RootTaskDisplayAreaListener {
+                            override fun onDisplayAreaAppeared(info: DisplayAreaInfo) =
+                                updateDeskDensity(info)
+
+                            override fun onDisplayAreaInfoChanged(info: DisplayAreaInfo) =
+                                updateDeskDensity(info)
+                        },
+                    )
+                },
+                this,
+            )
+        }
+    }
+
+    /**
+     * The density of the desks in a display. The windows inherit it from the root of their desk, so
+     * a window gets the density of the display again when it leaves the desk.
+     */
+    private fun deskDensityDpi(displayId: Int): Int {
+        if (windowDensityPercent == 100 || displayId != DEFAULT_DISPLAY) {
+            return Configuration.DENSITY_DPI_UNDEFINED
+        }
+        val info = rootTaskDisplayAreaOrganizer.getDisplayAreaInfo(displayId)
+        return info?.let { scaleDensity(it) } ?: Configuration.DENSITY_DPI_UNDEFINED
+    }
+
+    private fun scaleDensity(info: DisplayAreaInfo): Int =
+        info.configuration.densityDpi * windowDensityPercent / 100
+
+    /** Follows a change of the display size in Settings. */
+    private fun updateDeskDensity(info: DisplayAreaInfo) {
+        val density = scaleDensity(info)
+        val wct = WindowContainerTransaction()
+        deskRootsByDeskId.forEach { deskId, root ->
+            if (root.taskInfo.displayId != info.displayId) return@forEach
+            if (deskId in removeDeskRootRequests) return@forEach
+            if (root.taskInfo.configuration.densityDpi == density) return@forEach
+            wct.setDensityDpi(root.token, density)
+            deskMinimizationRootsByDeskId[deskId]?.let { wct.setDensityDpi(it.token, density) }
+        }
+        if (!wct.isEmpty) shellTaskOrganizer.applyTransaction(wct)
     }
 
     override fun isDeskCreationInProgress(displayId: Int, userId: Int): Boolean {
@@ -284,6 +333,8 @@ class RootTaskDesksOrganizer(
             wct.setFullscreenRequestAllowMode(token, REQUEST_ALLOW_MODE_ENTER)
         }
         wct.setHandlePackageUpdateForRootContainer(token, /* handlePackageUpdate= */ true)
+        val density = deskDensityDpi(displayId)
+        if (density != Configuration.DENSITY_DPI_UNDEFINED) wct.setDensityDpi(token, density)
         if (!wct.isEmpty) {
             shellTaskOrganizer.applyTransaction(wct)
         }
@@ -360,8 +411,9 @@ class RootTaskDesksOrganizer(
         // correction isn't needed.
         wct.setWindowingMode(root.token, WINDOWING_MODE_FREEFORM)
         wct.setWindowingMode(minimizationRoot.token, WINDOWING_MODE_FREEFORM)
-        wct.setDensityDpi(root.token, Configuration.DENSITY_DPI_UNDEFINED)
-        wct.setDensityDpi(minimizationRoot.token, Configuration.DENSITY_DPI_UNDEFINED)
+        val density = deskDensityDpi(displayId)
+        wct.setDensityDpi(root.token, density)
+        wct.setDensityDpi(minimizationRoot.token, density)
     }
 
     override fun activateDesk(wct: WindowContainerTransaction, deskId: Int, skipReorder: Boolean) {
@@ -1082,9 +1134,10 @@ class RootTaskDesksOrganizer(
 
     @SuppressLint("MissingPermission")
     private fun hideMinimizationRoot(root: DeskMinimizationRoot) {
-        shellTaskOrganizer.applyTransaction(
-            WindowContainerTransaction().apply { setHidden(root.token, /* hidden= */ true) }
-        )
+        val wct = WindowContainerTransaction().apply { setHidden(root.token, /* hidden= */ true) }
+        val density = deskDensityDpi(root.taskInfo.displayId)
+        if (density != Configuration.DENSITY_DPI_UNDEFINED) wct.setDensityDpi(root.token, density)
+        shellTaskOrganizer.applyTransaction(wct)
     }
 
     private fun addChildToDesk(taskId: Int, deskId: Int) {

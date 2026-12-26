@@ -43,6 +43,7 @@ import com.android.internal.logging.UiEventLogger;
 import com.android.internal.policy.DesktopModeCompatPolicy;
 import com.android.internal.util.LatencyTracker;
 import com.android.launcher3.icons.IconProvider;
+import com.android.wm.shell.R;
 import com.android.wm.shell.RootDisplayAreaOrganizer;
 import com.android.wm.shell.RootTaskDisplayAreaOrganizer;
 import com.android.wm.shell.ShellTaskOrganizer;
@@ -830,13 +831,15 @@ public abstract class WMShellModule {
     @Provides
     @DynamicOverride
     static DesksOrganizer provideDesksOrganizer(
+            @NonNull Context context,
             @NonNull ShellInit shellInit,
             @NonNull ShellCommandHandler shellCommandHandler,
             @NonNull ShellTaskOrganizer shellTaskOrganizer,
             @NonNull LaunchAdjacentController launchAdjacentController,
             @NonNull RootTaskDisplayAreaOrganizer rootTaskDisplayAreaOrganizer) {
         return new RootTaskDesksOrganizer(shellInit, shellCommandHandler,
-                shellTaskOrganizer, launchAdjacentController, rootTaskDisplayAreaOrganizer);
+                shellTaskOrganizer, launchAdjacentController, rootTaskDisplayAreaOrganizer,
+                context.getResources().getInteger(R.integer.config_desktopWindowDensityPercent));
     }
 
     @WMSingleton
