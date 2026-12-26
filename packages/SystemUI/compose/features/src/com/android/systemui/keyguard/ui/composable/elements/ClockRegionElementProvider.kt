@@ -53,6 +53,7 @@ import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenEl
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenElementKeys.Clock
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenElementKeys.Smartspace
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenElementProvider
+import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenMovableParentKeys.UpperRegion.WideLayout
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenScope
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenScope.Companion.LockscreenElement
 import com.android.systemui.res.R
@@ -91,8 +92,12 @@ constructor(
             val clockXPadding = dimensionResource(clocksR.dimen.small_clock_horizontal_padding)
             val smartspaceXPadding = dimensionResource(R.dimen.smartspace_padding_horizontal)
             val clockTopPadding = dimensionResource(R.dimen.keyguard_clock_top_margin)
+            val isCentered = contentScope.contentKey == WideLayout.CenteredSmallClock
 
-            Column {
+            Column(
+                horizontalAlignment =
+                    if (isCentered) Alignment.CenterHorizontally else Alignment.Start
+            ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(top = clockTopPadding),
@@ -130,7 +135,7 @@ constructor(
                         Smartspace.SliceView,
                         Modifier.padding(
                             // The slice has no space at its start, but the digits have.
-                            start = SLICE_START_PADDING,
+                            start = if (isCentered) 0.dp else SLICE_START_PADDING,
                             bottom = dimensionResource(R.dimen.keyguard_status_view_bottom_margin),
                         ),
                     )

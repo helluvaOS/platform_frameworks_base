@@ -43,6 +43,7 @@ object LockscreenMovableParentKeys {
 
         object WideLayout {
             val CenteredClock = SceneKey("UpperRegion-WideLayout-CenteredClock")
+            val CenteredSmallClock = SceneKey("UpperRegion-WideLayout-CenteredSmallClock")
 
             object TwoColumn {
                 val LargeClock = SceneKey("UpperRegion-WideLayout-TwoColumns-LargeClock")
@@ -75,6 +76,7 @@ object LockscreenElementKeys {
             contents =
                 immutableArraySetOf(
                     LockscreenMovableParentKeys.UpperRegion.NarrowLayout.SmallClock,
+                    LockscreenMovableParentKeys.UpperRegion.WideLayout.CenteredSmallClock,
                     LockscreenMovableParentKeys.UpperRegion.WideLayout.TwoColumn.SmallClock,
                     LockscreenMovableParentKeys.NotificationsShade,
                 ),
@@ -116,6 +118,8 @@ object LockscreenElementKeys {
                             immutableArraySetOf(
                                 LockscreenMovableParentKeys.UpperRegion.NarrowLayout.SmallClock,
                                 LockscreenMovableParentKeys.UpperRegion.WideLayout.CenteredClock,
+                                LockscreenMovableParentKeys.UpperRegion.WideLayout
+                                    .CenteredSmallClock,
                                 LockscreenMovableParentKeys.UpperRegion.WideLayout.TwoColumn
                                     .LargeClock,
                                 LockscreenMovableParentKeys.UpperRegion.WideLayout.TwoColumn
@@ -168,6 +172,7 @@ object LockscreenElementKeys {
                 LockscreenMovableParentKeys.UpperRegion.NarrowLayout.SmallClock,
                 LockscreenMovableParentKeys.UpperRegion.WideLayout.CenteredClock,
                 LockscreenMovableParentKeys.UpperRegion.WideLayout.TwoColumn.LargeClock,
+                LockscreenMovableParentKeys.UpperRegion.WideLayout.CenteredSmallClock,
                 LockscreenMovableParentKeys.UpperRegion.WideLayout.TwoColumn.SmallClock,
             )
 
@@ -181,6 +186,7 @@ object LockscreenElementKeys {
         private val smallClockDwaContents =
             immutableArraySetOf(
                 LockscreenMovableParentKeys.UpperRegion.NarrowLayout.SmallClock,
+                LockscreenMovableParentKeys.UpperRegion.WideLayout.CenteredSmallClock,
                 LockscreenMovableParentKeys.UpperRegion.WideLayout.TwoColumn.SmallClock,
             )
 

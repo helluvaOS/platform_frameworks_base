@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.max
 import com.android.compose.animation.Easings
 import com.android.compose.animation.scene.ContentScope
 import com.android.compose.animation.scene.ElementContentScope
+import com.android.compose.animation.scene.ElementKey
 import com.android.compose.animation.scene.PropertyTransformationBuilder
 import com.android.compose.animation.scene.TransitionBuilder
 import com.android.systemui.Flags
@@ -304,11 +305,41 @@ constructor(
             NestedScenes(
                 sceneKey =
                     when {
+                        !isTwoColumn && clockSize == ClockSize.SMALL ->
+                            WideScenes.CenteredSmallClock
                         !isTwoColumn -> WideScenes.CenteredClock
                         clockSize == ClockSize.LARGE -> WideScenes.TwoColumn.LargeClock
                         else -> WideScenes.TwoColumn.SmallClock
                     },
                 transitions = {
+                    from(
+                        from = WideScenes.CenteredSmallClock,
+                        to = WideScenes.TwoColumn.SmallClock,
+                    ) {
+                        configureClockCenteringTransition()
+                    }
+                    from(
+                        from = WideScenes.TwoColumn.SmallClock,
+                        to = WideScenes.CenteredSmallClock,
+                    ) {
+                        configureClockCenteringTransition()
+                    }
+                    val largeClocks =
+                        listOf(WideScenes.CenteredClock, WideScenes.TwoColumn.LargeClock)
+                    for (large in largeClocks) {
+                        from(from = large, to = WideScenes.CenteredSmallClock) {
+                            configureClockSwitchTransition(
+                                enter = { fadeSmallClock() },
+                                exit = { fadeLargeClock() },
+                            )
+                        }
+                        from(from = WideScenes.CenteredSmallClock, to = large) {
+                            configureClockSwitchTransition(
+                                enter = { fadeLargeClock() },
+                                exit = { fadeSmallClock() },
+                            )
+                        }
+                    }
                     from(from = WideScenes.CenteredClock, to = WideScenes.TwoColumn.LargeClock) {
                         configureClockCenteringTransition()
                     }
@@ -351,16 +382,15 @@ constructor(
             ) {
                 scene(WideScenes.CenteredClock) {
                     // Media is unsupported with centered large clock
-                    LargeClockCenter_NotifsAlign(
-                        notifAlignment =
-                            when (notificationsAlignment()) {
-                                Alignment.Start -> Alignment.TopStart
-                                Alignment.End -> Alignment.TopEnd
-                                else -> {
-                                    logger.wtf("WideLayout state is invalid")
-                                    Alignment.TopCenter
-                                }
-                            }
+                    ClockCenter_NotifsAlign(
+                        Region.Clock.Large,
+                        notifAlignment = centeredNotificationsAlignment(),
+                    )
+                }
+                scene(WideScenes.CenteredSmallClock) {
+                    ClockCenter_NotifsAlign(
+                        Region.Clock.Small,
+                        notifAlignment = centeredNotificationsAlignment(),
                     )
                 }
                 scene(WideScenes.TwoColumn.LargeClock) {
@@ -392,6 +422,17 @@ constructor(
                 }
             }
         }
+
+        @Composable
+        private fun centeredNotificationsAlignment(): Alignment =
+            when (notificationsAlignment()) {
+                Alignment.Start -> Alignment.TopStart
+                Alignment.End -> Alignment.TopEnd
+                else -> {
+                    logger.wtf("WideLayout state is invalid")
+                    Alignment.TopCenter
+                }
+            }
 
         @Composable
         private fun notificationsAlignment(): Alignment.Horizontal {
@@ -443,19 +484,20 @@ constructor(
         }
 
         @Composable
-        private fun LockscreenScope<ContentScope>.LargeClockCenter_NotifsAlign(
+        private fun LockscreenScope<ContentScope>.ClockCenter_NotifsAlign(
+            clockRegion: ElementKey,
             notifAlignment: Alignment,
             modifier: Modifier = Modifier,
         ) {
-            // The notifications stack overlaps with large clock region so that large clock is
+            // The notifications stack overlaps with the clock region so that the clock is
             // horizontally centered as expected. Since this layout should only be used when all
             // the notifications are on the shelf, these elements won't overlap visually in
             // practice outside of momentarily during certain transitions.
             Box(
                 modifier = Modifier.fillMaxSize().then(modifier),
-                contentAlignment = Alignment.Center,
+                contentAlignment = Alignment.TopCenter,
             ) {
-                LockscreenElement(Region.Clock.Large)
+                LockscreenElement(clockRegion)
                 Notifications(
                     aodAlignment = notifAlignment,
                     modifier = Modifier.align(notifAlignment),

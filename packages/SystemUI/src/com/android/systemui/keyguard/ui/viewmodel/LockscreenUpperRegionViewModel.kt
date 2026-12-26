@@ -140,7 +140,10 @@ constructor(
     val isTwoColumn: Decision<Boolean>
         get() =
             when {
-                clockSize.choice == ClockSize.SMALL -> Decision(true, "clockSize == SMALL")
+                clockSize.choice == ClockSize.SMALL && shadeMode !is ShadeMode.Dual ->
+                    Decision(true, "clockSize == SMALL && shadeMode != Dual")
+                clockSize.choice == ClockSize.SMALL && keyguardMediaViewModel.isMediaVisible ->
+                    Decision(true, "clockSize == SMALL && isMediaVisible")
                 !isDozing && (isNotificationStackActive || keyguardMediaViewModel.isMediaVisible) ->
                     Decision(true, "!isDozing && (isNotificationStackActive || isMediaVisible)")
                 isDozing && isHeadsUpNotificationActive ->

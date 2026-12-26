@@ -26,6 +26,7 @@ import com.android.systemui.keyguard.data.repository.fakeKeyguardClockRepository
 import com.android.systemui.keyguard.data.repository.fakeKeyguardTransitionRepository
 import com.android.systemui.keyguard.domain.interactor.keyguardClockInteractor
 import com.android.systemui.keyguard.shared.model.ClockSize
+import com.android.systemui.keyguard.shared.model.ClockSizeSetting
 import com.android.systemui.keyguard.shared.model.KeyguardState
 import com.android.systemui.keyguard.shared.model.TransitionState
 import com.android.systemui.keyguard.shared.model.TransitionStep
@@ -37,6 +38,7 @@ import com.android.systemui.kosmos.testScope
 import com.android.systemui.lifecycle.activateIn
 import com.android.systemui.notifications.data.repository.ActiveNotificationsStoreImpl
 import com.android.systemui.res.R
+import com.android.systemui.shade.domain.interactor.enableDualShade
 import com.android.systemui.shade.domain.interactor.enableSingleShade
 import com.android.systemui.statusbar.notification.data.model.activeNotificationModel
 import com.android.systemui.statusbar.notification.data.repository.activeNotificationListRepository
@@ -96,6 +98,27 @@ class LockscreenUpperRegionViewModelTest(flags: FlagsParameterization) : SysuiTe
         kosmos.runTest {
             setupState(hasNotifications = false)
             assertThat(underTest.isNotificationStackActive).isFalse()
+        }
+
+    @Test
+    @EnableSceneContainer
+    fun isTwoColumn_smallClock_hasNotifications_true() =
+        kosmos.runTest {
+            enableDualShade(wideLayout = true)
+            fakeKeyguardClockRepository.setSelectedClockSize(ClockSizeSetting.SMALL)
+            setupState(hasNotifications = true)
+            assertThat(underTest.isTwoColumn.choice).isTrue()
+        }
+
+    @Test
+    @EnableSceneContainer
+    fun isTwoColumn_smallClock_hasNoNotifications_false() =
+        kosmos.runTest {
+            enableDualShade(wideLayout = true)
+            fakeKeyguardClockRepository.setSelectedClockSize(ClockSizeSetting.SMALL)
+            setupState(hasNotifications = false)
+            assertThat(underTest.clockSize.choice).isEqualTo(ClockSize.SMALL)
+            assertThat(underTest.isTwoColumn.choice).isFalse()
         }
 
     @Test

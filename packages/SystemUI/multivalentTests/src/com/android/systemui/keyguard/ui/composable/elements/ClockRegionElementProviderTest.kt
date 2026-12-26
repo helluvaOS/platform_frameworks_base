@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SmallTest
 import com.android.compose.animation.scene.Key
+import com.android.compose.animation.scene.SceneKey
 import com.android.compose.animation.scene.TestContentScope
 import com.android.compose.theme.PlatformTheme
 import com.android.systemui.Flags
@@ -44,6 +45,7 @@ import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenEl
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenElementKeys.Clock
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenElementKeys.Region
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenElementKeys.Smartspace
+import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenMovableParentKeys.UpperRegion.WideLayout
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenScope
 import com.android.systemui.testKosmos
 import com.google.common.truth.Truth.assertThat
@@ -92,15 +94,46 @@ class ClockRegionElementProviderTest : SysuiTestCase() {
         composeTestRule.onNodeWithTag(Smartspace.DWA.LargeClock.Below.debugName).assertExists()
     }
 
+    @Test
+    fun smallClock_centeredScene_dateIsCenteredBelowClock() {
+        showSmallClock(WideLayout.CenteredSmallClock)
+
+        val clock = bounds(Clock.Small)
+        val date = bounds(Smartspace.SliceView)
+        assertThat(date.top.value).isAtLeast(clock.bottom.value)
+        assertThat((date.left + date.right).value)
+            .isWithin(TOLERANCE)
+            .of((clock.left + clock.right).value)
+    }
+
+    @Test
+    fun smallClock_twoColumns_dateIsAtStart() {
+        showSmallClock(WideLayout.TwoColumn.SmallClock)
+
+        assertThat(bounds(Smartspace.SliceView).left.value).isWithin(TOLERANCE).of(12f)
+    }
+
     private fun bounds(key: Key): DpRect =
         composeTestRule.onNodeWithTag(key.debugName).getUnclippedBoundsInRoot()
 
-    private fun showLargeClock(isDateBelow: Boolean, isSmartspaceEnabled: Boolean = false) {
+    private fun showSmallClock(scene: SceneKey) = showClock(Region.Clock.Small, scene)
+
+    private fun showLargeClock(isDateBelow: Boolean, isSmartspaceEnabled: Boolean = false) =
+        showClock(Region.Clock.Large, WideLayout.CenteredClock, isDateBelow, isSmartspaceEnabled)
+
+    private fun showClock(
+        regionKey: Key,
+        scene: SceneKey,
+        isDateBelow: Boolean = false,
+        isSmartspaceEnabled: Boolean = false,
+    ) {
         val events = kosmos.keyguardClockViewModelWithImpl.clockEventController
         val clockViewModel = mock<KeyguardClockViewModel>()
         whenever(clockViewModel.clockEventController).thenReturn(events)
         whenever(clockViewModel.shouldDateWeatherBeBelowLargeClock)
             .thenReturn(MutableStateFlow(isDateBelow))
+        whenever(clockViewModel.shouldDateWeatherBeBelowSmallClock)
+            .thenReturn(MutableStateFlow(true))
         val smartspaceViewModel = mock<KeyguardSmartspaceViewModel>()
         whenever(smartspaceViewModel.isSmartspaceEnabled).thenReturn(isSmartspaceEnabled)
 
@@ -112,7 +145,7 @@ class ClockRegionElementProviderTest : SysuiTestCase() {
                     deviceEntryInteractor = { mock() },
                 )
                 .elements
-                .first { it.key == Region.Clock.Large } as LockscreenElement
+                .first { it.key == regionKey } as LockscreenElement
 
         // Draws each child of the region as a box, so that the test sees only the placement.
         val boxes =
@@ -123,14 +156,15 @@ class ClockRegionElementProviderTest : SysuiTestCase() {
                     key: Key,
                     modifier: Modifier,
                 ) {
-                    val size = if (key == Clock.Large) CLOCK_SIZE else DATE_SIZE
+                    val isClock = key == Clock.Large || key == Clock.Small
+                    val size = if (isClock) CLOCK_SIZE else DATE_SIZE
                     Box(modifier.testTag(key.debugName).size(size))
                 }
             }
 
         composeTestRule.setContent {
             PlatformTheme {
-                TestContentScope {
+                TestContentScope(currentScene = scene) {
                     LockscreenScopeImpl(this, boxes, LockscreenElementContext()).ElementWithValues(
                         region.key,
                         Modifier,
