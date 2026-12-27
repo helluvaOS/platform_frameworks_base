@@ -30,6 +30,7 @@
 #include "FrameInfo.h"
 #include "LightingInfo.h"
 #include "hwui/Bitmap.h"
+#include "hwui/TextStyle.h"
 #include "pipeline/skia/LayerDrawable.h"
 #include "pipeline/skia/SkiaGpuPipeline.h"
 #include "pipeline/skia/SkiaProfileRenderer.h"
@@ -144,8 +145,8 @@ IRenderPipeline::DrawResult SkiaOpenGLPipeline::draw(
     auto backendRT = GrBackendRenderTargets::MakeGL(frame.width(), frame.height(), 0,
                                                     STENCIL_BUFFER_SIZE, fboInfo);
 
-    SkSurfaceProps props(mColorMode == ColorMode::Default ? 0 : SkSurfaceProps::kAlwaysDither_Flag,
-                         kUnknown_SkPixelGeometry);
+    SkSurfaceProps props = textstyle::surfaceProps(
+            mColorMode == ColorMode::Default ? 0 : SkSurfaceProps::kAlwaysDither_Flag);
 
     SkASSERT(mRenderThread.getGrContext() != nullptr);
     sk_sp<SkSurface> surface;

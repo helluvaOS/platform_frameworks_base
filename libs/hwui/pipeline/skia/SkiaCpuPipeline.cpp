@@ -20,6 +20,7 @@
 
 #include "DeviceInfo.h"
 #include "LightingInfo.h"
+#include "hwui/TextStyle.h"
 #include "renderthread/Frame.h"
 #include "utils/Color.h"
 
@@ -60,7 +61,7 @@ bool SkiaCpuPipeline::createOrUpdateLayer(RenderNode* node,
         SkImageInfo info;
         info = SkImageInfo::Make(surfaceWidth, surfaceHeight, getSurfaceColorType(),
                                  kPremul_SkAlphaType, getSurfaceColorSpace());
-        SkSurfaceProps props(0, kUnknown_SkPixelGeometry);
+        SkSurfaceProps props = textstyle::surfaceProps();
         node->setLayerSurface(SkSurfaces::Raster(info, &props));
         if (node->getLayerSurface()) {
             // update the transform in window of the layer to reset its origin wrt light source

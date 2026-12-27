@@ -54,6 +54,7 @@
 #include "hwui/Bitmap.h"
 #include "hwui/MinikinUtils.h"
 #include "hwui/PaintFilter.h"
+#include "hwui/TextStyle.h"
 #include "pipeline/skia/AnimatedDrawables.h"
 #include "pipeline/skia/HolePunch.h"
 
@@ -123,7 +124,7 @@ SkiaCanvas::SkiaCanvas() {}
 SkiaCanvas::SkiaCanvas(SkCanvas* canvas) : mCanvas(canvas) {}
 
 SkiaCanvas::SkiaCanvas(const SkBitmap& bitmap) {
-    mCanvasOwned = std::unique_ptr<SkCanvas>(new SkCanvas(bitmap));
+    mCanvasOwned = std::make_unique<SkCanvas>(bitmap, textstyle::surfaceProps());
     mCanvas = mCanvasOwned.get();
 }
 
@@ -143,7 +144,7 @@ void SkiaCanvas::reset(SkCanvas* skiaCanvas) {
 
 void SkiaCanvas::setBitmap(const SkBitmap& bitmap) {
     // deletes the previously owned canvas (if any)
-    mCanvasOwned.reset(new SkCanvas(bitmap));
+    mCanvasOwned = std::make_unique<SkCanvas>(bitmap, textstyle::surfaceProps());
     mCanvas = mCanvasOwned.get();
 
     // clean up the old save stack

@@ -21,6 +21,8 @@
 #include <include/android/SkSurfaceAndroid.h>
 #include <include/gpu/ganesh/SkSurfaceGanesh.h>
 
+#include "hwui/TextStyle.h"
+
 using namespace android::uirenderer::renderthread;
 
 namespace android {
@@ -81,7 +83,7 @@ bool SkiaGpuPipeline::createOrUpdateLayer(RenderNode* node,
         SkImageInfo info;
         info = SkImageInfo::Make(surfaceWidth, surfaceHeight, getSurfaceColorType(),
                                  kPremul_SkAlphaType, getSurfaceColorSpace());
-        SkSurfaceProps props(0, kUnknown_SkPixelGeometry);
+        SkSurfaceProps props = textstyle::surfaceProps();
         SkASSERT(mRenderThread.getGrContext() != nullptr);
         node->setLayerSurface(SkSurfaces::RenderTarget(mRenderThread.getGrContext(),
                                                        skgpu::Budgeted::kYes, info, 0,

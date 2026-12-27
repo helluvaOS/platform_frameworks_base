@@ -24,6 +24,7 @@
 #include <algorithm>
 
 #include "VulkanManager.h"
+#include "hwui/TextStyle.h"
 #include "utils/Color.h"
 
 namespace android {
@@ -471,11 +472,9 @@ VulkanSurface::NativeBufferInfo* VulkanSurface::dequeueNativeBuffer() {
     VulkanSurface::NativeBufferInfo* bufferInfo = &mNativeBuffers[idx];
 
     if (bufferInfo->skSurface.get() == nullptr) {
-        SkSurfaceProps surfaceProps;
-        if (mWindowInfo.colorMode != ColorMode::Default) {
-            surfaceProps = SkSurfaceProps(SkSurfaceProps::kAlwaysDither_Flag | surfaceProps.flags(),
-                                          surfaceProps.pixelGeometry());
-        }
+        SkSurfaceProps surfaceProps = textstyle::surfaceProps(
+                mWindowInfo.colorMode == ColorMode::Default ? 0
+                                                            : SkSurfaceProps::kAlwaysDither_Flag);
         bufferInfo->skSurface = SkSurfaces::WrapAndroidHardwareBuffer(
                 mGrContext, ANativeWindowBuffer_getHardwareBuffer(bufferInfo->buffer.get()),
                 kTopLeft_GrSurfaceOrigin, mWindowInfo.colorspace, &surfaceProps,
