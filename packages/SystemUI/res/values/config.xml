@@ -1135,6 +1135,12 @@
     <bool name="config_useDesktopStatusBar">false</bool>
 
     <!--
+    Whether the desktop status bar replaces the normal one only while a desktop is on the screen.
+    This is for a tablet with desktop windows. It needs config_useDesktopStatusBar.
+    -->
+    <bool name="config_useDesktopStatusBarOnlyOnDesktop">false</bool>
+
+    <!--
     Whether to open IME Settings upon activating IME QuickSettings tile.
 
     By default, open InputMethodPicker dialog.

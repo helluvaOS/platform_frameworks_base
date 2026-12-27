@@ -79,9 +79,9 @@ constructor(
     val tileGridViewModel = tileGridViewModelFactory.create()
 
     private val isMediaVisible by mediaCarouselInteractor.hasAnyMedia.hydratedStateOf()
-    private val desktopStatusBar by desktopInteractor.useDesktopStatusBar.hydratedStateOf()
+    private val desktopStatusBar by desktopInteractor.alwaysUsesDesktopStatusBar.hydratedStateOf()
 
-    // Gated by useDesktopStatusBar: on desktop builds, we remove the media UMO from Quick Settings.
+    // Gated by alwaysUsesDesktopStatusBar: on desktop builds, we remove the media UMO from Quick Settings.
     // By placing !desktopStatusBar first, we short-circuit the evaluation on desktop builds,
     // preventing Compose from registering a read dependency on isMediaVisible when media is hidden.
     val showMedia: Boolean

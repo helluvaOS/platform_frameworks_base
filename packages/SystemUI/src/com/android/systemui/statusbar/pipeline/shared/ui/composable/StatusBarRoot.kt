@@ -326,28 +326,11 @@ fun StatusBarRoot(
 
     val touchSlop = LocalViewConfiguration.current.touchSlop
 
-    // Let the DesktopStatusBar compose all the UI if [useDesktopStatusBar] is true.
-    if (StatusBarForDesktop.isEnabled && statusBarViewModel.useDesktopStatusBar) {
-        DesktopStatusBar(
-            viewModel = statusBarViewModel,
-            largeScreenViewModel = largeScreenStatusBarViewModel,
-            clockViewModelFactory = clockViewModelFactory,
-            statusBarIconController = iconController,
-            iconManagerFactory = tintedIconManagerFactory,
-            iconViewStore = iconViewStore,
-            appHandlesViewModel = appHandlesViewModel,
-            modifier =
-                modifier.forwardVerticalDragAndSwipeToShadeRootView(
-                    shadeWindowRootView,
-                    touchSlop,
-                ) { position, size ->
-                    // This call is needed to make sure the shade is preemptively moved to the
-                    // display that the user is currently interacting with.
-                    statusBarViewModel.onShadeExpansionIntent(position.x, size.width)
-                },
-        )
-        return
-    }
+    // The normal status bar stays below the DesktopStatusBar and is only hidden. A tablet changes
+    // between the two when a desktop opens or closes, and to make the normal bar again is slow.
+    // Heads-up notifications also need the controllers of the normal bar.
+    val showDesktopStatusBar =
+        StatusBarForDesktop.isEnabled && statusBarViewModel.useDesktopStatusBar
 
     Box(
         modifier =
@@ -551,8 +534,25 @@ fun StatusBarRoot(
                         }
                     }
                     .drawWithHeadlineScrim(headlineViewModel),
+            update = { it.visibility = if (showDesktopStatusBar) View.INVISIBLE else View.VISIBLE },
             onRelease = { touchableExclusionRegionDisposableHandle?.dispose() },
         )
+
+        if (showDesktopStatusBar) {
+            DesktopStatusBar(
+                viewModel = statusBarViewModel,
+                largeScreenViewModel = largeScreenStatusBarViewModel,
+                clockViewModelFactory = clockViewModelFactory,
+                statusBarIconController = iconController,
+                iconManagerFactory = tintedIconManagerFactory,
+                iconViewStore = iconViewStore,
+                appHandlesViewModel = appHandlesViewModel,
+                modifier =
+                    Modifier.matchParentSize()
+                        // The same as in the normal bar, so that the clock does not move.
+                        .padding(top = dimensionResource(R.dimen.status_bar_padding_top)),
+            )
+        }
 
         // TODO: b/514310130 - Integrate agenticon as part of a nested STL with headline.
         if (shouldShowAgentIconUi && statusBarViewModel.isAgentIconVisible) {

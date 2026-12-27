@@ -23,6 +23,7 @@ import com.android.systemui.communal.domain.interactor.CommunalInteractor
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.dagger.qualifiers.Application
 import com.android.systemui.dagger.qualifiers.Main
+import com.android.systemui.desktop.domain.interactor.DesktopInteractor
 import com.android.systemui.keyguard.domain.interactor.KeyguardInteractor
 import com.android.systemui.keyguard.domain.interactor.KeyguardTransitionInteractor
 import com.android.systemui.keyguard.shared.model.KeyguardState.PRIMARY_BOUNCER
@@ -30,6 +31,7 @@ import com.android.systemui.res.R
 import com.android.systemui.scene.shared.flag.DepthControllerCleanupFlag
 import com.android.systemui.scene.shared.flag.SceneContainerFlag
 import com.android.systemui.scene.shared.model.Overlays
+import com.android.systemui.statusbar.core.StatusBarForDesktop
 import com.android.systemui.window.data.repository.BlurAppliedListener
 import com.android.systemui.window.data.repository.WindowRootViewBlurRepository
 import com.android.systemui.window.shared.model.BlurEffect
@@ -38,6 +40,7 @@ import dagger.Lazy
 import javax.inject.Inject
 import javax.inject.Named
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -63,6 +66,7 @@ constructor(
     keyguardTransitionInteractor: KeyguardTransitionInteractor,
     private val communalInteractor: CommunalInteractor,
     private val repository: WindowRootViewBlurRepository,
+    private val desktopInteractor: DesktopInteractor,
     @param:Named("ShadeWindowBlurChoreographer")
     private val blurChoreographer: Lazy<BlurChoreographer>,
 ) {
@@ -116,10 +120,22 @@ constructor(
     val isBlurCurrentlySupported: StateFlow<Boolean> = repository.isBlurSupported
 
     /**
-     * Whether the blurred wallpaper is supported when the shade is expanded. `false` on Desktop.
+     * Whether the blurred wallpaper is supported when the shade is expanded. `false` on Desktop,
+     * because the shade has no header there and the blur would hide the status bar.
      */
     val isBlurredWallpaperOnShadeSupported: Boolean
-        get() = resources.getBoolean(R.bool.config_supportBlurredWallpaper)
+        get() =
+            resources.getBoolean(R.bool.config_supportBlurredWallpaper) &&
+                !(StatusBarForDesktop.isEnabled && desktopInteractor.useDesktopStatusBar.value)
+
+    /**
+     * Whether the shade can be transparent, because there is a blur behind it. A tablet changes this
+     * when a desktop opens or closes.
+     */
+    val isShadeTransparencySupported: Flow<Boolean> =
+        combine(isBlurCurrentlySupported, desktopInteractor.useDesktopStatusBar) { isSupported, _ ->
+            isSupported && isBlurredWallpaperOnShadeSupported
+        }
 
     /** Radius of blur to be applied on the window root view. */
     @Deprecated("Will be removed once DepthControllerCleanup flag is launched.")

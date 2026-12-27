@@ -19,10 +19,13 @@ package com.android.systemui.desktop.domain.interactor
 import android.content.res.Configuration
 import android.content.res.mainResources
 import android.content.testableContext
+import com.android.systemui.desktop.DesktopOnScreenRepository
 import com.android.systemui.kosmos.Kosmos
 import com.android.systemui.kosmos.backgroundScope
 import com.android.systemui.res.R
 import com.android.systemui.statusbar.policy.configurationController
+
+val Kosmos.desktopOnScreenRepository by Kosmos.Fixture { DesktopOnScreenRepository() }
 
 val Kosmos.desktopInteractor: DesktopInteractor by
     Kosmos.Fixture {
@@ -30,6 +33,7 @@ val Kosmos.desktopInteractor: DesktopInteractor by
             resources = mainResources,
             scope = backgroundScope,
             configurationController = configurationController,
+            desktopOnScreenRepository = desktopOnScreenRepository,
         )
     }
 

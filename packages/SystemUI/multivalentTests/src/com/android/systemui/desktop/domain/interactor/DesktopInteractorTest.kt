@@ -83,4 +83,50 @@ class DesktopInteractorTest : SysuiTestCase() {
 
             assertThat(useDesktopStatusBar).isTrue()
         }
+
+    @Test
+    fun useDesktopStatusBar_onlyOnDesktop_followsTheDesktop() =
+        kosmos.runTest {
+            val useDesktopStatusBar by collectLastValue(underTest.useDesktopStatusBar)
+            val alwaysUsesDesktopStatusBar by
+                collectLastValue(underTest.alwaysUsesDesktopStatusBar)
+
+            overrideResource(R.bool.config_useDesktopStatusBar, true)
+            overrideResource(R.bool.config_useDesktopStatusBarOnlyOnDesktop, true)
+            configurationController.onConfigurationChanged(Configuration())
+            assertThat(useDesktopStatusBar).isFalse()
+
+            desktopOnScreenRepository.isDesktopOnScreen.value = true
+            assertThat(useDesktopStatusBar).isTrue()
+            assertThat(alwaysUsesDesktopStatusBar).isFalse()
+
+            desktopOnScreenRepository.isDesktopOnScreen.value = false
+            assertThat(useDesktopStatusBar).isFalse()
+        }
+
+    @Test
+    fun useDesktopStatusBar_disabled_ignoresTheDesktop() =
+        kosmos.runTest {
+            val useDesktopStatusBar by collectLastValue(underTest.useDesktopStatusBar)
+
+            overrideResource(R.bool.config_useDesktopStatusBar, false)
+            configurationController.onConfigurationChanged(Configuration())
+            desktopOnScreenRepository.isDesktopOnScreen.value = true
+
+            assertThat(useDesktopStatusBar).isFalse()
+        }
+
+    @Test
+    fun useDesktopStatusBar_notOnlyOnDesktop_isAlwaysUsed() =
+        kosmos.runTest {
+            val useDesktopStatusBar by collectLastValue(underTest.useDesktopStatusBar)
+            val alwaysUsesDesktopStatusBar by
+                collectLastValue(underTest.alwaysUsesDesktopStatusBar)
+
+            overrideResource(R.bool.config_useDesktopStatusBar, true)
+            configurationController.onConfigurationChanged(Configuration())
+
+            assertThat(useDesktopStatusBar).isTrue()
+            assertThat(alwaysUsesDesktopStatusBar).isTrue()
+        }
 }

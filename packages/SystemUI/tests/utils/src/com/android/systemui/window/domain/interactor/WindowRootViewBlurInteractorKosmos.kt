@@ -18,6 +18,7 @@ package com.android.systemui.window.domain.interactor
 
 import android.content.res.mainResources
 import com.android.systemui.communal.domain.interactor.communalInteractor
+import com.android.systemui.desktop.domain.interactor.desktopInteractor
 import com.android.systemui.keyguard.domain.interactor.keyguardInteractor
 import com.android.systemui.keyguard.domain.interactor.keyguardTransitionInteractor
 import com.android.systemui.kosmos.Kosmos
@@ -30,6 +31,7 @@ val Kosmos.windowRootViewBlurInteractor by
     Kosmos.Fixture {
         WindowRootViewBlurInteractor(
             repository = windowRootViewBlurRepository,
+            desktopInteractor = desktopInteractor,
             resources = mainResources,
             keyguardInteractor = keyguardInteractor,
             keyguardTransitionInteractor = keyguardTransitionInteractor,

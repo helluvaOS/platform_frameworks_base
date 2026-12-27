@@ -248,6 +248,21 @@ class QuickSettingsShadeOverlayContentViewModelTest : SysuiTestCase() {
         }
 
     @Test
+    @EnableFlags(StatusBarForDesktop.FLAG_NAME)
+    fun transparencyEnabled_followsDesktopStatusBar() =
+        kosmos.runTest {
+            overrideResource(R.bool.config_supportBlurredWallpaper, true)
+            fakeWindowRootViewBlurRepository.isBlurSupported.value = true
+            assertThat(underTest.isTransparencyEnabled).isTrue()
+
+            setUseDesktopStatusBar(true)
+            assertThat(underTest.isTransparencyEnabled).isFalse()
+
+            setUseDesktopStatusBar(false)
+            assertThat(underTest.isTransparencyEnabled).isTrue()
+        }
+
+    @Test
     fun transparencyEnabled_blurredWallpaperSupported_blurUnsupported_isDisabled() =
         kosmos.runTest {
             overrideResource(R.bool.config_supportBlurredWallpaper, true)

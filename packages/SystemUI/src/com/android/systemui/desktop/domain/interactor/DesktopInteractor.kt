@@ -20,6 +20,7 @@ import android.content.res.Resources
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.dagger.qualifiers.Background
 import com.android.systemui.dagger.qualifiers.Main
+import com.android.systemui.desktop.DesktopOnScreenRepository
 import com.android.systemui.res.R
 import com.android.systemui.statusbar.policy.ConfigurationController
 import com.android.systemui.statusbar.policy.onConfigChanged
@@ -27,6 +28,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
@@ -38,6 +40,7 @@ constructor(
     @Main private val resources: Resources,
     @Background private val scope: CoroutineScope,
     configurationController: ConfigurationController,
+    desktopOnScreenRepository: DesktopOnScreenRepository,
 ) {
     /** Whether this is a desktop device for the purposes of falsing. */
     // Shared eagerly to ensure immediate synchronous value hydration (value access)
@@ -53,16 +56,38 @@ constructor(
             )
 
     // TODO(441100057): This StateFlow should support Connected Displays.
-    /** Whether showing the desktop status bar is enabled. */
+    /** Whether showing the desktop status bar is enabled. On a tablet, this can change any time. */
     // Shared eagerly to ensure immediate synchronous value hydration (value access)
     // before downstream collections start, preventing initial-show UI flickering.
     val useDesktopStatusBar: StateFlow<Boolean> =
-        configurationController.onConfigChanged
-            .map { resources.getBoolean(R.bool.config_useDesktopStatusBar) }
-            .onStart { emit(resources.getBoolean(R.bool.config_useDesktopStatusBar)) }
+        combine(
+                configurationController.onConfigChanged.map {}.onStart { emit(Unit) },
+                desktopOnScreenRepository.isDesktopOnScreen,
+            ) { _, isDesktopOnScreen ->
+                useDesktopStatusBar(isDesktopOnScreen)
+            }
             .stateIn(
                 scope,
                 SharingStarted.Eagerly,
-                resources.getBoolean(R.bool.config_useDesktopStatusBar),
+                useDesktopStatusBar(desktopOnScreenRepository.isDesktopOnScreen.value),
             )
+
+    /**
+     * Whether the device always has the desktop status bar. Such a device has no media and no
+     * layout choice in quick settings. A tablet keeps them, also while a desktop is on the screen.
+     */
+    val alwaysUsesDesktopStatusBar: StateFlow<Boolean> =
+        configurationController.onConfigChanged
+            .map { useDesktopStatusBar(isDesktopOnScreen = false) }
+            .onStart { emit(useDesktopStatusBar(isDesktopOnScreen = false)) }
+            .stateIn(
+                scope,
+                SharingStarted.Eagerly,
+                useDesktopStatusBar(isDesktopOnScreen = false),
+            )
+
+    private fun useDesktopStatusBar(isDesktopOnScreen: Boolean): Boolean =
+        resources.getBoolean(R.bool.config_useDesktopStatusBar) &&
+            (isDesktopOnScreen ||
+                !resources.getBoolean(R.bool.config_useDesktopStatusBarOnlyOnDesktop))
 }

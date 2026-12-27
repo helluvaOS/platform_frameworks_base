@@ -17,13 +17,17 @@
 package com.android.systemui.desktop.dagger
 
 import android.content.Context
+import com.android.systemui.CoreStartable
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.dagger.qualifiers.Application
 import com.android.systemui.desktop.DesktopModeRepository
 import com.android.systemui.desktop.DesktopModeRepositoryImpl
+import com.android.systemui.desktop.DesktopOnScreenStartable
 import com.android.wm.shell.shared.desktopmode.DesktopState
 import dagger.Module
 import dagger.Provides
+import dagger.multibindings.ClassKey
+import dagger.multibindings.IntoMap
 
 @Module
 class DesktopModule {
@@ -35,4 +39,9 @@ class DesktopModule {
     @Provides
     @SysUISingleton
     fun provideDesktopModeRepository(impl: DesktopModeRepositoryImpl): DesktopModeRepository = impl
+
+    @Provides
+    @IntoMap
+    @ClassKey(DesktopOnScreenStartable::class)
+    fun provideDesktopOnScreenStartable(impl: DesktopOnScreenStartable): CoreStartable = impl
 }

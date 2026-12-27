@@ -124,13 +124,11 @@ constructor(
      * render a fully-opaque shade container (`false`).
      */
     val isTransparencyEnabled: Boolean by
-        windowRootViewBlurInteractor.isBlurCurrentlySupported
-            .map { it && windowRootViewBlurInteractor.isBlurredWallpaperOnShadeSupported }
-            .hydratedStateOf(
-                initialValue =
-                    windowRootViewBlurInteractor.isBlurCurrentlySupported.value &&
-                        windowRootViewBlurInteractor.isBlurredWallpaperOnShadeSupported
-            )
+        windowRootViewBlurInteractor.isShadeTransparencySupported.hydratedStateOf(
+            initialValue =
+                windowRootViewBlurInteractor.isBlurCurrentlySupported.value &&
+                    windowRootViewBlurInteractor.isBlurredWallpaperOnShadeSupported
+        )
 
     /** Whether to add a shadow to the notifications shade overlay. */
     private val addShadowInternal by

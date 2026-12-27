@@ -24,8 +24,11 @@ import com.android.systemui.Flags
 import com.android.systemui.SysuiTestCase
 import com.android.systemui.bouncer.data.repository.fakeKeyguardBouncerRepository
 import com.android.systemui.bouncer.domain.interactor.bouncerIsShowing
+import com.android.systemui.desktop.domain.interactor.enableUsingDesktopStatusBar
+import com.android.systemui.flags.EnableSceneContainer
 import com.android.systemui.kosmos.testScope
 import com.android.systemui.kosmos.useUnconfinedTestDispatcher
+import com.android.systemui.res.R
 import com.android.systemui.testKosmos
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.test.runTest
@@ -50,5 +53,29 @@ class WindowRootViewBlurInteractorTest : SysuiTestCase() {
             kosmos.bouncerIsShowing()
 
             assertThat(underTest.requestBlurForShade(30, 1.0f)).isFalse()
+        }
+
+    @Test
+    @EnableSceneContainer
+    @EnableFlags(Flags.FLAG_STATUS_BAR_FOR_DESKTOP)
+    fun blurredWallpaper_isNotSupportedWithDesktopStatusBar() =
+        testScope.runTest {
+            overrideResource(R.bool.config_supportBlurredWallpaper, true)
+            assertThat(underTest.isBlurredWallpaperOnShadeSupported).isTrue()
+
+            kosmos.enableUsingDesktopStatusBar()
+
+            assertThat(underTest.isBlurredWallpaperOnShadeSupported).isFalse()
+        }
+
+    @Test
+    @DisableFlags(Flags.FLAG_STATUS_BAR_FOR_DESKTOP)
+    fun blurredWallpaper_flagOff_ignoresDesktopStatusBar() =
+        testScope.runTest {
+            overrideResource(R.bool.config_supportBlurredWallpaper, true)
+
+            kosmos.enableUsingDesktopStatusBar()
+
+            assertThat(underTest.isBlurredWallpaperOnShadeSupported).isTrue()
         }
 }

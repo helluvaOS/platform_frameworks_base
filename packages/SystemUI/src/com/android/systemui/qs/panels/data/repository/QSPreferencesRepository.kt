@@ -85,12 +85,12 @@ constructor(
         if (!QsLayoutMode.isEnabled) {
             flowOf(false)
         } else {
-            desktopInteractor.useDesktopStatusBar.map { !it }.distinctUntilChanged()
+            desktopInteractor.alwaysUsesDesktopStatusBar.map { !it }.distinctUntilChanged()
         }
 
     /** Synchronous check for whether QS Layout Mode customization is enabled. */
     val isLayoutModeEnabledSync: Boolean
-        get() = QsLayoutMode.isEnabled && !desktopInteractor.useDesktopStatusBar.value
+        get() = QsLayoutMode.isEnabled && !desktopInteractor.alwaysUsesDesktopStatusBar.value
 
     /** Set of [TileSpec] to display as large tiles for the current user. */
     val largeTilesSpecs: Flow<Set<TileSpec>> =
