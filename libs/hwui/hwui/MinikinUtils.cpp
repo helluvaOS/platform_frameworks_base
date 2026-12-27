@@ -21,8 +21,12 @@
 #include <minikin/MeasuredText.h>
 #include <minikin/Measurement.h>
 
+#include <algorithm>
+#include <atomic>
 #include <optional>
 #include <string>
+#include <string_view>
+#include <vector>
 
 #include "FeatureFlags.h"
 #include "Paint.h"
@@ -31,6 +35,42 @@
 #include "Typeface.h"
 
 namespace android {
+
+static std::atomic<int> sDefaultDensity = 0;
+
+static constexpr minikin::AxisTag kOpticalSizeTag = 0x6F70737A;  // opsz
+
+static bool hasOpticalSize(const minikin::VariationSettings& settings) {
+    return std::any_of(settings.begin(), settings.end(), [](const minikin::FontVariation& v) {
+        return v.axisTag == kOpticalSizeTag;
+    });
+}
+
+// A family of the system that sets one optical size for all text sizes. The value fits only one of
+// them. Families without a value and the fonts of apps keep their shape.
+static bool hasFixedOpticalSize(const Typeface* typeface) {
+    const auto& family = typeface->getFontCollection()->getFamilyAt(0);
+    const minikin::MinikinFont* font = family->getFont(0)->baseTypeface().get();
+    if (!hasOpticalSize(font->GetAxes())) return false;
+    const std::string_view path = font->GetFontPath();
+    return path.starts_with("/system/fonts/") || path.starts_with("/product/fonts/") ||
+           path.starts_with("/system_ext/fonts/") || path.starts_with("/data/fonts/");
+}
+
+static minikin::VariationSettings addOpticalSize(const minikin::VariationSettings& settings,
+                                                 const Typeface* typeface, float size) {
+    const int density = sDefaultDensity.load(std::memory_order_relaxed);
+    if (density <= 0 || hasOpticalSize(settings) || !hasFixedOpticalSize(typeface)) {
+        return settings;
+    }
+    std::vector<minikin::FontVariation> result(settings.begin(), settings.end());
+    result.emplace_back(kOpticalSizeTag, textstyle::opticalSize(size, density));
+    return minikin::VariationSettings(result, false /* sorted */);
+}
+
+void MinikinUtils::setDefaultDensity(int densityDpi) {
+    sDefaultDensity.store(densityDpi, std::memory_order_relaxed);
+}
 
 minikin::MinikinPaint MinikinUtils::prepareMinikinPaint(const Paint* paint,
                                                         const Typeface* typeface) {
@@ -55,7 +95,8 @@ minikin::MinikinPaint MinikinUtils::prepareMinikinPaint(const Paint* paint,
         // (Target SDK <= 35) the font variation settings of Paint is not set.
         // On the other hand, if Typeface is not configured so (Target SDK >= 36), the font
         // variation settings are configured dynamically.
-        minikinPaint.fontVariationSettings = paint->getFontVariationOverride();
+        minikinPaint.fontVariationSettings = addOpticalSize(paint->getFontVariationOverride(),
+                                                            resolvedFace, minikinPaint.size);
     }
     minikinPaint.verticalText = paint->isVerticalText();
 

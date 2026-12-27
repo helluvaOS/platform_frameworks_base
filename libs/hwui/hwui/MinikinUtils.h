@@ -41,6 +41,9 @@ namespace android {
 
 class MinikinUtils {
 public:
+    // Density of the app, for the optical size of text. 0 turns the automatic optical size off.
+    static void setDefaultDensity(int densityDpi);
+
     static minikin::MinikinPaint prepareMinikinPaint(const Paint* paint,
                                                                  const Typeface* typeface);
 

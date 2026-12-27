@@ -754,6 +754,10 @@ namespace PaintGlue {
                 == SkFontHinting::kNone ? 0 : 1;
     }
 
+    static void setDefaultDensity(CRITICAL_JNI_PARAMS_COMMA jint density) {
+        MinikinUtils::setDefaultDensity(density);
+    }
+
     static void setHinting(CRITICAL_JNI_PARAMS_COMMA jlong paintHandle, jint mode) {
         reinterpret_cast<Paint*>(paintHandle)->getSkFont().setHinting(
                 mode == 0 ? SkFontHinting::kNone : SkFontHinting::kNormal);
@@ -1236,6 +1240,7 @@ static const JNINativeMethod methods[] = {
         {"nGetFlags", "(J)I", (void*)PaintGlue::getFlags},
         {"nSetFlags", "(JI)V", (void*)PaintGlue::setFlags},
         {"nGetHinting", "(J)I", (void*)PaintGlue::getHinting},
+        {"nSetDefaultDensity", "(I)V", (void*)PaintGlue::setDefaultDensity},
         {"nSetHinting", "(JI)V", (void*)PaintGlue::setHinting},
         {"nSetAntiAlias", "(JZ)V", (void*)PaintGlue::setAntiAlias},
         {"nSetSubpixelText", "(JZ)V", (void*)PaintGlue::setSubpixelText},

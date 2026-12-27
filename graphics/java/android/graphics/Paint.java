@@ -898,6 +898,14 @@ public class Paint {
     }
 
     /**
+     * Set the density of the app, so that text gets the letter shape for its size in dp.
+     */
+    @Hide
+    public static void setDefaultDensity(int densityDpi) {
+        nSetDefaultDensity(densityDpi);
+    }
+
+    /**
      * Return the paint's hinting mode.  Returns either
      * {@link #HINTING_OFF} or {@link #HINTING_ON}.
      */
@@ -3933,6 +3941,8 @@ public class Paint {
     private static native void nSetFlags(long paintPtr, int flags);
     @CriticalNative
     private static native int nGetHinting(long paintPtr);
+    @CriticalNative
+    private static native void nSetDefaultDensity(int densityDpi);
     @CriticalNative
     private static native void nSetHinting(long paintPtr, int mode);
     @CriticalNative

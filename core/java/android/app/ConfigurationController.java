@@ -30,6 +30,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.HardwareRenderer;
+import android.graphics.Paint;
 import android.os.LocaleList;
 import android.os.Trace;
 import android.util.DisplayMetrics;
@@ -264,6 +265,10 @@ class ConfigurationController {
 
     /** Update default density. */
     void updateDefaultDensity(int densityDpi) {
+        if (!mActivityThread.isInDensityCompatMode()
+                && densityDpi != Configuration.DENSITY_DPI_UNDEFINED) {
+            Paint.setDefaultDensity(densityDpi);
+        }
         if (!mActivityThread.isInDensityCompatMode()
                 && densityDpi != Configuration.DENSITY_DPI_UNDEFINED
                 && densityDpi != DisplayMetrics.DENSITY_DEVICE) {

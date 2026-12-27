@@ -20,6 +20,7 @@
 #include <SkFontTypes.h>
 #include <SkSurfaceProps.h>
 
+#include <cmath>
 #include <cstdint>
 
 namespace android::textstyle {
@@ -44,6 +45,14 @@ inline void useExactSpacing(SkFont* font) {
     font->setLinearMetrics(true);
     font->setSubpixel(true);
     font->setHinting(SkFontHinting::kNone);
+}
+
+/**
+ * Optical size (axis "opsz") for text of a size in px: the size in dp, in steps of 1/4. Growing
+ * text gets a narrower shape at each step, so large steps would make it shrink for a moment.
+ */
+inline float opticalSize(float sizePx, int densityDpi) {
+    return std::round(sizePx * 160 * 4 / densityDpi) / 4;
 }
 
 }  // namespace android::textstyle
