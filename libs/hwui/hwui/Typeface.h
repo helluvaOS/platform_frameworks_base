@@ -57,12 +57,28 @@ public:
     // True if the Typeface is already created for variation settings.
     bool isVariationInstance() const { return fIsVariationInstance; }
 
+    // The collection before the variation settings, and the settings. They let the text engine add
+    // the optical size. For a Typeface without settings this is getFontCollection() and nothing.
+    const std::shared_ptr<minikin::FontCollection>& getBaseFontCollection() const {
+        return fBaseFontCollection ? fBaseFontCollection : fFontCollection;
+    }
+    const minikin::VariationSettings& getVariations() const { return fVariations; }
+
 private:
     std::shared_ptr<minikin::FontCollection> fFontCollection;
     minikin::FontStyle fStyle;
     Style fAPIStyle;
     int fBaseWeight;
     bool fIsVariationInstance = false;
+    std::shared_ptr<minikin::FontCollection> fBaseFontCollection;
+    minikin::VariationSettings fVariations;
+
+    // Takes the base collection and the variation settings from another Typeface.
+    Typeface* withVariationsOf(const Typeface* src) {
+        fBaseFontCollection = src->fBaseFontCollection;
+        fVariations = src->fVariations;
+        return this;
+    }
 
 public:
     static const Typeface* resolveDefault(const Typeface* src);

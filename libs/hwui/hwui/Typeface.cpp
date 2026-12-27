@@ -70,16 +70,18 @@ const Typeface* Typeface::resolveDefault(const Typeface* src) {
 
 Typeface* Typeface::createRelative(Typeface* src, Typeface::Style style) {
     const Typeface* resolvedFace = Typeface::resolveDefault(src);
-    return new Typeface(resolvedFace->getFontCollection(),
-                        computeRelativeStyle(resolvedFace->getBaseWeight(), style), style,
-                        resolvedFace->getBaseWeight(), resolvedFace->isVariationInstance());
+    return (new Typeface(resolvedFace->getFontCollection(),
+                         computeRelativeStyle(resolvedFace->getBaseWeight(), style), style,
+                         resolvedFace->getBaseWeight(), resolvedFace->isVariationInstance()))
+            ->withVariationsOf(resolvedFace);
 }
 
 Typeface* Typeface::createAbsolute(Typeface* base, int weight, bool italic) {
     const Typeface* resolvedFace = Typeface::resolveDefault(base);
-    return new Typeface(resolvedFace->getFontCollection(), computeMinikinStyle(weight, italic),
-                        computeAPIStyle(weight, italic), resolvedFace->getBaseWeight(),
-                        resolvedFace->isVariationInstance());
+    return (new Typeface(resolvedFace->getFontCollection(), computeMinikinStyle(weight, italic),
+                         computeAPIStyle(weight, italic), resolvedFace->getBaseWeight(),
+                         resolvedFace->isVariationInstance()))
+            ->withVariationsOf(resolvedFace);
 }
 
 Typeface* Typeface::createFromTypefaceWithVariation(Typeface* src,
@@ -87,20 +89,26 @@ Typeface* Typeface::createFromTypefaceWithVariation(Typeface* src,
     const Typeface* resolvedFace = Typeface::resolveDefault(src);
     const std::shared_ptr<minikin::FontCollection>& fc =
             resolvedFace->getFontCollection()->createCollectionWithVariation(variations);
-    return new Typeface(
+    Typeface* result = new Typeface(
             // None of passed axes are supported by this collection.
             // So we will reuse the same collection with incrementing reference count.
             fc ? fc : resolvedFace->getFontCollection(),
             // Do not update styles.
             // TODO: We may want to update base weight if the 'wght' is specified.
             resolvedFace->fStyle, resolvedFace->getAPIStyle(), resolvedFace->getBaseWeight(), true);
+    if (!fc) return result->withVariationsOf(resolvedFace);
+    // Minikin applies new settings to the original family, not on top of the old settings.
+    result->fBaseFontCollection = resolvedFace->getBaseFontCollection();
+    result->fVariations = variations;
+    return result;
 }
 
 Typeface* Typeface::createWithDifferentBaseWeight(Typeface* src, int weight) {
     const Typeface* resolvedFace = Typeface::resolveDefault(src);
-    return new Typeface(resolvedFace->getFontCollection(),
-                        computeRelativeStyle(weight, resolvedFace->getAPIStyle()),
-                        resolvedFace->getAPIStyle(), weight, resolvedFace->isVariationInstance());
+    return (new Typeface(resolvedFace->getFontCollection(),
+                         computeRelativeStyle(weight, resolvedFace->getAPIStyle()),
+                         resolvedFace->getAPIStyle(), weight, resolvedFace->isVariationInstance()))
+            ->withVariationsOf(resolvedFace);
 }
 
 Typeface* Typeface::createFromFamilies(std::vector<std::shared_ptr<minikin::FontFamily>>&& families,

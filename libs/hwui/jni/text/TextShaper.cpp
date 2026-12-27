@@ -68,7 +68,6 @@ static void releaseLayout(jlong ptr) {
 static jlong shapeTextRun(const uint16_t* text, int textSize, int start, int count,
     int contextStart, int contextCount, minikin::Bidi bidiFlags,
     const Paint& paint, const Typeface* typeface) {
-    const Typeface* resolvedFace = Typeface::resolveDefault(typeface);
     minikin::MinikinPaint minikinPaint = MinikinUtils::prepareMinikinPaint(&paint, typeface);
 
     minikin::Layout layout = MinikinUtils::doLayout(&paint, bidiFlags, typeface,
@@ -103,10 +102,8 @@ static jlong shapeTextRun(const uint16_t* text, int textSize, int start, int cou
         } else {
             fontId = fonts.size();  // This is new to us. Create new one.
             std::shared_ptr<minikin::Font> font;
-            if (resolvedFace->isVariationInstance()) {
-                // The optimization for target SDK 35 or before because the variation instance
-                // is already created and no runtime variation resolution happens on such
-                // environment.
+            if (fakedFont.fakery.variationSettings().empty()) {
+                // No variation was resolved for this run, so the font is complete.
                 font = fakedFont.font;
             } else {
                 font = std::make_shared<minikin::Font>(fakedFont.font,
