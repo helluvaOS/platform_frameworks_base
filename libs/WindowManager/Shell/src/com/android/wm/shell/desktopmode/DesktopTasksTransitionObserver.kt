@@ -94,8 +94,24 @@ class DesktopTasksTransitionObserver(
         }
         removeWallpaperOnLastTaskClosingIfNeeded(transition, info)
         updateRememberedBoundsIfNeeded(info, transition)
+        moveNewWindowsIfDisplayTurned(info)
         // TODO: b/496146599 - Remove this debug log once we find a clear clue of b/496146599.
         checkDeskBounds(info)
+    }
+
+    private fun moveNewWindowsIfDisplayTurned(info: TransitionInfo) {
+        if (!Flags.enableWindowRepositioningOnRotation()) return
+        val wct =
+            moveNewWindowsOntoTurnedDisplay(
+                info,
+                isDesk = { it in desktopUserRepositories.current.getAllDeskIds() },
+                stableBounds = { displayId ->
+                    displayController.getDisplayLayout(displayId)?.let { layout ->
+                        Rect().also { layout.getStableBounds(it) }
+                    }
+                },
+            )
+        if (!wct.isEmpty) transitions.startTransition(TRANSIT_CHANGE, wct, null)
     }
 
     private fun checkDeskBounds(info: TransitionInfo) {
