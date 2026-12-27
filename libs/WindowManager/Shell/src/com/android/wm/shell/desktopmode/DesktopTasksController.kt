@@ -1442,7 +1442,13 @@ class DesktopTasksController(
                 val displayContext = displayController.getDisplayContext(displayId) ?: return
                 val newContext =
                     displayContext.createConfigurationContext(newDisplayAreaInfo.configuration)
-                DisplayLayout(newContext, display)
+                DisplayLayout(newContext, display).apply {
+                    // A new layout does not know the taskbar. Without its insets, windows go
+                    // behind it.
+                    displayController.getInsetsState(displayId)?.let {
+                        setInsets(newContext.resources, it)
+                    }
+                }
             } else {
                 displayController.getDisplayLayout(displayId) ?: return
             }
@@ -1458,6 +1464,7 @@ class DesktopTasksController(
             newDisplayLayout,
             oldDisplayLayout,
             newDisplayAreaInfo?.configuration,
+            isRotation = true,
         )
     }
 
@@ -1497,6 +1504,7 @@ class DesktopTasksController(
         newDisplayLayout: DisplayLayout,
         oldDisplayLayout: DisplayLayout,
         newConfig: Configuration?,
+        isRotation: Boolean = false,
     ) {
         val oldStableBounds = Rect()
         oldDisplayLayout.getStableBounds(oldStableBounds)
@@ -1524,6 +1532,27 @@ class DesktopTasksController(
                                 userRepo.getRightTiledTask(deskId) -> DesktopTaskTilingState.RIGHT
                                 else -> DesktopTaskTilingState.NONE
                             }
+                        if (isRotation) {
+                            // The user can restore these bounds after the rotation.
+                            userRepo.removeBoundsBeforeSnapOrMaximize(taskId)?.let {
+                                userRepo.saveBoundsBeforeSnapOrMaximize(
+                                    taskId,
+                                    rotatedWindowBounds(it, oldDisplayLayout, newDisplayLayout),
+                                )
+                            }
+                            if (
+                                taskTilingState == DesktopTaskTilingState.NONE &&
+                                    task.isResizeable &&
+                                    !isTaskMaximized(task, oldDisplayLayout)
+                            ) {
+                                val bounds = task.configuration.windowConfiguration.bounds
+                                wct.setBounds(
+                                    task.token,
+                                    rotatedWindowBounds(bounds, oldDisplayLayout, newDisplayLayout),
+                                )
+                                continue
+                            }
+                        }
                         applyFreeformDisplayChange(
                             wct,
                             task,
@@ -1536,6 +1565,21 @@ class DesktopTasksController(
                 }
             }
         }
+    }
+
+    private fun rotatedWindowBounds(
+        bounds: Rect,
+        oldDisplayLayout: DisplayLayout,
+        newDisplayLayout: DisplayLayout,
+    ): Rect {
+        val newStableBounds = Rect()
+        newDisplayLayout.getStableBounds(newStableBounds)
+        return rotatedWindowBounds(
+            bounds,
+            Rect(0, 0, oldDisplayLayout.width(), oldDisplayLayout.height()),
+            Rect(0, 0, newDisplayLayout.width(), newDisplayLayout.height()),
+            newStableBounds,
+        )
     }
 
     private fun handleProjectedModeDisconnect(
