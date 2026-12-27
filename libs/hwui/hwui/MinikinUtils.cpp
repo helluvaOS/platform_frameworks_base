@@ -27,6 +27,7 @@
 #include "FeatureFlags.h"
 #include "Paint.h"
 #include "SkPathMeasure.h"
+#include "TextStyle.h"
 #include "Typeface.h"
 
 namespace android {
@@ -34,12 +35,12 @@ namespace android {
 minikin::MinikinPaint MinikinUtils::prepareMinikinPaint(const Paint* paint,
                                                         const Typeface* typeface) {
     const Typeface* resolvedFace = Typeface::resolveDefault(typeface);
-    const SkFont& font = paint->getSkFont();
+    SkFont font = paint->getSkFont();
+    textstyle::useExactSpacing(&font);
 
     minikin::MinikinPaint minikinPaint(resolvedFace->getFontCollection());
     /* Prepare minikin Paint */
-    minikinPaint.size =
-            font.isLinearMetrics() ? font.getSize() : static_cast<int>(font.getSize());
+    minikinPaint.size = font.getSize();
     minikinPaint.scaleX = font.getScaleX();
     minikinPaint.skewX = font.getSkewX();
     minikinPaint.letterSpacing = paint->getLetterSpacing();

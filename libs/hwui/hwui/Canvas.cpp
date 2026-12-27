@@ -24,6 +24,7 @@
 #include "Paint.h"
 #include "Properties.h"
 #include "RenderNode.h"
+#include "TextStyle.h"
 #include "Typeface.h"
 #include "hwui/DrawTextFunctor.h"
 #include "hwui/PaintFilter.h"
@@ -80,6 +81,7 @@ void Canvas::drawGlyphs(const minikin::Font& font, const int* glyphIds, const fl
 
     const minikin::MinikinFont* minikinFont = font.baseTypeface().get();
     SkFont* skfont = &copied.getSkFont();
+    textstyle::useExactSpacing(skfont);
     MinikinFontSkia::populateSkFont(skfont, minikinFont, minikin::FontFakery());
 
     // total advance is used for drawing underline. We do not support underlyine by glyph drawing.
@@ -92,10 +94,7 @@ void Canvas::drawText(const uint16_t* text, int textSize, int start, int count, 
     // minikin may modify the original paint
     Paint paint(origPaint);
 
-    // interpret 'linear metrics' flag as 'linear', forcing no-hinting when drawing
-    if (paint.getSkFont().isLinearMetrics()) {
-        paint.getSkFont().setHinting(SkFontHinting::kNone);
-    }
+    textstyle::useExactSpacing(&paint.getSkFont());
 
     minikin::Layout layout = MinikinUtils::doLayout(&paint, bidiFlags, typeface, text, textSize,
                                                     start, count, contextStart, contextCount, mt);
@@ -199,10 +198,7 @@ void Canvas::drawTextOnPath(const uint16_t* text, int count, minikin::Bidi bidiF
     // minikin may modify the original paint
     Paint paint(origPaint);
 
-    // interpret 'linear metrics' flag as 'linear', forcing no-hinting when drawing
-    if (paint.getSkFont().isLinearMetrics()) {
-        paint.getSkFont().setHinting(SkFontHinting::kNone);
-    }
+    textstyle::useExactSpacing(&paint.getSkFont());
 
     minikin::Layout layout =
             MinikinUtils::doLayout(&paint, bidiFlags, typeface, text, count,  // text buffer

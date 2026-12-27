@@ -16,6 +16,8 @@
 
 #pragma once
 
+#include <SkFont.h>
+#include <SkFontTypes.h>
 #include <SkSurfaceProps.h>
 
 #include <cstdint>
@@ -32,6 +34,16 @@ constexpr float kGamma = 1.0f;
 
 inline SkSurfaceProps surfaceProps(uint32_t flags = 0) {
     return SkSurfaceProps(flags, kUnknown_SkPixelGeometry, kContrast, kGamma);
+}
+
+/**
+ * Exact letter widths and positions. All code that measures or draws text must use this, because
+ * the two must agree. The flags of the app do not matter: Compose turns both off by default.
+ */
+inline void useExactSpacing(SkFont* font) {
+    font->setLinearMetrics(true);
+    font->setSubpixel(true);
+    font->setHinting(SkFontHinting::kNone);
 }
 
 }  // namespace android::textstyle
