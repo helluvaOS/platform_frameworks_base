@@ -415,6 +415,8 @@ class DesktopTasksController(
     // Used to prevent handleRequest from moving the new fullscreen task to freeform.
     private var dragAndDropFullscreenCookie: Binder? = null
 
+    private val launchingTasks = LaunchingDesktopTasks()
+
     // A listener that is invoked after a desk has been remove from the system. */
     var onDeskRemovedListener: OnDeskRemovedListener? = null
 
@@ -446,6 +448,7 @@ class DesktopTasksController(
         shellCommandHandler.addDumpCallback(this::dump, this)
         shellController.addUserChangeListener(this)
         displayController.addDisplayChangingController(this)
+        transitions.registerObserver(launchingTasks)
         context.registerReceiver(
             wallpaperTouchReceiver,
             IntentFilter(DesktopWallpaperActivity.ACTION_WALLPAPER_TOUCH),
@@ -1466,6 +1469,25 @@ class DesktopTasksController(
             newDisplayAreaInfo?.configuration,
             isRotation = true,
         )
+        updateLaunchingTasksOnRotation(displayId, wct, newDisplayLayout)
+    }
+
+    /** Gives a window that did not appear yet the place that it gets on the turned display. */
+    private fun updateLaunchingTasksOnRotation(
+        displayId: Int,
+        wct: WindowContainerTransaction,
+        newDisplayLayout: DisplayLayout,
+    ) {
+        for (task in launchingTasks.onDisplay(displayId)) {
+            val repository = userRepositories.getProfile(task.userId)
+            // The windows in the repository already have their new bounds.
+            if (repository.isActiveTask(task.taskId)) continue
+            val deskId =
+                repository.getActiveDeskId(displayId)
+                    ?: repository.getDefaultDeskId(displayId)
+                    ?: continue
+            wct.setBounds(task.token, getInitialBounds(newDisplayLayout, task, deskId))
+        }
     }
 
     fun onDisplayLayoutChanging(
@@ -4855,6 +4877,7 @@ class DesktopTasksController(
                 }
             }
         ProtoLog.v(WM_SHELL_DESKTOP_MODE, "handleRequest result=%s", result)
+        launchingTasks.add(transition, triggerTask, result)
         return result
     }
 
