@@ -356,6 +356,9 @@
     <!-- heads up elevation that is added if the view is pinned -->
     <dimen name="heads_up_pinned_elevation">16dp</dimen>
 
+    <!-- Width of the line at the edge of a pop-up notification -->
+    <dimen name="heads_up_border_width">1dp</dimen>
+
     <!-- Height of a messaging notifications with actions at least. Note that this is an upper bound
          and the notification won't use this much, but is measured with wrap_content -->
     <dimen name="notification_messaging_actions_min_height">196dp</dimen>

@@ -125,6 +125,9 @@
 
     <color name="people_tile_background">@color/material_dynamic_secondary20</color>
 
+    <!-- Line at the edge of a pop-up notification, equal to the line of a desktop window -->
+    <color name="heads_up_border">#579AA0A6</color>
+
     <!-- Dark theme base colors for notification shade/scrim, the alpha component is adjusted
      programmatically to match the spec -->
     <color name="notification_scrim_base">@android:color/system_accent1_800</color>

@@ -39,6 +39,9 @@
     to match the spec -->
     <color name="notification_scrim_base">@android:color/system_accent1_100</color>
 
+    <!-- Line at the edge of a pop-up notification. The shadow is sufficient in the light theme. -->
+    <color name="heads_up_border">@android:color/transparent</color>
+
     <!-- Fallback colors for notification shade/scrim -->
     <color name="shade_panel_fallback">@android:color/system_accent2_200</color>
     <color name="notification_scrim_fallback">@android:color/system_surface_dim_light</color>

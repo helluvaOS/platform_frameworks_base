@@ -22,6 +22,7 @@ import static com.android.systemui.util.ColorUtilKt.hexColorString;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
@@ -78,6 +79,7 @@ public class NotificationBackgroundView extends View implements Dumpable,
     private final ColorStateList mLightColoredStatefulColors;
     private final ColorStateList mDarkColoredStatefulColors;
     private int mNormalColor;
+    private int mBorderColor = Color.TRANSPARENT;
     private final int convexR = 9;
     private final int concaveR = 22;
 
@@ -400,6 +402,7 @@ public class NotificationBackgroundView extends View implements Dumpable,
         if (mBackground != null) {
             mBackground.setCallback(this);
             setTint(mTintColor);
+            updateBorder();
         }
         if (mBackground instanceof RippleDrawable) {
             ((RippleDrawable) mBackground).setForceSoftware(true);
@@ -431,6 +434,28 @@ public class NotificationBackgroundView extends View implements Dumpable,
         mTintColor = tintColor;
         setStatefulColors();
         invalidate();
+    }
+
+    /** Draws a thin line in this color at the edge, or no line if the color is transparent. */
+    public void setBorderColor(int borderColor) {
+        if (mBorderColor == borderColor) {
+            return;
+        }
+        mBorderColor = borderColor;
+        updateBorder();
+        invalidate();
+    }
+
+    @VisibleForTesting
+    int getBorderColor() {
+        return mBorderColor;
+    }
+
+    private void updateBorder() {
+        // A transparent stroke would still make the background smaller.
+        int width = Color.alpha(mBorderColor) == 0 ? 0
+                : getResources().getDimensionPixelSize(R.dimen.heads_up_border_width);
+        ((GradientDrawable) getBaseBackgroundLayer().mutate()).setStroke(width, mBorderColor);
     }
 
     public void setActualHeight(int actualHeight) {

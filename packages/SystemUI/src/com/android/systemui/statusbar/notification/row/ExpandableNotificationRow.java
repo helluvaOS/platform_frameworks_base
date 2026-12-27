@@ -4599,6 +4599,9 @@ public class ExpandableNotificationRow extends ActivatableNotificationView
     @Override
     protected void updateBackgroundTint() {
         super.updateBackgroundTint();
+        // A pop-up can have the same color as the app behind it.
+        mBackgroundNormal.setBorderColor(isPinned() || mHeadsupDisappearRunning
+                ? mContext.getColor(R.color.heads_up_border) : Color.TRANSPARENT);
         updateBackgroundForGroupState();
         if (mIsSummaryWithChildren) {
             List<ExpandableNotificationRow> notificationChildren =
