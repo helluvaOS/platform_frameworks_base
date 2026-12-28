@@ -31,6 +31,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 
 import com.android.internal.annotations.VisibleForTesting;
+import com.android.internal.graphics.ColorUtils;
 import com.android.internal.util.ContrastColorUtil;
 import com.android.systemui.res.R;
 import com.android.systemui.statusbar.notification.NotificationUtils;
@@ -806,6 +807,12 @@ public class SmartReplyView extends ViewGroup {
         }
         mCurrentBackgroundColor = backgroundColor;
         mCurrentColorized = colorized;
+
+        if (Color.alpha(backgroundColor) != 255) {
+            // The card is see-through, so the color without its alpha is not the color on the screen.
+            backgroundColor = ColorUtils.compositeColors(backgroundColor, mContext.getColor(
+                    com.android.internal.R.color.materialColorSurfaceContainer));
+        }
 
         final boolean dark = ContrastColorUtil.isColorDark(backgroundColor);
 

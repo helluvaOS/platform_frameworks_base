@@ -40,7 +40,6 @@ import androidx.annotation.VisibleForTesting;
 import com.android.internal.graphics.drawable.BackgroundBlurDrawable;
 import com.android.internal.util.ContrastColorUtil;
 import com.android.systemui.Dumpable;
-import com.android.systemui.common.shared.colors.SurfaceEffectColors;
 import com.android.systemui.res.R;
 import com.android.systemui.statusbar.notification.shared.AlphaPropagationHelper;
 import com.android.systemui.statusbar.notification.shared.ParentAlphaListener;
@@ -121,7 +120,7 @@ public class NotificationBackgroundView extends View implements Dumpable,
                 R.color.notification_state_color_light);
         mDarkColoredStatefulColors = getResources().getColorStateList(
                 R.color.notification_state_color_dark);
-        mNormalColor = SurfaceEffectColors.surfaceEffect1(getContext());
+        mNormalColor = context.getColor(R.color.notification_card);
         mBlurRadius = getResources().getDimensionPixelSize(
                 R.dimen.notification_background_blur_radius);
     }

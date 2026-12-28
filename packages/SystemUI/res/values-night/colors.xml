@@ -125,6 +125,10 @@
 
     <color name="people_tile_background">@color/material_dynamic_secondary20</color>
 
+    <!-- Effect 1 has nearly the color of the panel in the dark theme. This light tint is always lighter
+     than the panel, whatever is behind it. -->
+    <color name="notification_card">@*android:color/customColorSurfaceEffect2</color>
+
     <!-- Line at the edge of a pop-up notification, equal to the line of a desktop window -->
     <color name="heads_up_border">#579AA0A6</color>
 
