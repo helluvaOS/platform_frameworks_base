@@ -59,7 +59,8 @@ constructor(
                     deviceEntryInteractor.isUnlocked,
                     communalInteractor.isCommunalAvailable,
                     shadeModeInteractor.shadeModeFlow,
-                ) { isDeviceUnlocked, isCommunalAvailable, shadeMode ->
+                    shadeModeInteractor.isFullWidthShadeFlow,
+                ) { isDeviceUnlocked, isCommunalAvailable, shadeMode, isFullWidthShade ->
                     buildList {
                             if (isCommunalAvailable) {
                                 add(Swipe.Start to Scenes.Communal)
@@ -75,7 +76,10 @@ constructor(
                                 when (shadeMode) {
                                     ShadeMode.Single -> singleShadeActions()
                                     ShadeMode.Split -> splitShadeActions()
-                                    ShadeMode.Dual -> dualShadeActions()
+                                    // As on the home screen, open the panel on the side of the
+                                    // finger when the panels are on opposite sides.
+                                    ShadeMode.Dual ->
+                                        dualShadeActions(splitBelowTopEdge = !isFullWidthShade)
                                 }
                             )
                         }

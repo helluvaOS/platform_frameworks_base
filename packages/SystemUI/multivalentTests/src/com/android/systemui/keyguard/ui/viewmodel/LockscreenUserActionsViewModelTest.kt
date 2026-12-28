@@ -49,6 +49,7 @@ import com.android.systemui.scene.domain.interactor.sceneInteractor
 import com.android.systemui.scene.shared.model.Overlays
 import com.android.systemui.scene.shared.model.Scenes
 import com.android.systemui.scene.shared.model.TransitionKeys
+import com.android.systemui.scene.ui.viewmodel.SceneContainerArea
 import com.android.systemui.shade.domain.interactor.disableDualShade
 import com.android.systemui.shade.domain.interactor.enableDualShade
 import com.android.systemui.shade.domain.interactor.enableSingleShade
@@ -312,6 +313,23 @@ class LockscreenUserActionsViewModelTest : SysuiTestCase() {
                 // A one-finger swipe should open the notifications shade.
                 else ->
                     assertThat(downDestination).isEqualTo(ShowOverlay(Overlays.NotificationsShade))
+            }
+
+            // A swipe below the status bar uses the side only when the panels are on opposite sides.
+            for (type in listOf(PointerType.Touch, PointerType.Stylus, PointerType.Eraser)) {
+                assertThat(
+                        userActions?.get(
+                            Swipe.Down(
+                                fromSource = SceneContainerArea.EndHalf,
+                                pointerType = type,
+                            )
+                        )
+                    )
+                    .isEqualTo(
+                        ShowOverlay(Overlays.QuickSettingsShade).takeIf {
+                            isShadeTouchable && !isNarrowScreen
+                        }
+                    )
             }
 
             val upContent =
