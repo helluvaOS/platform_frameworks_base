@@ -20,15 +20,24 @@ import android.content.Context
 import android.content.res.Resources
 import android.graphics.PointF
 import android.graphics.Rect
+import android.hardware.display.DisplayManagerGlobal
+import android.util.DisplayUtils
 import android.util.RotationUtils
+import android.view.Display
 import android.view.Surface
 import com.android.systemui.res.R
 
 /**
  * Location of the center of the physical power button, in pixels of the natural orientation of the
- * display. The button is on the right edge if [naturalX] is null.
+ * display. The button is on the right edge if [naturalX] is null. The location is for a display
+ * that is [panelWidth] pixels wide, and scales with the resolution. Without [panelWidth], the
+ * location does not scale.
  */
-data class PhysicalPowerButton(val naturalX: Float?, val naturalY: Float) {
+data class PhysicalPowerButton(
+    val naturalX: Float?,
+    val naturalY: Float,
+    val panelWidth: Int? = null,
+) {
 
     /** An edge of the display in its current rotation. */
     enum class Edge {
@@ -43,7 +52,8 @@ data class PhysicalPowerButton(val naturalX: Float?, val naturalY: Float) {
         val sideways = rotation == Surface.ROTATION_90 || rotation == Surface.ROTATION_270
         val naturalWidth = (if (sideways) height else width).toFloat()
         val naturalHeight = (if (sideways) width else height).toFloat()
-        return PointF(naturalX ?: naturalWidth, naturalY).also {
+        val scale = if (panelWidth == null) 1f else naturalWidth / panelWidth
+        return PointF(naturalX?.times(scale) ?: naturalWidth, naturalY * scale).also {
             RotationUtils.rotatePointF(it, rotation, naturalWidth, naturalHeight)
         }
     }
@@ -114,7 +124,12 @@ data class PhysicalPowerButton(val naturalX: Float?, val naturalY: Float) {
                 resources
                     .getDimensionPixelSize(R.dimen.physical_power_button_center_screen_location_y)
                     .toFloat()
-            return PhysicalPowerButton(x, y)
+            val modes =
+                DisplayManagerGlobal.getInstance()
+                    .getDisplayInfo(Display.DEFAULT_DISPLAY)
+                    ?.supportedModes
+            val panelWidth = DisplayUtils.getMaximumResolutionDisplayMode(modes)?.physicalWidth
+            return PhysicalPowerButton(x, y, panelWidth)
         }
 
         /** The rotation of the display that [context] is on. */

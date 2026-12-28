@@ -64,6 +64,16 @@ class PhysicalPowerButtonTest : SysuiTestCase() {
     }
 
     @Test
+    fun location_scalesWithTheResolution() {
+        val top = PhysicalPowerButton(naturalX = 1800f, naturalY = 0f, panelWidth = 2160)
+        val right = PhysicalPowerButton(naturalX = null, naturalY = 1240f, panelWidth = 2160)
+
+        top.check(ROTATION_0, PORTRAIT, PointF(900f, 0f), Edge.TOP)
+        top.check(ROTATION_270, LANDSCAPE, PointF(2400f, 900f), Edge.RIGHT)
+        right.check(ROTATION_0, PORTRAIT, PointF(1080f, 620f), Edge.RIGHT)
+    }
+
+    @Test
     fun corner_prefersASideEdge() {
         assertThat(PhysicalPowerButton(null, 0f).getEdge(ROTATION_0, 1080, 2400))
             .isEqualTo(Edge.RIGHT)
