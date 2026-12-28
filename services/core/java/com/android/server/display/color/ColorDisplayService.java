@@ -32,6 +32,7 @@ import static android.os.UserManager.isVisibleBackgroundFullUsersEnabled;
 import static com.android.server.display.color.DisplayTransformManager.LEVEL_COLOR_MATRIX_NIGHT_DISPLAY;
 
 import android.Manifest;
+import android.animation.AnimationHandler;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.TypeEvaluator;
@@ -991,7 +992,7 @@ public final class ColorDisplayService extends SystemService {
             final int to = tintController.isActivated() ? tintController.getTargetCct()
                     : tintController.getDisabledCct();
 
-            if (immediate) {
+            if (immediate || from == to) {
                 Slog.d(TAG, tintController.getClass().getSimpleName()
                         + " applied immediately: toCct=" + to + " fromCct=" + from);
                 dtm.setColorMatrix(tintController.getLevel(),
@@ -1008,6 +1009,9 @@ public final class ColorDisplayService extends SystemService {
                     valueAnimator.setEvaluator(evaluator);
                 }
                 valueAnimator.setDuration(duration);
+                final AnimationHandler animationHandler = new AnimationHandler();
+                animationHandler.setProvider(new PacedFrameCallbackProvider(mHandler, duration));
+                valueAnimator.setAnimationHandler(animationHandler);
                 valueAnimator.setInterpolator(AnimationUtils.loadInterpolator(
                         getContext(), android.R.interpolator.linear));
                 valueAnimator.addUpdateListener((ValueAnimator animator) -> {
