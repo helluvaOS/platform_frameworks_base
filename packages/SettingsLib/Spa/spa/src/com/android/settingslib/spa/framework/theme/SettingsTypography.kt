@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
@@ -92,7 +91,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 22.sp,
                     lineHeight = 28.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             titleMedium =
@@ -101,7 +100,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 20.sp,
                     lineHeight = 24.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             titleSmall =
@@ -110,7 +109,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 18.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodyLarge =
@@ -119,7 +118,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodyMedium =
@@ -128,7 +127,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodySmall =
@@ -137,7 +136,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelLarge =
@@ -146,7 +145,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelMedium =
@@ -155,7 +154,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelSmall =
@@ -164,7 +163,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
         )
@@ -286,7 +285,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 22.sp,
                     lineHeight = 28.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             titleLargeEmphasized =
@@ -304,7 +303,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             titleMediumEmphasized =
@@ -313,7 +312,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             titleSmall =
@@ -322,7 +321,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             titleSmallEmphasized =
@@ -331,7 +330,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.02.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodyLarge =
@@ -340,7 +339,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodyLargeEmphasized =
@@ -349,7 +348,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 16.sp,
                     lineHeight = 24.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodyMedium =
@@ -358,7 +357,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodyMediumEmphasized =
@@ -367,7 +366,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodySmall =
@@ -376,7 +375,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Normal,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             bodySmallEmphasized =
@@ -385,7 +384,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelLarge =
@@ -394,7 +393,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelLargeEmphasized =
@@ -403,7 +402,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelMedium =
@@ -412,7 +411,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelMediumEmphasized =
@@ -421,7 +420,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelSmall =
@@ -430,7 +429,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 11.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
             labelSmallEmphasized =
@@ -439,7 +438,7 @@ private class SettingsTypography(settingsFontFamily: SettingsFontFamily) {
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 11.sp,
                     lineHeight = 16.sp,
-                    letterSpacing = 0.01.em,
+                    letterSpacing = 0.sp,
                     hyphens = Hyphens.Auto,
                 ),
         )
@@ -456,4 +455,4 @@ internal fun rememberSettingsTypography(): Typography {
 
 /** Creates a new [TextStyle] which font weight set to medium. */
 internal fun TextStyle.toMediumWeight() =
-    copy(fontWeight = FontWeight.Medium, letterSpacing = 0.01.em)
+    copy(fontWeight = FontWeight.Medium, letterSpacing = 0.sp)

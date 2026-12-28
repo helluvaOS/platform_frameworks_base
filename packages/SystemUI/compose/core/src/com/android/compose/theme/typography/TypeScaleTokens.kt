@@ -32,7 +32,7 @@ internal class TypeScaleTokens(typefaceTokens: TypefaceTokens) {
     val bodySmallFont = typefaceTokens.plain
     val bodySmallLineHeight = 16.0.sp
     val bodySmallSize = 12.sp
-    val bodySmallTracking = 0.1.sp
+    val bodySmallTracking = 0.0.sp
     val bodySmallWeight = TypefaceTokens.WeightRegular
     val displayLargeFont = typefaceTokens.brand
     val displayLargeLineHeight = 64.0.sp
@@ -72,12 +72,12 @@ internal class TypeScaleTokens(typefaceTokens: TypefaceTokens) {
     val labelMediumFont = typefaceTokens.plain
     val labelMediumLineHeight = 16.0.sp
     val labelMediumSize = 12.sp
-    val labelMediumTracking = 0.1.sp
+    val labelMediumTracking = 0.0.sp
     val labelMediumWeight = TypefaceTokens.WeightMedium
     val labelSmallFont = typefaceTokens.plain
     val labelSmallLineHeight = 16.0.sp
     val labelSmallSize = 11.sp
-    val labelSmallTracking = 0.1.sp
+    val labelSmallTracking = 0.0.sp
     val labelSmallWeight = TypefaceTokens.WeightMedium
     val titleLargeFont = typefaceTokens.brand
     val titleLargeLineHeight = 28.0.sp

@@ -112,7 +112,7 @@
     <style name="TextAppearance.SettingsLib.LabelMedium"
         parent="@android:style/TextAppearance.DeviceDefault.Medium">
         <item name="android:textSize">12sp</item>
-        <item name="android:letterSpacing">0.00833333</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">16sp</item>
         <item name="android:hyphenationFrequency">normalFast</item>
         <item name="android:lineBreakWordStyle">phrase</item>
@@ -121,7 +121,7 @@
     <style name="TextAppearance.SettingsLib.LabelSmall"
         parent="@android:style/TextAppearance.DeviceDefault.Medium">
         <item name="android:textSize">11sp</item>
-        <item name="android:letterSpacing">0.00909091</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">16sp</item>
         <item name="android:hyphenationFrequency">normalFast</item>
         <item name="android:lineBreakWordStyle">phrase</item>
@@ -149,7 +149,7 @@
     <style name="TextAppearance.SettingsLib.BodySmall"
         parent="@android:style/TextAppearance.DeviceDefault">
         <item name="android:textSize">12sp</item>
-        <item name="android:letterSpacing">0.00833333</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">16sp</item>
         <item name="android:hyphenationFrequency">normalFast</item>
         <item name="android:lineBreakWordStyle">phrase</item>
@@ -256,7 +256,7 @@
         parent="@android:style/TextAppearance.DeviceDefault">
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">12sp</item>
-        <item name="android:letterSpacing">0.00833333</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">16sp</item>
         <item name="android:hyphenationFrequency">normalFast</item>
         <item name="android:lineBreakWordStyle">phrase</item>
@@ -266,7 +266,7 @@
         parent="@android:style/TextAppearance.DeviceDefault">
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">11sp</item>
-        <item name="android:letterSpacing">0.00909091</item>
+        <item name="android:letterSpacing">0</item>
         <item name="android:lineHeight">16sp</item>
         <item name="android:hyphenationFrequency">normalFast</item>
         <item name="android:lineBreakWordStyle">phrase</item>
