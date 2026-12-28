@@ -1904,7 +1904,11 @@ public class CentralSurfacesImpl implements CoreStartable, CentralSurfaces {
         // Treat Keyguard exit animation as an app transition to achieve nice transition for status
         // bar.
         mKeyguardStateController.notifyKeyguardGoingAway(true);
-        mCommandQueue.appTransitionPending(mDisplayId, true /* forced */);
+        // With the scene container, the end of the wait comes only after the unlock animation. The
+        // home screen is visible before that, so do not keep the old color of the icons.
+        if (!SceneContainerFlag.isEnabled()) {
+            mCommandQueue.appTransitionPending(mDisplayId, true /* forced */);
+        }
         updateScrimController();
     }
 
