@@ -18,8 +18,10 @@ package com.android.systemui.statusbar.notification.icon.domain.interactor
 import android.platform.test.annotations.DisableFlags
 import android.platform.test.annotations.EnableFlags
 import android.platform.test.flag.junit.SetFlagsRule
+import android.provider.Settings
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SmallTest
+import com.android.settingslib.notification.modes.ZenMode
 import com.android.systemui.SysuiTestCase
 import com.android.systemui.coroutines.collectLastValue
 import com.android.systemui.kosmos.testDispatcher
@@ -38,6 +40,8 @@ import com.android.systemui.statusbar.notification.data.repository.getPopulatedA
 import com.android.systemui.statusbar.notification.shared.byAssociatedNotifModel
 import com.android.systemui.statusbar.notification.shared.byIconIsAmbient
 import com.android.systemui.statusbar.notification.shared.byIconNotifKey
+import com.android.systemui.statusbar.policy.data.repository.fakeZenModeRepository
+import com.android.systemui.statusbar.policy.domain.interactor.zenModeInteractor
 import com.android.systemui.testKosmos
 import com.android.wm.shell.bubbles.bubbles
 import com.google.common.truth.Truth.assertThat
@@ -75,8 +79,55 @@ class StatusBarNotificationIconsInteractorTest : SysuiTestCase() {
                 kosmos.testDispatcher,
                 kosmos.notificationIconsInteractor,
                 kosmos.notificationListenerSettingsRepository,
+                kosmos.zenModeInteractor,
             )
     }
+
+    @Test
+    fun statusBarNotifs_hideIconsInDnd_emptyOnlyWhileDndIsOn() =
+        testScope.runTest {
+            val dnd = ZenMode.MANUAL_DND_MODE_ID
+            kosmos.secureSettingsRepository.setInt(
+                Settings.Secure.HIDE_NOTIFICATION_ICONS_IN_DND,
+                1,
+            )
+            val icons by collectLastValue(underTest.statusBarNotifs)
+            val hasIcons by collectLastValue(underTest.hasStatusBarNotifications)
+            assertThat(icons).isNotEmpty()
+
+            kosmos.fakeZenModeRepository.activateMode(dnd)
+            assertThat(icons).isEmpty()
+            assertThat(hasIcons).isFalse()
+
+            kosmos.fakeZenModeRepository.deactivateMode(dnd)
+            assertThat(icons).isNotEmpty()
+        }
+
+    @Test
+    fun statusBarNotifs_hideIconsInDnd_followsTheSettingWhileDndIsOn() =
+        testScope.runTest {
+            kosmos.fakeZenModeRepository.activateMode(ZenMode.MANUAL_DND_MODE_ID)
+            val icons by collectLastValue(underTest.statusBarNotifs)
+            assertThat(icons).isNotEmpty()
+
+            kosmos.secureSettingsRepository.setInt(
+                Settings.Secure.HIDE_NOTIFICATION_ICONS_IN_DND,
+                1,
+            )
+            assertThat(icons).isEmpty()
+        }
+
+    @Test
+    fun statusBarNotifs_hideIconsInDnd_ignoresOtherModes() =
+        testScope.runTest {
+            kosmos.secureSettingsRepository.setInt(
+                Settings.Secure.HIDE_NOTIFICATION_ICONS_IN_DND,
+                1,
+            )
+            kosmos.fakeZenModeRepository.addMode(id = "bedtime", active = true)
+            val icons by collectLastValue(underTest.statusBarNotifs)
+            assertThat(icons).isNotEmpty()
+        }
 
     @Test
     fun filteredEntrySet_noExpandedBubbles() =

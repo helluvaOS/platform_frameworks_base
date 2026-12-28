@@ -69,6 +69,12 @@ constructor(
             }
             .stateIn(scope, SharingStarted.Eagerly, NotificationClutterModel.HideSilent)
 
+    /** Does the user want no notification icons in the status bar while Do Not Disturb is on? */
+    val hideIconsInDnd: StateFlow<Boolean> =
+        secureSettingsRepository
+            .boolSetting(Settings.Secure.HIDE_NOTIFICATION_ICONS_IN_DND, defaultValue = false)
+            .stateIn(scope, SharingStarted.Eagerly, false)
+
     init {
         dumpManager.registerCriticalDumpable(this)
     }
@@ -79,6 +85,7 @@ constructor(
             if (StatusBarSettings.isEnabled) {
                 println("notificationIconsStatus", notificationIconsStatus.value)
             }
+            println("hideIconsInDnd", hideIconsInDnd.value)
         }
     }
 }

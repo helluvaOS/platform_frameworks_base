@@ -32,6 +32,7 @@ import com.android.systemui.statusbar.data.model.NotificationClutterModel
 import com.android.systemui.statusbar.data.repository.NotificationListenerSettingsRepository
 import com.android.systemui.statusbar.notification.data.repository.NotificationsKeyguardViewStateRepository
 import com.android.systemui.statusbar.notification.promoted.domain.interactor.AODPromotedNotificationInteractor
+import com.android.systemui.statusbar.policy.domain.interactor.ZenModeInteractor
 import com.android.wm.shell.bubbles.Bubbles
 import java.util.Optional
 import javax.inject.Inject
@@ -40,6 +41,7 @@ import kotlin.jvm.optionals.getOrNull
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -238,25 +240,36 @@ constructor(
     @Background bgContext: CoroutineContext,
     private val iconsInteractor: NotificationIconsInteractor,
     settingsRepository: NotificationListenerSettingsRepository,
+    zenModeInteractor: ZenModeInteractor,
 ) {
+    private val isHiddenByDnd: Flow<Boolean> =
+        combine(zenModeInteractor.dndMode, settingsRepository.hideIconsInDnd) { dnd, hideIcons ->
+                hideIcons && dnd?.isActive == true
+            }
+            .distinctUntilChanged()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val notifsWithoutDnd: Flow<Set<ActiveNotificationIconModel>> =
+        if (StatusBarSettings.isEnabled) {
+            settingsRepository.notificationIconsStatus.flatMapLatest { status ->
+                when (status) {
+                    is NotificationClutterModel.ShowAll ->
+                        getFilteredNotifs(iconsInteractor, showLowPriority = true)
+                    is NotificationClutterModel.HideSilent ->
+                        getFilteredNotifs(iconsInteractor, showLowPriority = false)
+                    is NotificationClutterModel.ShowNone -> flowOf(emptySet())
+                }
+            }
+        } else {
+            settingsRepository.showSilentStatusIcons.flatMapLatest { showSilentIcons ->
+                getFilteredNotifs(iconsInteractor, showLowPriority = showSilentIcons)
+            }
+        }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val statusBarNotifs: Flow<Set<ActiveNotificationIconModel>> =
-        if (StatusBarSettings.isEnabled) {
-                settingsRepository.notificationIconsStatus.flatMapLatest { status ->
-                    when (status) {
-                        is NotificationClutterModel.ShowAll ->
-                            getFilteredNotifs(iconsInteractor, showLowPriority = true)
-                        is NotificationClutterModel.HideSilent ->
-                            getFilteredNotifs(iconsInteractor, showLowPriority = false)
-                        is NotificationClutterModel.ShowNone -> flowOf(emptySet())
-                    }
-                }
-            } else {
-                settingsRepository.showSilentStatusIcons.flatMapLatest { showSilentIcons ->
-                    getFilteredNotifs(iconsInteractor, showLowPriority = showSilentIcons)
-                }
-            }
+        isHiddenByDnd
+            .flatMapLatest { isHidden -> if (isHidden) flowOf(emptySet()) else notifsWithoutDnd }
             .flowOn(bgContext)
 
     private fun getFilteredNotifs(

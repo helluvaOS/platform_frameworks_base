@@ -277,6 +277,7 @@ public class SecureSettings {
         Settings.Secure.STATUS_BAR_AGENT_ICON_ENABLED,
         Settings.Secure.STATUS_BAR_SHOW_MUTE_ICON,
         Settings.Secure.NOTIFICATION_ICONS_STATUS,
+        Settings.Secure.HIDE_NOTIFICATION_ICONS_IN_DND,
         Settings.Secure.WEAR_TALKBACK_ENABLED,
         Settings.Secure.HBM_SETTING_KEY,
         Settings.Secure.ASSIST_TOUCH_GESTURE_ENABLED,

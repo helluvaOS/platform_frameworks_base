@@ -24,6 +24,7 @@ import com.android.systemui.statusbar.data.repository.notificationListenerSettin
 import com.android.systemui.statusbar.notification.data.repository.activeNotificationListRepository
 import com.android.systemui.statusbar.notification.data.repository.notificationsKeyguardViewStateRepository
 import com.android.systemui.statusbar.notification.promoted.domain.interactor.aodPromotedNotificationInteractor
+import com.android.systemui.statusbar.policy.domain.interactor.zenModeInteractor
 import com.android.wm.shell.bubbles.bubblesOptional
 
 val Kosmos.alwaysOnDisplayNotificationIconsInteractor by Fixture {
@@ -39,6 +40,7 @@ val Kosmos.statusBarNotificationIconsInteractor by Fixture {
         bgContext = testDispatcher,
         iconsInteractor = notificationIconsInteractor,
         settingsRepository = notificationListenerSettingsRepository,
+        zenModeInteractor = zenModeInteractor,
     )
 }
 

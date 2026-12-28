@@ -12591,6 +12591,15 @@ public final class Settings {
         public static final int NOTIFICATION_ICONS_SHOW_NONE = 2;
 
         /**
+         * Whether the status bar shows no notification icons while Do Not Disturb is on. It also
+         * hides the icons that the policy of Do Not Disturb lets through (0 = false, 1 = true).
+         * The default is 0.
+         */
+        @Hide
+        public static final String HIDE_NOTIFICATION_ICONS_IN_DND =
+                "hide_notification_icons_in_dnd";
+
+        /**
          * Whether the agent task feature (both state and events) is enabled to show in the
          * status bar. (default true)
          *
