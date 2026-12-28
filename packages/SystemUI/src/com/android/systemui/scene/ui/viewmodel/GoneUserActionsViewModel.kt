@@ -28,6 +28,7 @@ import com.android.systemui.shade.ui.viewmodel.singleShadeActions
 import com.android.systemui.shade.ui.viewmodel.splitShadeActions
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
+import kotlinx.coroutines.flow.combine
 
 class GoneUserActionsViewModel
 @AssistedInject
@@ -39,16 +40,23 @@ constructor(
     override suspend fun hydrateActions(setActions: (Map<UserAction, UserActionResult>) -> Unit) {
         val twoFingerSwipeEnabled =
             resources.getBoolean(R.bool.config_enableTwoFingerSwipeDownShade)
-        shadeModeInteractor.shadeModeFlow.collect { shadeMode ->
-            setActions(
+        combine(shadeModeInteractor.shadeModeFlow, shadeModeInteractor.isFullWidthShadeFlow) {
+                shadeMode,
+                isFullWidthShade ->
                 when (shadeMode) {
                     ShadeMode.Single -> singleShadeActions(requireTwoPointersForTopEdgeForQs = true)
                     ShadeMode.Split -> splitShadeActions()
                     ShadeMode.Dual ->
-                        dualShadeActions(twoFingerSwipeEnabled = twoFingerSwipeEnabled)
+                        dualShadeActions(
+                            twoFingerSwipeEnabled = twoFingerSwipeEnabled,
+                            // The launcher forwards swipes that start anywhere on the home screen.
+                            // When the panels are on opposite sides, open the one on the side of
+                            // the finger, as the status bar does.
+                            splitBelowTopEdge = !isFullWidthShade,
+                        )
                 }.associate { it }
-            )
-        }
+            }
+            .collect { setActions(it) }
     }
 
     @AssistedFactory

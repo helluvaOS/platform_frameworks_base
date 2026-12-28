@@ -20,9 +20,15 @@ import android.content.res.mainResources
 import android.platform.test.annotations.DisableFlags
 import android.platform.test.annotations.EnableFlags
 import android.testing.TestableLooper
+import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.ui.input.pointer.PointerType
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SmallTest
+import com.android.compose.animation.scene.DynamicSizeEdgeDetector
 import com.android.compose.animation.scene.Edge
 import com.android.compose.animation.scene.Swipe
 import com.android.compose.animation.scene.UserAction
@@ -161,6 +167,89 @@ class GoneUserActionsViewModelTest : SysuiTestCase() {
         }
 
     @Test
+    @EnableFlags(FLAG_DUAL_SHADE)
+    fun swipeDownBelowTopEdge_wideDualShade_opensSamePanelAsTopEdge() =
+        kosmos.runTest {
+            underTest.activateIn(testScope)
+            val userActions by collectLastValue(underTest.actions)
+            enableDualShade(wideLayout = true)
+
+            val notifications = ShowOverlay(Overlays.NotificationsShade)
+            val quickSettings = ShowOverlay(Overlays.QuickSettingsShade)
+            for (y in listOf(TOP_EDGE_Y, MIDDLE_Y)) {
+                for (type in listOf(PointerType.Touch, PointerType.Stylus, PointerType.Eraser)) {
+                    fun swipe(x: Int, direction: LayoutDirection) =
+                        userActions?.resultOfSwipeDown(x, y, type, direction)
+
+                    val where = "y=$y type=$type"
+                    expect
+                        .withMessage(where)
+                        .that(swipe(x = 740, LayoutDirection.Ltr))
+                        .isEqualTo(notifications)
+                    expect
+                        .withMessage(where)
+                        .that(swipe(x = 760, LayoutDirection.Ltr))
+                        .isEqualTo(quickSettings)
+                    expect
+                        .withMessage(where)
+                        .that(swipe(x = 260, LayoutDirection.Rtl))
+                        .isEqualTo(notifications)
+                    expect
+                        .withMessage(where)
+                        .that(swipe(x = 240, LayoutDirection.Rtl))
+                        .isEqualTo(quickSettings)
+                }
+                expect
+                    .that(
+                        userActions?.resultOfSwipeDown(
+                            x = 760,
+                            y,
+                            PointerType.Mouse,
+                            LayoutDirection.Ltr,
+                        )
+                    )
+                    .isNull()
+            }
+        }
+
+    @Test
+    @EnableFlags(FLAG_DUAL_SHADE)
+    fun swipeDownBelowTopEdge_narrowDualShade_goesToNotificationsShade() =
+        kosmos.runTest {
+            underTest.activateIn(testScope)
+            val userActions by collectLastValue(underTest.actions)
+            enableDualShade(wideLayout = false)
+
+            assertThat(
+                    userActions?.resultOfSwipeDown(
+                        x = 760,
+                        MIDDLE_Y,
+                        PointerType.Touch,
+                        LayoutDirection.Ltr,
+                    )
+                )
+                .isEqualTo(ShowOverlay(Overlays.NotificationsShade))
+        }
+
+    @Test
+    fun swipeDownBelowTopEdge_singleShade_goesToShade() =
+        kosmos.runTest {
+            underTest.activateIn(testScope)
+            val userActions by collectLastValue(underTest.actions)
+            enableSingleShade(wideLayout = true)
+
+            assertThat(
+                    userActions?.resultOfSwipeDown(
+                        x = 760,
+                        MIDDLE_Y,
+                        PointerType.Touch,
+                        LayoutDirection.Ltr,
+                    )
+                )
+                .isEqualTo(UserActionResult(Scenes.Shade))
+        }
+
+    @Test
     fun swipeDownWithTwoFingers_singleShade_goesToQuickSettings() =
         kosmos.runTest {
             underTest.activateIn(testScope)
@@ -210,5 +299,47 @@ class GoneUserActionsViewModelTest : SysuiTestCase() {
 
     private fun swipeDownFromTopWithTwoFingers(): UserAction {
         return Swipe.Down(pointerCount = 2, fromSource = Edge.Top)
+    }
+
+    /**
+     * Returns the result of a swipe down with one pointer that starts at the given position, with
+     * the detector that the scene container uses. An action for the exact source wins.
+     */
+    private fun Map<UserAction, UserActionResult>.resultOfSwipeDown(
+        x: Int,
+        y: Int,
+        pointerType: PointerType,
+        layoutDirection: LayoutDirection,
+    ): UserActionResult? {
+        val startRatio = context.resources.getFloat(R.dimen.config_invocationGestureSplitRatio)
+        val source =
+            SceneContainerSwipeDetector(
+                    dynamicSizeEdgeDetector = DynamicSizeEdgeDetector { STATUS_BAR_HEIGHT },
+                    invocationGestureSplitRatio =
+                        if (layoutDirection == LayoutDirection.Ltr) startRatio else 1 - startRatio,
+                )
+                .source(
+                    layoutSize = IntSize(width = 1000, height = 800),
+                    position = IntOffset(x, y),
+                    density = Density(1f),
+                    orientation = Orientation.Vertical,
+                )
+        val candidates = filterKeys {
+            it is Swipe &&
+                it.direction == Swipe.Down.direction &&
+                it.pointerCount == 1 &&
+                (it.pointerType == null || it.pointerType == pointerType)
+        }
+        fun resultFor(wanted: Any?) =
+            candidates.entries
+                .firstOrNull { (it.key as Swipe).fromSource?.resolve(layoutDirection) == wanted }
+                ?.value
+        return resultFor(source) ?: resultFor(null)
+    }
+
+    private companion object {
+        const val STATUS_BAR_HEIGHT = 40
+        const val TOP_EDGE_Y = 5
+        const val MIDDLE_Y = 400
     }
 }

@@ -53,6 +53,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.content.pm.ResolveInfo;
+import android.content.res.Resources;
 import android.graphics.Point;
 import android.graphics.Rect;
 import android.graphics.Region;
@@ -78,6 +79,7 @@ import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.Surface;
+import android.view.View;
 import android.view.accessibility.AccessibilityManager;
 import android.view.inputmethod.InputMethodManager;
 
@@ -111,6 +113,7 @@ import com.android.systemui.navigationbar.views.NavigationBarView;
 import com.android.systemui.navigationbar.views.buttons.KeyButtonView;
 import com.android.systemui.process.ProcessWrapper;
 import com.android.systemui.recents.ScreenPinningRequest;
+import com.android.systemui.res.R;
 import com.android.systemui.scene.domain.interactor.SceneInteractor;
 import com.android.systemui.scene.shared.flag.SceneContainerFlag;
 import com.android.systemui.scene.shared.model.Overlays;
@@ -221,6 +224,8 @@ public class LauncherProxyService implements CallbackController<LauncherProxyLis
 
     @VisibleForTesting
     public ISystemUiProxy mSysUiProxy = new ISystemUiProxy.Stub() {
+        private float mShadeGestureDownX;
+
         @Override
         public void notifyDoubleTapToSleep(int x, int y) {
             verifyCallerAndClearCallingIdentityPostMain("notifyDoubleTapToSleep", () ->
@@ -276,9 +281,23 @@ public class LauncherProxyService implements CallbackController<LauncherProxyLis
             // TODO: b/407496148 - Refactor to use DisplayMetricsRepository instead
             final DisplayInfo displayInfo = new DisplayInfo();
             mDisplayTracker.getDisplay(event.getDisplayId()).getDisplayInfo(displayInfo);
-            // Gestures on the launcher homescreen always open the notifications shade.
-            mShadeExpansionTargetDisplayInteractor.setExpansionIntentForNotificationElement(
-                    event.getDisplayId());
+            if (event.getActionMasked() == ACTION_DOWN) {
+                mShadeGestureDownX = event.getX();
+            }
+            if (mShadeModeInteractor.isDualShade() && !mShadeModeInteractor.isFullWidthShade()) {
+                // The panels are on opposite sides, so the side where the gesture started selects
+                // the panel, as in the status bar. Later events must not change that choice.
+                final Resources res = mContext.getResources();
+                mShadeExpansionTargetDisplayInteractor.setExpansionIntentFromStatusBarEvent(
+                        mShadeGestureDownX,
+                        event.getDisplayId(),
+                        displayInfo.logicalWidth,
+                        res.getFloat(R.dimen.config_invocationGestureSplitRatio),
+                        res.getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL);
+            } else {
+                mShadeExpansionTargetDisplayInteractor.setExpansionIntentForNotificationElement(
+                        event.getDisplayId());
+            }
             Trace.endSection();
         }
 

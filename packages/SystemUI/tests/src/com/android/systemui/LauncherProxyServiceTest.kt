@@ -27,6 +27,7 @@ import android.platform.test.annotations.DisableFlags
 import android.platform.test.annotations.EnableFlags
 import android.testing.TestableLooper
 import android.view.Display
+import android.view.DisplayInfo
 import android.view.MotionEvent
 import android.view.ViewGroup
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -53,6 +54,7 @@ import com.android.systemui.navigationbar.NavigationModeController
 import com.android.systemui.navigationbar.views.NavigationBar
 import com.android.systemui.process.ProcessWrapper
 import com.android.systemui.recents.ScreenPinningRequest
+import com.android.systemui.res.R
 import com.android.systemui.scene.domain.interactor.SceneInteractor
 import com.android.systemui.scene.shared.model.Overlays
 import com.android.systemui.scene.shared.model.Scenes
@@ -549,6 +551,50 @@ class LauncherProxyServiceTest : SysuiTestCase() {
             verify(shadeExpansionTargetDisplayInteractor)
                 .setExpansionIntentForNotificationElement(eq(event.displayId))
         }
+
+    @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
+    fun launcherSwipe_wideDualShade_selectsPanelByDownPosition() {
+        whenever(shadeModeInteractor.isDualShade).thenReturn(true)
+        whenever(shadeModeInteractor.isFullWidthShade).thenReturn(false)
+        whenever(statusBarWinController.windowRootView).thenReturn(mock(ViewGroup::class.java))
+        val displayInfo = DisplayInfo()
+        displayTracker.getDisplay(Display.DEFAULT_DISPLAY).getDisplayInfo(displayInfo)
+        val splitRatio = context.resources.getFloat(R.dimen.config_invocationGestureSplitRatio)
+
+        val proxy = subject.mSysUiProxy
+        for (send in listOf(proxy::onStatusBarTouchEvent, proxy::onStatusBarTrackpadEvent)) {
+            clearInvocations(shadeExpansionTargetDisplayInteractor)
+            send(MotionEvent.obtain(500, 500, MotionEvent.ACTION_DOWN, 300f, 500f, 0))
+            send(MotionEvent.obtain(500, 510, MotionEvent.ACTION_MOVE, 10f, 600f, 0))
+
+            verify(shadeExpansionTargetDisplayInteractor, times(2))
+                .setExpansionIntentFromStatusBarEvent(
+                    300f,
+                    Display.DEFAULT_DISPLAY,
+                    displayInfo.logicalWidth,
+                    splitRatio,
+                    false,
+                )
+            verify(shadeExpansionTargetDisplayInteractor, never())
+                .setExpansionIntentForNotificationElement(anyInt())
+        }
+    }
+
+    @Test
+    @EnableFlags(Flags.FLAG_SCENE_CONTAINER)
+    fun launcherSwipe_narrowDualShade_selectsNotifications() {
+        whenever(shadeModeInteractor.isDualShade).thenReturn(true)
+        whenever(shadeModeInteractor.isFullWidthShade).thenReturn(true)
+        whenever(statusBarWinController.windowRootView).thenReturn(mock(ViewGroup::class.java))
+
+        subject.mSysUiProxy.onStatusBarTouchEvent(
+            MotionEvent.obtain(500, 500, MotionEvent.ACTION_DOWN, 300f, 500f, 0)
+        )
+
+        verify(shadeExpansionTargetDisplayInteractor)
+            .setExpansionIntentForNotificationElement(Display.DEFAULT_DISPLAY)
+    }
 
     @Test
     @DisableFlags(Flags.FLAG_SCENE_CONTAINER)

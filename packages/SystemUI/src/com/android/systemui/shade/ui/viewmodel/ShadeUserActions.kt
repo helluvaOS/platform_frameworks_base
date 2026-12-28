@@ -67,9 +67,15 @@ fun splitShadeActions(): Array<Pair<UserAction, UserActionResult>> {
     )
 }
 
-/** Returns collection of [UserAction] to [UserActionResult] pairs for opening the dual shade. */
+/**
+ * Returns collection of [UserAction] to [UserActionResult] pairs for opening the dual shade.
+ *
+ * @param splitBelowTopEdge Whether a swipe that starts below the status bar also opens quick
+ *   settings on the end side. If `false`, such a swipe opens notifications on both sides.
+ */
 fun dualShadeActions(
-    twoFingerSwipeEnabled: Boolean = true
+    twoFingerSwipeEnabled: Boolean = true,
+    splitBelowTopEdge: Boolean = false,
 ): Array<Pair<UserAction, UserActionResult>> {
     return buildList {
             allPointerTypesButMouse {
@@ -80,6 +86,12 @@ fun dualShadeActions(
                     Swipe.Down(fromSource = SceneContainerArea.TopEdgeEndHalf, pointerType = it) to
                         Overlays.QuickSettingsShade
                 )
+                if (splitBelowTopEdge) {
+                    add(
+                        Swipe.Down(fromSource = SceneContainerArea.EndHalf, pointerType = it) to
+                            Overlays.QuickSettingsShade
+                    )
+                }
             }
             if (twoFingerSwipeEnabled) {
                 add(Swipe.Down(pointerCount = 2) to Overlays.QuickSettingsShade)
