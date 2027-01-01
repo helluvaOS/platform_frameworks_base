@@ -292,6 +292,7 @@ class SharedNotificationContainerViewModelTest(flags: FlagsParameterization) : S
     fun validateHorizontalPosition_dualShade_widePortraitPanelOpen() = kosmos.runTest {
         overrideResource(R.bool.config_dualShadeWidePortraitPanels, true)
         enableDualShade(wideLayout = true)
+        overrideResource(R.dimen.overlay_panel_margin_horizontal, 50)
         setOrientation(Configuration.ORIENTATION_PORTRAIT)
         val dimens by collectLastValue(underTest.configurationBasedDimensions)
         showLockscreen()
@@ -299,6 +300,9 @@ class SharedNotificationContainerViewModelTest(flags: FlagsParameterization) : S
         shadeTestUtil.setShadeExpansion(1f)
 
         assertIs<HorizontalPosition.EdgeToEdge>(checkNotNull(dimens).horizontalPosition)
+        // The stack stays inside the panel, which keeps its margins to the screen edges.
+        assertThat(checkNotNull(dimens).marginStart).isEqualTo(50)
+        assertThat(checkNotNull(dimens).marginEnd).isEqualTo(50)
     }
 
     @Test

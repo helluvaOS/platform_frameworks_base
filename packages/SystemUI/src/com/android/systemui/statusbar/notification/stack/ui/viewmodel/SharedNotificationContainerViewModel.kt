@@ -320,7 +320,11 @@ constructor(
                             if (isIconRowCentered || isWidePanel) Alignment.CenterHorizontally
                             else sideAlignment
                         val (marginStart, marginEnd) =
-                            calculateNotificationContainerMargins(shadeMode, horizontalAlignment)
+                            calculateNotificationContainerMargins(
+                                shadeMode,
+                                horizontalAlignment,
+                                isWidePanel,
+                            )
 
                         val maxWidth =
                             if (shadeMode is Dual) {
@@ -1221,6 +1225,7 @@ constructor(
     private suspend fun Resources.calculateNotificationContainerMargins(
         shadeMode: ShadeMode,
         horizontalAlignment: Alignment.Horizontal,
+        isWidePanel: Boolean,
     ): Pair<Int, Int> {
         check(SceneContainerFlag.isEnabled)
 
@@ -1255,7 +1260,14 @@ constructor(
         return when (horizontalAlignment) {
             Alignment.Start -> marginHorizontal.coerceAtLeast(insetStart) to marginFromMiddle
             Alignment.End -> marginFromMiddle to marginHorizontal.coerceAtLeast(insetEnd)
-            else -> 0 to 0
+            // A wide panel keeps its margins to the screen edges, so the stack must too.
+            else ->
+                if (isWidePanel) {
+                    marginHorizontal.coerceAtLeast(insetStart) to
+                        marginHorizontal.coerceAtLeast(insetEnd)
+                } else {
+                    0 to 0
+                }
         }
     }
 
