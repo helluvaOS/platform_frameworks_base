@@ -34,6 +34,12 @@
     <bool name="config_notificationShadeOnTopEnd">false</bool>
 
     <!--
+    Whether the floating panels of Dual Shade use the full screen width in portrait, instead of up to
+    half of it. The lock screen does not change.
+    -->
+    <bool name="config_dualShadeWidePortraitPanels">false</bool>
+
+    <!--
     Whether Dual Shade should be enabled in the absence of an explicit preference set by the user.
     -->
     <bool name="config_dualShadeEnabledByDefault">true</bool>

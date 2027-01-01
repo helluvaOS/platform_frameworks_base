@@ -16,6 +16,7 @@
 
 package com.android.systemui.scene.ui.composable
 
+import android.content.res.Configuration
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +50,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.booleanResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -95,13 +97,17 @@ fun ContentScope.OverlayPanel(
             else -> Alignment.TopCenter
         }
     val isFullWidth = ShadeDimens.IsFullWidth
+    val isWidePortrait =
+        booleanResource(R.bool.config_dualShadeWidePortraitPanels) &&
+            LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     val panelSpec = rememberPanelExpansionMotion(isFullWidth = isFullWidth)
 
     val panelMargins =
         dimensions?.let { Modifier.padding(it.margins) }
             ?: Modifier.panelContainerPadding(
                 isFullWidth,
-                alignmentOnWideScreens,
+                // Without a side, the panel keeps only its margins to the screen edges.
+                if (isWidePortrait) Alignment.CenterHorizontally else alignmentOnWideScreens,
                 statusBarHeightPx,
             )
 
@@ -115,7 +121,11 @@ fun ContentScope.OverlayPanel(
             VerticalExpandContainer(
                 panelElement = panelElement,
                 panelSpec = panelSpec,
-                panelWidth = dimensions?.width ?: dimensionResource(R.dimen.overlay_panel_width),
+                panelWidth =
+                    dimensions?.width
+                        // The margins limit the width, so the screen width fills the space.
+                        ?: if (isWidePortrait) LocalConfiguration.current.screenWidthDp.dp
+                        else dimensionResource(R.dimen.overlay_panel_width),
                 enableTransparency = enableTransparency,
                 addShadow = addShadow,
                 onBackgroundPlaced = onBackgroundPlaced,

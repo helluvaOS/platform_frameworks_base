@@ -19,6 +19,7 @@ package com.android.systemui.statusbar.notification.stack.ui.viewmodel
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.view.View
 import android.view.WindowInsets.Type.defaultVisible
@@ -303,12 +304,21 @@ constructor(
                     },
                     shadeModeInteractor.shadeModeFlow,
                     lockscreenIconsOnlyInteractor.isIconRowCentered,
+                    shadeInteractor.isShadeAnyExpanded,
                     configurationInteractor.onAnyConfigurationChange,
-                ) { sideAlignment, shadeMode, isIconRowCentered, _ ->
+                ) { sideAlignment, shadeMode, isIconRowCentered, isPanelOpen, _ ->
                     with(context.resources) {
+                        // An open panel in portrait can use the full width. The lock screen
+                        // keeps its side.
+                        val isWidePanel =
+                            isPanelOpen &&
+                                shadeMode is Dual &&
+                                getBoolean(R.bool.config_dualShadeWidePortraitPanels) &&
+                                configuration.orientation == Configuration.ORIENTATION_PORTRAIT
                         // A row of icons only is in the center, below the clock.
                         val horizontalAlignment =
-                            if (isIconRowCentered) Alignment.CenterHorizontally else sideAlignment
+                            if (isIconRowCentered || isWidePanel) Alignment.CenterHorizontally
+                            else sideAlignment
                         val (marginStart, marginEnd) =
                             calculateNotificationContainerMargins(shadeMode, horizontalAlignment)
 

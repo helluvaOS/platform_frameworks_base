@@ -17,6 +17,7 @@
 
 package com.android.systemui.statusbar.notification.stack.ui.viewmodel
 
+import android.content.res.Configuration
 import android.platform.test.annotations.DisableFlags
 import android.platform.test.annotations.EnableFlags
 import android.platform.test.flag.junit.FlagsParameterization
@@ -24,6 +25,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.test.filters.SmallTest
 import com.android.compose.animation.scene.ObservableTransitionState
 import com.android.compose.animation.scene.Scale
+import android.content.testableContext
 import com.android.systemui.Flags.FLAG_DEPRECATE_ALTERNATE_BOUNCER_KEYGUARD_STATE
 import com.android.systemui.Flags.FLAG_DUAL_SHADE
 import com.android.systemui.Flags.FLAG_FIX_DUAL_SHADE_NSSL_ALPHA_OVERLAP
@@ -272,6 +274,61 @@ class SharedNotificationContainerViewModelTest(flags: FlagsParameterization) : S
 
         assertThat(checkNotNull(dimens).horizontalPosition)
             .isEqualTo(HorizontalPosition.EdgeToEdge)
+    }
+
+    private fun Kosmos.setOrientation(orientation: Int) {
+        val resources = testableContext.orCreateTestableResources
+        resources.overrideConfiguration(
+            Configuration(resources.resources.configuration).apply {
+                this.orientation = orientation
+            }
+        )
+        fakeConfigurationRepository.onConfigurationChange()
+    }
+
+    @Test
+    @EnableSceneContainer
+    @EnableFlags(FLAG_DUAL_SHADE)
+    fun validateHorizontalPosition_dualShade_widePortraitPanelOpen() = kosmos.runTest {
+        overrideResource(R.bool.config_dualShadeWidePortraitPanels, true)
+        enableDualShade(wideLayout = true)
+        setOrientation(Configuration.ORIENTATION_PORTRAIT)
+        val dimens by collectLastValue(underTest.configurationBasedDimensions)
+        showLockscreen()
+
+        shadeTestUtil.setShadeExpansion(1f)
+
+        assertIs<HorizontalPosition.EdgeToEdge>(checkNotNull(dimens).horizontalPosition)
+    }
+
+    @Test
+    @EnableSceneContainer
+    @EnableFlags(FLAG_DUAL_SHADE)
+    fun validateHorizontalPosition_dualShade_widePortraitLockscreen() = kosmos.runTest {
+        overrideResource(R.bool.config_dualShadeWidePortraitPanels, true)
+        enableDualShade(wideLayout = true)
+        setOrientation(Configuration.ORIENTATION_PORTRAIT)
+        val dimens by collectLastValue(underTest.configurationBasedDimensions)
+        showLockscreen()
+
+        shadeTestUtil.setShadeExpansion(0f)
+
+        assertIs<HorizontalPosition.EdgeToMiddle>(checkNotNull(dimens).horizontalPosition)
+    }
+
+    @Test
+    @EnableSceneContainer
+    @EnableFlags(FLAG_DUAL_SHADE)
+    fun validateHorizontalPosition_dualShade_wideLandscapePanelOpen() = kosmos.runTest {
+        overrideResource(R.bool.config_dualShadeWidePortraitPanels, true)
+        enableDualShade(wideLayout = true)
+        setOrientation(Configuration.ORIENTATION_LANDSCAPE)
+        val dimens by collectLastValue(underTest.configurationBasedDimensions)
+        showLockscreen()
+
+        shadeTestUtil.setShadeExpansion(1f)
+
+        assertIs<HorizontalPosition.EdgeToMiddle>(checkNotNull(dimens).horizontalPosition)
     }
 
     @Test
