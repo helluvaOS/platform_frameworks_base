@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
@@ -498,10 +499,20 @@ constructor(
                 contentAlignment = Alignment.TopCenter,
             ) {
                 LockscreenElement(clockRegion)
-                Notifications(
-                    aodAlignment = notifAlignment,
-                    modifier = Modifier.align(notifAlignment),
-                )
+                if (viewModel.hasOnlyIcons) {
+                    // The row of icons is in the center, below the clock.
+                    Notifications(
+                        aodAlignment = Alignment.TopCenter,
+                        modifier =
+                            Modifier.align(Alignment.BottomCenter)
+                                .height(dimensionResource(R.dimen.lockscreen_icons_only_height)),
+                    )
+                } else {
+                    Notifications(
+                        aodAlignment = notifAlignment,
+                        modifier = Modifier.align(notifAlignment),
+                    )
+                }
             }
         }
 

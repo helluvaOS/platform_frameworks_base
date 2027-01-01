@@ -32,6 +32,7 @@ import com.android.systemui.shade.domain.interactor.ShadeModeInteractor
 import com.android.systemui.shade.shared.model.ShadeMode
 import com.android.systemui.statusbar.notification.domain.interactor.ActiveNotificationsInteractor
 import com.android.systemui.statusbar.notification.domain.interactor.HeadsUpNotificationInteractor
+import com.android.systemui.statusbar.notification.domain.interactor.LockscreenIconsOnlyInteractor
 import com.android.systemui.unfold.domain.interactor.UnfoldTransitionInteractor
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -50,6 +51,7 @@ constructor(
     activeNotificationsInteractor: ActiveNotificationsInteractor,
     transitionInteractor: KeyguardTransitionInteractor,
     desktopInteractor: DesktopInteractor,
+    lockscreenIconsOnlyInteractor: LockscreenIconsOnlyInteractor,
 ) : HydratedActivatable() {
     data class Decision<T>(val choice: T, val reason: String)
 
@@ -57,6 +59,15 @@ constructor(
         activeNotificationsInteractor.areAnyNotificationsPresent.hydratedStateOf(
             initialValue = activeNotificationsInteractor.areAnyNotificationsPresentValue
         )
+
+    /** Whether the notifications are icons only. Then the clock stays as without notifications. */
+    val hasOnlyIcons: Boolean by
+        lockscreenIconsOnlyInteractor.hasOnlyIcons.hydratedStateOf(
+            initialValue = lockscreenIconsOnlyInteractor.hasOnlyIcons.value
+        )
+
+    private val hasNotificationCards: Boolean
+        get() = isNotificationStackActive && !hasOnlyIcons
 
     val unfoldTranslations: UnfoldTranslations =
         object : UnfoldTranslations {
@@ -119,7 +130,7 @@ constructor(
                     ClockSizeSetting.SMALL -> Decision(ClockSize.SMALL, "clockSizeSetting == SMALL")
                     ClockSizeSetting.DYNAMIC -> {
                         when {
-                            narrowLayout && isNotificationStackActive ->
+                            narrowLayout && hasNotificationCards ->
                                 Decision(ClockSize.SMALL, "isNotificationStackActive")
                             keyguardMediaViewModel.isMediaVisible ->
                                 Decision(ClockSize.SMALL, "isMediaVisible")
@@ -144,7 +155,7 @@ constructor(
                     Decision(true, "clockSize == SMALL && shadeMode != Dual")
                 clockSize.choice == ClockSize.SMALL && keyguardMediaViewModel.isMediaVisible ->
                     Decision(true, "clockSize == SMALL && isMediaVisible")
-                !isDozing && (isNotificationStackActive || keyguardMediaViewModel.isMediaVisible) ->
+                !isDozing && (hasNotificationCards || keyguardMediaViewModel.isMediaVisible) ->
                     Decision(true, "!isDozing && (isNotificationStackActive || isMediaVisible)")
                 isDozing && isHeadsUpNotificationActive ->
                     Decision(true, "isDozing && isHeadsUpNotificationActive")

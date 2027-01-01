@@ -42,6 +42,7 @@ import com.android.systemui.shade.domain.interactor.enableDualShade
 import com.android.systemui.shade.domain.interactor.enableSingleShade
 import com.android.systemui.statusbar.notification.data.model.activeNotificationModel
 import com.android.systemui.statusbar.notification.data.repository.activeNotificationListRepository
+import com.android.systemui.statusbar.notification.data.repository.setActiveNotifs
 import com.android.systemui.statusbar.notification.domain.interactor.activeNotificationsInteractor
 import com.android.systemui.testKosmos
 import com.android.systemui.unfold.fakeUnfoldTransitionProgressProvider
@@ -119,6 +120,30 @@ class LockscreenUpperRegionViewModelTest(flags: FlagsParameterization) : SysuiTe
             setupState(hasNotifications = false)
             assertThat(underTest.clockSize.choice).isEqualTo(ClockSize.SMALL)
             assertThat(underTest.isTwoColumn.choice).isFalse()
+        }
+
+    @Test
+    @EnableSceneContainer
+    fun compactViewWithIconsOnly_keepsTheClockAsWithoutNotifications() =
+        kosmos.runTest {
+            activeNotificationListRepository.setActiveNotifs(2)
+            runCurrent()
+
+            assertThat(underTest.hasOnlyIcons).isTrue()
+            assertThat(underTest.clockSize.choice).isEqualTo(ClockSize.LARGE)
+            assertThat(underTest.isTwoColumn.choice).isFalse()
+        }
+
+    @Test
+    @EnableSceneContainer
+    fun compactViewWithCard_makesRoomForTheCard() =
+        kosmos.runTest {
+            activeNotificationListRepository.setActiveNotifs(2)
+            activeNotificationListRepository.topUnseenNotificationKey.value = "0"
+            runCurrent()
+
+            assertThat(underTest.hasOnlyIcons).isFalse()
+            assertThat(underTest.isTwoColumn.choice).isTrue()
         }
 
     @Test
@@ -242,6 +267,9 @@ class LockscreenUpperRegionViewModelTest(flags: FlagsParameterization) : SysuiTe
                     }
                 }
                 .build()
+        // In the compact view, only a top notification has a card.
+        activeNotificationListRepository.topUnseenNotificationKey.value =
+            "notif".takeIf { hasNotifications }
         runCurrent()
         assertThat(collectedClockSize).isEqualTo(ClockSize.SMALL)
         assertThat(areAnyNotificationsPresent).isEqualTo(hasNotifications)

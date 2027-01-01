@@ -38,6 +38,7 @@ import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenEl
 import com.android.systemui.plugins.keyguard.ui.composable.elements.LockscreenScope
 import com.android.systemui.scene.shared.model.Scenes
 import com.android.systemui.shade.ShadeDisplayAware
+import com.android.systemui.statusbar.notification.domain.interactor.LockscreenIconsOnlyInteractor
 import com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayout
 import com.android.systemui.statusbar.notification.stack.ui.view.NotificationScrollView
 import com.android.systemui.statusbar.notification.stack.ui.view.SharedNotificationContainer
@@ -59,6 +60,7 @@ constructor(
     stackScrollLayout: NotificationStackScrollLayout,
     sharedNotificationContainerBinder: SharedNotificationContainerBinder,
     private val positionInteractor: KeyguardNotificationPositionInteractor,
+    private val iconsOnlyInteractor: LockscreenIconsOnlyInteractor,
 ) : LockscreenElementProvider {
     override val elements: List<LockscreenElement> by lazy { listOf(NotificationElement()) }
 
@@ -94,6 +96,7 @@ constructor(
     @Composable
     private fun ContentScope.NotificationStack(modifier: Modifier = Modifier) {
         val isCentered by positionInteractor.isCentered.collectAsStateWithLifecycle()
+        val hasOnlyIcons by iconsOnlyInteractor.hasOnlyIcons.collectAsStateWithLifecycle()
         val isLandscape =
             LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
         ConstrainedNotificationStack(
@@ -101,7 +104,7 @@ constructor(
             viewModel =
                 rememberViewModel("Notifications") { viewModelFactory.create(Scenes.Lockscreen) },
             modifier = modifier.fillMaxSize(),
-            isCentered = isCentered && isLandscape,
+            isCentered = isCentered && isLandscape && !hasOnlyIcons,
         )
     }
 }

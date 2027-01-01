@@ -19,6 +19,7 @@ package com.android.systemui.statusbar.notification.shelf.ui.viewmodel
 import com.android.systemui.dagger.SysUISingleton
 import com.android.systemui.scene.shared.flag.SceneContainerFlag
 import com.android.systemui.statusbar.NotificationShelf
+import com.android.systemui.statusbar.notification.domain.interactor.LockscreenIconsOnlyInteractor
 import com.android.systemui.statusbar.notification.row.ui.viewmodel.ActivatableNotificationViewModel
 import com.android.systemui.statusbar.notification.shelf.domain.interactor.NotificationShelfInteractor
 import com.android.systemui.window.domain.interactor.WindowRootViewBlurInteractor
@@ -35,6 +36,7 @@ constructor(
     private val interactor: NotificationShelfInteractor,
     windowRootViewBlurInteractor: WindowRootViewBlurInteractor,
     activatableViewModel: ActivatableNotificationViewModel,
+    private val lockscreenIconsOnlyInteractor: LockscreenIconsOnlyInteractor,
 ) : ActivatableNotificationViewModel by activatableViewModel {
     /** Is the shelf allowed to be clickable when it has content? */
     val isClickable: Flow<Boolean>
@@ -52,6 +54,10 @@ constructor(
             interactor.isAlignedToEnd
         }
     }
+
+    /** Is the row of icons in the center of the shelf? */
+    val isCentered: Flow<Boolean>
+        get() = lockscreenIconsOnlyInteractor.isIconRowCentered
 
     val isBlurSupported: Flow<Boolean> = windowRootViewBlurInteractor.isBlurCurrentlySupported
 

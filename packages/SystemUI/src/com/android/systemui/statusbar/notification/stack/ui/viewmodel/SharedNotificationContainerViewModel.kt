@@ -116,6 +116,7 @@ import com.android.systemui.shade.shared.model.ShadeMode.Single
 import com.android.systemui.shade.shared.model.ShadeMode.Split
 import com.android.systemui.statusbar.notification.domain.interactor.ActiveNotificationsInteractor
 import com.android.systemui.statusbar.notification.domain.interactor.HeadsUpNotificationInteractor
+import com.android.systemui.statusbar.notification.domain.interactor.LockscreenIconsOnlyInteractor
 import com.android.systemui.statusbar.notification.logging.dagger.NotificationAlphaTableLog
 import com.android.systemui.statusbar.notification.stack.domain.interactor.NotificationStackAppearanceInteractor
 import com.android.systemui.statusbar.notification.stack.domain.interactor.SharedNotificationContainerInteractor
@@ -184,6 +185,7 @@ constructor(
     bouncerInteractor: BouncerInteractor,
     alternateBouncerInteractor: Lazy<AlternateBouncerInteractor>,
     shadeModeInteractor: ShadeModeInteractor,
+    lockscreenIconsOnlyInteractor: LockscreenIconsOnlyInteractor,
     notificationStackAppearanceInteractor: NotificationStackAppearanceInteractor,
     private val alternateBouncerToGoneTransitionViewModel:
         AlternateBouncerToGoneTransitionViewModel,
@@ -300,9 +302,13 @@ constructor(
                         shadeModeInteractor.notificationStackHorizontalAlignment
                     },
                     shadeModeInteractor.shadeModeFlow,
+                    lockscreenIconsOnlyInteractor.isIconRowCentered,
                     configurationInteractor.onAnyConfigurationChange,
-                ) { horizontalAlignment, shadeMode, _ ->
+                ) { sideAlignment, shadeMode, isIconRowCentered, _ ->
                     with(context.resources) {
+                        // A row of icons only is in the center, below the clock.
+                        val horizontalAlignment =
+                            if (isIconRowCentered) Alignment.CenterHorizontally else sideAlignment
                         val (marginStart, marginEnd) =
                             calculateNotificationContainerMargins(shadeMode, horizontalAlignment)
 

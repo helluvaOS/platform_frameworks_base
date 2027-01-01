@@ -102,6 +102,7 @@ public class NotificationShelf extends ActivatableNotificationView {
     private int mIndexOfFirstViewInShelf = -1;
     private float mCornerAnimationDistance;
     private float mActualWidth = -1;
+    private boolean mCentered;
     private int mMaxIconsOnLockscreen;
     private boolean mDisableNotificationShelfOnKeyguard;
     private boolean mCanModifyColorOfNotifications;
@@ -333,6 +334,23 @@ public class NotificationShelf extends ActivatableNotificationView {
             mShelfIcons.setActualLayoutWidth((int) actualWidth);
         }
         mActualWidth = actualWidth;
+        // Always, because a view state from before a change can still set the old position.
+        updateCenterTranslation();
+    }
+
+    /** Puts the row of icons in the center of the shelf, not at the start or the end. */
+    public void setCentered(boolean centered) {
+        if (SceneContainerFlag.isUnexpectedlyInLegacyMode() || mCentered == centered) {
+            return;
+        }
+        mCentered = centered;
+        updateCenterTranslation();
+        requestLayout();
+    }
+
+    private void updateCenterTranslation() {
+        float free = mCentered ? Math.max(0, getWidth() - getActualWidth()) : 0;
+        setTranslationX((isAlignedToRight() ? -free : free) / 2f);
     }
 
     @Override

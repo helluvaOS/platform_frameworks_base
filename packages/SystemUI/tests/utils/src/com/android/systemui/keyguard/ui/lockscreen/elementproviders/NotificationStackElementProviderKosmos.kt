@@ -19,6 +19,7 @@ package com.android.systemui.keyguard.ui.composable.elements
 import android.content.testableContext
 import com.android.systemui.keyguard.domain.interactor.keyguardNotificationPositionInteractor
 import com.android.systemui.kosmos.Kosmos
+import com.android.systemui.statusbar.notification.domain.interactor.lockscreenIconsOnlyInteractor
 import com.android.systemui.statusbar.notification.stack.NotificationStackScrollLayout
 import com.android.systemui.statusbar.notification.stack.ui.view.SharedNotificationContainer
 import com.android.systemui.statusbar.notification.stack.ui.view.notificationScrollView
@@ -38,5 +39,6 @@ val Kosmos.notificationStackElementProvider by
             stackScrollLayout = mock<NotificationStackScrollLayout>(),
             sharedNotificationContainerBinder = mock<SharedNotificationContainerBinder>(),
             positionInteractor = keyguardNotificationPositionInteractor,
+            iconsOnlyInteractor = lockscreenIconsOnlyInteractor,
         )
     }

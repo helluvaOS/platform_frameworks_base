@@ -45,6 +45,7 @@ object NotificationShelfViewBinder {
 
             if (SceneContainerFlag.isEnabled) {
                 launch { viewModel.isAlignedToEnd.collect(::setAlignedToEnd) }
+                launch { viewModel.isCentered.collect(::setCentered) }
             }
 
             launch { viewModel.isBlurSupported.collect(shelf::setIsBlurSupported) }

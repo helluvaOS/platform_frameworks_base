@@ -2396,4 +2396,6 @@
 
     <!-- The alpha of the scrim behind lockscreen which dims the wallpaper. -->
     <item name="lockscreen_behind_scrim_alpha" format="float" type="dimen">0.20</item>
+    <!-- Height of the area for the notification icons below a centered lock screen clock -->
+    <dimen name="lockscreen_icons_only_height">80dp</dimen>
 </resources>

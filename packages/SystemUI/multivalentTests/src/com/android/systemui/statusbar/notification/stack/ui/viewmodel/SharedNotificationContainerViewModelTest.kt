@@ -263,6 +263,20 @@ class SharedNotificationContainerViewModelTest(flags: FlagsParameterization) : S
     @Test
     @EnableSceneContainer
     @EnableFlags(FLAG_DUAL_SHADE)
+    fun validateHorizontalPosition_dualShade_iconsOnlyOnLockscreen() = kosmos.runTest {
+        enableDualShade(wideLayout = true)
+        val dimens by collectLastValue(underTest.configurationBasedDimensions)
+        showLockscreen()
+
+        activeNotificationListRepository.setActiveNotifs(2)
+
+        assertThat(checkNotNull(dimens).horizontalPosition)
+            .isEqualTo(HorizontalPosition.EdgeToEdge)
+    }
+
+    @Test
+    @EnableSceneContainer
+    @EnableFlags(FLAG_DUAL_SHADE)
     fun validateHorizontalPosition_dualShade_notificationShadeEndAligned() = kosmos.runTest {
         overrideResource(R.bool.config_notificationShadeOnTopEnd, true)
         overrideDimensionPixelSize(R.dimen.overlay_panel_width, 200)
